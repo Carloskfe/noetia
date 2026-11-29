@@ -1,5 +1,7 @@
 # DEP-1I: GitHub App identity separation design
 
+> **SUPERSEDED (2026-11-29).** The PO decided to retain Claude Code's administrator-level GitHub access. DEP-1I and DEP-1I-A will not be executed. This report is kept unchanged as an investigation record. The current governance is in [`../dep-1-retained-admin-governance-20261129/README.md`](../dep-1-retained-admin-governance-20261129/README.md).
+
 **Status:** COMPLETE (design only). **Nothing was created, changed, revoked or activated. Waiting for independent Product Architecture review.**
 **Date:** 2026-11-29 · **Authorization:** PO execution authorization DEP-1I (design-only / read-only).
 **Labels:** **[M]** measured in this session (read-only; no credential value was read or printed) · **[D]** GitHub documentation read in this session · **[V]** observed in DEP-1V (#94) · **[K]** general knowledge, not confirmed · **[U]** unverified · **[P]** proposal.
