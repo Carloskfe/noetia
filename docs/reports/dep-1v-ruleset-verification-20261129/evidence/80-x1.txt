@@ -1,0 +1,17 @@
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+RSX=28338098
+PR=3 head=8f2881b9d933196b2b546466c1a32cc37c76f278
+success
+success
+### X-1 user-posted success under Actions-pinned context: REST merge
+{"message":"Repository rule violations found\n\nRequired status check \"dep1v/actions-pinned\" was not set by the expected GitHub app.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+
+Required status check "dep1v/actions-pinned" was not set by the expected GitHub app.
+
+ (HTTP 405)
+exit=1
+{"merged":false,"state":"open"}
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+### X-1 cleanup: delete additive test ruleset
+exit=0
+8dc5b186435555eefadd34e31fb102504982a8f8

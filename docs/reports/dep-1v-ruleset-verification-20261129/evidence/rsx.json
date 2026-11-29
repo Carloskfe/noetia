@@ -1,0 +1,3 @@
+{"name":"x1-integration-pinned-check","target":"branch","enforcement":"active",
+ "conditions":{"ref_name":{"include":["refs/heads/main"],"exclude":[]}},"bypass_actors":[],
+ "rules":[{"type":"required_status_checks","parameters":{"strict_required_status_checks_policy":false,"required_status_checks":[{"context":"dep1v/actions-pinned","integration_id":15368}]}}]}

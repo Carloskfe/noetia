@@ -1,0 +1,27 @@
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+### A-0 set RS2 bypass to RepositoryRole 5 (admin), pull_request
+{"bypass_actors":[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"pull_request"}],"current_user_can_bypass":"pull_requests_only"}
+exit=0
+{"bypass_actors":[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"pull_request"}],"current_user_can_bypass":"pull_requests_only","rules":[{"type":"update"}]}
+failure
+### A-1 failing check, admin-role bypass: REST merge
+{"message":"Repository rule violations found\n\nRequired status check \"dep1v/synthetic\" is failing.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+
+Required status check "dep1v/synthetic" is failing.
+
+ (HTTP 405)
+exit=1
+### A-2 failing check, admin-role bypass: gh pr merge --admin
+GraphQL: Repository rule violations found
+
+Required status check "dep1v/synthetic" is failing.
+
+ (mergePullRequest)
+exit=1
+success
+### A-3 passing check, admin-role bypass: REST merge
+{"sha":"8dc5b186435555eefadd34e31fb102504982a8f8","merged":true,"message":"Pull Request successfully merged"}exit=0
+8dc5b186435555eefadd34e31fb102504982a8f8
+### A-4 restore RS2 to User actor design
+{"bypass_actors":[{"actor_id":218467394,"actor_type":"User","bypass_mode":"pull_request"}],"current_user_can_bypass":"pull_requests_only"}
+exit=0

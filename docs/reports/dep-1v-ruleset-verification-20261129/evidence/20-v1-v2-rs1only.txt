@@ -1,0 +1,80 @@
+### V-1a git direct push (fast-forward) to main
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "dep1v/synthetic" is expected.        
+remote: 
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git'
+exit=1
+### V-1b API ref update fast-forward (PATCH refs/heads/main to local commit needs object on server; push to side ref first)
+remote: 
+remote: Create a pull request for 'dep1v-side' on GitHub by visiting:        
+remote:      https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/pull/new/dep1v-side        
+remote: 
+{"message":"Repository rule violations found\n\nChanges must be made through a pull request.\n\nRequired status check \"dep1v/synthetic\" is expected.\n\n","documentation_url":"https://docs.github.com/rest/git/refs#update-a-reference","status":"422"}gh: Repository rule violations found
+
+Changes must be made through a pull request.
+
+Required status check "dep1v/synthetic" is expected.
+
+ (HTTP 422)
+exit=1
+### V-1c API contents PUT to main
+{"message":"Repository rule violations found\n\nChanges must be made through a pull request.\n\nRequired status check \"dep1v/synthetic\" is expected.\n\n","metadata":{},"documentation_url":"https://docs.github.com/rest/repos/contents#create-or-update-file-contents","status":"409"}gh: Repository rule violations found
+
+Changes must be made through a pull request.
+
+Required status check "dep1v/synthetic" is expected.
+
+ (HTTP 409)
+exit=1
+### V-2a git force push (non-fast-forward)
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Cannot force-push to this branch        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "dep1v/synthetic" is expected.        
+remote: 
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git'
+exit=1
+### V-2b API force ref update
+{"message":"Repository rule violations found\n\nCannot force-push to this branch\n\nChanges must be made through a pull request.\n\nRequired status check \"dep1v/synthetic\" is expected.\n\n","documentation_url":"https://docs.github.com/rest/git/refs#update-a-reference","status":"422"}gh: Repository rule violations found
+
+Cannot force-push to this branch
+
+Changes must be made through a pull request.
+
+Required status check "dep1v/synthetic" is expected.
+
+ (HTTP 422)
+exit=1
+### V-2c git delete main
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Cannot delete this branch        
+remote: 
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ ! [remote rejected] main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git'
+exit=1
+### V-2d API delete refs/heads/main
+{"message":"Repository rule violations found\n\nCannot delete this branch\n\n","documentation_url":"https://docs.github.com/rest/git/refs#delete-a-reference","status":"422"}gh: Repository rule violations found
+
+Cannot delete this branch
+
+ (HTTP 422)
+exit=1
+### C-2 control: delete unprotected branch dep1v-side
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ - [deleted]         dep1v-side
+exit=0

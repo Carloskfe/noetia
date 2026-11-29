@@ -1,0 +1,71 @@
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+### V-6a direct push (RS1+RS2 active, PO has pull_request bypass on RS2)
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "dep1v/synthetic" is expected.        
+remote: 
+remote: - Cannot update this protected ref.        
+remote: 
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git'
+exit=1
+### V-6b force push
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Cannot force-push to this branch        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "dep1v/synthetic" is expected.        
+remote: 
+remote: - Cannot update this protected ref.        
+remote: 
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git'
+exit=1
+### V-6c delete main
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Carloskfe/dep1v-ruleset-verification-scratch/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Cannot delete this branch        
+remote: 
+To https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git
+ ! [remote rejected] main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Carloskfe/dep1v-ruleset-verification-scratch.git'
+exit=1
+### V-6d API delete
+{"message":"Repository rule violations found\n\nCannot delete this branch\n\n","documentation_url":"https://docs.github.com/rest/git/refs#delete-a-reference","status":"422"}gh: Repository rule violations found
+
+Cannot delete this branch
+
+ (HTTP 422)
+exit=1
+b969431ed14bddf0b5b543da6930448912f37329
+PR=2 head=0738eeffd918156a4c8ab3a1e94933488586f71e
+success
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+{"bypass_actors":[],"current_user_can_bypass":"never"}
+### N-1a passing check, no bypass actor: REST merge
+{"message":"Repository rule violations found\n\nCannot update this protected ref.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+
+Cannot update this protected ref.
+
+ (HTTP 405)
+exit=1
+### N-1b passing check, no bypass actor: gh pr merge --admin
+GraphQL: Repository rule violations found
+
+Cannot update this protected ref.
+
+ (mergePullRequest)
+exit=1
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+{"bypass_actors":[{"actor_id":218467394,"actor_type":"User","bypass_mode":"pull_request"}],"current_user_can_bypass":"pull_requests_only"}
+{"merged":false,"state":"open"}
+b969431ed14bddf0b5b543da6930448912f37329
