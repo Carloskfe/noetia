@@ -1,0 +1,44 @@
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+PR=1 head=704c674b3b02cf28af36b3dcb5ee4799c67b8727
+### V-4a no status (pending) REST merge
+{"message":"Repository rule violations found\n\nRequired status check \"dep1v/synthetic\" is expected.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+
+Required status check "dep1v/synthetic" is expected.
+
+ (HTTP 405)
+exit=1
+{"context":"dep1v/synthetic","creator":"Carloskfe","state":"failure"}
+{"mergeable":true,"mergeable_state":"blocked"}
+### V-4b failing status REST merge
+{"message":"Repository rule violations found\n\nRequired status check \"dep1v/synthetic\" is failing.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+
+Required status check "dep1v/synthetic" is failing.
+
+ (HTTP 405)
+exit=1
+### V-4c failing status REST squash
+{"message":"Repository rule violations found\n\nRequired status check \"dep1v/synthetic\" is failing.\n\n","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}gh: Repository rule violations found
+
+Required status check "dep1v/synthetic" is failing.
+
+ (HTTP 405)
+exit=1
+### V-4d failing status gh pr merge --admin (explicit bypass)
+GraphQL: Repository rule violations found
+
+Required status check "dep1v/synthetic" is failing.
+
+ (mergePullRequest)
+exit=1
+### V-4e failing status GraphQL mergePullRequest
+{"data":{"mergePullRequest":null},"errors":[{"type":"UNPROCESSABLE","path":["mergePullRequest"],"locations":[{"line":1,"column":10}],"message":"Repository rule violations found\n\nRequired status check \"dep1v/synthetic\" is failing.\n\n"}]}gh: Repository rule violations found
+
+Required status check "dep1v/synthetic" is failing.
+
+
+exit=1
+### V-4f failing status gh pr merge --auto (auto-merge disabled in repo)
+GraphQL: Auto merge is not allowed for this repository (enablePullRequestAutoMerge)
+exit=1
+{"merged":false,"state":"open"}
+ef1133fc0ef28fb04d24d1af1104749ffb8defaf

@@ -1,0 +1,7 @@
+guard ok: 1476691986 Carloskfe/dep1v-ruleset-verification-scratch Carloskfe
+{"context":"dep1v/synthetic","state":"success"}
+{"mergeable":true,"mergeable_state":"blocked"}
+### V-3/V-5 passing status REST merge by PO (User bypass, pull_request mode)
+{"sha":"b969431ed14bddf0b5b543da6930448912f37329","merged":true,"message":"Pull Request successfully merged"}exit=0
+{"merge_commit_sha":"b969431ed14bddf0b5b543da6930448912f37329","merged":true,"merged_by":"Carloskfe"}
+b969431ed14bddf0b5b543da6930448912f37329
