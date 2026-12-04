@@ -16,3 +16,18 @@ All harnesses are **diagnostic only**. They do not change application behaviour 
 | `prod-readonly-audio-header-check.js` | **For the PO (P-1).** Per audio object: one HEAD + one 64 KiB ranged GET; compares leading Xing/Info declaration with object size; prints no URLs/credentials | `… exec -T api node - < prod-readonly-audio-header-check.js` | local validation: `../evidence/A3-audio-header-check-LOCAL-dev.json` |
 
 The map exports, book texts and media used locally stayed in a scratch directory and are **not committed** (book text and audio are content; the dev database is not a published fixture).
+
+---
+
+## NEM-027 Checkpoint A.1 addendum (2026-12-04)
+
+The two production tools above were **corrected in place** for PA-A03/PA-A04. Their Checkpoint A versions are preserved byte-for-byte in [`checkpoint-a-original/`](checkpoint-a-original/), and the Checkpoint A evidence files are unchanged. The rows above describe the Checkpoint A runs. For current usage, see:
+
+| File | Purpose | Qualification |
+|---|---|---|
+| `prod-readonly-syncmap-stats.sql` (A.1) | P-2, per-map structural stats; READ ONLY transaction, timeouts, `-v map_limit=N` | `qualification/syncmap/run.sh <out>` → `../evidence/a1/sql-*` |
+| `prod-readonly-syncmap-presize.sql` (new) | P-2 cost estimate before the full run | local dev run `../evidence/a1/local-dev-syncmap-presize.csv` |
+| `prod-readonly-audio-header-check.js` (A.1) | P-1, bounded header inspection (`--max-objects`, `--max-bytes`, timeouts, …) | `python3 -I qualification/audio/make-fixtures.py <fx> [local.mp3]`, then `qualification/audio/run.sh <fx> <api-image> <out>` → `../evidence/a1/audio-*` |
+| `prod-readonly-storage-key-shape.sql` (new) | P-4, key shape counts only | `qualification/storage-key/` → `../evidence/a1/storage-key-*` |
+
+Production use only via [`../a1/production-runbook.md`](../a1/production-runbook.md), after PA review and an explicit PO instruction (D-8).

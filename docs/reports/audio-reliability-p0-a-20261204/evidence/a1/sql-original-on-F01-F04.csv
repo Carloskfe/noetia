@@ -1,0 +1,5 @@
+title,syncSource,coverage,phrases,missing_index,dup_index,index_equals_position,timed,untimed_text,negative_duration,start_regressions,overlaps,gaps_over_10s,max_end_s,last_element_end_s
+F01 consecutive indices,whisper,1.0000,4,0,0,t,2,0,0,0,0,0,5.0,5.0
+F02 missing indices,srt,,4,2,2,t,4,0,0,0,0,0,4.0,4.0
+F03 repeated indices,whisper,1.0000,6,0,3,f,6,0,0,0,0,0,6.0,6.0
+F04 out-of-order indices,whisper,1.0000,4,0,0,f,4,0,0,0,0,0,4.0,4.0

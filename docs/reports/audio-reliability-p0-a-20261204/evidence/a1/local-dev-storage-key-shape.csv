@@ -1,0 +1,6 @@
+column_name,shape,url_host_class,ext_class,published,has_sync_map,books
+audioStreamKey,null,-,-,t,t,10
+audioStreamKey,object_key,-,mp3,t,t,1
+audioStreamKey,url,archive.org,m4b,t,t,28
+audioFileKey,null,-,-,t,t,1
+audioFileKey,url,other_host,no_or_unknown_ext,t,t,38

@@ -1,0 +1,24 @@
+{"fixture":"01-valid-single.mp3","header":"Info","declaredSeconds":30,"declaredBytes":481070,"objectBytes":481114,"declaredShareOfObject":1,"suspectConcatenated":false}
+{"fixture":"01b-valid-vbr-mono.mp3","header":"Xing","declaredSeconds":20,"declaredBytes":80498,"objectBytes":80542,"declaredShareOfObject":0.999,"suspectConcatenated":false}
+{"fixture":"02-concat-stale-header.mp3","header":"Info","declaredSeconds":20.1,"declaredBytes":160704,"objectBytes":482453,"declaredShareOfObject":0.333,"suspectConcatenated":true}
+{"fixture":"02b-existing-local-concat.mp3","header":"Info","declaredSeconds":280.1,"declaredBytes":2240887,"objectBytes":7955456,"declaredShareOfObject":0.282,"suspectConcatenated":true}
+{"fixture":"03-remux-control.mp3","header":"Info","declaredSeconds":60.3,"declaredBytes":482409,"objectBytes":482453,"declaredShareOfObject":1,"suspectConcatenated":false}
+{"fixture":"03b-existing-local-remux.mp3","header":"Info","declaredSeconds":994,"declaredBytes":7954295,"objectBytes":7954339,"declaredShareOfObject":1,"suspectConcatenated":false}
+{"fixture":"04-no-xing.mp3","header":"none","suspectConcatenated":false}
+{"fixture":"05a-id3-size-exceeds-object.mp3","header":"none","suspectConcatenated":false}
+{"fixture":"05b-id3-not-synchsafe.mp3","header":"none","suspectConcatenated":false}
+{"fixture":"05c-xing-truncated.mp3","threw":"RangeError: The value of \"offset\" is out of range. It must be >= 0 and <"}
+{"fixture":"05d-no-sync-garbage.mp3","header":"none","suspectConcatenated":false}
+{"fixture":"05e-truncated-after-id3.mp3","header":"none","suspectConcatenated":false}
+{"fixture":"06-bad-content-range.mp3","header":"Info","declaredSeconds":30,"declaredBytes":481070,"objectBytes":481114,"declaredShareOfObject":1,"suspectConcatenated":false}
+{"fixture":"06b-no-content-range.mp3","header":"Info","declaredSeconds":30,"declaredBytes":481070,"objectBytes":481114,"declaredShareOfObject":1,"suspectConcatenated":false}
+{"fixture":"07-range-ignored.mp3","header":"Info","declaredSeconds":30,"declaredBytes":481070,"objectBytes":40481114,"declaredShareOfObject":0.012,"suspectConcatenated":true}
+{"fixture":"09-timeout.mp3","header":"Info","declaredSeconds":30,"declaredBytes":481070,"objectBytes":481114,"declaredShareOfObject":1,"suspectConcatenated":false}
+{"fixture":"10a-aac.m4a","header":"none","suspectConcatenated":false}
+{"fixture":"10b-opus.ogg","header":"none","suspectConcatenated":false}
+{"fixture":"10c-flac.flac","header":"none","suspectConcatenated":false}
+{"fixture":"10d-adts.aac","header":"none","suspectConcatenated":false}
+{"fixture":"11-false-positive-xing.mp3","header":"none","suspectConcatenated":false}
+{"fixture":"11b-false-positive-xing-in-audio.mp3","header":"Xing","declaredSeconds":2.6,"declaredBytes":12345,"objectBytes":240579,"declaredShareOfObject":0.051,"suspectConcatenated":true}
+{"fixture":"11c-false-positive-xing-in-junk.mp3","header":"Xing","declaredSeconds":2.6,"declaredBytes":12345,"objectBytes":240644,"declaredShareOfObject":0.051,"suspectConcatenated":true}
+{"fixture":"12-large-id3.mp3","header":"none","suspectConcatenated":false}

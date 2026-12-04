@@ -1,0 +1,10 @@
+{"method":"HEAD","key":"07-range-ignored.mp3","range":null,"status":200,"bytesSent":0}
+{"method":"GET","key":"07-range-ignored.mp3","range":"bytes=0-65535","status":200,"bytesSent":196608}
+{"method":"HEAD","key":"09-timeout.mp3","range":null,"status":200,"bytesSent":0}
+{"method":"GET","key":"09-timeout.mp3","range":"bytes=0-65535","status":"hang","bytesSent":0}
+{"method":"HEAD","key":"09-timeout.mp3","range":null,"status":200,"bytesSent":0}
+{"method":"GET","key":"09-timeout.mp3","range":"bytes=0-65535","status":"hang","bytesSent":0}
+{"method":"HEAD","key":"07-range-ignored.mp3","range":null,"status":200,"bytesSent":0}
+{"method":"GET","key":"07-range-ignored.mp3","range":"bytes=0-65535","status":200,"bytesSent":40481114}
+{"method":"HEAD","key":"09-timeout.mp3","range":null,"status":200,"bytesSent":0}
+{"method":"GET","key":"09-timeout.mp3","range":"bytes=0-65535","status":"hang","bytesSent":0}

@@ -1,0 +1,84 @@
+# NOETIA ENGINEERING MISSION — NEM-027
+## Audio Reliability P0
+
+**Status:** IN PROGRESS — Checkpoint A.1 complete, in **REVIEW** (awaiting independent Product Architecture review)
+**Mission type:** DISCOVERY / DESIGN (Checkpoints A, A.1). Later checkpoints are IMPLEMENTATION or REMEDIATION and each needs its own authorization
+**Implementation authorization:** NONE for application code. Checkpoint A.1 = DOCUMENTATION ONLY plus diagnostic tooling inside the report directory
+**Schema changes:** NOT AUTHORIZED
+**Infrastructure changes:** NOT AUTHORIZED
+**Production deployment:** NOT AUTHORIZED
+**Production access:** NOT AUTHORIZED (read-only production diagnostics are conditionally approved under D-8, behind a PA review gate; no execution in A.1)
+**Product Owner approval:** GIVEN for the identifier and Checkpoint A.1 on 2026-12-04 (record: [`PO-APPROVAL-NEM-027-2026-12-04.md`](PO-APPROVAL-NEM-027-2026-12-04.md))
+
+> **APPROVED ≠ EXECUTE.** Each checkpoint runs only on an explicit Product Owner instruction naming it. Checkpoint B (and B-0 production checks) are **not** authorized by this record.
+
+---
+
+## 1. Context
+
+Users report audio failures on web and mobile: seeks that land at the wrong place or restart, highlighting that does not follow the narration, lost listening position, and mobile audio that does not load. The reader is the top product priority (CLAUDE.md, Product Hierarchy §1).
+
+## 2. Objective
+
+Make synchronized reading and listening (Escucha Activa, hybrid mode) reliable on web and mobile, without replacing the synchronization architecture (phrase list + timestamps + one full-book audio file), and without silent changes to phrase identity, reading progress or media.
+
+## 3. Checkpoints
+
+| Checkpoint | Content | Authorization | State |
+|---|---|---|---|
+| **A** (ARP0-A) | Unified root-cause diagnosis (diagnostic only) | PO "Option A", 2026-12-04 | Done at `213e7fc`; PA verdict **APPROVE WITH FOLLOW-UP** |
+| **A.1** | Diagnostic qualification and product-contract consolidation: decisions D-0…D-9 recorded, PA-A01…A06 addressed, diagnostics corrected and locally qualified, production runbook P-1…P-5 prepared | PO, 2026-12-04 (brief archived verbatim: [`a1/mission-brief-a1.md`](../../reports/audio-reliability-p0-a-20261204/a1/mission-brief-a1.md)) | **REVIEW** |
+| B-0 | PO-run read-only production checks P-1…P-5 | D-8: conditional, **after** PA qualifies the A.1 tools | Not started |
+| B-1 … B-4 | Client correctness; media repackaging dry run (D-7); persistence contract (D-3/D-4); data identity/alignment (D-5) | Each separately | Not started |
+
+## 4. Source-of-truth references
+
+- PO decisions D-0…D-9: [`PO-APPROVAL-NEM-027-2026-12-04.md`](PO-APPROVAL-NEM-027-2026-12-04.md)
+- Checkpoint A report: [`docs/reports/audio-reliability-p0-a-20261204/README.md`](../../reports/audio-reliability-p0-a-20261204/README.md) (preserved unchanged)
+- Checkpoint A.1 report: [`docs/reports/audio-reliability-p0-a-20261204/a1/README.md`](../../reports/audio-reliability-p0-a-20261204/a1/README.md)
+- Revised product contract: [`a1/product-contract.md`](../../reports/audio-reliability-p0-a-20261204/a1/product-contract.md)
+- Code baseline: `main` `8f2f294378a8cdc7472f2849ce533981605fcb01`
+
+## 5. In scope (A.1 only)
+
+Governance records (this file, the PO approval record), documentation and diagnostic tooling under `docs/reports/audio-reliability-p0-a-20261204/` on branch `docs/audio-reliability-p0-a-20261204` (Draft PR #98).
+
+## 6. Out of scope (A.1)
+
+Application source (web, mobile, api, worker, image-gen), migrations, API contracts, CI/CD, infrastructure, production access or execution, audio objects, Whisper, re-ingestion, sync-map regeneration, new runtime dependencies, EAS/OTA, payments, merge, deploy, other PRs.
+
+## 7. Product rules
+
+D-1…D-6 (approved requirements) as recorded. Boundary behaviours not decided by the PO are **proposals** in the product contract, not rules.
+
+## 8. Protected systems
+
+Escucha Activa / reader; reading progress; fragments/highlights; club anchors; Escucha Juntos; sync maps; audio objects; production data. None is modified by A.1.
+
+## 9–13. Technical, security, acceptance, tests, observability
+
+See the A.1 report: §5 qualification (expected vs actual), §8 security and sanitization of tool output, §10 acceptance-gate self-check. No application observability changes.
+
+## 14. Deployment / rollout
+
+None. PR #98 stays Draft and targets the content-free base ref `docs/audio-reliability-p0-a-base-20261204` (= `8f2f294`), not `main`, so that no CI run generates production traffic (until #64 lands).
+
+## 15. Documentation deliverables
+
+Listed in the A.1 report §2.
+
+## 16. Open decisions
+
+See [`a1/open-decisions-and-risks.md`](../../reports/audio-reliability-p0-a-20261204/a1/open-decisions-and-risks.md).
+
+## 17. Stop conditions
+
+STOP and ask the PO on: any conflict with D-0…D-9; any need to touch application code, data, media, CI or infrastructure; any production access; a changed baseline; an identifier conflict.
+
+## 18. Completion report
+
+A.1 report §12 (final SHA and changed files are given in the PR #98 completion comment, because a commit cannot contain its own SHA).
+
+## 19. Product Architecture review
+
+Pending. Verdict field: — (APPROVE / APPROVE WITH FOLLOW-UP / REJECT-REMEDIATE). Not self-declared.

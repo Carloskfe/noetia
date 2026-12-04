@@ -1,0 +1,81 @@
+{
+ "summary": {
+  "tool": "NEM-027-A.1",
+  "readOnly": true,
+  "runtimeSeekability": "NOT_TESTED — classifications describe packaging metadata only",
+  "options": {
+   "bookIds": 0,
+   "maxObjects": 3,
+   "offset": 0,
+   "concurrency": 1,
+   "maxBytes": 131072,
+   "requestTimeoutMs": 10000,
+   "deadlineMs": 180000,
+   "attempts": 2
+  },
+  "eligible": {
+   "books": 39,
+   "with_stream_key": 29,
+   "http_keys": 28,
+   "object_keys": 1
+  },
+  "selected": 1,
+  "inspected": 1,
+  "consistent": 0,
+  "suspect": 1,
+  "indeterminate": 0,
+  "indeterminateAfterAnalysis": 0,
+  "indeterminateTransfer": 0,
+  "unsupported": 0,
+  "failed": 0,
+  "skipped": 0,
+  "requestsTotal": 2,
+  "bytesReadTotal": 65536,
+  "durationMs": 421,
+  "resource": {
+   "maxRssMiB": 66,
+   "userCpuMs": 320
+  }
+ },
+ "rows": [
+  {
+   "title": "Filipenses",
+   "bookId": "ac968b0c-ac86-4143-92ba-d37809c25a36",
+   "keyFingerprint": "4669a9d3ebc8",
+   "mapMaxTimedEndSeconds": 993.8,
+   "requests": 2,
+   "bytesRead": 65536,
+   "analysed": true,
+   "objectBytes": 7955456,
+   "contentType": "audio/mpeg",
+   "secondWindow": false,
+   "format": "mp3",
+   "id3Tags": 1,
+   "audioStart": 1033,
+   "firstFrame": {
+    "offset": 1033,
+    "mpeg": "2",
+    "layer": "III",
+    "sampleRate": 22050,
+    "kbps": 64,
+    "channelMode": "mono",
+    "confirmedBySuccessor": true
+   },
+   "vbrHeader": {
+    "status": "present",
+    "type": "Info",
+    "frames": 10722,
+    "bytes": 2240887,
+    "declaredSeconds": 280.1
+   },
+   "classification": "suspect_packaging_anomaly",
+   "signals": [
+    "declared_bytes_below_95pct_of_audio_payload",
+    "declared_duration_shorter_than_max_sync_timestamp"
+   ],
+   "reasons": [],
+   "declaredShareOfAudioPayload": 0.282,
+   "runtimeSeekability": "NOT_TESTED"
+  }
+ ]
+}
