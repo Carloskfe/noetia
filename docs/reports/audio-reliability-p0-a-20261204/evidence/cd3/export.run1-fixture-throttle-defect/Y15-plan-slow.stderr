@@ -1,0 +1,10 @@
+(node:271) Warning: NodeVersionSupportWarning: The AWS SDK for JavaScript (v3)
+versions published after the first week of January 2027
+will require node >=22. You are running node v20.20.2.
+
+To continue receiving updates to AWS services, bug fixes,
+and security updates please upgrade to node >=22.
+
+More information can be found at: https://a.co/c895JFp
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"tool":"NEM-027-CD3-object-export","readOnly":true,"mode":"plan","bookId":"70000000-0000-0000-0000-000000000006","requests":1,"bytes":0,"title":"James","language":"en","keyFingerprint":"e1bd6793a4aa","objectBytes":7955456,"etagFingerprint":"bcfef7572b76","lastModified":"2026-12-04T20:26:32.000Z","planToken":"6cb0718be1260b18b5fd09f6682ffbcb2e7a90be252e6bd42117b5bd69ce5c15","allowlistedBytes":7955456,"status":"planned","durationMs":329}
