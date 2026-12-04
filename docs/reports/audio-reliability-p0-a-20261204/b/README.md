@@ -1,5 +1,7 @@
 # NEM-027 Audio Reliability P0 — Checkpoint B: Corrective Architecture and Recovery Design
 
+> **Checkpoint B.1 notice (2026-12-04).** Checkpoint B.1 resolves PA-B01…PA-B07 and supersedes parts of this checkpoint; see [`../b1/README.md`](../b1/README.md) §3. The text below is kept unchanged as historical evidence.
+
 | | |
 |---|---|
 | **Mission** | NEM-027 — Audio Reliability P0 ([mission record](../../../engineering-missions/IN-PROGRESS/NEM-027-Audio-Reliability-P0.md), [PO decisions D-0…D-9](../../../engineering-missions/IN-PROGRESS/PO-APPROVAL-NEM-027-2026-12-04.md)) |

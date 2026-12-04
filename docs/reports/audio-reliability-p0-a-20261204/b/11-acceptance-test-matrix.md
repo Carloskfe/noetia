@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 11. Proposed acceptance-test matrix
 
+> **Checkpoint B.1 notice (2026-12-04).** changed and new rows are in [`../b1/11`](../b1/11-acceptance-test-matrix.md). The text below is kept unchanged as historical evidence.
+
 **Proposed, not executed** (except where an existing local result is cited). Representative books per brief §9, subject to asset availability: **Filipenses** (ES, short, 4 chapters, F01), **Marianela** (ES, long ~6 h, current pipeline), **Crimen y Castigo** (ES, very long ~21 h), **James** (EN, short, single file, packaging consistent, sync defects), **Acts** (EN, stub text, partial transcript), **The Call of the Wild** (EN, no transcript). Identity cases: **Genesis/Génesis**, **Ephesians/Philippians**. Synthetic fixtures: the A.1/B audio and SQL fixtures.
 
 Environments: **L** local stack + synthetic/local data; **B** Playwright Chromium, Firefox, WebKit-GTK; **S** Safari macOS/iOS (real WebKit/AVFoundation); **N** native Android (ExoPlayer) and iOS (AVPlayer) installed app — **N and S remain pending** (P-5 gate); **P** production read-only (PO-run).

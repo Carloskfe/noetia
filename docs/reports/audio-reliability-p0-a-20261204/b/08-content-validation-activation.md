@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 8. Content validation and activation design
 
+> **Checkpoint B.1 notice (2026-12-04).** §2 A-1/A-2 are superseded by [`../b1/08`](../b1/08-audio-identity-verification.md) §7 (PA-B06); §3 activation by [`../b1/05`](../b1/05-asset-map-activation-compatibility.md) (PA-B03). The text below is kept unchanged as historical evidence.
+
 **Status: PROPOSED.** Engineering gates only. Which capabilities a book may expose to users when partially valid is **product policy → PO** (§4).
 
 ## 1. Capability states (per book)

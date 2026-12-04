@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 10. Resource and cost assessment
 
+> **Checkpoint B.1 notice (2026-12-04).** §2 (4–6 GB, 140–210 h, ≤ 220 MB scratch, 8–12 GB transfer) is superseded by [`../b1/03`](../b1/03-resource-cost-assessment.md) (PA-B01). The text below is kept unchanged as historical evidence.
+
 Labels: **[R]** measured locally by the agent; **[OP]** operator-reported; **[D]** derived; **UNVERIFIED** with the measurement needed. No infrastructure upgrade is recommended: nothing below shows a need.
 
 ## 1. Local measurements [R]

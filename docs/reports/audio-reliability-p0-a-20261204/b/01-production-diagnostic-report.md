@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 1. Consolidated production diagnostic report
 
+> **Checkpoint B.1 notice (2026-12-04).** §1 (P-4 tool identity, P-1 confirmation), §3 and §5 are superseded by [`../b1/02-production-evidence-corrected.md`](../b1/02-production-evidence-corrected.md) (PA-B07). The text below is kept unchanged as historical evidence.
+
 **Evidence labels** (used in every Checkpoint B document):
 
 | Label | Meaning |

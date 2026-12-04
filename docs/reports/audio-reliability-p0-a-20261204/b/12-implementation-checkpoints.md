@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 12. Proposed implementation checkpoint specifications
 
+> **Checkpoint B.1 notice (2026-12-04).** the sequence is superseded by [`../b1/10`](../b1/10-implementation-dependency-matrix.md) (PA-B03: no activation before the compatibility release and its drain). The text below is kept unchanged as historical evidence.
+
 **Proposals, not authorizations.** Each checkpoint ends with a STOP for PA review; production actions need explicit PO instruction. Refinement of the brief's C–H sequence: a read-only **G0** moves to the front, and a narrow **E-1** fast track is offered for the PO to consider.
 
 | CP | Scope | Inputs | Outputs / exit criteria | Writes | Depends on |

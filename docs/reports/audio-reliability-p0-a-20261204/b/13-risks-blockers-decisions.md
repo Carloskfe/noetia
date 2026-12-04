@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 13. Outstanding risks, blockers and required PO decisions
 
+> **Checkpoint B.1 notice (2026-12-04).** overlapping items are superseded by [`../b1/12`](../b1/12-risks-blockers-decisions.md). The text below is kept unchanged as historical evidence.
+
 ## 1. Required PO decisions
 
 | ID | Decision | Proposal (not approved) | Needed before |

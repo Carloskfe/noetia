@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 5. Architecture alternatives and trade-off analysis
 
+> **Checkpoint B.1 notice (2026-12-04).** §1 packaging verdicts are superseded by [`../b1/07`](../b1/07-media-packaging-qualification-protocol.md) (PA-B05); §4 ordering options by [`../b1/04`](../b1/04-persistence-architecture.md) (PA-B02). The text below is kept unchanged as historical evidence.
+
 Scoring dimensions: **correctness** (does it remove the root cause), **timeline preservation** (existing transcripts/maps stay usable), **resource cost** (CPU, storage, transfer, money), **risk** (regression, irreversibility), **scope** (new infrastructure, schema, dependencies). Evidence labels as in `01`.
 
 ## 1. Audio packaging (B1)

@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 6. API and client playback contract specification
 
+> **Checkpoint B.1 notice (2026-12-04).** §2–§3 are superseded by [`../b1/05`](../b1/05-asset-map-activation-compatibility.md) (PA-B03); the §4 seek rule by [`../b1/06`](../b1/06-seek-confirmation-spec.md) (PA-B04); the §6 write envelope by [`../b1/04`](../b1/04-persistence-architecture.md) (PA-B02). The text below is kept unchanged as historical evidence.
+
 **Status: PROPOSED.** Extends `a1/product-contract.md` (timeline model §2, resolver §3, D-3 §4, D-4 §5, D-6 §6). Approved PO rules are marked **[D-n]**; open items are **BP-n** proposals. Field names below are contract proposals for PA review, not approved schema. Any API change or migration needs separate authorization.
 
 ## 1. Responsibilities

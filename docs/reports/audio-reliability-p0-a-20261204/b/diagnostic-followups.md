@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — Diagnostic qualification follow-ups (PA-A1-01 … PA-A1-05)
 
+> **Checkpoint B.1 notice (2026-12-04).** the §4 "worst observed" wording and the §5 seek rule are superseded by [`../b1/02`](../b1/02-production-evidence-corrected.md) §6 and [`../b1/06`](../b1/06-seek-confirmation-spec.md) (PA-B07, PA-B04). The text below is kept unchanged as historical evidence.
+
 All work below is **local and non-production**. Corrected tools replace the A.1 versions in place; the A.1-qualified versions are kept byte-identical in `../harness/checkpoint-a1-qualified/` (sha256 `620b58d9…5e5e` SQL, `56328eab…f660` JS — the JS hash is the one executed in production P-1 [OP]). Checkpoint A originals stay in `../harness/checkpoint-a-original/`.
 
 | ID | Finding | Disposition | Evidence |

@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 9. Controlled library recovery and rollback runbook
 
+> **Checkpoint B.1 notice (2026-12-04).** §1 G6–G8 and the temporary-storage sentence, §2 (G0 list, P-6, P-7) and §5 are superseded by [`../b1/05`](../b1/05-asset-map-activation-compatibility.md), [`../b1/09`](../b1/09-g0-runbook.md) and [`../b1/03`](../b1/03-resource-cost-assessment.md) (PA-B01, PA-B03, brief §10). The text below is kept unchanged as historical evidence.
+
 **DESIGN ONLY — NOTHING HERE IS AUTHORIZED.** Every stage needs explicit PO authorization naming it; production read-only checks (G0) follow the D-8 pattern (PA-qualified tools, PO/PA operator, no agent production access). Bulk recovery is not authorized by Checkpoint B. Command conventions for any production session: `diagnostic-followups.md` §3 (pipefail, printed `PIPESTATUS`, single-line commands).
 
 ## 1. Stage overview (per book, sequential)

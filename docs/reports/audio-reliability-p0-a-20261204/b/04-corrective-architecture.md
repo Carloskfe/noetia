@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B — 4. Corrective architecture specification
 
+> **Checkpoint B.1 notice (2026-12-04).** §2.2 (repackager selection) is superseded by [`../b1/07`](../b1/07-media-packaging-qualification-protocol.md) (PA-B05); §3.3 identity checks by [`../b1/08`](../b1/08-audio-identity-verification.md) (PA-B06). The text below is kept unchanged as historical evidence.
+
 **Status: PROPOSED.** Nothing here is implemented or authorized. Product rules come from PO decisions D-0…D-9 (`docs/engineering-missions/IN-PROGRESS/PO-APPROVAL-NEM-027-2026-12-04.md`); open boundary items stay **proposals** (BP-1…BP-10, [`13-risks-blockers-decisions.md`](13-risks-blockers-decisions.md)). Alternatives and rejected options: [`05-alternatives-tradeoffs.md`](05-alternatives-tradeoffs.md).
 
 ## 0. Principles
