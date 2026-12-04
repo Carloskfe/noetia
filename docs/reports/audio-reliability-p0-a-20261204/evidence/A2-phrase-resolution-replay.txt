@@ -1,0 +1,19 @@
+Marianela: phrases=3473 timed=2208 startRegressions=73
+  regression size s: min=0.44 median=3.92 p90=15.38 max=66.33
+  web replay @0.5s steps: highlight moved BACKWARD 0 times; timed phrases never highlighted during continuous play: 102
+  scan result != containing phrase (no offset, every 2s, where a containing phrase exists): 248/10005
+Salmos: phrases=5769 timed=2882 startRegressions=930
+  regression size s: min=0.29 median=36.769999999999996 p90=102.35 max=183.93
+  web replay @0.5s steps: highlight moved BACKWARD 0 times; timed phrases never highlighted during continuous play: 1807
+  scan result != containing phrase (no offset, every 2s, where a containing phrase exists): 5806/8006
+Lazarillo de Tormes: phrases=1159 timed=717 startRegressions=247
+  regression size s: min=0.35 median=22.2 p90=65.97 max=93.24
+  web replay @0.5s steps: highlight moved BACKWARD 0 times; timed phrases never highlighted during continuous play: 389
+  scan result != containing phrase (no offset, every 2s, where a containing phrase exists): 1403/2237
+El Sombrero de Tres Picos: phrases=1922 timed=1079 startRegressions=433
+  regression size s: min=0.24 median=30.91 p90=78.81 max=118.54
+  web replay @0.5s steps: highlight moved BACKWARD 0 times; timed phrases never highlighted during continuous play: 717
+  scan result != containing phrase (no offset, every 2s, where a containing phrase exists): 2553/3171
+Filipenses: phrases=223 timed=223 startRegressions=0
+  web replay @0.5s steps: highlight moved BACKWARD 0 times; timed phrases never highlighted during continuous play: 92
+  scan result != containing phrase (no offset, every 2s, where a containing phrase exists): 0/497

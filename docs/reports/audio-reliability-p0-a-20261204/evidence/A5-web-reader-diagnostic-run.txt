@@ -1,0 +1,58 @@
+  console.log
+    OBS-W1 listeners: ["timeupdate","durationchange","play","pause","error"]
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:107:13)
+
+  console.log
+    OBS-W2 refetches= 2 currentTime after reload= 0 plays= 0
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:119:13)
+
+  console.log
+    OBS-W3 seeks: [0]
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:130:13)
+
+  console.log
+    OBS-W6 queued= 2 seeks on metadata= [600.25,900.25]
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:158:13)
+
+  console.log
+    OBS-W7 progress POSTs: []
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:173:13)
+
+  console.log
+    OBS-W8 speed buttons visible in reading mode: ["0.75×","1×","1.25×","1.5×"] len(html)= 10105
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:184:13)
+
+  console.log
+    OBS-W9 listeners (no sync map): []
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:193:13)
+
+  console.log
+    OBS-W10 playbackRate after loadedmetadata= 1
+
+      at Object.<anonymous> (tests/unit/_arp0/reader-page.arp0.spec.tsx:203:13)
+
+PASS tests/unit/_arp0/reader-page.arp0.spec.tsx (5.072 s)
+  ARP0-A web reader observations (main 8f2f294)
+    ✓ OBS-W1: after load, which media listeners are attached (synced book, default speed 1) (90 ms)
+    ✓ OBS-W2: expired-URL recovery does not resume position (resume handler never attached) (47 ms)
+    ✓ OBS-W3: clicking an untimed TEXT phrase (exception) seeks to 0 (26 ms)
+    ✓ OBS-W4: headings are rendered without a click handler (no seek on heading) (19 ms)
+    ✓ OBS-W5: valid zero-start first phrase seeks to its start plus nudge (18 ms)
+    ✓ OBS-W6: rapid consecutive selections before metadata queue one handler each; all fire (20 ms)
+    ✓ OBS-W7: the last debounced progress save is dropped on unmount (no flush) (24 ms)
+    ✓ OBS-W8: skip controls move ±10 s of media time, not ±2 phrases; speed list lacks 2× (20 ms)
+    ✓ OBS-W9: book without a sync map gets no timeupdate/error/play listeners (24 ms)
+    ✓ OBS-W10: playback-rate restore is not re-applied after source (re)load at saved speed 1.5 (14 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        5.494 s, estimated 6 s
+Ran all test suites matching /tests\/unit\/_arp0\/reader-page.arp0.spec.tsx/i.

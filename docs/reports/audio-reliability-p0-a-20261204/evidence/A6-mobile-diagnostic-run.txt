@@ -1,0 +1,13 @@
+PASS tests/unit/_arp0/mobile-sync.arp0.spec.ts
+  ARP0-A mobile observations (main 8f2f294)
+    ✓ OBS-M1: before the first timed phrase the active index is 0 (a heading), web returns -1 (5 ms)
+    ✓ OBS-M2: no highlight offset — at 23.9 s (just before onset) still 0; at 24.0 s flips to 1
+    ✓ OBS-M3: a start-time regression hides later phrases from the forward scan
+    ✓ OBS-M4: effective duration hides a short raw media duration (280 s header vs 606 s map)
+    ✓ OBS-M5: progress saved the way ReaderScreen.trackProgress saves it is always queued as unsynced, and replays (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        3.257 s
+Ran all test suites matching /tests\/unit\/_arp0/i.

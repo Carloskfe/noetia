@@ -1,0 +1,7 @@
+PASS tests/unit/lib/reader-preferences.spec.ts (9.495 s)
+PASS tests/unit/components/ReaderTopBar.spec.tsx
+PASS tests/unit/lib/reader-utils.spec.ts
+PASS tests/unit/reader/reader-utils.spec.ts (13.473 s)
+Test Suites: 4 passed, 4 total
+Tests:       82 passed, 82 total
+Time:        14.298 s

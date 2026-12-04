@@ -1,0 +1,16 @@
+{
+ "objects": 1,
+ "suspectConcatenated": 1,
+ "rows": [
+  {
+   "title": "Filipenses",
+   "mapEndSeconds": 993.8,
+   "header": "Info",
+   "declaredSeconds": 280.1,
+   "declaredBytes": 2240887,
+   "objectBytes": 7955456,
+   "declaredShareOfObject": 0.282,
+   "suspectConcatenated": true
+  }
+ ]
+}

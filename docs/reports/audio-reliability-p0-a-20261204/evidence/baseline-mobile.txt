@@ -1,0 +1,12 @@
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/hooks/useAudioPlayer.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+Test Suites: 9 passed, 9 total
+Tests:       93 passed, 93 total
+Time:        5.957 s
