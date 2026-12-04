@@ -1,0 +1,17 @@
+# C/D-2 final test re-run 2026-12-04T18:33:05Z
+== test_mpeg_stream
+Ran 7 tests in 2.770s
+
+OK
+== test_pcm_compare
+Ran 10 tests in 0.751s
+
+OK
+== d/test_d
+Ran 18 tests in 0.439s
+
+OK
+== b1 reference models (unchanged)
+Ran 40 tests in 1.248s
+
+OK
