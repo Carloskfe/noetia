@@ -1,0 +1,34 @@
+test_asset_digest_mismatch_contradicted (__main__.Gate.test_asset_digest_mismatch_contradicted) ... ok
+test_exact_provenance_whole_book (__main__.Gate.test_exact_provenance_whole_book) ... ok
+test_parser_version_difference (__main__.Gate.test_parser_version_difference) ... ok
+test_reformatted_transcript_is_canonical_only_not_verified (__main__.Gate.test_reformatted_transcript_is_canonical_only_not_verified) ... ok
+test_substituted_recording_contradicted (__main__.Gate.test_substituted_recording_contradicted) ... ok
+test_substituted_transcript_contradicted (__main__.Gate.test_substituted_transcript_contradicted) ... ok
+test_untrusted_or_unpinned_record_ignored (__main__.Gate.test_untrusted_or_unpinned_record_ignored) ... ok
+test_D1_never_seeks_to_zero (__main__.Navigation.test_D1_never_seeks_to_zero) ... ok
+test_F1_chapters_unmatched_headings_separators_repeats (__main__.Navigation.test_F1_chapters_unmatched_headings_separators_repeats) ... ok
+test_F2_start_boundary_and_unreachable (__main__.Navigation.test_F2_start_boundary_and_unreachable) ... ok
+test_repeated_text_navigates_by_position (__main__.Navigation.test_repeated_text_navigates_by_position) ... ok
+test_validator_reports_proposals_used (__main__.Navigation.test_validator_reports_proposals_used) ... ok
+test_chapter_association_type_and_value (__main__.RecursiveIdentity.test_chapter_association_type_and_value) ... ok
+test_field_order_presence_and_extra_fields (__main__.RecursiveIdentity.test_field_order_presence_and_extra_fields) ... ok
+test_nested_bool_vs_int (__main__.RecursiveIdentity.test_nested_bool_vs_int) ... ok
+test_nested_int_vs_float (__main__.RecursiveIdentity.test_nested_int_vs_float) ... ok
+test_nested_list_order (__main__.RecursiveIdentity.test_nested_list_order) ... ok
+test_timing_only_changes_accepted (__main__.RecursiveIdentity.test_timing_only_changes_accepted) ... ok
+test_v3_would_have_accepted_nested_bool (__main__.RecursiveIdentity.test_v3_would_have_accepted_nested_bool) ... ok
+test_generic_verified_string_is_not_enough (__main__.Scope.test_generic_verified_string_is_not_enough) ... ok
+test_provenance_scope_allows_whole_book_qualification (__main__.Scope.test_provenance_scope_allows_whole_book_qualification) ... ok
+test_sampled_scope_is_explicit_and_partial (__main__.Scope.test_sampled_scope_is_explicit_and_partial) ... ok
+test_unbound_scope_not_eligible (__main__.Scope.test_unbound_scope_not_eligible) ... ok
+test_validator_never_whole_book_qualifies_on_samples (__main__.Scope.test_validator_never_whole_book_qualifies_on_samples) ... ok
+test_formatting_change_same_canonical_different_source (__main__.TranscriptIdentity.test_formatting_change_same_canonical_different_source) ... ok
+test_source_identity_requires_bytes (__main__.TranscriptIdentity.test_source_identity_requires_bytes) ... ok
+test_text_substitution (__main__.TranscriptIdentity.test_text_substitution) ... ok
+test_timestamp_change_above_precision (__main__.TranscriptIdentity.test_timestamp_change_above_precision) ... ok
+test_timestamp_change_below_precision (__main__.TranscriptIdentity.test_timestamp_change_below_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.113s
+
+OK
