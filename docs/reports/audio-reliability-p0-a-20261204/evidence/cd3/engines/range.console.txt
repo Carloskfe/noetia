@@ -1,0 +1,6 @@
+Bucket created successfully `q/qual`.
+filipenses-localdev.original.mp3 PASS
+filipenses-localdev.A1.mp3 PASS
+filipenses-localdev.A2.mp3 PASS
+J-mpeg1-44k-stereo-concat.A2.mp3 PASS
+L-mpeg25-8k-mono-concat.A2.mp3 PASS

@@ -1,0 +1,11 @@
+Incorrect BOM value
+Error reading comment frame, skipped
+A1 remux rc=0
+A2 repack rc=0
+a1 parse rc=0
+a2 parse rc=0
+{'a1': {'state': 'PASS', 'reason': 'identical_complete_pcm', 'first_differing_second': None, 'samples': (1753204655, 1753204655)}, 'a2': {'state': 'PASS', 'reason': 'identical_complete_pcm', 'first_differing_second': None, 'samples': (1753204655, 1753204655)}}
+pcm rc=0
+Incorrect BOM value
+Error reading comment frame, skipped
+killed rc=124

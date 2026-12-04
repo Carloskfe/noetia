@@ -1,0 +1,155 @@
+{
+ "note": "C/D-1 immutable local inputs; audio not committed",
+ "files": [
+  {
+   "path": "inputs/L1/filipenses-localdev.mp3",
+   "bytes": 7955456,
+   "sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/A-concat.mp3",
+   "bytes": 126477,
+   "sha256": "d93f79c5e8a03157ddaf83809ad4f871eab66c4b0794f2a41e37e50a66487b17",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/B-same-audio-other-tags.mp3",
+   "bytes": 126517,
+   "sha256": "a68ca9b6413927d26f65b5b58e07311176183c80b7b58212a93aaa706cbe36fc",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/C-other-audio-same-durations.mp3",
+   "bytes": 126477,
+   "sha256": "bf8b6860588091e17689debf3f1bf49aed11482cf742a49d82d0a62a22fa768c",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/D-id3v1-trailers.mp3",
+   "bytes": 126989,
+   "sha256": "fdcaebc92deb220359aeee8069f69f2a2b4fd3aef1658d3725c55a965f04ceed",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/E-mixed-sample-rates.mp3",
+   "bytes": 72633,
+   "sha256": "de0c6b198a08300f6037146dd0d828b07b00c12c982239b885606f22224ffbc6",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/F-junk-between.mp3",
+   "bytes": 68562,
+   "sha256": "c6de19a45172c35488fcbcd20744b30c9a39ab2b8005bc752ffab0d2f73dab65",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/G-large-id3.mp3",
+   "bytes": 368361,
+   "sha256": "9c239c54e1d9a58f6e8d4aa8a3958c733a4b5a34fbf67ac0e120da82a14d27ae",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/H-truncated-tail.mp3",
+   "bytes": 126377,
+   "sha256": "5de34fda0f0e9e36ea2298fb4b9721cf4e280ac3331ad91f4acd68bfe67696fa",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L2/I-single-file.mp3",
+   "bytes": 25559,
+   "sha256": "1c003e70459058cbf842d2140e286b9b6463e625095aaf814bb54ca02a2de73c",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/J-mpeg1-44k-stereo-concat.mp3",
+   "bytes": 220864,
+   "sha256": "aa9ded2f044a2b89947ccb599e756b803e1f5bc1760fa6a5ddb83af5e56e4074",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/K-mpeg1-44k-stereo-single.mp3",
+   "bytes": 98699,
+   "sha256": "999c2eeaa42c4b691215c760dd94c4a00bd809a5b057d8efe91c61fdf4bf55b0",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/L-mpeg25-8k-mono-concat.mp3",
+   "bytes": 19278,
+   "sha256": "523005876f3ad6f96ba72f91acf267e7899c82928d766b2d6ba85b6241e14125",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/M-mpeg25-11k-mono-single.mp3",
+   "bytes": 13907,
+   "sha256": "6818bff82d3559ee9a5ff7904b1093a3195808d35e5de3cdd7b09182d1ebfa00",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/N-mpeg2-24k-mono-concat.mp3",
+   "bytes": 61374,
+   "sha256": "5aa546a089d3b47b7b99b0c0d8852351b0b134e036a7151b265e5b308cd9ee3c",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/O-mixed-22k-24k-concat.mp3",
+   "bytes": 57424,
+   "sha256": "3104e6f9c2372180382315d1a8db8c715dd13e9f8664d8660f589d8261bf1682",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/P-reservoir-dependency-at-boundary.mp3",
+   "bytes": 54814,
+   "sha256": "e3c70afd86939f395df7003f4645da7a3bf8c2ec0be0603be739dcfccfc66550",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/P2-reservoir-after-segment-start.mp3",
+   "bytes": 54902,
+   "sha256": "96a114f98eb8331299b2effe1d7da4cca00d63579f30b47656b490a92ad60bb4",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/Q-free-format-patched.mp3",
+   "bytes": 24721,
+   "sha256": "b3a1a4424717c3c529fc332e051c103a097c554b76feae4886efc3070b1872c5",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L3/R-corrupt-region-filipenses.mp3",
+   "bytes": 7955456,
+   "sha256": "5e1c6af4c5c9c8bb44c8728d7aa380a89a8ff510b2a7a36da021fc565724c51e",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L4/L4-filipenses-x80.mp3",
+   "bytes": 636436480,
+   "sha256": "1bcbc8e82cfd2e9350e308245daa5b1659c0566067d4453629e2e0da2412bdb9",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L5/S08-mpeg25-8k-single.mp3",
+   "bytes": 10647,
+   "sha256": "fcea3b3792abaf4efa31960f963c23b8dd19f173497c711e91af69cd0df7b091",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L5/S22b-mpeg2-22k-single.mp3",
+   "bytes": 42486,
+   "sha256": "65a7c1378badb077e5b773f8f6975e14ae32f67a24777421a67aef164efc5b6d",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L5/S24-mpeg2-24k-single.mp3",
+   "bytes": 32703,
+   "sha256": "43c36af3a719f48fbc93eb98be6516d98290c13f7d799ba26b4d3e0606b315f2",
+   "mode": "0o444"
+  },
+  {
+   "path": "inputs/L5/S44b-mpeg1-44k-single.mp3",
+   "bytes": 68188,
+   "sha256": "f9840aae971b8f7a24fc0bbbb75693eb9f87a2a1f04df5b27fb038984dd49c74",
+   "mode": "0o444"
+  }
+ ]
+}

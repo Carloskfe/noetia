@@ -1,0 +1,25 @@
+chromium 147.0.7727.15
+  calibration 22050 {'latencyS': -0.071, 'uncertaintyS': 0.0036, 'controlA': 12, 'controlB': 10, 'validation': 'PASS', 'controlBMedianOffsetS': 0.0028}
+  calibration 44100 {'latencyS': -0.0344, 'uncertaintyS': 0.0266, 'controlA': 15, 'controlB': 12, 'validation': 'PASS', 'controlBMedianOffsetS': -0.0027}
+  calibration 24000 {'latencyS': -0.0676, 'uncertaintyS': 0.0053, 'controlA': 6, 'controlB': 0, 'validation': 'single-control', 'controlBMedianOffsetS': None}
+  calibration 8000 {'latencyS': -0.1516, 'uncertaintyS': 0.0372, 'controlA': 12, 'controlB': 0, 'validation': 'single-control', 'controlBMedianOffsetS': None}
+filipenses-localdev.original.mp3             FAIL       Q10=UNVERIFIED Q11=FAIL       dur=0.4462 maxErr=None bnd=[-0.3862, 7.5763, -1.4509] drift=[2.4577, 3.8659, 1.2726] 2x=UNVERIFIED (2x content not located with confidence, NCC < 0.6)
+filipenses-localdev.A1.mp3                   FAIL       Q10=FAIL       Q11=PASS       dur=0.1024 maxErr=0.133 bnd=[0, 0, 0] drift=[0.1018, 0.0557, -0.0024] 2x=PASS
+filipenses-localdev.A2.mp3                   UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0.024 maxErr=0.0296 bnd=[0, 0, 0] drift=[0.0034, 0.003, 0.0294] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+filipenses-localdev.A2-id3only.mp3           UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0.024 maxErr=0.0296 bnd=[-0.0261, -0.0261, -0.0261] drift=[-0.0025, -0.0025, 0.0033] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+filipenses-localdev.A2-infoonly.mp3          FAIL       Q10=FAIL       Q11=FAIL       dur=0.024 maxErr=0.0818 bnd=[0.0261, 0.0319, 0.0261] drift=[0.1282, 0.128, 0.1079] 2x=PASS
+J-mpeg1-44k-stereo-concat.original.mp3       FAIL       Q10=UNVERIFIED Q11=FAIL       dur=0.0848 maxErr=3.27 bnd=[0, -3.6785] drift=[-1.1868, -1.2371] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+J-mpeg1-44k-stereo-concat.A1.mp3             UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=0.0642 maxErr=0.0347 bnd=[0, 0.0029] drift=[-0.0081, 0.0005] 2x=PASS
+J-mpeg1-44k-stereo-concat.A2.mp3             UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=0.012 maxErr=0.0053 bnd=[0, 0] drift=[0.0004, -0.0064] 2x=PASS
+N-mpeg2-24k-mono-concat.original.mp3         FAIL       Q10=FAIL       Q11=UNVERIFIED dur=0.0779 maxErr=2.6468 bnd=[0] drift=[-0.7179] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+N-mpeg2-24k-mono-concat.A1.mp3               PASS       Q10=PASS       Q11=PASS       dur=0.046 maxErr=0.0294 bnd=[0] drift=[0.0052] 2x=PASS
+N-mpeg2-24k-mono-concat.A2.mp3               PASS       Q10=PASS       Q11=PASS       dur=0.022 maxErr=0.0294 bnd=[0] drift=[-0.0007] 2x=PASS
+L-mpeg25-8k-mono-concat.original.mp3         UNVERIFIED Q10=UNVERIFIED Q11=UNVERIFIED dur=0.2776 maxErr=3.1348 bnd=[0] drift=[-1.2156] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+L-mpeg25-8k-mono-concat.A1.mp3               UNVERIFIED Q10=UNVERIFIED Q11=UNVERIFIED dur=0.1381 maxErr=0.0373 bnd=[0] drift=[0.0372] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+L-mpeg25-8k-mono-concat.A2.mp3               UNVERIFIED Q10=UNVERIFIED Q11=UNVERIFIED dur=0.0661 maxErr=0.0374 bnd=[0] drift=[-0.0351] 2x=UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)
+I-single-file.control.mp3                    PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0036 bnd=[] drift=[] 2x=None
+S22b-mpeg2-22k-single.control.mp3            UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=0.0 maxErr=0.0034 bnd=[] drift=[] 2x=None
+K-mpeg1-44k-stereo-single.control.mp3        UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=0.0 maxErr=0.0265 bnd=[] drift=[] 2x=None
+S44b-mpeg1-44k-single.control.mp3            UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=0.0 maxErr=0.0084 bnd=[] drift=[] 2x=None
+S24-mpeg2-24k-single.control.mp3             PASS       Q10=PASS       Q11=PASS       dur=0 maxErr=0.0053 bnd=[] drift=[] 2x=None
+S08-mpeg25-8k-single.control.mp3             UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=0 maxErr=0.0372 bnd=[] drift=[] 2x=None

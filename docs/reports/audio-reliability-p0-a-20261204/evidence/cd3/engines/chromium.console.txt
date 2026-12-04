@@ -1,0 +1,21 @@
+Bucket created successfully `q/qual`.
+chromium filipenses-localdev.original.mp3 done in 51914 ms
+chromium filipenses-localdev.A1.mp3 done in 109496 ms
+chromium filipenses-localdev.A2.mp3 done in 83084 ms
+chromium filipenses-localdev.A2-id3only.mp3 done in 83287 ms
+chromium filipenses-localdev.A2-infoonly.mp3 done in 83149 ms
+chromium J-mpeg1-44k-stereo-concat.original.mp3 done in 41781 ms
+chromium J-mpeg1-44k-stereo-concat.A1.mp3 done in 74496 ms
+chromium J-mpeg1-44k-stereo-concat.A2.mp3 done in 74312 ms
+chromium N-mpeg2-24k-mono-concat.original.mp3 done in 30198 ms
+chromium N-mpeg2-24k-mono-concat.A1.mp3 done in 59245 ms
+chromium N-mpeg2-24k-mono-concat.A2.mp3 done in 59672 ms
+chromium L-mpeg25-8k-mono-concat.original.mp3 done in 30672 ms
+chromium L-mpeg25-8k-mono-concat.A1.mp3 done in 58694 ms
+chromium L-mpeg25-8k-mono-concat.A2.mp3 done in 58814 ms
+chromium I-single-file.control.mp3 done in 44532 ms
+chromium S22b-mpeg2-22k-single.control.mp3 done in 44423 ms
+chromium K-mpeg1-44k-stereo-single.control.mp3 done in 47430 ms
+chromium S44b-mpeg1-44k-single.control.mp3 done in 47084 ms
+chromium S24-mpeg2-24k-single.control.mp3 done in 28788 ms
+chromium S08-mpeg25-8k-single.control.mp3 done in 43948 ms

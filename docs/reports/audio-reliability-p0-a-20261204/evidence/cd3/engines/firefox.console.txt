@@ -1,0 +1,21 @@
+Bucket created successfully `q/qual`.
+firefox filipenses-localdev.original.mp3 done in 6386 ms
+firefox filipenses-localdev.A1.mp3 done in 5599 ms
+firefox filipenses-localdev.A2.mp3 done in 5580 ms
+firefox filipenses-localdev.A2-id3only.mp3 done in 5606 ms
+firefox filipenses-localdev.A2-infoonly.mp3 done in 5665 ms
+firefox J-mpeg1-44k-stereo-concat.original.mp3 done in 5087 ms
+firefox J-mpeg1-44k-stereo-concat.A1.mp3 done in 5056 ms
+firefox J-mpeg1-44k-stereo-concat.A2.mp3 done in 5071 ms
+firefox N-mpeg2-24k-mono-concat.original.mp3 done in 5087 ms
+firefox N-mpeg2-24k-mono-concat.A1.mp3 done in 5074 ms
+firefox N-mpeg2-24k-mono-concat.A2.mp3 done in 5134 ms
+firefox L-mpeg25-8k-mono-concat.original.mp3 done in 5044 ms
+firefox L-mpeg25-8k-mono-concat.A1.mp3 done in 5069 ms
+firefox L-mpeg25-8k-mono-concat.A2.mp3 done in 5065 ms
+firefox I-single-file.control.mp3 done in 5074 ms
+firefox S22b-mpeg2-22k-single.control.mp3 done in 5098 ms
+firefox K-mpeg1-44k-stereo-single.control.mp3 done in 5085 ms
+firefox S44b-mpeg1-44k-single.control.mp3 done in 5082 ms
+firefox S24-mpeg2-24k-single.control.mp3 done in 5087 ms
+firefox S08-mpeg25-8k-single.control.mp3 done in 5047 ms

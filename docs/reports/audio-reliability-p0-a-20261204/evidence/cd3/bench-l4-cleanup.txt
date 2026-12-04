@@ -1,0 +1,11 @@
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a1.mp3
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a1.run2.mp3
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a2.mp3
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a2.run2.mp3
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a1.parse.json
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a2.parse.json
+deleted /home/carloskfe/nem027-cd/work/bench-l4/a2.json
+deleted /home/carloskfe/nem027-cd/work/bench-l4/pcm.json
+deleted /home/carloskfe/nem027-cd/work/bench-l4/sha.txt
+deleted /home/carloskfe/nem027-cd/work/bench-l4/listing-after-kill.txt
+cleanup rc=0
