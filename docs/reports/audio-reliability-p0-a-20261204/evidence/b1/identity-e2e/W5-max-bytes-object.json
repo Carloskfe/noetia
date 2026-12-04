@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "tool": "NEM-027-B.1-identity",
+  "readOnly": true,
+  "mode": "walk",
+  "options": {
+   "bookIds": 1,
+   "emit": false,
+   "chunkBytes": 1048576,
+   "maxBytesPerObject": 1048576,
+   "maxBytesTotal": 134217728,
+   "maxChapters": 0,
+   "requestTimeoutMs": 15000,
+   "deadlineMs": 600000,
+   "attempts": 2,
+   "startByte": -1,
+   "length": 0
+  },
+  "requested": 1,
+  "eligible": 1,
+  "sharedKeyGroups": [],
+  "equalPayloadGroups": [],
+  "requestsTotal": 2,
+  "bytesReadTotal": 1048576,
+  "durationMs": 553,
+  "resource": {
+   "maxRssMiB": 68,
+   "userCpuMs": 407
+  }
+ },
+ "rows": [
+  {
+   "title": "R-filipenses-localdev",
+   "bookId": "30000000-0000-0000-0000-000000000010",
+   "language": "es",
+   "keyFingerprint": "c903ff856b4a",
+   "requests": 2,
+   "bytesRead": 1048576,
+   "status": "walked",
+   "objectBytes": 7955456,
+   "complete": false,
+   "stoppedBy": "max_bytes_per_object",
+   "chapters": [
+    {
+     "index": 0,
+     "startByte": 0,
+     "id3v2Bytes": 1033,
+     "info": {
+      "type": "Info",
+      "frames": 10722,
+      "bytes": 2240887
+     },
+     "audioFrames": 5011,
+     "audioBytes": 1047196,
+     "durationSeconds": 130.9,
+     "payloadSha256_16": "ca25884b6b6c6d8d",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    }
+   ],
+   "totals": {
+    "audioFrames": 5011,
+    "audioBytes": 1047196,
+    "id3v2Bytes": 1033,
+    "id3v2Skipped": 0,
+    "id3v1Bytes": 0,
+    "infoFrames": 1,
+    "junkBytes": 0,
+    "junkRuns": 0,
+    "truncatedTailBytes": 0,
+    "durationSeconds": 130.9,
+    "payloadSha256_16": "ca25884b6b6c6d8d"
+   },
+   "paramSets": [
+    "MPEG-2/22050/mono"
+   ],
+   "bitratesKbps": [
+    64
+   ]
+  }
+ ]
+}

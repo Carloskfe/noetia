@@ -1,0 +1,3 @@
+books md5 before=c8a75131fc8895bf9612705c68dc2437 after=c8a75131fc8895bf9612705c68dc2437
+write inside READ ONLY: ERROR:  cannot execute DELETE in a read-only transaction
+RESULT: PASS (actual == expected, written before running)

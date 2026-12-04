@@ -1,0 +1,420 @@
+{
+ "summary": {
+  "tool": "NEM-027-B.1-identity",
+  "readOnly": true,
+  "mode": "walk",
+  "options": {
+   "bookIds": 5,
+   "emit": false,
+   "chunkBytes": 262144,
+   "maxBytesPerObject": 52428800,
+   "maxBytesTotal": 134217728,
+   "maxChapters": 0,
+   "requestTimeoutMs": 15000,
+   "deadlineMs": 600000,
+   "attempts": 2,
+   "startByte": -1,
+   "length": 0
+  },
+  "requested": 5,
+  "eligible": 5,
+  "sharedKeyGroups": [],
+  "equalPayloadGroups": [
+   [
+    "30000000-0000-0000-0000-000000000006",
+    "30000000-0000-0000-0000-000000000007"
+   ]
+  ],
+  "requestsTotal": 11,
+  "bytesReadTotal": 623255,
+  "durationMs": 535,
+  "resource": {
+   "maxRssMiB": 67,
+   "userCpuMs": 362
+  }
+ },
+ "rows": [
+  {
+   "title": "E-mixed-sample-rates",
+   "bookId": "30000000-0000-0000-0000-000000000005",
+   "language": "es",
+   "keyFingerprint": "05aa782c60ba",
+   "requests": 2,
+   "bytesRead": 72633,
+   "status": "walked",
+   "objectBytes": 72633,
+   "complete": true,
+   "stoppedBy": null,
+   "chapters": [
+    {
+     "index": 0,
+     "startByte": 0,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 121,
+      "bytes": 25494
+     },
+     "audioFrames": 121,
+     "audioBytes": 25286,
+     "durationSeconds": 3.161,
+     "payloadSha256_16": "868b194ab4045975",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    },
+    {
+     "index": 1,
+     "startByte": 25559,
+     "id3v2Bytes": 74,
+     "info": {
+      "type": "Info",
+      "frames": 127,
+      "bytes": 24576
+     },
+     "audioFrames": 127,
+     "audioBytes": 24384,
+     "durationSeconds": 3.048,
+     "payloadSha256_16": "47e332af77db78b3",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/24000/mono"
+     ]
+    },
+    {
+     "index": 2,
+     "startByte": 50209,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 106,
+      "bytes": 22359
+     },
+     "audioFrames": 106,
+     "audioBytes": 22151,
+     "durationSeconds": 2.769,
+     "payloadSha256_16": "e10f1a83b0b2ec32",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    }
+   ],
+   "totals": {
+    "audioFrames": 354,
+    "audioBytes": 71821,
+    "id3v2Bytes": 204,
+    "id3v2Skipped": 0,
+    "id3v1Bytes": 0,
+    "infoFrames": 3,
+    "junkBytes": 0,
+    "junkRuns": 0,
+    "truncatedTailBytes": 0,
+    "durationSeconds": 8.978,
+    "payloadSha256_16": "39e6a9f7d8537fa6"
+   },
+   "paramSets": [
+    "MPEG-2/22050/mono",
+    "MPEG-2/24000/mono"
+   ],
+   "bitratesKbps": [
+    64
+   ]
+  },
+  {
+   "title": "F-junk-between",
+   "bookId": "30000000-0000-0000-0000-000000000006",
+   "language": "es",
+   "keyFingerprint": "30b8cd30678e",
+   "requests": 2,
+   "bytesRead": 68562,
+   "status": "walked",
+   "objectBytes": 68562,
+   "complete": true,
+   "stoppedBy": null,
+   "chapters": [
+    {
+     "index": 0,
+     "startByte": 0,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 121,
+      "bytes": 25494
+     },
+     "audioFrames": 121,
+     "audioBytes": 25286,
+     "durationSeconds": 3.161,
+     "payloadSha256_16": "868b194ab4045975",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    },
+    {
+     "index": 1,
+     "startByte": 26076,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 202,
+      "bytes": 42421
+     },
+     "audioFrames": 202,
+     "audioBytes": 42213,
+     "durationSeconds": 5.277,
+     "payloadSha256_16": "9e23582418899b13",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    }
+   ],
+   "totals": {
+    "audioFrames": 323,
+    "audioBytes": 67499,
+    "id3v2Bytes": 130,
+    "id3v2Skipped": 0,
+    "id3v1Bytes": 0,
+    "infoFrames": 2,
+    "junkBytes": 517,
+    "junkRuns": 1,
+    "truncatedTailBytes": 0,
+    "durationSeconds": 8.438,
+    "payloadSha256_16": "7f5ed40232a81626"
+   },
+   "paramSets": [
+    "MPEG-2/22050/mono"
+   ],
+   "bitratesKbps": [
+    64
+   ]
+  },
+  {
+   "title": "G-large-id3",
+   "bookId": "30000000-0000-0000-0000-000000000007",
+   "language": "es",
+   "keyFingerprint": "e9423d73fc3a",
+   "requests": 3,
+   "bytesRead": 330124,
+   "status": "walked",
+   "objectBytes": 368361,
+   "complete": true,
+   "stoppedBy": null,
+   "chapters": [
+    {
+     "index": 0,
+     "startByte": 0,
+     "id3v2Bytes": 300381,
+     "info": {
+      "type": "Info",
+      "frames": 121,
+      "bytes": 25494
+     },
+     "audioFrames": 121,
+     "audioBytes": 25286,
+     "durationSeconds": 3.161,
+     "payloadSha256_16": "868b194ab4045975",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    },
+    {
+     "index": 1,
+     "startByte": 325875,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 202,
+      "bytes": 42421
+     },
+     "audioFrames": 202,
+     "audioBytes": 42213,
+     "durationSeconds": 5.277,
+     "payloadSha256_16": "9e23582418899b13",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    }
+   ],
+   "totals": {
+    "audioFrames": 323,
+    "audioBytes": 67499,
+    "id3v2Bytes": 300446,
+    "id3v2Skipped": 38237,
+    "id3v1Bytes": 0,
+    "infoFrames": 2,
+    "junkBytes": 0,
+    "junkRuns": 0,
+    "truncatedTailBytes": 0,
+    "durationSeconds": 8.438,
+    "payloadSha256_16": "7f5ed40232a81626"
+   },
+   "paramSets": [
+    "MPEG-2/22050/mono"
+   ],
+   "bitratesKbps": [
+    64
+   ]
+  },
+  {
+   "title": "H-truncated-tail",
+   "bookId": "30000000-0000-0000-0000-000000000008",
+   "language": "es",
+   "keyFingerprint": "2010c3b128fb",
+   "requests": 2,
+   "bytesRead": 126377,
+   "status": "walked",
+   "objectBytes": 126377,
+   "complete": true,
+   "stoppedBy": null,
+   "chapters": [
+    {
+     "index": 0,
+     "startByte": 0,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 121,
+      "bytes": 25494
+     },
+     "audioFrames": 121,
+     "audioBytes": 25286,
+     "durationSeconds": 3.161,
+     "payloadSha256_16": "868b194ab4045975",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    },
+    {
+     "index": 1,
+     "startByte": 25559,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 202,
+      "bytes": 42421
+     },
+     "audioFrames": 202,
+     "audioBytes": 42213,
+     "durationSeconds": 5.277,
+     "payloadSha256_16": "9e23582418899b13",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    },
+    {
+     "index": 2,
+     "startByte": 68045,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 106,
+      "bytes": 22359
+     },
+     "audioFrames": 106,
+     "audioBytes": 22151,
+     "durationSeconds": 2.769,
+     "payloadSha256_16": "e10f1a83b0b2ec32",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    },
+    {
+     "index": 3,
+     "startByte": 90469,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 171,
+      "bytes": 35943
+     },
+     "audioFrames": 170,
+     "audioBytes": 35526,
+     "durationSeconds": 4.441,
+     "payloadSha256_16": "ca4d49edc1327a19",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    }
+   ],
+   "totals": {
+    "audioFrames": 599,
+    "audioBytes": 125176,
+    "id3v2Bytes": 260,
+    "id3v2Skipped": 0,
+    "id3v1Bytes": 0,
+    "infoFrames": 4,
+    "junkBytes": 0,
+    "junkRuns": 0,
+    "truncatedTailBytes": 109,
+    "durationSeconds": 15.647,
+    "payloadSha256_16": "4c3c0453555fe2ad"
+   },
+   "paramSets": [
+    "MPEG-2/22050/mono"
+   ],
+   "bitratesKbps": [
+    64
+   ]
+  },
+  {
+   "title": "I-single-file",
+   "bookId": "30000000-0000-0000-0000-000000000009",
+   "language": "es",
+   "keyFingerprint": "590b4be67575",
+   "requests": 2,
+   "bytesRead": 25559,
+   "status": "walked",
+   "objectBytes": 25559,
+   "complete": true,
+   "stoppedBy": null,
+   "chapters": [
+    {
+     "index": 0,
+     "startByte": 0,
+     "id3v2Bytes": 65,
+     "info": {
+      "type": "Info",
+      "frames": 121,
+      "bytes": 25494
+     },
+     "audioFrames": 121,
+     "audioBytes": 25286,
+     "durationSeconds": 3.161,
+     "payloadSha256_16": "868b194ab4045975",
+     "firstMainDataBegin": 0,
+     "params": [
+      "MPEG-2/22050/mono"
+     ]
+    }
+   ],
+   "totals": {
+    "audioFrames": 121,
+    "audioBytes": 25286,
+    "id3v2Bytes": 65,
+    "id3v2Skipped": 0,
+    "id3v1Bytes": 0,
+    "infoFrames": 1,
+    "junkBytes": 0,
+    "junkRuns": 0,
+    "truncatedTailBytes": 0,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   "paramSets": [
+    "MPEG-2/22050/mono"
+   ],
+   "bitratesKbps": [
+    64
+   ]
+  }
+ ]
+}

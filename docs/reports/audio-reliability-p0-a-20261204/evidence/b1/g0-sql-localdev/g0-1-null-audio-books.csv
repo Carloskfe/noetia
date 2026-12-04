@@ -1,0 +1,11 @@
+book_id,title,language,collection,is_free,author_upload,has_audio_file_key,has_text_file_key,has_sync_map,sync_source,sync_coverage,phrase_records,created_on
+ea94c99b-6b22-44b7-acc8-d8f431fb7d6a,Cuentos de la Selva,es,,t,f,t,t,t,auto,,1469,2026-05-07
+2db4ceb5-a171-4c58-bbf9-d4b0c2e5cc01,Don Juan Tenorio,es,,t,f,t,t,t,auto,,9141,2026-05-08
+38acc36a-0ad5-4dfa-af3a-ad0635cb433c,Doña Perfecta,es,,t,f,t,t,t,auto,,4753,2026-05-08
+74b9fab9-bdd0-474d-b6b8-f40d77332a11,El Líder que No Tenía Cargo,es,,f,f,f,f,t,auto,,15,2026-04-23
+cd1c1812-40c9-4774-8bc1-c4a6584a375b,El Sombrero de Tres Picos,es,,t,f,t,t,t,whisper,,1922,2026-05-08
+3894a32d-f15b-4723-bd2f-f91502663bd0,Fábulas y Verdades,es,,t,f,t,t,t,auto,,980,2026-05-07
+92ebbe3f-83a9-4425-b62e-024f7e8b15e5,La Isla del Tesoro,es,,t,f,t,t,t,auto,,4513,2026-05-08
+b76c5838-5b33-4cff-9d88-7735a6c8a57d,Lazarillo de Tormes,es,,t,f,t,t,t,whisper,,1159,2026-05-08
+f3529563-06e6-4d34-a36a-e73f1218c927,Leyendas,es,,t,f,t,t,t,auto,,3511,2026-05-08
+ae4c04b9-46fe-4e59-bacb-7e32e8c882e4,Marianela,es,,t,f,t,t,t,whisper,1.000,3473,2026-05-08
