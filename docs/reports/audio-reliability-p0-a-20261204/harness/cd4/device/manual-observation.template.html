@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>NEM-027 C/D-4 — manual playback observation</title>
+<style>body{font:15px/1.45 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 12px}td,th{border:1px solid #ccc;padding:4px;vertical-align:top}table{border-collapse:collapse}</style></head>
+<body>
+<h1>Manual observation (coarse; never millisecond accuracy)</h1>
+<p>File: <b id="fn"></b>. Use this for the native player (iOS Files / Android file player) and as a cross-check in Safari.
+A correct manual observation means only "playback resumed at about the expected words"; it does <b>not</b> establish ≤ 50 ms accuracy.</p>
+<p>Device / OS / player: <input id="dev" size="40"> &nbsp; Observer: <input id="who" size="10"></p>
+<table id="t"><tr><th>Target (s)</th><th>Expected around the target</th><th>Heard after seek</th><th>Result</th></tr></table>
+<h3>Other checks</h3>
+<p><label>Reported total duration shown by the player: <input id="dur" size="12"></label> (reference 993.83 s = 16:33.8)</p>
+<p><label>2× speed across 280.0 s (seek to 278 s, set 2×, listen 3 s): <select id="x2"><option></option><option>smooth</option><option>gap/skip</option><option>repeat</option><option>not available</option></select></label></p>
+<p><label>End: seek to 16:31 and play to the end: <select id="end"><option></option><option>stops at end</option><option>stops early</option><option>restarts / loops</option><option>never ends</option></select></label></p>
+<p><label>Stalls, gaps or restarts noticed anywhere: <input id="notes" size="60"></label></p>
+<button id="ex">Export JSON</button>
+<script>
+const ROWS = /*ROWS*/; const FILE = /*FILE*/;
+document.getElementById('fn').textContent = FILE;
+const t = document.getElementById('t');
+ROWS.forEach((r, i) => { const tr = t.insertRow(); tr.innerHTML = `<td>${r.target_s.toFixed(3)}<br>(${Math.floor(r.target_s / 60)}:${(r.target_s % 60).toFixed(1).padStart(4, '0')})</td>
+  <td>${r.cue_containing_target}<br><small>next phrase at ${r.next_cue_start_s}: ${r.next_cue_text}</small></td>
+  <td><input id="h${i}" size="28"></td><td><select id="r${i}"><option></option><option>as expected</option><option>earlier text</option><option>later text</option><option>silence/garbled</option></select></td>`; });
+document.getElementById('ex').onclick = () => {
+  const v = (id) => document.getElementById(id).value;
+  const out = { file: FILE, device: v('dev'), observer: v('who'), method: 'manual observation (coarse)', exported_at: new Date().toISOString(),
+    seeks: ROWS.map((r, i) => ({ target_s: r.target_s, heard: v('h' + i), result: v('r' + i) })), reported_duration: v('dur'), rate2x: v('x2'), end: v('end'), notes: v('notes') };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'nem027-manual-observation.json'; a.click();
+};
+</script></body></html>

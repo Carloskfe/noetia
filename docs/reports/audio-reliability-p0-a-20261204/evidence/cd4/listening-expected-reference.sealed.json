@@ -1,0 +1,96 @@
+{
+ "note": "SEALED expected reference: do not show to the listener before responses are recorded",
+ "asset_sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+ "transcript": {
+  "source_sha256": "b315f842200d3d18b34880b4c8f7490ffa9fe3dcbcfdbf93fa023de50cc3b8bf",
+  "canonical_sha256": "fd23e54cd3ab66ae9009a4d5dae91e105b01e3f0a8aab5b01842d0c396168585",
+  "parser_version": "nem027-vtt-parser/1",
+  "cue_count": 104
+ },
+ "excerpts": [
+  {
+   "id": "E01",
+   "cue_text_overlapping": [
+    "que están en Filipos, con los obispos y diáconos. Gracias sea a vosotros y paz de Dios nuestro Padre"
+   ],
+   "first_cue_start_s": 25.46
+  },
+  {
+   "id": "E02",
+   "cue_text_overlapping": [
+    "pretorio y a todos los demás. Y muchos de los hermanos en el Señor, tomando ánimo con mis"
+   ],
+   "first_cue_start_s": 116.38
+  },
+  {
+   "id": "E03",
+   "cue_text_overlapping": [
+    "quedar en la carne es más necesario por causa de vosotros. Y confiado en esto, sé que quedaré,"
+   ],
+   "first_cue_start_s": 208.96
+  },
+  {
+   "id": "E04",
+   "cue_text_overlapping": [
+    "Por tanto, si alguna consolación en Cristo, si algún refrigerio de amor, si alguna comunión"
+   ],
+   "first_cue_start_s": 300.345
+  },
+  {
+   "id": "E05",
+   "cue_text_overlapping": [
+    "obedecido, no como en mi presencia solamente, sino mucho más ahora en mi ausencia, ocupaos"
+   ],
+   "first_cue_start_s": 392.405
+  },
+  {
+   "id": "E06",
+   "cue_text_overlapping": [
+    "van mis negocios. Y confío en el Señor que yo también iré presto a vosotros. Mas tuve por"
+   ],
+   "first_cue_start_s": 481.805
+  },
+  {
+   "id": "E07",
+   "cue_text_overlapping": [
+    "Resta, hermanos, que os gocéis en el Señor. A mí a la verdad no es molesto el escribiros las mismas cosas, y para vosotros es seguro."
+   ],
+   "first_cue_start_s": 568.191
+  },
+  {
+   "id": "E08",
+   "cue_text_overlapping": [
+    "por amor del cual lo he perdido todo, y téngolo por estiércol, para ganar a Cristo, y ser hallado en él,"
+   ],
+   "first_cue_start_s": 637.291
+  },
+  {
+   "id": "E09",
+   "cue_text_overlapping": [
+    "Hermanos, sed imitadores de mí, y mirad los que hacían duvieren como nos tenéis, por ejemplo,"
+   ],
+   "first_cue_start_s": 711.371
+  },
+  {
+   "id": "E10",
+   "cue_text_overlapping": [
+    "Filipenses capítulo 4."
+   ],
+   "first_cue_start_s": 777.643
+  },
+  {
+   "id": "E11",
+   "cue_text_overlapping": [
+    "Carta del Apóstol Pablo a los Filipenses."
+   ],
+   "first_cue_start_s": 861.863
+  },
+  {
+   "id": "E12",
+   "cue_text_overlapping": [
+    "Saludad a todos los santos en Cristo Jesús. Los hermanos que están conmigo os saludan. Todos los santos os saludan. Y mayormente, los que son de la casa de César. La gracia de nuestro Señor Jesucristo sea con todos vosotros. Amén."
+   ],
+   "first_cue_start_s": 958.583
+  }
+ ]
+}

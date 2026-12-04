@@ -1,0 +1,131 @@
+{
+ "asset": {
+  "file": "filipenses-localdev.mp3",
+  "sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+  "payload_sha256": "181bf1789bd98e8923b8123aaabd683d0c46577c7c6888c2d2037a32a15b7668",
+  "params": [
+   "MPEG-2/22050/mono"
+  ],
+  "segments": [
+   {
+    "index": 0,
+    "payload_sha256": "9b90e62c2dd9f1e1b519ff6ab8ead8a89cd54235d3da1c34c3b4823068c66815",
+    "start_s": 0.0,
+    "end_s": 280.035
+   },
+   {
+    "index": 1,
+    "payload_sha256": "0262064c123103dafa3f84cd1988f3868aca577260fba4fd6afe955a4f348ddf",
+    "start_s": 280.035,
+    "end_s": 548.521
+   },
+   {
+    "index": 2,
+    "payload_sha256": "3c642faf45d06be324884950f27bc9f5d4ff7d55268a8167eb4dca3bd8a29995",
+    "start_s": 548.521,
+    "end_s": 761.393
+   },
+   {
+    "index": 3,
+    "payload_sha256": "5a55974a4f944d47460db4724d386c8498435701ef2a4e0c30fd56898ad5a99e",
+    "start_s": 761.393,
+    "end_s": 993.831
+   }
+  ]
+ },
+ "transcript_identity_under_test": {
+  "source_sha256": "b315f842200d3d18b34880b4c8f7490ffa9fe3dcbcfdbf93fa023de50cc3b8bf",
+  "canonical_sha256": "fd23e54cd3ab66ae9009a4d5dae91e105b01e3f0a8aab5b01842d0c396168585",
+  "parser_version": "nem027-vtt-parser/1",
+  "cue_count": 104
+ },
+ "sealed_expected_reference_sha256": "6a183a2fec46a2757511beced69f7b4a3975e826324f19983df371add95bd97f",
+ "excerpt_duration_s": 4.0,
+ "excerpts": [
+  {
+   "id": "E01",
+   "segment_index": 0,
+   "third": 1,
+   "start_s": 25.46,
+   "end_s": 29.46
+  },
+  {
+   "id": "E02",
+   "segment_index": 0,
+   "third": 2,
+   "start_s": 116.38,
+   "end_s": 120.38
+  },
+  {
+   "id": "E03",
+   "segment_index": 0,
+   "third": 3,
+   "start_s": 208.96,
+   "end_s": 212.96
+  },
+  {
+   "id": "E04",
+   "segment_index": 1,
+   "third": 1,
+   "start_s": 300.345,
+   "end_s": 304.345
+  },
+  {
+   "id": "E05",
+   "segment_index": 1,
+   "third": 2,
+   "start_s": 392.405,
+   "end_s": 396.405
+  },
+  {
+   "id": "E06",
+   "segment_index": 1,
+   "third": 3,
+   "start_s": 481.805,
+   "end_s": 485.805
+  },
+  {
+   "id": "E07",
+   "segment_index": 2,
+   "third": 1,
+   "start_s": 568.191,
+   "end_s": 572.191
+  },
+  {
+   "id": "E08",
+   "segment_index": 2,
+   "third": 2,
+   "start_s": 637.291,
+   "end_s": 641.291
+  },
+  {
+   "id": "E09",
+   "segment_index": 2,
+   "third": 3,
+   "start_s": 711.371,
+   "end_s": 715.371
+  },
+  {
+   "id": "E10",
+   "segment_index": 3,
+   "third": 1,
+   "start_s": 777.643,
+   "end_s": 781.643
+  },
+  {
+   "id": "E11",
+   "segment_index": 3,
+   "third": 2,
+   "start_s": 861.863,
+   "end_s": 865.863
+  },
+  {
+   "id": "E12",
+   "segment_index": 3,
+   "third": 3,
+   "start_s": 958.583,
+   "end_s": 962.583
+  }
+ ],
+ "scope_note": "A passed listening session supports VERIFIED_SAMPLED_REGIONS for these 12 ranges only (C/D-4 PA-CD-21); it never establishes whole-book identity or timestamp accuracy."
+}
