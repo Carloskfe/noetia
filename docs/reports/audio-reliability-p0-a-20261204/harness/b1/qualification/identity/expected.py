@@ -63,8 +63,9 @@ for line in open(os.path.join(work, 'manifest.txt')):
         frames, sr = probe(path)
         pl = payload(path)
         total.update(pl)
+        spf = 1152 if sr >= 32000 else 576   # PA-CD-01: MPEG-1 (32/44.1/48 kHz) 1152, MPEG-2/2.5 576
         chapters.append(dict(startByte=off, audioFrames=frames, sampleRate=sr,
-                             durationSeconds=round(frames * 576 / sr, 3),
+                             durationSeconds=round(frames * spf / sr, 3),
                              payloadSha256_16=hashlib.sha256(pl).hexdigest()[:16]))
         off += os.path.getsize(path)
     result[NAMES[key]] = dict(chapters=chapters, payloadSha256_16=total.hexdigest()[:16])

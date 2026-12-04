@@ -1,0 +1,371 @@
+[
+ {
+  "fixture": "J-mpeg1-44k-stereo-concat",
+  "state": "PASS",
+  "expected": [
+   {
+    "start": 0,
+    "frames": 162,
+    "spf": 1152,
+    "seconds": 4.232
+   },
+   {
+    "start": 68188,
+    "frames": 235,
+    "spf": 1152,
+    "seconds": 6.139
+   },
+   {
+    "start": 166887,
+    "frames": 128,
+    "spf": 1152,
+    "seconds": 3.344
+   }
+  ],
+  "python": [
+   {
+    "start": 0,
+    "frames": 162,
+    "spf": 1152,
+    "seconds": 4.232
+   },
+   {
+    "start": 68188,
+    "frames": 235,
+    "spf": 1152,
+    "seconds": 6.139
+   },
+   {
+    "start": 166887,
+    "frames": 128,
+    "spf": 1152,
+    "seconds": 3.344
+   }
+  ],
+  "js_walker": [
+   {
+    "start": 0,
+    "frames": 162,
+    "seconds": 4.232
+   },
+   {
+    "start": 68188,
+    "frames": 235,
+    "seconds": 6.139
+   },
+   {
+    "start": 166887,
+    "frames": 128,
+    "seconds": 3.344
+   }
+  ],
+  "params": [
+   "MPEG-1/44100/stereo"
+  ],
+  "mixed_params": false,
+  "p1": {
+   "expected": "suspect_packaging_anomaly",
+   "actual": "suspect_packaging_anomaly"
+  },
+  "python_ok": true,
+  "js_ok": true
+ },
+ {
+  "fixture": "K-mpeg1-44k-stereo-single",
+  "state": "PASS",
+  "expected": [
+   {
+    "start": 0,
+    "frames": 235,
+    "spf": 1152,
+    "seconds": 6.139
+   }
+  ],
+  "python": [
+   {
+    "start": 0,
+    "frames": 235,
+    "spf": 1152,
+    "seconds": 6.139
+   }
+  ],
+  "js_walker": [
+   {
+    "start": 0,
+    "frames": 235,
+    "seconds": 6.139
+   }
+  ],
+  "params": [
+   "MPEG-1/44100/stereo"
+  ],
+  "mixed_params": false,
+  "p1": {
+   "expected": "consistent",
+   "actual": "consistent"
+  },
+  "python_ok": true,
+  "js_ok": true
+ },
+ {
+  "fixture": "L-mpeg25-8k-mono-concat",
+  "state": "PASS",
+  "expected": [
+   {
+    "start": 0,
+    "frames": 72,
+    "spf": 576,
+    "seconds": 5.184
+   },
+   {
+    "start": 10647,
+    "frames": 58,
+    "spf": 576,
+    "seconds": 4.176
+   }
+  ],
+  "python": [
+   {
+    "start": 0,
+    "frames": 72,
+    "spf": 576,
+    "seconds": 5.184
+   },
+   {
+    "start": 10647,
+    "frames": 58,
+    "spf": 576,
+    "seconds": 4.176
+   }
+  ],
+  "js_walker": [
+   {
+    "start": 0,
+    "frames": 72,
+    "seconds": 5.184
+   },
+   {
+    "start": 10647,
+    "frames": 58,
+    "seconds": 4.176
+   }
+  ],
+  "params": [
+   "MPEG-2.5/8000/mono"
+  ],
+  "mixed_params": false,
+  "p1": {
+   "expected": "suspect_packaging_anomaly",
+   "actual": "suspect_packaging_anomaly"
+  },
+  "python_ok": true,
+  "js_ok": true
+ },
+ {
+  "fixture": "M-mpeg25-11k-mono-single",
+  "state": "PASS",
+  "expected": [
+   {
+    "start": 0,
+    "frames": 87,
+    "spf": 576,
+    "seconds": 4.545
+   }
+  ],
+  "python": [
+   {
+    "start": 0,
+    "frames": 87,
+    "spf": 576,
+    "seconds": 4.545
+   }
+  ],
+  "js_walker": [
+   {
+    "start": 0,
+    "frames": 87,
+    "seconds": 4.545
+   }
+  ],
+  "params": [
+   "MPEG-2.5/11025/mono"
+  ],
+  "mixed_params": false,
+  "p1": {
+   "expected": "consistent",
+   "actual": "consistent"
+  },
+  "python_ok": true,
+  "js_ok": true
+ },
+ {
+  "fixture": "N-mpeg2-24k-mono-concat",
+  "state": "PASS",
+  "expected": [
+   {
+    "start": 0,
+    "frames": 169,
+    "spf": 576,
+    "seconds": 4.056
+   },
+   {
+    "start": 32703,
+    "frames": 148,
+    "spf": 576,
+    "seconds": 3.552
+   }
+  ],
+  "python": [
+   {
+    "start": 0,
+    "frames": 169,
+    "spf": 576,
+    "seconds": 4.056
+   },
+   {
+    "start": 32703,
+    "frames": 148,
+    "spf": 576,
+    "seconds": 3.552
+   }
+  ],
+  "js_walker": [
+   {
+    "start": 0,
+    "frames": 169,
+    "seconds": 4.056
+   },
+   {
+    "start": 32703,
+    "frames": 148,
+    "seconds": 3.552
+   }
+  ],
+  "params": [
+   "MPEG-2/24000/mono"
+  ],
+  "mixed_params": false,
+  "p1": {
+   "expected": "suspect_packaging_anomaly",
+   "actual": "suspect_packaging_anomaly"
+  },
+  "python_ok": true,
+  "js_ok": true
+ },
+ {
+  "fixture": "O-mixed-22k-24k-concat",
+  "state": "PASS",
+  "expected": [
+   {
+    "start": 0,
+    "frames": 117,
+    "spf": 576,
+    "seconds": 3.056
+   },
+   {
+    "start": 24721,
+    "frames": 169,
+    "spf": 576,
+    "seconds": 4.056
+   }
+  ],
+  "python": [
+   {
+    "start": 0,
+    "frames": 117,
+    "spf": 576,
+    "seconds": 3.056
+   },
+   {
+    "start": 24721,
+    "frames": 169,
+    "spf": 576,
+    "seconds": 4.056
+   }
+  ],
+  "js_walker": [
+   {
+    "start": 0,
+    "frames": 117,
+    "seconds": 3.056
+   },
+   {
+    "start": 24721,
+    "frames": 169,
+    "seconds": 4.056
+   }
+  ],
+  "params": [
+   "MPEG-2/22050/mono",
+   "MPEG-2/24000/mono"
+  ],
+  "mixed_params": true,
+  "p1": {
+   "expected": "suspect_packaging_anomaly",
+   "actual": "suspect_packaging_anomaly"
+  },
+  "python_ok": true,
+  "js_ok": true
+ },
+ {
+  "fixture": "P-reservoir-dependency-at-boundary",
+  "state": "INFO",
+  "totals": {
+   "physical": 310,
+   "audio": 309,
+   "info": 1,
+   "id3v2": 63,
+   "id3v1": 0,
+   "junk": 0,
+   "junk_runs": 0,
+   "truncated": 0
+  },
+  "params": [
+   "MPEG-2/22050/mono"
+  ],
+  "segment_main_data_begin": [
+   0
+  ]
+ },
+ {
+  "fixture": "Q-free-format-patched",
+  "state": "INFO",
+  "totals": {
+   "physical": 0,
+   "audio": 0,
+   "info": 0,
+   "id3v2": 63,
+   "id3v1": 0,
+   "junk": 24658,
+   "junk_runs": 1,
+   "truncated": 0
+  },
+  "params": [],
+  "segment_main_data_begin": [
+   null
+  ]
+ },
+ {
+  "fixture": "R-corrupt-region-filipenses",
+  "state": "INFO",
+  "totals": {
+   "physical": 38031,
+   "audio": 38027,
+   "info": 4,
+   "id3v2": 3067,
+   "id3v1": 512,
+   "junk": 4179,
+   "junk_runs": 1,
+   "truncated": 0
+  },
+  "params": [
+   "MPEG-2/22050/mono"
+  ],
+  "segment_main_data_begin": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+]
