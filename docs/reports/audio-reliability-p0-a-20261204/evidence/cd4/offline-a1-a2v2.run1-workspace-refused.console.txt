@@ -1,0 +1,38 @@
+filipenses-localdev precheck [] | A2v2: REJECTED: destination outside the approved workspace
+A-concat precheck [] | A2v2: REJECTED: destination outside the approved workspace
+B-same-audio-other-tags precheck [] | A2v2: REJECTED: destination outside the approved workspace
+C-other-audio-same-durations precheck [] | A2v2: REJECTED: destination outside the approved workspace
+D-id3v1-trailers precheck [] | A2v2: REJECTED: destination outside the approved workspace
+E-mixed-sample-rates precheck ['mixed_mpeg_parameters'] | A2v2: REJECTED: destination outside the approved workspace
+F-junk-between precheck ['junk_bytes'] | A2v2: REJECTED: destination outside the approved workspace
+G-large-id3 precheck [] | A2v2: REJECTED: destination outside the approved workspace
+H-truncated-tail precheck ['truncated_frame'] | A2v2: REJECTED: destination outside the approved workspace
+I-single-file precheck [] | A2v2: REJECTED: destination outside the approved workspace
+J-mpeg1-44k-stereo-concat precheck [] | A2v2: REJECTED: destination outside the approved workspace
+K-mpeg1-44k-stereo-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+L-mpeg25-8k-mono-concat precheck [] | A2v2: REJECTED: destination outside the approved workspace
+M-mpeg25-11k-mono-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+N-mpeg2-24k-mono-concat precheck [] | A2v2: REJECTED: destination outside the approved workspace
+O-mixed-22k-24k-concat precheck ['mixed_mpeg_parameters'] | A2v2: REJECTED: destination outside the approved workspace
+P-reservoir-dependency-at-boundary precheck [] | A2v2: REJECTED: destination outside the approved workspace
+P2-reservoir-after-segment-start precheck [] | A2v2: REJECTED: destination outside the approved workspace
+Q-free-format-patched precheck ['junk_bytes', 'no_valid_layer3_frames', 'unsupported_layer'] | A2v2: REJECTED: destination outside the approved workspace
+R-corrupt-region-filipenses precheck ['junk_bytes', 'unsupported_layer'] | A2v2: REJECTED: destination outside the approved workspace
+S08-mpeg25-8k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S22b-mpeg2-22k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S24-mpeg2-24k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S44b-mpeg1-44k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S08c-mpeg25-8k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S22c-mpeg2-22k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S24c-mpeg2-24k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+S44c-mpeg1-44k-single precheck [] | A2v2: REJECTED: destination outside the approved workspace
+m01-id3-length-beyond-eof precheck ['id3v2_length_beyond_eof'] | A2v2: REJECTED: destination outside the approved workspace
+m02-id3-truncated-header precheck ['id3v2_truncated_header'] | A2v2: REJECTED: destination outside the approved workspace
+m03-id3-invalid-synchsafe precheck ['id3v2_invalid_synchsafe', 'no_valid_layer3_frames'] | A2v2: REJECTED: destination outside the approved workspace
+m04-id3-bad-version precheck ['id3v2_bad_version', 'no_valid_layer3_frames'] | A2v2: REJECTED: destination outside the approved workspace
+m05-id3-footer-flag-without-footer precheck ['id3v2_footer_invalid', 'no_valid_layer3_frames'] | A2v2: REJECTED: destination outside the approved workspace
+m06-xing-fields-truncated precheck ['no_valid_layer3_frames', 'xing_fields_truncated'] | A2v2: REJECTED: destination outside the approved workspace
+m07-xing-toc-exceeds-frame precheck ['no_valid_layer3_frames', 'xing_toc_exceeds_frame'] | A2v2: REJECTED: destination outside the approved workspace
+m08-truncated-final-frame precheck ['truncated_frame'] | A2v2: REJECTED: destination outside the approved workspace
+m09-id3v1-truncated precheck ['id3v1_truncated'] | A2v2: REJECTED: destination outside the approved workspace
+m10-layer2 precheck ['no_valid_layer3_frames', 'unsupported_layer'] | A2v2: REJECTED: destination outside the approved workspace
