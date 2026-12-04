@@ -1,0 +1,66 @@
+tuning A done
+holdout A done
+holdout B done
+tuning-A-normal
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=11 false_max=0 qualified=0/10
+   v2_E0   start_p95(med,worst)=(0.682, 0.725) end_p95=(0.634, 0.73) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E0  start_p95(med,worst)=(0.682, 0.725) end_p95=(0.634, 0.73) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E1  start_p95(med,worst)=(0.667, 0.771) end_p95=(0.669, 0.762) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E2  start_p95(med,worst)=(0.73, 0.839) end_p95=(0.677, 0.79) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E3  start_p95(med,worst)=(0.73, 0.839) end_p95=(0.677, 0.79) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+tuning-A-refrain
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=37 false_max=0 qualified=0/10
+   v2_E0   start_p95(med,worst)=(0.763, 0.886) end_p95=(0.622, 0.856) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=0 qualified=0/10
+   v21_E0  start_p95(med,worst)=(0.763, 0.886) end_p95=(0.622, 0.75) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E1  start_p95(med,worst)=(0.732, 0.819) end_p95=(0.671, 0.877) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E2  start_p95(med,worst)=(0.72, 0.84) end_p95=(0.75, 0.868) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+   v21_E3  start_p95(med,worst)=(0.72, 0.84) end_p95=(0.75, 0.868) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/10
+tuning-A-short
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=26 false_max=0 qualified=0/10
+   v2_E0   start_p95(med,worst)=(0.717, 0.89) end_p95=(0.646, 0.798) cov(med,min)=(0.965, 0.931) reg_max=0 false_max=0 qualified=0/10
+   v21_E0  start_p95(med,worst)=(0.717, 0.89) end_p95=(0.646, 0.798) cov(med,min)=(0.965, 0.931) reg_max=0 false_max=0 qualified=0/10
+   v21_E1  start_p95(med,worst)=(0.768, 1.138) end_p95=(0.732, 0.977) cov(med,min)=(0.965, 0.931) reg_max=0 false_max=0 qualified=0/10
+   v21_E2  start_p95(med,worst)=(0.774, 1.007) end_p95=(0.772, 1.026) cov(med,min)=(0.965, 0.931) reg_max=0 false_max=0 qualified=0/10
+   v21_E3  start_p95(med,worst)=(0.774, 1.007) end_p95=(0.772, 1.026) cov(med,min)=(0.965, 0.931) reg_max=0 false_max=0 qualified=0/10
+holdout-A-normal
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=9 false_max=0 qualified=0/20
+   v2_E0   start_p95(med,worst)=(0.665, 0.837) end_p95=(0.634, 0.794) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=0 qualified=0/20
+   v21_E0  start_p95(med,worst)=(0.665, 0.837) end_p95=(0.634, 0.794) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=0 qualified=0/20
+   v21_E1  start_p95(med,worst)=(0.701, 0.914) end_p95=(0.655, 0.793) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=0 qualified=0/20
+   v21_E2  start_p95(med,worst)=(0.745, 0.913) end_p95=(0.681, 0.847) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=0 qualified=0/20
+   v21_E3  start_p95(med,worst)=(0.745, 0.913) end_p95=(0.681, 0.847) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=0 qualified=0/20
+holdout-A-refrain
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=37 false_max=0 qualified=0/20
+   v2_E0   start_p95(med,worst)=(0.778, 0.964) end_p95=(0.653, 0.77) cov(med,min)=(1.0, 0.972) reg_max=0 false_max=1 qualified=0/20
+   v21_E0  start_p95(med,worst)=(0.778, 0.964) end_p95=(0.646, 0.759) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=1 qualified=0/20
+   v21_E1  start_p95(med,worst)=(0.727, 0.92) end_p95=(0.736, 0.913) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=1 qualified=0/20
+   v21_E2  start_p95(med,worst)=(0.669, 0.866) end_p95=(0.766, 0.9) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=1 qualified=0/20
+   v21_E3  start_p95(med,worst)=(0.669, 0.866) end_p95=(0.766, 0.9) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=1 qualified=0/20
+holdout-A-short
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=24 false_max=0 qualified=0/20
+   v2_E0   start_p95(med,worst)=(0.695, 0.807) end_p95=(0.669, 0.849) cov(med,min)=(0.972, 0.931) reg_max=0 false_max=0 qualified=0/20
+   v21_E0  start_p95(med,worst)=(0.695, 0.807) end_p95=(0.669, 0.849) cov(med,min)=(0.972, 0.931) reg_max=0 false_max=0 qualified=0/20
+   v21_E1  start_p95(med,worst)=(0.845, 1.049) end_p95=(0.812, 0.942) cov(med,min)=(0.972, 0.931) reg_max=0 false_max=0 qualified=0/20
+   v21_E2  start_p95(med,worst)=(0.885, 1.014) end_p95=(0.774, 1.027) cov(med,min)=(0.972, 0.931) reg_max=0 false_max=0 qualified=0/20
+   v21_E3  start_p95(med,worst)=(0.885, 1.014) end_p95=(0.774, 1.027) cov(med,min)=(0.972, 0.931) reg_max=0 false_max=0 qualified=0/20
+holdout-B-normal
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=8 false_max=0 qualified=0/20
+   v2_E0   start_p95(med,worst)=(0.86, 0.967) end_p95=(0.77, 0.952) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E0  start_p95(med,worst)=(0.86, 0.967) end_p95=(0.77, 0.952) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E1  start_p95(med,worst)=(0.852, 1.01) end_p95=(0.774, 0.902) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E2  start_p95(med,worst)=(0.829, 1.03) end_p95=(0.732, 0.99) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E3  start_p95(med,worst)=(0.829, 1.03) end_p95=(0.732, 0.99) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+holdout-B-refrain
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=38 false_max=0 qualified=0/20
+   v2_E0   start_p95(med,worst)=(0.865, 1.077) end_p95=(0.818, 0.917) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E0  start_p95(med,worst)=(0.865, 1.077) end_p95=(0.818, 0.917) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E1  start_p95(med,worst)=(0.769, 0.952) end_p95=(0.824, 0.897) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E2  start_p95(med,worst)=(0.723, 0.949) end_p95=(0.873, 0.959) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+   v21_E3  start_p95(med,worst)=(0.723, 0.949) end_p95=(0.873, 0.959) cov(med,min)=(1.0, 0.986) reg_max=0 false_max=0 qualified=0/20
+holdout-B-short
+   v1_E0   start_p95(med,worst)=None end_p95=None cov(med,min)=None reg_max=24 false_max=0 qualified=0/20
+   v2_E0   start_p95(med,worst)=(0.896, 1.129) end_p95=(0.853, 1.123) cov(med,min)=(0.972, 0.944) reg_max=0 false_max=1 qualified=0/20
+   v21_E0  start_p95(med,worst)=(0.896, 1.129) end_p95=(0.853, 1.123) cov(med,min)=(0.972, 0.944) reg_max=0 false_max=1 qualified=0/20
+   v21_E1  start_p95(med,worst)=(1.016, 1.252) end_p95=(0.95, 1.148) cov(med,min)=(0.972, 0.944) reg_max=0 false_max=1 qualified=0/20
+   v21_E2  start_p95(med,worst)=(0.947, 1.191) end_p95=(0.909, 1.086) cov(med,min)=(0.972, 0.944) reg_max=0 false_max=1 qualified=0/20
+   v21_E3  start_p95(med,worst)=(0.947, 1.191) end_p95=(0.909, 1.086) cov(med,min)=(0.972, 0.944) reg_max=0 false_max=1 qualified=0/20

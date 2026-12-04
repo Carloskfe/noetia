@@ -1,0 +1,307 @@
+{
+ "results": [
+  {
+   "book": "Filipenses",
+   "phrases": 223,
+   "transcript_words": 1711,
+   "identity_gate": "UNVERIFIED",
+   "semantic": "NOT ELIGIBLE",
+   "v1": {
+    "seconds": 0.2,
+    "structural": "REJECT",
+    "failed": [
+     "chronology",
+     "reachability"
+    ],
+    "semantic": "NOT QUALIFIED (structural reject)",
+    "timed_fraction": 0.9107,
+    "regressions": 10,
+    "M7": {
+     "REACHABLE": 99,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 3
+    },
+    "containment_reported_only": 0.889,
+    "unmatched_classes": null
+   },
+   "v2": {
+    "seconds": 0.01,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.7679,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 86,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.9,
+    "unmatched_classes": {
+     "no_transcript": 1,
+     "alignment_gap": 25
+    }
+   },
+   "v21": {
+    "seconds": 0.01,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.7679,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 86,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.901,
+    "unmatched_classes": {
+     "no_transcript": 1,
+     "alignment_gap": 22,
+     "ambiguous_repeat": 3
+    }
+   }
+  },
+  {
+   "book": "Santiago",
+   "phrases": 236,
+   "transcript_words": 2236,
+   "identity_gate": "UNVERIFIED",
+   "semantic": "NOT ELIGIBLE",
+   "v1": {
+    "seconds": 0.22,
+    "structural": "REJECT",
+    "failed": [
+     "chronology"
+    ],
+    "semantic": "NOT QUALIFIED (structural reject)",
+    "timed_fraction": 0.9664,
+    "regressions": 7,
+    "M7": {
+     "REACHABLE": 115,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.9,
+    "unmatched_classes": null
+   },
+   "v2": {
+    "seconds": 0.02,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.916,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 109,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.907,
+    "unmatched_classes": {
+     "alignment_gap": 10
+    }
+   },
+   "v21": {
+    "seconds": 0.02,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.916,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 109,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.907,
+    "unmatched_classes": {
+     "ambiguous_repeat": 10
+    }
+   }
+  },
+  {
+   "book": "Marianela",
+   "phrases": 3473,
+   "transcript_words": 51382,
+   "identity_gate": "UNVERIFIED",
+   "semantic": "NOT ELIGIBLE",
+   "v1": {
+    "seconds": 4.31,
+    "structural": "REJECT",
+    "failed": [
+     "chronology",
+     "reachability"
+    ],
+    "semantic": "NOT QUALIFIED (structural reject)",
+    "timed_fraction": 0.9995,
+    "regressions": 73,
+    "M7": {
+     "REACHABLE": 2201,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 7
+    },
+    "containment_reported_only": 0.944,
+    "unmatched_classes": null
+   },
+   "v2": {
+    "seconds": 0.42,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.9878,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 2182,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.947,
+    "unmatched_classes": {
+     "alignment_gap": 27
+    }
+   },
+   "v21": {
+    "seconds": 0.38,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.9882,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 2183,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.947,
+    "unmatched_classes": {
+     "alignment_gap": 26
+    }
+   }
+  },
+  {
+   "book": "Salmos",
+   "phrases": 5769,
+   "transcript_words": 37962,
+   "identity_gate": "UNVERIFIED",
+   "semantic": "NOT ELIGIBLE",
+   "v1": {
+    "seconds": 3.64,
+    "structural": "REJECT",
+    "failed": [
+     "chronology",
+     "reachability"
+    ],
+    "semantic": "NOT QUALIFIED (structural reject)",
+    "timed_fraction": 0.9997,
+    "regressions": 194,
+    "M7": {
+     "REACHABLE": 2815,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 69
+    },
+    "containment_reported_only": 0.867,
+    "unmatched_classes": null
+   },
+   "v2": {
+    "seconds": 0.98,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.8419,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 2429,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.889,
+    "unmatched_classes": {
+     "no_transcript": 8,
+     "alignment_gap": 448
+    }
+   },
+   "v21": {
+    "seconds": 0.96,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.886,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 2556,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.882,
+    "unmatched_classes": {
+     "no_transcript": 11,
+     "alignment_gap": 59,
+     "ambiguous_repeat": 259
+    }
+   }
+  },
+  {
+   "book": "Crimen y Castigo",
+   "phrases": 7834,
+   "transcript_words": 176302,
+   "identity_gate": "UNVERIFIED",
+   "semantic": "NOT ELIGIBLE",
+   "v1": {
+    "seconds": 18.67,
+    "structural": "REJECT",
+    "failed": [
+     "chronology",
+     "reachability"
+    ],
+    "semantic": "NOT QUALIFIED (structural reject)",
+    "timed_fraction": 0.9967,
+    "regressions": 272,
+    "M7": {
+     "REACHABLE": 7735,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 18
+    },
+    "containment_reported_only": 0.931,
+    "unmatched_classes": null
+   },
+   "v2": {
+    "seconds": 2.39,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.9873,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 7680,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.933,
+    "unmatched_classes": {
+     "no_transcript": 31,
+     "alignment_gap": 68
+    }
+   },
+   "v21": {
+    "seconds": 2.26,
+    "structural": "ACCEPT",
+    "failed": [],
+    "semantic": "NOT ELIGIBLE (recording identity UNVERIFIED; no independent timing evidence)",
+    "timed_fraction": 0.9874,
+    "regressions": 0,
+    "M7": {
+     "REACHABLE": 7681,
+     "SUB_RESOLUTION": 0,
+     "OBSCURED": 0
+    },
+    "containment_reported_only": 0.933,
+    "unmatched_classes": {
+     "no_transcript": 26,
+     "alignment_gap": 72
+    }
+   }
+  }
+ ],
+ "peak_rss_mib_self": 230
+}

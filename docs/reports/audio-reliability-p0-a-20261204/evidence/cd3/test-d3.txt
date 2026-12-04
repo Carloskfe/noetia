@@ -1,0 +1,29 @@
+test_ambiguous_refrain_checkpoint_not_counted (test_d3.Listening.test_ambiguous_refrain_checkpoint_not_counted) ... ok
+test_concentrated_checkpoints_do_not_verify (test_d3.Listening.test_concentrated_checkpoints_do_not_verify) ... ok
+test_distributed_listening_can_verify_and_never_contradicts_correct (test_d3.Listening.test_distributed_listening_can_verify_and_never_contradicts_correct) ... ok
+test_duplicate_checkpoints_do_not_count (test_d3.Listening.test_duplicate_checkpoints_do_not_count) ... ok
+test_equal_duration_different_timing_never_verified (test_d3.Listening.test_equal_duration_different_timing_never_verified) ... ok
+test_scope_is_explicit (test_d3.Listening.test_scope_is_explicit) ... ok
+test_absent_equals_absent_never_verifies (test_d3.Provenance.test_absent_equals_absent_never_verifies) ... ok
+test_malformed_hex_not_verified (test_d3.Provenance.test_malformed_hex_not_verified) ... ok
+test_missing_hashes_not_verified (test_d3.Provenance.test_missing_hashes_not_verified) ... ok
+test_self_asserted_provenance_ignored (test_d3.Provenance.test_self_asserted_provenance_ignored) ... ok
+test_substituted_recording_contradicted (test_d3.Provenance.test_substituted_recording_contradicted) ... ok
+test_substituted_transcript_contradicted (test_d3.Provenance.test_substituted_transcript_contradicted) ... ok
+test_trusted_manifest_verifies (test_d3.Provenance.test_trusted_manifest_verifies) ... ok
+test_unpinned_manifest_ignored (test_d3.Provenance.test_unpinned_manifest_ignored) ... ok
+test_artificially_small_perfect_subset_not_qualified (test_d3.ValidatorV3.test_artificially_small_perfect_subset_not_qualified) ... ok
+test_chapter_mutation (test_d3.ValidatorV3.test_chapter_mutation) ... ok
+test_invalid_exception_markers (test_d3.ValidatorV3.test_invalid_exception_markers) ... ok
+test_known_answer_qualified (test_d3.ValidatorV3.test_known_answer_qualified) ... ok
+test_nan_and_infinite_values (test_d3.ValidatorV3.test_nan_and_infinite_values) ... ok
+test_post_processing_detected (test_d3.ValidatorV3.test_post_processing_detected) ... ok
+test_timed_non_narrated_phrase (test_d3.ValidatorV3.test_timed_non_narrated_phrase) ... ok
+test_timestamps_beyond_eof (test_d3.ValidatorV3.test_timestamps_beyond_eof) ... ok
+test_unverified_recording_never_semantically_accepted (test_d3.ValidatorV3.test_unverified_recording_never_semantically_accepted) ... ok
+test_wrong_end_times (test_d3.ValidatorV3.test_wrong_end_times) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.448s
+
+OK
