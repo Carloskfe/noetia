@@ -10,7 +10,7 @@
 **Production access:** NOT AUTHORIZED (read-only production diagnostics are conditionally approved under D-8, behind a PA review gate; no execution in A.1)
 **Product Owner approval:** GIVEN for the identifier and Checkpoint A.1 on 2026-12-04 (record: [`PO-APPROVAL-NEM-027-2026-12-04.md`](PO-APPROVAL-NEM-027-2026-12-04.md))
 
-> **APPROVED ≠ EXECUTE.** Each checkpoint runs only on an explicit Product Owner instruction naming it. Checkpoints B and B.1 were authorized by PO briefs of 2026-12-04 (design, documentation and local verification only). Checkpoints G0 and C–H (and R1–R3 of the B.1 dependency matrix) are **not** authorized.
+> **APPROVED ≠ EXECUTE.** Each checkpoint runs only on an explicit Product Owner instruction naming it. Checkpoints B and B.1 were authorized by PO briefs of 2026-12-04 (design, documentation and local verification only). G0 was executed by the PO under PA supervision (2026-12-04). Checkpoints C–H (and R1–R3 of the B.1 dependency matrix) are **not** authorized.
 
 ---
 
@@ -31,6 +31,7 @@ Make synchronized reading and listening (Escucha Activa, hybrid mode) reliable o
 | P-1…P-4 | PO/PA-run read-only production checks (A.1 runbook) | PO/PA, under D-8 | **Done** (operator-reported; P-2 used a simplified SQL; P-5 not executed) |
 | **B** | Corrective architecture and recovery design (B1–B8), PA-A1-01…05 follow-ups, production evidence consolidation | PO, 2026-12-04 (brief archived verbatim: [`b/mission-brief-b.md`](../../reports/audio-reliability-p0-a-20261204/b/mission-brief-b.md)) | PA: **APPROVE WITH REQUIRED FOLLOW-UP** (PA-B01…B07) |
 | **B.1** | Corrective architecture refinement: PA-B01…PA-B07 resolved (resources, causal position ordering, playback bundles and release sequencing, seek confirmation, packaging comparison protocol, audio identity, evidence reconciliation), qualified G0 runbook | PO "Option A", 2026-12-04 (brief archived verbatim: [`b1/mission-brief-b1.md`](../../reports/audio-reliability-p0-a-20261204/b1/mission-brief-b1.md)) | **REVIEW** |
+| **G0** | Read-only production diagnostics per the B.1 runbook (G0-1, G0-2a, G0-3 five samples, G0-4, G0-5) | Executed by the PO under PA supervision, 2026-12-04; samples deleted | Done [OR]; consolidation [`g0/README.md`](../../reports/audio-reliability-p0-a-20261204/g0/README.md) in **REVIEW**; C/D specifications pending |
 | G0, C, D, E-1, E-compat, F, R1–R3, G | Proposed in [`b1/10-implementation-dependency-matrix.md`](../../reports/audio-reliability-p0-a-20261204/b1/10-implementation-dependency-matrix.md) (supersedes `b/12`) | Each separately | Not authorized |
 
 ## 4. Source-of-truth references

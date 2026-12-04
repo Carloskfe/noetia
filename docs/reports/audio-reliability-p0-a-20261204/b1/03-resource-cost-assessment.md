@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B.1 — 3. Corrected resource and cost assessment (PA-B01)
 
+> **G0 notice (2026-12-04).** Measured G0-4 values supersede the backup-count and filesystem assumptions here: retention is age-based (6 archives exist), MinIO and backups share the root filesystem, and the per-wave bound is recalculated in [`../g0/README.md`](../g0/README.md) §2. The text below is kept unchanged.
+
 **Supersedes** [`../b/10-resource-cost-assessment.md`](../b/10-resource-cost-assessment.md) §2 (the unsupported 4–6 GB library estimate, 140–210 h, ≤ 220 MB scratch space, 8–12 GB transfer). B §1 local measurements and §3–§4 stay valid. Labels as in [`02`](02-production-evidence-corrected.md) §0. Units: **GB = 10⁹ bytes, GiB = 2³⁰ bytes, MB = 10⁶, MiB = 2²⁰**.
 
 **No infrastructure upgrade is recommended.** Nothing measured so far shows a need. The figures below define gates that use measured free space (G0-4) to decide batch sizes.
