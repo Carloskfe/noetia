@@ -1,6 +1,8 @@
 # NEM-027 — Checkpoint C execution specification: local audio qualification
 
-> **PREPARED, NOT EXECUTED. NOT AUTHORIZED.** Checkpoint C runs only on an explicit PO instruction naming it (PO-B1-07). **Production transfers** of fixture objects need a **separate** PO authorization per tier (§3.3). Nothing here modifies production data or storage, re-encodes for production, retranscribes, or changes application code.
+> **C/D-1 (2026-12-04): local portions AUTHORIZED and executed under Mission C/D-1** (results: [`../cd1/README.md`](../cd1/README.md)). This specification was corrected for PA-CD-01, -02, -03 and -06 before execution (§6.0). Production fixtures P1/P2 remain **NOT AUTHORIZED** (transfer budget: 0 bytes).
+>
+> Original status: **PREPARED, NOT EXECUTED.** Checkpoint C runs only on an explicit PO instruction naming it (PO-B1-07). **Production transfers** of fixture objects need a **separate** PO authorization per tier (§3.3). Nothing here modifies production data or storage, re-encodes for production, retranscribes, or changes application code.
 
 Builds on [`../b1/07-media-packaging-qualification-protocol.md`](../b1/07-media-packaging-qualification-protocol.md) (Q-1…Q-14, decision rule) and [`../b1/05`](../b1/05-asset-map-activation-compatibility.md) §4.3 (K0–K3). Uses G0 evidence ([`../g0/README.md`](../g0/README.md)). Labels as in `../b1/02` §0.
 
@@ -96,12 +98,30 @@ Isolation checks for each candidate:
 
 ## 6. Criteria details for this checkpoint
 
-### 6.1 Duration and seek metadata (Q-1)
+### 6.0 Corrections frozen before C/D-1 execution (PA-CD-01, -02, -03, -06)
 
-- Leading Xing/Info frame count × 576 / sr = full-decode sample count ± 1 frame = walker audio-frame count ± 1 frame.
-- The Xing byte count equals the audio bytes.
-- The **seek TOC** (if present) is monotone, and every TOC entry lands on a frame header within ± 1 frame of its proportional byte position.
-- The P-1 parser classifies the candidate as `consistent`.
+| Finding | Correction (binding for C/D-1) |
+|---|---|
+| PA-CD-01 | Samples per frame come from the actual MPEG version and layer: Layer III **1152** (MPEG-1) / **576** (MPEG-2, MPEG-2.5). Seven quantities are recorded **separately** and compared only where their semantics agree: physical MPEG frames (incl. Info/Xing frames), audio-payload frames, Xing-declared frames and bytes, header-declared duration, decoded sample count per decoder, encoder delay, end padding. §6.1 replaces the earlier "all within 1 frame" rule |
+| PA-CD-02 | The Xing TOC is approximate by design. No rule requires a TOC entry to land within one frame of its proportional byte position. Validated: header structure, declared counts per their semantics, TOC bounds and monotonicity, decoder interpretation (engine duration), **actual seek landing accuracy and decoded-content identity at the destination**. The last two remain mandatory (Q-10) |
+| PA-CD-03 | Narration identity uses the three-state gate VERIFIED / UNVERIFIED / CONTRADICTED (`../d/README.md` §3). Duration and text containment are supporting only. Local real assets without recording-specific evidence are **UNVERIFIED**: usable for structural experiments, never labelled semantically qualified |
+| PA-CD-06 | Every heavy step (decode, remux, large fixture generation, browser engine, benchmark) runs through `../harness/cd/run-heavy.sh`: exclusive lock, host gate, measured CPU/elapsed/peak RSS/disk delta. One browser engine at a time |
+
+Result states: **PASS · FAIL · NOT RUN · NOT APPLICABLE · BLOCKED**. Unexecuted tests are never PASS. An expected rejection of a deliberately invalid fixture is a PASS of the rejection test, not an A1 failure. If A1 fails a mandatory criterion on a valid fixture: preserve the evidence and **STOP for PA review** before any A2 work (C/D-1 §4).
+
+### 6.1 Duration and seek metadata (Q-1) — corrected (PA-CD-01, PA-CD-02)
+
+| Quantity | Definition | Expected relation (mandatory) |
+|---|---|---|
+| `Nphys` | physical MPEG frames, including the leading Xing/Info frame and inner Info frames | informational |
+| `Naudio` | audio-payload frames (Info/Xing frames excluded) | candidate `Naudio` = source `Naudio` (A1 is a stream copy) |
+| `Xframes`, `Xbytes` | Xing/Info declared counts | `Xframes` = candidate `Naudio` ± 1 (encoders differ on whether the Info frame is counted); `Xbytes` = candidate file bytes − leading ID3v2, ± one frame length |
+| `Dhdr` | header-declared duration = `Xframes × spf / sr` | `|Dhdr − Naudio × spf / sr| ≤ 1 frame` |
+| `Sdec` | decoded samples, per decoder | ffmpeg: `Sdec = Naudio × spf − delay − padding` when gapless trimming applies, else `Naudio × spf` (± 1 frame); recorded per decoder, **not** forced equal across decoders |
+| `delay`, `padding` | LAME tag encoder delay / end padding | Q-5 |
+| TOC | Xing TOC (100 entries) | present; bytes 0–255 non-decreasing; first entry 0. **No per-entry position rule** (PA-CD-02) |
+
+The P-1 parser must classify the candidate as `consistent`. Seek landing accuracy and decoded content at the destination are mandatory under Q-10.
 
 ### 6.2 Decoder behaviour and segment boundaries (Q-4, Q-9, Q-11)
 
@@ -118,10 +138,11 @@ Isolation checks for each candidate:
 ### 6.4 Audio payload and narration identity
 
 - **Payload (Q-2):** per-segment and total payload hashes of the candidate equal those of the selected source segments.
-- **Narration (C-7):**
+- **Narration (C-7), three-state gate (PA-CD-03):**
   - E3: candidate segment durations vs committed transcripts. Repository evidence [SC] already shows `Ephesians/01_ephesians.vtt` (first cue "CHAPTERS ONE THROUGH THREE OF EPHESIANS") ends 5.2 s before segment 3; `02_ephesians.vtt` ends 10.0 s before segment 4; `Philippians/01_philippians.vtt` ends 4.7 s before segment 5.
   - E4: human listening on the local copy at the start, middle and end of each candidate, compared with the transcript words at the same asset time.
   - **No ASR** (not approved).
+  - Gate result is VERIFIED only with positive recording-specific evidence (provenance with hashes, or offset-locked spoken-content evidence sufficient for the scope). Duration similarity and transcript endings are supporting only. Sparse listening never proves complete timestamp accuracy.
 
 ### 6.5 Timeline preservation and K classification
 

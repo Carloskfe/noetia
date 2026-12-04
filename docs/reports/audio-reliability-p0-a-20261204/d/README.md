@@ -1,6 +1,8 @@
 # NEM-027 — Checkpoint D execution specification: independent synchronization qualification
 
-> **PREPARED, NOT EXECUTED. NOT AUTHORIZED.** Checkpoint D runs only on an explicit PO instruction naming it (PO-B1-08). D is local: committed transcripts, local dev maps, synthetic fixtures. It does **not** replace any production map, run Whisper or any ASR, download audio, change application code, or migrate data. Boundary behaviours that the PO has not approved stay **proposals**.
+> **C/D-1 (2026-12-04): D-0…D-5 AUTHORIZED and executed locally under Mission C/D-1** (results: [`../cd1/README.md`](../cd1/README.md)). Corrected for PA-CD-03, -04 and -05 before execution (§3, §8, §9 below). D-6/D-7 on production-derived assets remain **BLOCKED**.
+>
+> Original status: **PREPARED, NOT EXECUTED.** Checkpoint D runs only on an explicit PO instruction naming it (PO-B1-08). D is local: committed transcripts, local dev maps, synthetic fixtures. It does **not** replace any production map, run Whisper or any ASR, download audio, change application code, or migrate data. Boundary behaviours that the PO has not approved stay **proposals**.
 
 Builds on [`../b/04`](../b/04-corrective-architecture.md) §4 (aligner design), [`../b/07`](../b/07-phrase-identity-strategy.md) (identity invariants I-1…I-6), [`../b1/06`](../b1/06-seek-confirmation-spec.md) (resolver, M-7), [`../b1/08`](../b1/08-audio-identity-verification.md) (E1–E7), PO decisions D-1/D-2/D-5. Labels as in `../b1/02` §0.
 
@@ -24,28 +26,27 @@ The maps must be checked by a validator that is **independent of the aligner**, 
 | Baseline aligner v1 | `services/api/src/ingestion/phrase-aligner.ts` at `8f2f294` [SC] | run unchanged in a harness, never modified in D |
 | Shared resolver | `../harness/b1/seek_model.py` (reference) | used by the validator for M-7 and seek checks |
 
-## 3. Transcription-to-audio identity gate (runs before alignment)
+## 3. Transcription-to-audio identity gate — three states (corrected, PA-CD-03)
 
-A transcript is used for a book's map only if it is **verified for the asset** the map will be timed against (`../b1/08` §3):
+| State | Condition |
+|---|---|
+| **CONTRADICTED** | Any positive contrary evidence: segment count or order incompatible with the asset; transcript cues beyond a segment's audio duration; offset-locked spoken content that does not match the transcript at the same asset time; language mismatch |
+| **VERIFIED** | Positive, recording-specific evidence, and no contradiction. Either (a) a trustworthy **provenance chain** linking the transcript to this recording, with content hashes (transcript produced from source files whose payload hashes equal the asset's segments); or (b) **offset-locked spoken-content and timing evidence** sufficient for the qualification scope: ≥ 3 checkpoints per segment, spread over the segment, each matching transcript words at the same asset time within ±1.0 s (synthetic fixtures: independently generated ground truth) |
+| **UNVERIFIED** | Everything else, including "no contradiction found" |
 
-| Level | Check in D | Data |
+Duration similarity, transcript endings and canonical text containment are **supporting evidence only**: recorded, never sufficient. Sparse listening (e.g. two G0 samples) counts toward (b) only at the checkpoints actually heard. It never proves complete timestamp accuracy.
+
+**Use rule:** only VERIFIED transcripts may produce maps labelled *semantically qualified*. UNVERIFIED real assets may be used for **structural** experiments (chronology, reachability, identity preservation), labelled as such. CONTRADICTED transcripts are excluded.
+
+Adversarial fixtures required (D-5): the same text narrated with different internal timing but the **same total duration** (must be CONTRADICTED or UNVERIFIED, never VERIFIED); a transcript of another recording; swapped files; a missing file.
+
+Status of real assets entering C/D-1 (before any new evidence):
+
+| Asset | Evidence held | Gate |
 |---|---|---|
-| E3 | per-file transcript ends vs asset segment durations, in order, one-to-one; each end ≤ segment duration and within 30 s of it (trailing silence and credits) | walker tables + VTTs |
-| E5 | canonical text ↔ transcript token containment in sampled windows ≥ 0.5 | phrase list + VTT |
-| E4 | carried from G0 (Genesis opening, Eph/Phil segments 1 and 3 [OR]) and C-7 local listening. **D adds no listening of its own** | C-7 forms |
-| E2 | only where per-file source audio is available (C) | — |
-
-Current repository evidence [SC + OR]:
-
-| Book | Transcript files | Ends vs segments | Status before D |
-|---|---|---|---|
-| Ephesians | `01_ephesians.vtt` ("CHAPTERS ONE THROUGH THREE OF EPHESIANS"), `02_ephesians.vtt` | 696.9 / 766.4 s vs segments 3/4: 702.1 / 776.3 s | E3 supportive |
-| Philippians | `01_philippians.vtt` | 1,095.5 s vs segment 5: 1,100.2 s | E3 supportive |
-| Génesis (es) | `genesis.merged.vtt` only | section announcements at 1,722.62 / 3,478.76 s vs walker 1,721.52 / 3,477.60 s (+1.1 s) | E3 partial (3 of n segments) |
-| Genesis (en) | `Genesis/01…10_genesis.vtt` | 3.2–20.4 s shorter than published KJV sections 01–10 | E3 vs **public** durations only; no asset exists yet |
-| Filipenses | `Filipenses/*.vtt` | merged offsets +0.96 s vs decoded (F30, A §5.4) | E3 measurable locally |
-
-**Gate failure** (E3 or E5 fails, or E4 contradicts) → the book is excluded from alignment and listed under "retranscription conditions" (§9).
+| Filipenses (local) | transcripts in repo; no provenance hashes; no offset-locked listening by the agent | **UNVERIFIED** → structural only |
+| Marianela, Crimen y Castigo, Santiago, Salmos (local maps; no local audio) | transcripts only | **UNVERIFIED** → structural only |
+| Ephesians, Philippians, Génesis | G0 samples [OR] at 2–3 points; no local audio | UNVERIFIED (blocked for D-6) |
 
 ## 4. Proposed aligner v2 (method under test)
 
@@ -114,32 +115,39 @@ Unchanged in principle from `../b/04` §4.2, made concrete for qualification:
 | ADV-9 | Very short narrated phrases (< 0.10 s word spans) | listed as SUB_RESOLUTION; not stretched; fed to PO-B1-06 |
 | ADV-10 | Phrase list perturbed (one text changed, one element removed) | identity invariants fail → candidate rejected (I-1…I-6) |
 
-## 8. Objective acceptance criteria (per book; thresholds are proposals, PO-B9 / PO-B1-06)
+## 8. Objective acceptance criteria (corrected, PA-CD-05; thresholds are proposals, PO-B9 / PO-B1-06)
 
-| ID | Criterion | Threshold |
+**Hard gates (must pass; coverage never compensates):**
+
+| Gate | Rule |
+|---|---|
+| Identity | frozen phrase-set hash identical before/after; I-1…I-6; **zero** unauthorized identity changes |
+| Chronology | **zero** start-time regressions among timed phrases |
+| Semantic (where ground truth exists) | phrase start error vs independent ground truth: p95 ≤ 0.5 s, max ≤ 2.0 s for every timed phrase (proposal) |
+| Reachability | M-7: every timed narratable phrase REACHABLE (`L_min` 0.10 s proposal), or reported per PO-B1-06 |
+| Approved rules | D-1 resolution and D-2 navigation vectors pass |
+| No post-processing | stored candidate = aligner output |
+
+**Directional metrics (reported, compared with v1):** higher legitimate coverage (S1, S2) is better; lower residual error (S5, ground-truth error) is better; S3 containment higher is better. A candidate with **lower coverage because it refused ambiguous matches** (`alignment_gap`) is **not** automatically a regression: the trade-off is reported per book. A map with high coverage but wrong timing **fails** the semantic gate regardless of coverage.
+
+The validator is a separate implementation (own tokenizer, own resolver use via the shared reference only, ground truth from the fixture generator, never from the aligner), and must **reject** every deliberately incorrect map in the adversarial suite (§7.2 + C/D-1 corrupted maps).
+
+## 9. Retranscription criteria (corrected, PA-CD-04; D only reports, any transcription needs separate PO authorization)
+
+The unconditional "coverage < 98 % of the asset duration" rule is **withdrawn**: a final cue that precedes the audio end is normal (silence, credits). Each uncovered asset region is classified with its evidence:
+
+| Class | Evidence | Retranscription? |
 |---|---|---|
-| I-1…I-6 / S8 | identity invariants; `phraseSetHash` equal | **must pass** |
-| S4 | start-time regressions among timed phrases | **0** |
-| M-7 | every narratable phrase REACHABLE (`L_min` 0.10 s) | all, or a PO-approved exception list |
-| S1 | text→audio token coverage | ≥ 0.90 |
-| S2 | audio→text word coverage (excluding announcements) | ≥ 0.85 |
-| S3 | phrase containment (phrases ≥ 3 tokens) | median ≥ 0.9; ≤ 2 % below 0.5 |
-| S5 | anchor residual p95 | ≤ 0.3 s |
-| S6 | first narratable phrase of each asset segment within its first 30 s of non-announcement audio | 100 % |
-| S7 | human spot check, 20 stratified phrases | ≥ 19/20 |
-| D-1/D-2 vectors | unmatched resolution and ±2 navigation | all pass |
-| AT-S7 | stored candidate = aligner output (no post-processing) | diff = 0 |
-| v1 vs v2 | v2 ≥ v1 on S1, S2, S3, S5, S6 and strictly better where v1 fails S4 or M-7 | per book |
-| Adversarial | ADV-1…ADV-10 behave as specified | all |
-| Resources | aligner peak RSS ≤ 2 GiB; Crimen y Castigo ≤ 10 min CPU on the dev VM | measured |
+| Silence | no transcript words; region short or at segment edges | no |
+| Introduction / chapter announcement / credits | LibriVox announcement patterns at segment starts/ends; region bounded | no |
+| Editorial material in the text, not narrated | `not_narrated` text region with no transcript counterpart | no (text-side) |
+| **Missing narratable content** | canonical text exists for the region, no transcript words for an extended span **inside** a segment (> 30 s proposal) | candidate for retranscription of that region, after identity is VERIFIED |
+| **Incomplete transcription** | transcript file missing for an asset segment, or ends far before narration ends (with narrated text expected after it) | yes, for the missing segment(s) |
+| **Wrong recording** | gate CONTRADICTED | yes, unless the correct recording's transcript exists |
+| **Wrong edition** | text ↔ transcript divergence with VERIFIED recording | no (text problem; separate decision) |
+| **Poor transcription quality** | VERIFIED identity, S3/S5 failing because of ASR errors on narrated text | possibly; reported with measured error |
 
-## 9. Conditions requiring retranscription (D only reports them; any transcription needs separate authorization)
-
-1. The §3 identity gate fails: the transcript belongs to another recording or edition, or its order or segments do not match the asset.
-2. Transcript coverage of the asset is below 98 % of its duration: missing files (e.g. Acts chapters 4+), partial runs.
-3. No transcript exists (The Call of the Wild).
-4. A newly built asset has no verified transcript, and E2 to the source files cannot be established. English Genesis is expected to reuse `Genesis/01…10` **if** C/E2 or E3 + E4 verify them on the new asset.
-5. S2 < 0.85 after identity has been verified **and** the cause is ASR quality (not the text edition). An edition mismatch is a text problem, not a retranscription case.
+The report lists missing narratable regions per book with their evidence; it never recommends retranscription on the final-cue position alone.
 
 ## 10. Reference preservation
 

@@ -1,5 +1,7 @@
 # NEM-027 Checkpoint B.1 — 7. Comparative media-packaging qualification protocol (PA-B05)
 
+> **C/D-1 notice (2026-12-04).** Q-1 and the TOC rule of this protocol are corrected by [`../c/README.md`](../c/README.md) §6.0–§6.1 (PA-CD-01, PA-CD-02): samples per frame by MPEG version, separate duration semantics, no per-entry TOC position rule. The text below is kept unchanged.
+
 **Status: PROTOCOL FOR CHECKPOINT C. Not authorized to run; no repackager is implemented.** It **supersedes** the selection of the frame-level repackager in `../b/04-corrective-architecture.md` §2.2 and `../b/05-alternatives-tradeoffs.md` §1 ("A2 selected, A1 fallback"). **No permanent implementation is selected in B.1.** Labels as in `02` §0.
 
 ## 1. Reclassified alternatives
