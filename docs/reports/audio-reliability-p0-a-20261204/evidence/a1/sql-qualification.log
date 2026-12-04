@@ -1,0 +1,62 @@
+## 1. production-shaped schema + fixtures F01–F11
+## F11 second map under production schema (must be rejected by uq_sync_maps_book):
+psql:/q/fixture-f11-second-map.sql:6: ERROR:  duplicate key value violates unique constraint "uq_sync_maps_book"
+DETAIL:  Key ("bookId")=(00000000-0000-0000-0000-000000000011) already exists.
+PASS: rejected (see error above)
+## 2. corrected diagnostic on prod_shape
+PASS F01 consecutive indices (001) — 42 columns compared
+PASS F02 missing indices (002) — 42 columns compared
+PASS F03 repeated indices (003) — 42 columns compared
+PASS F04 out-of-order indices (004) — 42 columns compared
+PASS F05 invalid numeric values (005) — 42 columns compared
+PASS F06 zero-duration markers (006) — 42 columns compared
+PASS F07 narrated interval at zero (007) — 42 columns compared
+PASS F08 timestamp regression (008) — 42 columns compared
+PASS F09 overlaps and gaps (009) — 42 columns compared
+PASS F10a empty array (10a) — 42 columns compared
+PASS F10b phrases is an object (10b) — 42 columns compared
+PASS F10c phrases is a string (10c) — 42 columns compared
+PASS F10d non-object elements (10d) — 42 columns compared
+PASS F11 multiple maps (111) — 42 columns compared
+RESULT: ALL PASS
+PASS: table content unchanged by the diagnostic (md5 18a18b59674e2bb0cca9891575b7b9c4)
+## 2b. bounded sample: -v map_limit=3 must return exactly the 3 smallest maps
+  rows: 3 | F10a empty array, F10b phrases is an object, F10c phrases is a string
+  3 smallest by pg_column_size: F10a empty array, F10c phrases is a string, F10b phrases is an object
+## 3. read-only guarantee: a write inside the diagnostic's transaction mode must fail
+ERROR:  cannot execute DELETE in a read-only transaction
+PASS: write rejected in READ ONLY transaction
+## 4. non-production VARIANT (constraint dropped) + second map — per-map grouping
+PASS F01 consecutive indices (001) — 42 columns compared
+PASS F02 missing indices (002) — 42 columns compared
+PASS F03 repeated indices (003) — 42 columns compared
+PASS F04 out-of-order indices (004) — 42 columns compared
+PASS F05 invalid numeric values (005) — 42 columns compared
+PASS F06 zero-duration markers (006) — 42 columns compared
+PASS F07 narrated interval at zero (007) — 42 columns compared
+PASS F08 timestamp regression (008) — 42 columns compared
+PASS F09 overlaps and gaps (009) — 42 columns compared
+PASS F10a empty array (10a) — 42 columns compared
+PASS F10b phrases is an object (10b) — 42 columns compared
+PASS F10c phrases is a string (10c) — 42 columns compared
+PASS F10d non-object elements (10d) — 42 columns compared
+PASS F11 multiple maps (111) — 42 columns compared
+PASS F11 multiple maps (112) — 42 columns compared
+RESULT: ALL PASS
+## 5. ORIGINAL Checkpoint A SQL on the same fixtures (before/after evidence)
+psql:/h/checkpoint-a-original/prod-readonly-syncmap-stats.sql:30: ERROR:  invalid input syntax for type double precision: "true"
+original SQL ABORTED on the full fixture set (malformed values; error above)
+original SQL on F01–F04 only (missing_index, dup_index columns):
+  F01 consecutive indices: missing_index=0 dup_index=0 index_equals_position='t'
+  F02 missing indices: missing_index=2 dup_index=2 index_equals_position='t'
+  F03 repeated indices: missing_index=0 dup_index=3 index_equals_position='f'
+  F04 out-of-order indices: missing_index=0 dup_index=0 index_equals_position='f'
+## 6. scale/resource probe: 70 maps x 20,000 phrases (1.4 M elements, synthetic)
+ sync_maps_size 
+----------------
+ 15 MB
+(1 row)
+
+rows=70 wall_seconds=24.12 container_mem_samples=272.7MiB / 512MiB
+  sample row: phrases 20000 timed 19999 start_regressions 206 (expected 206 = i%97==0 for i in 1..19999)
+psql (PostgreSQL) 16.13
