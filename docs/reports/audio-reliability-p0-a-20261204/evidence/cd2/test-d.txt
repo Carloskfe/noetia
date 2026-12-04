@@ -1,0 +1,23 @@
+test_missing_chapter_unverified_not_contradicted (test_d.IdentityGate.test_missing_chapter_unverified_not_contradicted) ... ok
+test_no_contradiction_is_not_verification (test_d.IdentityGate.test_no_contradiction_is_not_verification) ... ok
+test_swapped_files_not_verified (test_d.IdentityGate.test_swapped_files_not_verified) ... ok
+test_verified_by_offset_locked_listening (test_d.IdentityGate.test_verified_by_offset_locked_listening) ... ok
+test_verified_by_provenance (test_d.IdentityGate.test_verified_by_provenance) ... ok
+test_wrong_recording_never_verified_over_20_seeds (test_d.IdentityGate.test_wrong_recording_never_verified_over_20_seeds) ... ok
+test_wrong_recording_same_text_same_durations_never_verified (test_d.IdentityGate.test_wrong_recording_same_text_same_durations_never_verified) ... ok
+test_global_shift_rejected (test_d.Validator.test_global_shift_rejected) ... ok
+test_identity_mutations_rejected (test_d.Validator.test_identity_mutations_rejected) ... ok
+test_known_answer_map_accepted (test_d.Validator.test_known_answer_map_accepted) ... ok
+test_malformed_unmatched_marker_rejected (test_d.Validator.test_malformed_unmatched_marker_rejected) ... ok
+test_missing_chapter_false_timing_rejected (test_d.Validator.test_missing_chapter_false_timing_rejected) ... ok
+test_monotone_shift_by_one_high_coverage_rejected (test_d.Validator.test_monotone_shift_by_one_high_coverage_rejected) ... ok
+test_post_processing_detected (test_d.Validator.test_post_processing_detected) ... ok
+test_refrain_misanchored_to_earlier_instance_rejected (test_d.Validator.test_refrain_misanchored_to_earlier_instance_rejected) ... ok
+test_swapped_neighbours_rejected (test_d.Validator.test_swapped_neighbours_rejected) ... ok
+test_unreachable_phrase_rejected (test_d.Validator.test_unreachable_phrase_rejected) ... ok
+test_wrong_recording_map_rejected (test_d.Validator.test_wrong_recording_map_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.448s
+
+OK
