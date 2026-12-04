@@ -1,8 +1,8 @@
 # NOETIA ENGINEERING MISSION — NEM-027
 ## Audio Reliability P0
 
-**Status:** IN PROGRESS — Checkpoint A.1 complete, in **REVIEW** (awaiting independent Product Architecture review)
-**Mission type:** DISCOVERY / DESIGN (Checkpoints A, A.1). Later checkpoints are IMPLEMENTATION or REMEDIATION and each needs its own authorization
+**Status:** IN PROGRESS — Checkpoint B (corrective architecture and recovery design) complete, in **REVIEW** (awaiting independent Product Architecture review). A.1 tools were executed in production by the PO/PA for P-1…P-4 (operator-reported results, consolidated in Checkpoint B)
+**Mission type:** DISCOVERY / DESIGN (Checkpoints A, A.1, B). Later checkpoints are IMPLEMENTATION or REMEDIATION and each needs its own authorization
 **Implementation authorization:** NONE for application code. Checkpoint A.1 = DOCUMENTATION ONLY plus diagnostic tooling inside the report directory
 **Schema changes:** NOT AUTHORIZED
 **Infrastructure changes:** NOT AUTHORIZED
@@ -10,7 +10,7 @@
 **Production access:** NOT AUTHORIZED (read-only production diagnostics are conditionally approved under D-8, behind a PA review gate; no execution in A.1)
 **Product Owner approval:** GIVEN for the identifier and Checkpoint A.1 on 2026-12-04 (record: [`PO-APPROVAL-NEM-027-2026-12-04.md`](PO-APPROVAL-NEM-027-2026-12-04.md))
 
-> **APPROVED ≠ EXECUTE.** Each checkpoint runs only on an explicit Product Owner instruction naming it. Checkpoint B (and B-0 production checks) are **not** authorized by this record.
+> **APPROVED ≠ EXECUTE.** Each checkpoint runs only on an explicit Product Owner instruction naming it. Checkpoint B was authorized by the PO brief of 2026-12-04 (design, investigation and local verification only). Checkpoints G0 and C–H are **not** authorized.
 
 ---
 
@@ -28,14 +28,16 @@ Make synchronized reading and listening (Escucha Activa, hybrid mode) reliable o
 |---|---|---|---|
 | **A** (ARP0-A) | Unified root-cause diagnosis (diagnostic only) | PO "Option A", 2026-12-04 | Done at `213e7fc`; PA verdict **APPROVE WITH FOLLOW-UP** |
 | **A.1** | Diagnostic qualification and product-contract consolidation: decisions D-0…D-9 recorded, PA-A01…A06 addressed, diagnostics corrected and locally qualified, production runbook P-1…P-5 prepared | PO, 2026-12-04 (brief archived verbatim: [`a1/mission-brief-a1.md`](../../reports/audio-reliability-p0-a-20261204/a1/mission-brief-a1.md)) | **REVIEW** |
-| B-0 | PO-run read-only production checks P-1…P-5 | D-8: conditional, **after** PA qualifies the A.1 tools | Not started |
-| B-1 … B-4 | Client correctness; media repackaging dry run (D-7); persistence contract (D-3/D-4); data identity/alignment (D-5) | Each separately | Not started |
+| P-1…P-4 | PO/PA-run read-only production checks (A.1 runbook) | PO/PA, under D-8 | **Done** (operator-reported; P-2 used a simplified SQL; P-5 not executed) |
+| **B** | Corrective architecture and recovery design (B1–B8), PA-A1-01…05 follow-ups, production evidence consolidation | PO, 2026-12-04 (brief archived verbatim: [`b/mission-brief-b.md`](../../reports/audio-reliability-p0-a-20261204/b/mission-brief-b.md)) | **REVIEW** |
+| G0, C, D, E(-1), F, G, H | Proposed in [`b/12-implementation-checkpoints.md`](../../reports/audio-reliability-p0-a-20261204/b/12-implementation-checkpoints.md) | Each separately | Not authorized |
 
 ## 4. Source-of-truth references
 
 - PO decisions D-0…D-9: [`PO-APPROVAL-NEM-027-2026-12-04.md`](PO-APPROVAL-NEM-027-2026-12-04.md)
 - Checkpoint A report: [`docs/reports/audio-reliability-p0-a-20261204/README.md`](../../reports/audio-reliability-p0-a-20261204/README.md) (preserved unchanged)
 - Checkpoint A.1 report: [`docs/reports/audio-reliability-p0-a-20261204/a1/README.md`](../../reports/audio-reliability-p0-a-20261204/a1/README.md)
+- Checkpoint B report: [`docs/reports/audio-reliability-p0-a-20261204/b/README.md`](../../reports/audio-reliability-p0-a-20261204/b/README.md)
 - Revised product contract: [`a1/product-contract.md`](../../reports/audio-reliability-p0-a-20261204/a1/product-contract.md)
 - Code baseline: `main` `8f2f294378a8cdc7472f2849ce533981605fcb01`
 
