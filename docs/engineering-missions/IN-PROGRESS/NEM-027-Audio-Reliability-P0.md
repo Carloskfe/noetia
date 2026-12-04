@@ -1,7 +1,7 @@
 # NOETIA ENGINEERING MISSION — NEM-027
 ## Audio Reliability P0
 
-**Status:** IN PROGRESS — Checkpoint B.1 (corrective architecture refinement, PA-B01…PA-B07 resolution, qualified G0 runbook) complete, in **REVIEW** (awaiting independent Product Architecture review). Checkpoint B PA verdict: **APPROVE WITH REQUIRED FOLLOW-UP** (head `d1978c4`). A.1 tools were executed in production by the PO/PA for P-1…P-4 (operator-reported results, reconciled in B.1)
+**Status:** IN PROGRESS — G0 executed (PO, under PA supervision); G0 consolidation follow-up and C/D readiness package in **REVIEW**. Earlier: Checkpoint B.1 (corrective architecture refinement, PA-B01…PA-B07 resolution, qualified G0 runbook) complete, in **REVIEW** (awaiting independent Product Architecture review). Checkpoint B PA verdict: **APPROVE WITH REQUIRED FOLLOW-UP** (head `d1978c4`). A.1 tools were executed in production by the PO/PA for P-1…P-4 (operator-reported results, reconciled in B.1)
 **Mission type:** DISCOVERY / DESIGN (Checkpoints A, A.1, B, B.1). Later checkpoints are IMPLEMENTATION or REMEDIATION and each needs its own authorization
 **Implementation authorization:** NONE for application code. Checkpoint A.1 = DOCUMENTATION ONLY plus diagnostic tooling inside the report directory
 **Schema changes:** NOT AUTHORIZED
@@ -31,7 +31,8 @@ Make synchronized reading and listening (Escucha Activa, hybrid mode) reliable o
 | P-1…P-4 | PO/PA-run read-only production checks (A.1 runbook) | PO/PA, under D-8 | **Done** (operator-reported; P-2 used a simplified SQL; P-5 not executed) |
 | **B** | Corrective architecture and recovery design (B1–B8), PA-A1-01…05 follow-ups, production evidence consolidation | PO, 2026-12-04 (brief archived verbatim: [`b/mission-brief-b.md`](../../reports/audio-reliability-p0-a-20261204/b/mission-brief-b.md)) | PA: **APPROVE WITH REQUIRED FOLLOW-UP** (PA-B01…B07) |
 | **B.1** | Corrective architecture refinement: PA-B01…PA-B07 resolved (resources, causal position ordering, playback bundles and release sequencing, seek confirmation, packaging comparison protocol, audio identity, evidence reconciliation), qualified G0 runbook | PO "Option A", 2026-12-04 (brief archived verbatim: [`b1/mission-brief-b1.md`](../../reports/audio-reliability-p0-a-20261204/b1/mission-brief-b1.md)) | **REVIEW** |
-| **G0** | Read-only production diagnostics per the B.1 runbook (G0-1, G0-2a, G0-3 five samples, G0-4, G0-5) | Executed by the PO under PA supervision, 2026-12-04; samples deleted | Done [OR]; consolidation [`g0/README.md`](../../reports/audio-reliability-p0-a-20261204/g0/README.md) in **REVIEW**; C/D specifications pending |
+| **G0** | Read-only production diagnostics per the B.1 runbook (G0-1, G0-2a, G0-2b, G0-3 five samples, G0-4, G0-5) | Executed by the PO under PA supervision, 2026-12-04; samples deleted | Done [OR]. Consolidation [`g0/README.md`](../../reports/audio-reliability-p0-a-20261204/g0/README.md): PA verdict on `f7363c5` = approve partial deliverable with required follow-up; follow-up (PA-G0-01…05) + C/D readiness package in **REVIEW** |
+| **C / D readiness** | Execution specifications for Checkpoint C (local audio qualification) and D (independent synchronization qualification) | PA follow-up brief, 2026-12-04 (preparation only) | Prepared, **not executed**: [`c/README.md`](../../reports/audio-reliability-p0-a-20261204/c/README.md), [`d/README.md`](../../reports/audio-reliability-p0-a-20261204/d/README.md) |
 | G0, C, D, E-1, E-compat, F, R1–R3, G | Proposed in [`b1/10-implementation-dependency-matrix.md`](../../reports/audio-reliability-p0-a-20261204/b1/10-implementation-dependency-matrix.md) (supersedes `b/12`) | Each separately | Not authorized |
 
 ## 4. Source-of-truth references
@@ -41,6 +42,7 @@ Make synchronized reading and listening (Escucha Activa, hybrid mode) reliable o
 - Checkpoint A.1 report: [`docs/reports/audio-reliability-p0-a-20261204/a1/README.md`](../../reports/audio-reliability-p0-a-20261204/a1/README.md)
 - Checkpoint B report: [`docs/reports/audio-reliability-p0-a-20261204/b/README.md`](../../reports/audio-reliability-p0-a-20261204/b/README.md) (historical; superseded parts bannered)
 - Checkpoint B.1 report: [`docs/reports/audio-reliability-p0-a-20261204/b1/README.md`](../../reports/audio-reliability-p0-a-20261204/b1/README.md)
+- G0 consolidation: [`g0/README.md`](../../reports/audio-reliability-p0-a-20261204/g0/README.md); C spec [`c/README.md`](../../reports/audio-reliability-p0-a-20261204/c/README.md); D spec [`d/README.md`](../../reports/audio-reliability-p0-a-20261204/d/README.md)
 - Revised product contract: [`a1/product-contract.md`](../../reports/audio-reliability-p0-a-20261204/a1/product-contract.md)
 - Code baseline: `main` `8f2f294378a8cdc7472f2849ce533981605fcb01`
 

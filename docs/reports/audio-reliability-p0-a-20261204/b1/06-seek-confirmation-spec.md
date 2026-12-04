@@ -13,7 +13,7 @@ Measured on local dev maps [AR] (landing exactly on B's target `s_p + min(0.25, 
 | Map (local dev, current pipeline) | Narratable timed | B rule confirms while the resolver returns another phrase |
 |---|---:|---:|
 | Filipenses | 112 | 0 |
-| Santiago (James) | 118 | 0 |
+| Santiago (es; Spanish Epistle of James — **not** the English "James" book of P-1)¹ | 118 | 0 |
 | **Marianela** | 2,208 | **33** |
 | Crimen y Castigo | 7,779 | 0 |
 
@@ -76,11 +76,13 @@ When `p` is **OBSCURED** or **SUB_RESOLUTION**, no landing can satisfy condition
 | Map (local dev) | `N` | REACHABLE | SUB_RESOLUTION | OBSCURED | Start-sorted adjacent overlaps (partial / contained / identical start) |
 |---|---:|---:|---:|---:|---|
 | Filipenses | 112 | 112 | 0 | 0 | 0 / 1 / 0 |
-| Santiago (James) | 118 | 118 | 0 | 0 | 0 / 0 / 0 |
+| Santiago (es; Spanish Epistle of James — **not** the English "James" book of P-1)¹ | 118 | 118 | 0 | 0 | 0 / 0 / 0 |
 | **Marianela** | 2,208 | 2,201 | 0 | **7** | 274 / 74 / 32 |
 | **Crimen y Castigo** | 7,779 | 7,642 | **137** | 0 | 0 / 0 / 0 (138 phrases < 0.10 s; shortest 0.022 s) |
 
 Reading: Marianela's current map fails M-7 (7 obscured phrases), consistent with F31 overlaps. Crimen y Castigo has no overlaps but 137 phrases shorter than the resolution floor. They come from the alignment, not from the resolver. Under D, the aligner either produces intervals that reflect the narration at ≥ 0.10 s, or the threshold is reconsidered **with data** (PO-B1-06). A sub-0.10 s narrated phrase is physically possible (one short word), so this is a real policy question, not a rounding detail. Production maps were not measured [UV]. These are local dev maps from the same pipeline.
+
+¹ *Erratum (G0 follow-up, 2026-12-04):* B.1 originally labelled this row "Santiago (James)". The local map is the Spanish book *Santiago* (`language = es`), not the English *James* (KJV) whose packaging P-1 classified `consistent`. The measurements are unchanged.
 
 ## 6. Test coverage (PA-B04 list → reference tests)
 

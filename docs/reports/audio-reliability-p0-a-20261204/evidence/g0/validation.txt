@@ -1,0 +1,46 @@
+# NEM-027 G0 follow-up — documentation validation (2026-12-04T17:11:06Z)
+
+## 1. Arithmetic
+PASS G0-5: 25 books, 40 records, distribution {1: 12, 2: 11, 3: 2}
+PASS G0-2b: frames sum 191,040
+PASS G0-2b: durations sum 4,990.433 s
+PASS G0-2b: duration = frames x 576 / 22050 per segment
+PASS G0-2b: bytes read = 39 MiB
+PASS G0-2b vs Spanish transcript offsets [1.1, 1.159] s
+PASS G0-2a: segment 1 start 0 = cumulative archive.org size 0
+PASS G0-2a: segment 2 start 6905340 = cumulative archive.org size 6905340
+PASS G0-2a: segment 3 start 11725273 = cumulative archive.org size 11725273
+PASS G0-2a: segment 4 start 17342672 = cumulative archive.org size 17342672
+PASS G0-2a: segment 5 start 23553991 = cumulative archive.org size 23553991
+PASS G0-2a: segment 6 start 32356446 = cumulative archive.org size 32356446
+PASS G0-2a: sum of 6 archive.org files = object size 40,571,876
+PASS Ephesians candidate 1,478.426 s
+PASS candidate byte lengths
+PASS gate: space-only max (G=0, m=7) 16.94 GB
+PASS gate: G=10 GB 15.69 GB
+PASS gate: m=8 13.95 GB
+PASS audio dir - inventory = 451,730 B
+rc=0
+
+## 2. Relative links (g0, c, d, b1, b, mission record)
+links checked 104, broken 0
+
+## 3. G0 runbook tool hashes (b1/09 §3.2) still match
+OK b1/prod-readonly-audio-identity.js
+OK b1/g0-1-null-audio-books.sql
+OK b1/g0-2-audio-assignment-inventory.sql
+OK b1/g0-5-phrase-dependants.sql
+OK prod-readonly-syncmap-presize.sql
+OK prod-readonly-syncmap-stats.sql
+
+## 4. Reference model tests (unchanged files)
+Ran 40 tests in 0.807s
+
+OK
+
+## 5. Scope: no application/infra/CI change since B.1 head
+lines=0
+
+## 6. ffmpeg mp3 muxer options used in c/README.md §4 exist
+ -id3v2_version <int> E.......... Select ID3v2 version to write. Currently 3 and 4 are supported. (from 0 to 4) (default 4)
+ -write_xing <boolean> E.......... Write the Xing header containing file duration. (default true)
