@@ -18,7 +18,9 @@
 -- Robustness (PA-A03):
 --   * No unchecked cast: index/startTime/endTime are cast only after
 --     jsonb_typeof(...) = 'number', so malformed JSON values are COUNTED, never
---     converted into valid data, and never abort the query.
+--     converted into valid data, and never abort the query. Numbers are also bounded
+--     (abs <= 1e9 s, else malformed; abs < 1e-300 -> 0) before the float8 cast, so
+--     out-of-range JSON numbers (1e400, 1e-400) cannot abort it either (PA-A1-01, Checkpoint B).
 --   * Non-array or empty `phrases` and non-object elements are reported, not expanded.
 --   * Grouped per map (sync_maps.id), not per book; maps_for_book is reported.
 --     The schema has UNIQUE ("bookId") (migration 1714000000005), so >1 is unexpected.
@@ -43,7 +45,8 @@
 --   malformed_exception   "exception" present but not a JSON boolean/null
 --   exception_flagged     "exception": true
 --   st_missing / et_missing      key absent or null
---   st_malformed / et_malformed  present but not a JSON number (e.g. the string "12.5")
+--   st_malformed / et_malformed  present but not a JSON number (e.g. the string "12.5"),
+--                                or a JSON number with abs > 1e9 s (PA-A1-01)
 --   st_negative / et_negative    numeric but < 0
 --   timed                 numeric start >= 0 and end > start (a narrated interval;
 --                         an interval starting at exactly 0 IS timed)
@@ -92,7 +95,10 @@ el AS MATERIALIZED (   -- MATERIALIZED: inlining el/ph into cls was ~6x slower (
          jsonb_typeof(e.p->'startTime') AS st_t,
          jsonb_typeof(e.p->'endTime')   AS et_t,
          jsonb_typeof(e.p->'type')      AS typ_t,
-         jsonb_typeof(e.p->'exception') AS exc_t
+         jsonb_typeof(e.p->'exception') AS exc_t,
+         -- PA-A1-01: each timestamp is converted to numeric ONCE, and only when it is a JSON number
+         CASE WHEN jsonb_typeof(e.p->'startTime') = 'number' THEN (e.p->'startTime')::numeric END AS st_n,
+         CASE WHEN jsonb_typeof(e.p->'endTime')   = 'number' THEN (e.p->'endTime')::numeric   END AS et_n
   FROM maps m
   CROSS JOIN LATERAL jsonb_array_elements(
       CASE WHEN m.map_structure = 'array' THEN m.phrases ELSE '[]'::jsonb END
@@ -114,12 +120,22 @@ ph AS MATERIALIZED (
               ELSE 'unsupported' END AS typ,
          CASE WHEN el_type <> 'object' THEN 'n/a'
               WHEN st_t IS NULL OR st_t = 'null' THEN 'missing'
-              WHEN st_t = 'number' THEN 'number' ELSE 'malformed' END AS st_class,
+              -- PA-A1-01: a JSON number outside +/-1e9 s is counted as malformed instead of
+              -- aborting the float8 conversion
+              WHEN st_t = 'number' AND abs(st_n) <= 1e9 THEN 'number'
+              ELSE 'malformed' END AS st_class,
          CASE WHEN el_type <> 'object' THEN 'n/a'
               WHEN et_t IS NULL OR et_t = 'null' THEN 'missing'
-              WHEN et_t = 'number' THEN 'number' ELSE 'malformed' END AS et_class,
-         CASE WHEN el_type = 'object' AND st_t = 'number' THEN ((p->'startTime')::numeric)::float8 END AS st,
-         CASE WHEN el_type = 'object' AND et_t = 'number' THEN ((p->'endTime')::numeric)::float8 END AS et,
+              WHEN et_t = 'number' AND abs(et_n) <= 1e9 THEN 'number'
+              ELSE 'malformed' END AS et_class,
+         -- PA-A1-01: bound before converting (overflow: abs > 1e9 -> NULL, counted as malformed);
+         -- magnitudes below 1e-300 (e.g. 1e-400, a valid JSON number that float8 rejects as
+         -- underflow) become 0. Every other value converts exactly as in A.1.
+         -- st_n/et_n are NULL unless the value is a JSON number, so no cast can fail here.
+         CASE WHEN el_type <> 'object' OR abs(st_n) > 1e9 THEN NULL
+              WHEN abs(st_n) < 1e-300 THEN 0::float8 ELSE st_n::float8 END AS st,
+         CASE WHEN el_type <> 'object' OR abs(et_n) > 1e9 THEN NULL
+              WHEN abs(et_n) < 1e-300 THEN 0::float8 ELSE et_n::float8 END AS et,
          (el_type = 'object' AND exc_t IS NOT NULL AND exc_t NOT IN ('boolean', 'null')) AS exc_malformed,
          CASE WHEN el_type = 'object' AND exc_t = 'boolean' THEN (p->'exception')::boolean ELSE false END AS exc_true,
          p

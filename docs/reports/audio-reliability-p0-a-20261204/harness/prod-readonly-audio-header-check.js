@@ -154,25 +154,40 @@ function findFirstFrame(buf, start) {
 
 /** Xing/Info at its structural offset inside frame f, else VBRI at +32; bounds-checked. */
 function readVbrHeader(buf, f) {
+  // PA-A1-02 (Checkpoint B): a Xing/Info/VBRI header lives INSIDE the first audio frame.
+  // Every read is bounded by the frame end (f.p + f.len), not only by the buffer, so bytes
+  // of the following frame can never be interpreted as header fields. Buffer shortfall
+  // inside the frame is 'truncated'; a header whose fields would cross the frame end is
+  // 'malformed' (vbr_fields_exceed_frame); a tag position outside the frame is not a tag.
+  const frameEnd = f.p + f.len;
+  const need = (end, tag) => {
+    if (end > frameEnd) return { status: 'malformed', type: tag, reason: 'vbr_fields_exceed_frame' };
+    if (end > buf.length) return { status: 'truncated', type: tag };
+    return null;
+  };
   const side = f.ver === 3 ? (f.mono ? 17 : 32) : f.mono ? 9 : 17;
   const candidates = [f.p + 4 + side];
   if (f.crc) candidates.unshift(f.p + 6 + side);
   for (const off of candidates) {
+    if (off + 4 > frameEnd) continue; // cannot hold a tag inside this frame
     if (off + 4 > buf.length) return { status: 'truncated' };
     const tag = buf.toString('latin1', off, off + 4);
     if (tag !== 'Xing' && tag !== 'Info') continue;
-    if (off + 8 > buf.length) return { status: 'truncated', type: tag };
+    let bad = need(off + 8, tag);
+    if (bad) return bad;
     const flags = buf.readUInt32BE(off + 4);
     let q = off + 8;
     let frames = null;
     let bytes = null;
     if (flags & 1) {
-      if (q + 4 > buf.length) return { status: 'truncated', type: tag };
+      bad = need(q + 4, tag);
+      if (bad) return bad;
       frames = buf.readUInt32BE(q);
       q += 4;
     }
     if (flags & 2) {
-      if (q + 4 > buf.length) return { status: 'truncated', type: tag };
+      bad = need(q + 4, tag);
+      if (bad) return bad;
       bytes = buf.readUInt32BE(q);
     }
     if ((flags & 1 && frames === 0) || (flags & 2 && bytes === 0)) {
@@ -181,8 +196,9 @@ function readVbrHeader(buf, f) {
     return { status: 'present', type: tag, location: 'xing_offset', frames, bytes };
   }
   const v = f.p + 4 + 32;
-  if (v + 4 <= buf.length && buf.toString('latin1', v, v + 4) === 'VBRI') {
-    if (v + 18 > buf.length) return { status: 'truncated', type: 'VBRI' };
+  if (v + 4 <= frameEnd && v + 4 <= buf.length && buf.toString('latin1', v, v + 4) === 'VBRI') {
+    const bad = need(v + 18, 'VBRI');
+    if (bad) return bad;
     const bytes = buf.readUInt32BE(v + 10);
     const frames = buf.readUInt32BE(v + 14);
     if (!frames || !bytes) return { status: 'malformed', type: 'VBRI', reason: 'zero_frame_or_byte_count' };

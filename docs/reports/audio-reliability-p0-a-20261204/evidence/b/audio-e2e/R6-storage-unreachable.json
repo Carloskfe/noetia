@@ -1,0 +1,72 @@
+{
+ "summary": {
+  "tool": "NEM-027-A.1",
+  "readOnly": true,
+  "runtimeSeekability": "NOT_TESTED — classifications describe packaging metadata only",
+  "options": {
+   "bookIds": 0,
+   "maxObjects": 2,
+   "offset": 0,
+   "concurrency": 1,
+   "maxBytes": 131072,
+   "requestTimeoutMs": 2000,
+   "deadlineMs": 180000,
+   "attempts": 2
+  },
+  "eligible": {
+   "books": 27,
+   "with_stream_key": 26,
+   "http_keys": 1,
+   "object_keys": 25
+  },
+  "selected": 2,
+  "inspected": 0,
+  "consistent": 0,
+  "suspect": 0,
+  "indeterminate": 0,
+  "indeterminateAfterAnalysis": 0,
+  "indeterminateTransfer": 0,
+  "unsupported": 0,
+  "failed": 2,
+  "skipped": 0,
+  "requestsTotal": 2,
+  "bytesReadTotal": 0,
+  "durationMs": 374,
+  "resource": {
+   "maxRssMiB": 65,
+   "userCpuMs": 190
+  }
+ },
+ "rows": [
+  {
+   "title": "01-valid-single",
+   "bookId": "20000000-0000-0000-0000-000000000001",
+   "keyFingerprint": "4c0075766b05",
+   "mapMaxTimedEndSeconds": 29.9,
+   "requests": 1,
+   "bytesRead": 0,
+   "analysed": false,
+   "classification": "failed",
+   "reasons": [
+    "network_ECONNREFUSED"
+   ],
+   "signals": [],
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "01b-valid-vbr-mono",
+   "bookId": "20000000-0000-0000-0000-000000000002",
+   "keyFingerprint": "44d7e2673ca5",
+   "mapMaxTimedEndSeconds": null,
+   "requests": 1,
+   "bytesRead": 0,
+   "analysed": false,
+   "classification": "failed",
+   "reasons": [
+    "network_ECONNREFUSED"
+   ],
+   "signals": [],
+   "runtimeSeekability": "NOT_TESTED"
+  }
+ ]
+}

@@ -14,7 +14,7 @@ until docker exec "$C" pg_isready -U postgres -q; do sleep 1; done; sleep 1
 P() { docker exec -i "$C" psql -X -v ON_ERROR_STOP=1 -U postgres "$@"; }
 
 echo "## 1. production-shaped schema + fixtures F01–F11" | tee "$OUT/sql-qualification.log"
-P -qc 'CREATE DATABASE prod_shape' ; P -q -d prod_shape -f /q/schema.sql -f /q/fixtures.sql
+P -qc 'CREATE DATABASE prod_shape' ; P -q -d prod_shape -f /q/schema.sql -f /q/fixtures.sql -f /q/fixture-b-f12-numeric-range.sql
 echo "## F11 second map under production schema (must be rejected by uq_sync_maps_book):" | tee -a "$OUT/sql-qualification.log"
 if P -q -d prod_shape -f /q/fixture-f11-second-map.sql >>"$OUT/sql-qualification.log" 2>&1; then
   echo "FAIL: second map accepted" | tee -a "$OUT/sql-qualification.log"; exit 1
@@ -26,6 +26,12 @@ P -q --csv -d prod_shape -f /h/prod-readonly-syncmap-stats.sql > "$OUT/sql-actua
 python3 -I "$HERE/check.py" "$HERE/expected.json" "$OUT/sql-actual-prod-schema.csv" prod_schema | tee -a "$OUT/sql-qualification.log"
 AFTER=$(P -qAt -d prod_shape -c "SELECT md5(string_agg(id::text||phrases::text, ',' ORDER BY id)) FROM sync_maps")
 [ "$BEFORE" = "$AFTER" ] && echo "PASS: table content unchanged by the diagnostic (md5 $AFTER)" | tee -a "$OUT/sql-qualification.log"
+
+echo "## 2a. PA-A1-01: the A.1-qualified SQL (checkpoint-a1-qualified/) on F12 alone must ABORT; the corrected SQL above classified it" | tee -a "$OUT/sql-qualification.log"
+P -qc 'CREATE DATABASE f12only'; P -q -d f12only -f /q/schema.sql -f /q/fixture-b-f12-numeric-range.sql
+if P -q --csv -d f12only -f /h/checkpoint-a1-qualified/prod-readonly-syncmap-stats.sql >/dev/null 2>>"$OUT/sql-qualification.log"; then
+  echo "UNEXPECTED: A.1 SQL completed on F12" | tee -a "$OUT/sql-qualification.log"; exit 1
+else echo "CONFIRMED: A.1 SQL aborted on F12 (error above); corrected SQL did not" | tee -a "$OUT/sql-qualification.log"; fi
 
 echo "## 2b. bounded sample: -v map_limit=3 must return exactly the 3 smallest maps" | tee -a "$OUT/sql-qualification.log"
 P -q --csv -v map_limit=3 -d prod_shape -f /h/prod-readonly-syncmap-stats.sql > "$OUT/sql-actual-map-limit-3.csv"
@@ -39,7 +45,7 @@ else echo "PASS: write rejected in READ ONLY transaction" | tee -a "$OUT/sql-qua
 
 echo "## 4. non-production VARIANT (constraint dropped) + second map — per-map grouping" | tee -a "$OUT/sql-qualification.log"
 P -qc 'CREATE DATABASE variant'
-P -q -d variant -f /q/schema.sql -c 'ALTER TABLE sync_maps DROP CONSTRAINT uq_sync_maps_book' -f /q/fixtures.sql -f /q/fixture-f11-second-map.sql
+P -q -d variant -f /q/schema.sql -c 'ALTER TABLE sync_maps DROP CONSTRAINT uq_sync_maps_book' -f /q/fixtures.sql -f /q/fixture-b-f12-numeric-range.sql -f /q/fixture-f11-second-map.sql
 P -q --csv -d variant -f /h/prod-readonly-syncmap-stats.sql > "$OUT/sql-actual-variant.csv"
 python3 -I "$HERE/check.py" "$HERE/expected.json" "$OUT/sql-actual-variant.csv" variant | tee -a "$OUT/sql-qualification.log"
 

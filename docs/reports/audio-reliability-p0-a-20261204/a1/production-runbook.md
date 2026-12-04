@@ -1,5 +1,8 @@
 # NEM-027 — Production verification runbook, checks P-1 … P-5
 
+> **Checkpoint B notice (2026-12-04).** This runbook was executed by the PO/PA for P-1…P-4 (results in [`../b/01-production-diagnostic-report.md`](../b/01-production-diagnostic-report.md)). It is kept as the historical record of what was run. For any **future** session: (1) rows 2.1, 3.3–3.8, 4.1 and 7.1 are superseded by the failure-propagating forms in [`../b/diagnostic-followups.md` §3](../b/diagnostic-followups.md#3-pa-a1-03--pipelines-must-propagate-upstream-failures) (PA-A1-03); (2) the §1.6 hashes are superseded by [`../b/diagnostic-followups.md` §6](../b/diagnostic-followups.md#6-corrected-tool-hashes-for-any-future-po-run-session-supersede-a1production-runbookmd-16) (PA-A1-01, PA-A1-02); (3) add the in-run memory sampler of §4 (PA-A1-04). No production execution is authorized by Checkpoint B.
+
+
 > **DO NOT EXECUTE YET.** Under PO decision D-8, production execution is allowed only after Product Architecture has independently qualified the A.1 diagnostics **and** the PO gives an explicit instruction naming this runbook. Checkpoint A.1 executed **nothing** on production.
 
 | | |
