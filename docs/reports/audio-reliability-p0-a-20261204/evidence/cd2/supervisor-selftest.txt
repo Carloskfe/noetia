@@ -1,0 +1,8 @@
+PASS normal-run (rc=0)
+PASS proc-rss-violation (rc=98)
+PASS tree-rss-violation (rc=98)
+PASS timeout (rc=124)
+PASS workdir-violation (rc=98)
+PASS child-cleanup-no-survivors (rc=124)
+PASS lock-serialisation (second job waited 1.833s)
+PASS host-gate-blocks (rc=97)

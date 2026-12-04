@@ -1,0 +1,159 @@
+test_bounded_buffer (test_mpeg_stream.Equivalence.test_bounded_buffer) ... ok
+test_chunk_size_invariance_and_boundary_crossing (test_mpeg_stream.Equivalence.test_chunk_size_invariance_and_boundary_crossing) ... ok
+test_equal_to_cd1_parser_on_valid_inputs (test_mpeg_stream.Equivalence.test_equal_to_cd1_parser_on_valid_inputs) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L1/filipenses-localdev.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/A-concat.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/B-same-audio-other-tags.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/C-other-audio-same-durations.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/D-id3v1-trailers.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/G-large-id3.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/I-single-file.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/J-mpeg1-44k-stereo-concat.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/K-mpeg1-44k-stereo-single.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/L-mpeg25-8k-mono-concat.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/M-mpeg25-11k-mono-single.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/N-mpeg2-24k-mono-concat.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/P-reservoir-dependency-at-boundary.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/E-mixed-sample-rates.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/O-mixed-22k-24k-concat.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../cd/c/mpeg_frames.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L3/P2-reservoir-after-segment-start.mp3'>
+  b = open(path, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reads_at_most_65536_bytes_and_matches_cd1 (test_mpeg_stream.P1LeadingBytes.test_reads_at_most_65536_bytes_and_matches_cd1) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:127: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/../../evidence/cd/c/parser-qualification.json' mode='r' encoding='UTF-8'>
+  cd1 = {r['fixture']: r for r in json.load(open(os.path.join(HERE, '..', '..', 'evidence', 'cd', 'c', 'parser-qualification.json')))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:72: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/inputs/L2/I-single-file.mp3'>
+  base = open(os.path.join(IN, 'L2/I-single-file.mp3'), 'rb').read()   # ID3v2.3 + LAME Info + 121 frames
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m01-id3-length-beyond-eof.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m02-id3-truncated-header.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m03-id3-invalid-synchsafe.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m04-id3-bad-version.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m05-id3-footer-flag-without-footer.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m06-xing-fields-truncated.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m07-xing-toc-exceeds-frame.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m08-truncated-final-frame.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:77: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m09-id3v1-truncated.mp3'>
+  p = os.path.join(ADV, name + '.mp3'); open(p, 'wb').write(data); cls.cases[name] = (p, code)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[mp3 @ 0x5b78d8567840] Invalid audio stream. Exactly one MP3 audio stream is required.
+[out#0/mp3 @ 0x5b78d8567740] Could not write header (incorrect codec parameters ?): Invalid argument
+[af#0:0 @ 0x5b78d856ff80] Error sending frames to consumers: Invalid argument
+[af#0:0 @ 0x5b78d856ff80] Task finished with error code: -22 (Invalid argument)
+[af#0:0 @ 0x5b78d856ff80] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp3 @ 0x5b78d8567740] Nothing was written into output file, because at least one of its streams received no packets.
+test_each_malformed_case_is_rejected_with_its_code (test_mpeg_stream.StrictMetadata.test_each_malformed_case_is_rejected_with_its_code) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m01-id3-length-beyond-eof.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m01-id3-length-beyond-eof.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m02-id3-truncated-header.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m02-id3-truncated-header.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m03-id3-invalid-synchsafe.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m03-id3-invalid-synchsafe.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m04-id3-bad-version.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m04-id3-bad-version.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m05-id3-footer-flag-without-footer.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m05-id3-footer-flag-without-footer.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m06-xing-fields-truncated.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m06-xing-fields-truncated.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m07-xing-toc-exceeds-frame.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m07-xing-toc-exceeds-frame.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m08-truncated-final-frame.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m08-truncated-final-frame.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m09-id3v1-truncated.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m09-id3v1-truncated.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:103: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m10-layer2.mp3'>
+  h0 = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_mpeg_stream.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/adversarial-metadata/m10-layer2.mp3'>
+  self.assertEqual(hashlib.sha256(open(p, 'rb').read()).hexdigest(), h0)   # input untouched
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_known_negatives_flagged (test_mpeg_stream.StrictMetadata.test_known_negatives_flagged) ... ok
+test_side_info_check (test_mpeg_stream.StrictMetadata.test_side_info_check) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.098s
+
+OK

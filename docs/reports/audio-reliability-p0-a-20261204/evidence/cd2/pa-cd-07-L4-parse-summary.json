@@ -1,0 +1,23 @@
+{
+ "file": "L4-filipenses-x80.mp3",
+ "bytes": 636436480,
+ "sha256": "1bcbc8e82cfd2e9350e308245daa5b1659c0566067d4453629e2e0da2412bdb9",
+ "totals": {
+  "physical": 3044080,
+  "audio": 3043760,
+  "info": 320,
+  "id3v2": 245360,
+  "id3v1": 40960,
+  "junk": 0,
+  "junk_runs": 0,
+  "truncated": 0
+ },
+ "params": [
+  "MPEG-2/22050/mono"
+ ],
+ "error_count": 0,
+ "peak_buffer_bytes": 1048788,
+ "chunk": 1048576,
+ "payload_sha256": "2ae7cff4062857f2fc55d356df04a34fba3cce20b4643985274bfa3728e34c0d",
+ "segments": 320
+}

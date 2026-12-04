@@ -1,0 +1,1538 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "kind": "original",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 994.276875,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.366154,
+     "contentT": 0.39687074829931973,
+     "delta": -0.9692832517006804,
+     "ncc": 0.907
+    },
+    {
+     "target": 248.458,
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 248.945796,
+     "contentT": 250.0449433106576,
+     "delta": 1.0991473106575995,
+     "ncc": 0.099
+    },
+    {
+     "target": 280.535,
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 280.98211,
+     "contentT": 279.1269387755102,
+     "delta": -1.8551712244897658,
+     "ncc": 0.02
+    },
+    {
+     "target": 496.915,
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 497.362204,
+     "contentT": 496.1656689342404,
+     "delta": -1.1965350657596332,
+     "ncc": 0.067
+    },
+    {
+     "target": 549.021,
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 549.485609,
+     "contentT": 551.6129705215419,
+     "delta": 2.127361521541957,
+     "ncc": 0.067
+    },
+    {
+     "target": 745.373,
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 745.699116,
+     "contentT": 742.0043990929705,
+     "delta": -3.6947169070294876,
+     "ncc": 0.151
+    },
+    {
+     "target": 761.893,
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 762.242439,
+     "contentT": 765.352290249433,
+     "delta": 3.1098512494330635,
+     "ncc": 0.222
+    },
+    {
+     "target": 990.831,
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 991.14461,
+     "contentT": 991.0236734693877,
+     "delta": -0.12093653061219811,
+     "ncc": 0.254
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 277.845078,
+      "delta": 2.5790036326530412,
+      "ncc": 0.01
+     },
+     "after": {
+      "mediaT0": 280.437522,
+      "delta": 2.2198929659863893,
+      "ncc": 0.003
+     },
+     "maxStepS": 0.10897099999999682,
+     "stalledTicks": 0,
+     "crossed": true
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 546.469095,
+      "delta": 3.9984333446711844,
+      "ncc": 0.052
+     },
+     "after": {
+      "mediaT0": 549.07495,
+      "delta": 2.573530725623641,
+      "ncc": 0.132
+     },
+     "maxStepS": 0.10549300000002404,
+     "stalledTicks": 0,
+     "crossed": true
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 759.247807,
+      "delta": 2.484029734693877,
+      "ncc": 0.019
+     },
+     "after": {
+      "mediaT0": 761.843013,
+      "delta": 1.6041525328797661,
+      "ncc": 0.052
+     },
+     "maxStepS": 0.10773100000005797,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.923946000000001,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.302134,
+    "contentT": 0.11609977324263039,
+    "delta": -0.18603422675736964,
+    "ncc": 0.894
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 999.283537,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 33813
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "kind": "A1",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.933061,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.343752,
+     "contentT": 1.1124263038548752,
+     "delta": -0.23132569614512488,
+     "ncc": 1
+    },
+    {
+     "target": 248.458,
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "mediaT0": 248.916994,
+     "contentT": 248.75909297052155,
+     "delta": -0.1579010294784382,
+     "ncc": 1
+    },
+    {
+     "target": 280.535,
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "mediaT0": 281.011911,
+     "contentT": 280.7548299319728,
+     "delta": -0.25708106802721886,
+     "ncc": 1
+    },
+    {
+     "target": 496.915,
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "mediaT0": 497.351083,
+     "contentT": 497.17256235827665,
+     "delta": -0.17852064172336668,
+     "ncc": 1
+    },
+    {
+     "target": 549.021,
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "mediaT0": 549.462855,
+     "contentT": 549.1798639455782,
+     "delta": -0.2829910544218137,
+     "ncc": 1
+    },
+    {
+     "target": 745.373,
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "mediaT0": 745.838526,
+     "contentT": 745.6015419501134,
+     "delta": -0.23698404988658694,
+     "ncc": 1
+    },
+    {
+     "target": 761.893,
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "mediaT0": 762.352559,
+     "contentT": 761.9909297052154,
+     "delta": -0.36162929478462047,
+     "ncc": 0.991
+    },
+    {
+     "target": 990.831,
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "mediaT0": 991.307902,
+     "contentT": 991.0247165532879,
+     "delta": -0.283185446712082,
+     "ncc": 0.979
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 277.854877,
+      "delta": -0.1263962743764182,
+      "ncc": 0.83
+     },
+     "after": {
+      "mediaT0": 280.641426,
+      "delta": -0.12655071655331085,
+      "ncc": 0.989
+     },
+     "maxStepS": 0.10563400000000911,
+     "stalledTicks": 0,
+     "crossed": true
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 546.323985,
+      "delta": -0.1786335260770784,
+      "ncc": 0.986
+     },
+     "after": {
+      "mediaT0": 548.929735,
+      "delta": -0.18374860544224703,
+      "ncc": 0.971
+     },
+     "maxStepS": 0.105762000000027,
+     "stalledTicks": 0,
+     "crossed": true
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 759.35212,
+      "delta": -0.23035129251707076,
+      "ncc": 0.988
+     },
+     "after": {
+      "mediaT0": 761.95341,
+      "delta": -0.23100637188201745,
+      "ncc": 0.976
+     },
+     "maxStepS": 0.10887400000001435,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9667440000000056,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.42541,
+    "contentT": 0.2438095238095238,
+    "delta": -0.1816004761904762,
+    "ncc": 0.913
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.933061,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.933061
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 993.933061
+    }
+   ],
+   "wallMs": 28562
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.774063,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.368826,
+     "contentT": 0.5409297052154195,
+     "delta": -0.8278962947845806,
+     "ncc": 1
+    },
+    {
+     "target": 3.422,
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "mediaT0": 3.799651,
+     "contentT": 1.30718820861678,
+     "delta": -2.49246279138322,
+     "ncc": 1
+    },
+    {
+     "target": 4.707,
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "mediaT0": 5.026813,
+     "contentT": 1.6380725623582766,
+     "delta": -3.388740437641723,
+     "ncc": 1
+    },
+    {
+     "target": 6.845,
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 7.222517,
+     "contentT": 4.666734693877551,
+     "delta": -2.555782306122449,
+     "ncc": 0.029
+    },
+    {
+     "target": 10.267,
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 10.574775,
+     "contentT": 11.514353741496599,
+     "delta": 0.9395787414965984,
+     "ncc": 0.019
+    },
+    {
+     "target": 10.689,
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 11.014212,
+     "contentT": 9.624489795918368,
+     "delta": -1.3897222040816324,
+     "ncc": 0.042
+    },
+    {
+     "target": 10.846,
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 11.212308,
+     "contentT": 9.718412698412699,
+     "delta": -1.493895301587301,
+     "ncc": 0.049
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 2.006364,
+      "delta": -1.2999921179138323,
+      "ncc": 1
+     },
+     "after": {
+      "mediaT0": 4.705284,
+      "delta": -1.3053973786848072,
+      "ncc": 1
+     },
+     "maxStepS": 0.1095859999999993,
+     "stalledTicks": 0,
+     "crossed": true
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 8.235365,
+      "delta": -3.24692962585034,
+      "ncc": 0.03
+     },
+     "after": {
+      "mediaT0": 10.92523,
+      "delta": -1.3496290929705221,
+      "ncc": 0.807
+     },
+     "maxStepS": 0.1096060000000012,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9750340000000004,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.348486,
+    "contentT": 0.24961451247165534,
+    "delta": -0.09887148752834468,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 18.779252,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 28318
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.753469,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.348858,
+     "contentT": 1.233265306122449,
+     "delta": -0.11559269387755089,
+     "ncc": 1
+    },
+    {
+     "target": 3.422,
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "mediaT0": 3.738856,
+     "contentT": 3.6175510204081633,
+     "delta": -0.12130497959183684,
+     "ncc": 1
+    },
+    {
+     "target": 4.707,
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "mediaT0": 5.096149,
+     "contentT": 4.948979591836735,
+     "delta": -0.14716940816326485,
+     "ncc": 1
+    },
+    {
+     "target": 6.845,
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "mediaT0": 7.202126,
+     "contentT": 7.055034013605442,
+     "delta": -0.14709198639455767,
+     "ncc": 1
+    },
+    {
+     "target": 10.267,
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "mediaT0": 10.595191,
+     "contentT": 10.47124716553288,
+     "delta": -0.12394383446711998,
+     "ncc": 1
+    },
+    {
+     "target": 10.689,
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "mediaT0": 11.006111,
+     "contentT": 10.864217687074829,
+     "delta": -0.1418933129251716,
+     "ncc": 1
+    },
+    {
+     "target": 10.846,
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "mediaT0": 11.223706,
+     "contentT": 11.082176870748299,
+     "delta": -0.14152912925170114,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 2.045712,
+      "delta": -0.12305893877551011,
+      "ncc": 1
+     },
+     "after": {
+      "mediaT0": 4.7343,
+      "delta": -0.11813219954648524,
+      "ncc": 1
+     },
+     "maxStepS": 0.11014400000000002,
+     "stalledTicks": 0,
+     "crossed": true
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 8.150942,
+      "delta": -0.11561320181406032,
+      "ncc": 1
+     },
+     "after": {
+      "mediaT0": 10.852754,
+      "delta": -0.1239104625850338,
+      "ncc": 1
+     },
+     "maxStepS": 0.10786200000000079,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9750340000000004,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.377459,
+    "contentT": 0.28444444444444444,
+    "delta": -0.09301455555555554,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 13.753469,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 13.753469
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 13.753469
+    }
+   ],
+   "wallMs": 22824
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.639875,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.32021,
+     "contentT": 0.6312916666666667,
+     "delta": -0.6889183333333334,
+     "ncc": 1
+    },
+    {
+     "target": 1.89,
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "mediaT0": 2.316787,
+     "contentT": 1.2179583333333333,
+     "delta": -1.098828666666667,
+     "ncc": 1
+    },
+    {
+     "target": 3.781,
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "mediaT0": 4.229224,
+     "contentT": 2.2472916666666665,
+     "delta": -1.9819323333333339,
+     "ncc": 1
+    },
+    {
+     "target": 4.51,
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "mediaT0": 4.936959,
+     "contentT": 2.609958333333333,
+     "delta": -2.3270006666666667,
+     "ncc": 1
+    },
+    {
+     "target": 4.562,
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "mediaT0": 5.031841,
+     "contentT": 2.676625,
+     "delta": -2.355216,
+     "ncc": 1
+    },
+    {
+     "target": 5.671,
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "mediaT0": 6.108501,
+     "contentT": 3.244625,
+     "delta": -2.8638760000000003,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 1.926225,
+      "delta": -0.9349333333333334,
+      "ncc": 1
+     },
+     "after": {
+      "mediaT0": 4.656938,
+      "delta": -0.934979666666667,
+      "ncc": 1
+     },
+     "maxStepS": 0.10855700000000024,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9781720000000003,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.336224,
+    "contentT": 0.16533333333333333,
+    "delta": -0.1708906666666667,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.935917,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.935917
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.935917
+    }
+   ],
+   "wallMs": 19584
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.608,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.320503,
+     "contentT": 1.1032916666666666,
+     "delta": -0.21721133333333342,
+     "ncc": 1
+    },
+    {
+     "target": 1.89,
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "mediaT0": 2.338272,
+     "contentT": 2.1212916666666666,
+     "delta": -0.21698033333333333,
+     "ncc": 1
+    },
+    {
+     "target": 3.781,
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "mediaT0": 4.207859,
+     "contentT": 4.014958333333333,
+     "delta": -0.1929006666666666,
+     "ncc": 1
+    },
+    {
+     "target": 4.51,
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "mediaT0": 4.979538,
+     "contentT": 4.738625,
+     "delta": -0.24091299999999993,
+     "ncc": 1
+    },
+    {
+     "target": 4.562,
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "mediaT0": 4.999506,
+     "contentT": 4.758625,
+     "delta": -0.2408809999999999,
+     "ncc": 1
+    },
+    {
+     "target": 5.671,
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "mediaT0": 6.119625,
+     "contentT": 5.907625,
+     "delta": -0.21199999999999974,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 1.936946,
+      "delta": -0.2116543333333334,
+      "ncc": 1
+     },
+     "after": {
+      "mediaT0": 4.838187,
+      "delta": -0.2115619999999998,
+      "ncc": 1
+     },
+     "maxStepS": 0.10311499999999985,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.955917,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.347029,
+    "contentT": 0.18133333333333335,
+    "delta": -0.16569566666666663,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 7.608
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 7.608
+    }
+   ],
+   "wallMs": 17039
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.4995,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 1.496333,
+     "contentT": 5.017,
+     "delta": 3.5206670000000004,
+     "ncc": 0.094
+    },
+    {
+     "target": 2.305,
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 2.769314,
+     "contentT": 4.9695,
+     "delta": 2.200186,
+     "ncc": 0.111
+    },
+    {
+     "target": 4.611,
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 5.059759,
+     "contentT": 4.950375,
+     "delta": -0.10938399999999948,
+     "ncc": 0.171
+    },
+    {
+     "target": 5.546,
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 6.026185,
+     "contentT": 4.993,
+     "delta": -1.0331849999999996,
+     "ncc": 0.041
+    },
+    {
+     "target": 6.222,
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 6.686816,
+     "contentT": 4.981375,
+     "delta": -1.7054410000000004,
+     "ncc": 0.105
+    },
+    {
+     "target": 6.916,
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 7.364426,
+     "contentT": 4.967375,
+     "delta": -2.3970510000000003,
+     "ncc": 0.108
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 3.042171,
+      "delta": 1.9732039999999995,
+      "ncc": 0.142
+     },
+     "after": {
+      "mediaT0": 5.602117,
+      "delta": -1.812242,
+      "ncc": 1
+     },
+     "maxStepS": 0.10225499999999954,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.96825,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.496587,
+    "contentT": 0,
+    "delta": -0.496587,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 12.19975,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 12.19975
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 12.19975
+    }
+   ],
+   "wallMs": 18530
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.36,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 1.496579,
+     "contentT": 5.006,
+     "delta": 3.509421,
+     "ncc": -0.028
+    },
+    {
+     "target": 2.305,
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 2.755905,
+     "contentT": 4.999625,
+     "delta": 2.24372,
+     "ncc": 0.029
+    },
+    {
+     "target": 4.611,
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 5.043288,
+     "contentT": 4.94125,
+     "delta": -0.1020380000000003,
+     "ncc": 0.163
+    },
+    {
+     "target": 5.546,
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "mediaT0": 6.010517,
+     "contentT": 5.00725,
+     "delta": -1.0032670000000001,
+     "ncc": 0.754
+    },
+    {
+     "target": 6.222,
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "mediaT0": 6.670132,
+     "contentT": 4.98025,
+     "delta": -1.6898819999999999,
+     "ncc": 0.753
+    },
+    {
+     "target": 6.916,
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOW_CONFIDENCE",
+     "mediaT0": 7.332316,
+     "contentT": 4.958625,
+     "delta": -2.373691,
+     "ncc": 0.44
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "before": {
+      "mediaT0": 2.995035,
+      "delta": 1.9848399999999997,
+      "ncc": 0.078
+     },
+     "after": {
+      "mediaT0": 5.55417,
+      "delta": -0.5624200000000004,
+      "ncc": 1
+     },
+     "maxStepS": 0.10558900000000015,
+     "stalledTicks": 0,
+     "crossed": true
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9509659999999998,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.513791,
+    "contentT": 0.016,
+    "delta": -0.497791,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.36
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.36
+    }
+   ],
+   "wallMs": 15548
+  },
+  {
+   "file": "I-single-file.original.mp3",
+   "kind": "original",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "mediaT0": 0.442779,
+     "contentT": 0.2124263038548753,
+     "delta": -0.23035269614512469,
+     "ncc": 1
+    },
+    {
+     "target": 0.775,
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "mediaT0": 1.262819,
+     "contentT": 1.0267573696145125,
+     "delta": -0.23606163038548744,
+     "ncc": 1
+    },
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.302142,
+     "contentT": 1.0717913832199546,
+     "delta": -0.23035061678004531,
+     "ncc": 1
+    },
+    {
+     "target": 1.55,
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "mediaT0": 1.88713,
+     "contentT": 1.6566439909297053,
+     "delta": -0.2304860090702947,
+     "ncc": 1
+    },
+    {
+     "target": 2.325,
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOCATED",
+     "mediaT0": 2.632933,
+     "contentT": 1.2853061224489797,
+     "delta": -1.3476268775510203,
+     "ncc": 0.766
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.325348,
+    "contentT": 0.13931972789115646,
+    "delta": -0.18602827210884357,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 9571
+  },
+  {
+   "file": "I-single-file.A1.mp3",
+   "kind": "A1",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "mediaT0": 0.454292,
+     "contentT": 0.22403628117913832,
+     "delta": -0.23025571882086165,
+     "ncc": 1
+    },
+    {
+     "target": 0.775,
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "mediaT0": 1.262939,
+     "contentT": 1.0267573696145125,
+     "delta": -0.23618163038548756,
+     "ncc": 1
+    },
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.476164,
+     "contentT": 1.2459410430839002,
+     "delta": -0.23022295691609984,
+     "ncc": 1
+    },
+    {
+     "target": 1.55,
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "mediaT0": 1.875561,
+     "contentT": 1.6392290249433106,
+     "delta": -0.23633197505668946,
+     "ncc": 1
+    },
+    {
+     "target": 2.325,
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOCATED",
+     "mediaT0": 2.644852,
+     "contentT": 0.689297052154195,
+     "delta": -1.9555549478458052,
+     "ncc": 0.727
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.325248,
+    "contentT": 0.13931972789115646,
+    "delta": -0.18592827210884352,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 9801
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.original.mp3",
+   "kind": "original",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.348494,
+     "contentT": 1.233265306122449,
+     "delta": -0.11522869387755108,
+     "ncc": 1
+    },
+    {
+     "target": 1.525,
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "mediaT0": 1.916098,
+     "contentT": 1.7989115646258504,
+     "delta": -0.11718643537414963,
+     "ncc": 1
+    },
+    {
+     "target": 3.05,
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "mediaT0": 3.439487,
+     "contentT": 3.3239002267573694,
+     "delta": -0.11558677324263078,
+     "ncc": 1
+    },
+    {
+     "target": 3.1,
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "mediaT0": 3.407837,
+     "contentT": 3.3129478458049886,
+     "delta": -0.0948891541950112,
+     "ncc": 1
+    },
+    {
+     "target": 4.575,
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "mediaT0": 4.903083,
+     "contentT": 4.805374149659864,
+     "delta": -0.09770885034013599,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.328091,
+    "contentT": 0.2408390022675737,
+    "delta": -0.08725199773242631,
+    "ncc": 0.819
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 10124
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.A1.mp3",
+   "kind": "A1",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "mediaT0": 1.348865,
+     "contentT": 1.233265306122449,
+     "delta": -0.11559969387755098,
+     "ncc": 1
+    },
+    {
+     "target": 1.525,
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "mediaT0": 1.841852,
+     "contentT": 1.7234467120181405,
+     "delta": -0.11840528798185956,
+     "ncc": 1
+    },
+    {
+     "target": 3.05,
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "mediaT0": 3.407478,
+     "contentT": 3.286167800453515,
+     "delta": -0.12131019954648492,
+     "ncc": 1
+    },
+    {
+     "target": 3.1,
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "mediaT0": 3.404922,
+     "contentT": 3.310045351473923,
+     "delta": -0.09487664852607702,
+     "ncc": 1
+    },
+    {
+     "target": 4.575,
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "mediaT0": 4.964022,
+     "contentT": 4.866326530612245,
+     "delta": -0.0976954693877552,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "mediaT0": 0.336877,
+    "contentT": 0.2438095238095238,
+    "delta": -0.09306747619047617,
+    "ncc": 1
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 9963
+  }
+ ],
+ "console": [
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)"
+ ]
+}

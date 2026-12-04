@@ -1,0 +1,1540 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "kind": "original",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 994.276875,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 0.2707,
+     "ncc": 0.425,
+     "leadingZeroSamples": 1153,
+     "landingContentErrorS": -0.7293
+    },
+    {
+     "target": 248.458,
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 251.7336,
+     "ncc": 0.373,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 3.2756
+    },
+    {
+     "target": 280.535,
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 284.2075,
+     "ncc": 0.075,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 3.6725
+    },
+    {
+     "target": 496.915,
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 496.1463,
+     "ncc": 0.023,
+     "leadingZeroSamples": 1503,
+     "landingContentErrorS": -0.7687
+    },
+    {
+     "target": 549.021,
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 551.5926,
+     "ncc": 0.032,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.5716
+    },
+    {
+     "target": 745.373,
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 741.748,
+     "ncc": 0.146,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -3.625
+    },
+    {
+     "target": 761.893,
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 764.4284,
+     "ncc": 0.087,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.5354
+    },
+    {
+     "target": 990.831,
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 992.3099,
+     "ncc": 0.323,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 1.4789
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 280.4959,
+      "ncc": 0.011
+     },
+     "after": {
+      "contentT": 280.6572,
+      "ncc": 0.126
+     },
+     "shiftAcrossBoundaryS": -2.6387,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0958,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 542.4147,
+      "ncc": 0.104
+     },
+     "after": {
+      "contentT": 550.5355,
+      "ncc": 0.036
+     },
+     "shiftAcrossBoundaryS": 5.3208,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.1639,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 761.891,
+      "ncc": 0.015
+     },
+     "after": {
+      "contentT": 763.2401,
+      "ncc": 0.331
+     },
+     "shiftAcrossBoundaryS": -1.4509,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0012,
+     "maxStepS": 0.11,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.976552999999967,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOW_CONFIDENCE",
+    "audibleStartContentT": 1.6276,
+    "ncc": 0.031,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 999.312562,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 36413
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "kind": "A1",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.933061,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.0049,
+     "ncc": 1,
+     "leadingZeroSamples": 1725,
+     "landingContentErrorS": 0.0049
+    },
+    {
+     "target": 248.458,
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 250.9909,
+     "ncc": 0.115,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.5329
+    },
+    {
+     "target": 280.535,
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "audibleStartContentT": 280.3717,
+     "ncc": 0.761,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.1633
+    },
+    {
+     "target": 496.915,
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "audibleStartContentT": 496.8475,
+     "ncc": 0.996,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.0675
+    },
+    {
+     "target": 549.021,
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 548.8389,
+     "ncc": 0.017,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.1821
+    },
+    {
+     "target": 745.373,
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 745.9342,
+     "ncc": 0.533,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 0.5612
+    },
+    {
+     "target": 761.893,
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 761.6869,
+     "ncc": 0.036,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.2061
+    },
+    {
+     "target": 990.831,
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 988.3901,
+     "ncc": 0.028,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -2.4409
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.7848,
+      "ncc": 0.841
+     },
+     "after": {
+      "contentT": 280.5848,
+      "ncc": 0.996
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.1005,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.2015,
+      "ncc": 0.986
+     },
+     "after": {
+      "contentT": 549.0015,
+      "ncc": 0.961
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.1686,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.0561,
+      "ncc": 0.987
+     },
+     "after": {
+      "contentT": 761.8561,
+      "ncc": 0.982
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.1162,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9158109999999624,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOW_CONFIDENCE",
+    "audibleStartContentT": 1.7002,
+    "ncc": 0.34,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.933061,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.933061
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 993.933061
+    }
+   ],
+   "wallMs": 29921
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.774063,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.2109,
+     "ncc": 0.051,
+     "leadingZeroSamples": 1759,
+     "landingContentErrorS": 3.2109
+    },
+    {
+     "target": 3.422,
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.1431,
+     "ncc": 0.123,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 0.7211
+    },
+    {
+     "target": 4.707,
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.2183,
+     "ncc": 0.02,
+     "leadingZeroSamples": 1729,
+     "landingContentErrorS": -0.4887
+    },
+    {
+     "target": 6.845,
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.2174,
+     "ncc": 0.047,
+     "leadingZeroSamples": 2497,
+     "landingContentErrorS": -2.6276
+    },
+    {
+     "target": 10.267,
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 10.3409,
+     "ncc": 0.042,
+     "leadingZeroSamples": 4545,
+     "landingContentErrorS": 0.0739
+    },
+    {
+     "target": 10.689,
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 10.3407,
+     "ncc": 0.035,
+     "leadingZeroSamples": 4417,
+     "landingContentErrorS": -0.3483
+    },
+    {
+     "target": 10.846,
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 10.3552,
+     "ncc": 0.014,
+     "leadingZeroSamples": 3935,
+     "landingContentErrorS": -0.4908
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 0.8373,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 3.6373,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0005,
+     "maxStepS": 0.112,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 10.6101,
+      "ncc": 0.015
+     },
+     "after": {
+      "contentT": 9.7316,
+      "ncc": 0.793
+     },
+     "shiftAcrossBoundaryS": -3.6785,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0003,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.96642,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOW_CONFIDENCE",
+    "audibleStartContentT": 4.1341,
+    "ncc": 0.044,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 19.179796,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 30237
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.753469,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.2143,
+     "ncc": 0.021,
+     "leadingZeroSamples": 2301,
+     "landingContentErrorS": 3.2143
+    },
+    {
+     "target": 3.422,
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.4362,
+     "ncc": 0.984,
+     "leadingZeroSamples": 2114,
+     "landingContentErrorS": 0.0142
+    },
+    {
+     "target": 4.707,
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "audibleStartContentT": 4.2176,
+     "ncc": 0.804,
+     "leadingZeroSamples": 5380,
+     "landingContentErrorS": -0.4894
+    },
+    {
+     "target": 6.845,
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "audibleStartContentT": 4.2258,
+     "ncc": 0.789,
+     "leadingZeroSamples": 1945,
+     "landingContentErrorS": -2.6192
+    },
+    {
+     "target": 10.267,
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "audibleStartContentT": 10.2809,
+     "ncc": 0.966,
+     "leadingZeroSamples": 1847,
+     "landingContentErrorS": 0.0139
+    },
+    {
+     "target": 10.689,
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "audibleStartContentT": 10.356,
+     "ncc": 0.79,
+     "leadingZeroSamples": 4712,
+     "landingContentErrorS": -0.333
+    },
+    {
+     "target": 10.846,
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "audibleStartContentT": 10.3667,
+     "ncc": 0.8,
+     "leadingZeroSamples": 1884,
+     "landingContentErrorS": -0.4793
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 2.0121,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.8121,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0007,
+     "maxStepS": 0.11,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 8.1515,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 10.9515,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0004,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.7863700000000002,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOW_CONFIDENCE",
+    "audibleStartContentT": 4.1926,
+    "ncc": 0.039,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 13.753469,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 13.753469
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 13.753469
+    }
+   ],
+   "wallMs": 24652
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.639875,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.0589,
+     "ncc": 0.039,
+     "leadingZeroSamples": 1694,
+     "landingContentErrorS": 3.0589
+    },
+    {
+     "target": 1.89,
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.9598,
+     "ncc": 0.073,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.0698
+    },
+    {
+     "target": 3.781,
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.9151,
+     "ncc": 0.097,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 0.1341
+    },
+    {
+     "target": 4.51,
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.9416,
+     "ncc": 0.069,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.5684
+    },
+    {
+     "target": 4.562,
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.9245,
+     "ncc": 0.082,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.6375
+    },
+    {
+     "target": 5.671,
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.9632,
+     "ncc": 0.052,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -1.7078
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 0.9926,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 3.7926,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0864,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9725619999999995,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 1.5874,
+    "ncc": 0.615,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.935917,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.935917
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.935917
+    }
+   ],
+   "wallMs": 20972
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.608,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.0118,
+     "ncc": 0.036,
+     "leadingZeroSamples": 1281,
+     "landingContentErrorS": 3.0118
+    },
+    {
+     "target": 1.89,
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.8992,
+     "ncc": 0.106,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.0092
+    },
+    {
+     "target": 3.781,
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 3.9118,
+     "ncc": 0.173,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 0.1308
+    },
+    {
+     "target": 4.51,
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.9562,
+     "ncc": 0.722,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.5538
+    },
+    {
+     "target": 4.562,
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.9413,
+     "ncc": 0.665,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.6207
+    },
+    {
+     "target": 5.671,
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.9656,
+     "ncc": 0.743,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -1.7054
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 1.7213,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.5213,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0772,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.944875,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 1.6156,
+    "ncc": 0.696,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 7.608
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 7.608
+    }
+   ],
+   "wallMs": 18768
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.4995,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 5.02,
+     "ncc": 0.055,
+     "leadingZeroSamples": 587,
+     "landingContentErrorS": 4.02
+    },
+    {
+     "target": 2.305,
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9488,
+     "ncc": 0.116,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.6438
+    },
+    {
+     "target": 4.611,
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9524,
+     "ncc": 0.231,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 0.3414
+    },
+    {
+     "target": 5.546,
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 5.155,
+     "ncc": -0.008,
+     "leadingZeroSamples": 1439,
+     "landingContentErrorS": -0.391
+    },
+    {
+     "target": 6.222,
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9736,
+     "ncc": 0.127,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -1.2484
+    },
+    {
+     "target": 6.916,
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9451,
+     "ncc": 0.194,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -1.9709
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 1.5139,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.3139,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.1449,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9732540000000003,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 0,
+    "ncc": 1,
+    "leadingZeroSamples": 0
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 12.19975,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 12.19975
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 12.19975
+    }
+   ],
+   "wallMs": 23123
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.36,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9945,
+     "ncc": 0.022,
+     "leadingZeroSamples": 1217,
+     "landingContentErrorS": 3.9945
+    },
+    {
+     "target": 2.305,
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9534,
+     "ncc": 0.121,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 2.6484
+    },
+    {
+     "target": 4.611,
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "audibleStartContentT": 4.686,
+     "ncc": 0.876,
+     "leadingZeroSamples": 1257,
+     "landingContentErrorS": 0.075
+    },
+    {
+     "target": 5.546,
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "audibleStartContentT": 5.0072,
+     "ncc": 0.733,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.5388
+    },
+    {
+     "target": 6.222,
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "audibleStartContentT": 4.9815,
+     "ncc": 0.739,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -1.2405
+    },
+    {
+     "target": 6.916,
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 4.9324,
+     "ncc": 0.465,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -1.9836
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 2.9015,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.7015,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.007,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.975125,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 0,
+    "ncc": 1,
+    "leadingZeroSamples": 128
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.36
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.36
+    }
+   ],
+   "wallMs": 20125
+  },
+  {
+   "file": "I-single-file.original.mp3",
+   "kind": "original",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "audibleStartContentT": 0.0558,
+     "ncc": 0.977,
+     "leadingZeroSamples": 642,
+     "landingContentErrorS": -0.0442
+    },
+    {
+     "target": 0.775,
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 0.0388,
+     "ncc": 0.502,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.7362
+    },
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 1.973,
+     "ncc": 0.586,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": 0.973
+    },
+    {
+     "target": 1.55,
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.5695,
+     "ncc": 0.977,
+     "leadingZeroSamples": 2431,
+     "landingContentErrorS": 0.0195
+    },
+    {
+     "target": 2.325,
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOCATED",
+     "audibleStartContentT": 0.042,
+     "ncc": 0.618,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -2.283
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 0,
+    "ncc": 1,
+    "leadingZeroSamples": 1920
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 10556
+  },
+  {
+   "file": "I-single-file.A1.mp3",
+   "kind": "A1",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "audibleStartContentT": 0.0558,
+     "ncc": 0.977,
+     "leadingZeroSamples": 642,
+     "landingContentErrorS": -0.0442
+    },
+    {
+     "target": 0.775,
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "audibleStartContentT": 0.0619,
+     "ncc": 0.61,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.7131
+    },
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 0.0305,
+     "ncc": 0.461,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -0.9695
+    },
+    {
+     "target": 1.55,
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.5695,
+     "ncc": 0.977,
+     "leadingZeroSamples": 2175,
+     "landingContentErrorS": 0.0195
+    },
+    {
+     "target": 2.325,
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "audibleStartContentT": 0.042,
+     "ncc": 0.593,
+     "leadingZeroSamples": 0,
+     "landingContentErrorS": -2.283
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 0,
+    "ncc": 1,
+    "leadingZeroSamples": 2176
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 10459
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.original.mp3",
+   "kind": "original",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.0068,
+     "ncc": 0.984,
+     "leadingZeroSamples": 1917,
+     "landingContentErrorS": 0.0068
+    },
+    {
+     "target": 1.525,
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.5561,
+     "ncc": 0.982,
+     "leadingZeroSamples": 5674,
+     "landingContentErrorS": 0.0311
+    },
+    {
+     "target": 3.05,
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.0966,
+     "ncc": 0.983,
+     "leadingZeroSamples": 5848,
+     "landingContentErrorS": 0.0466
+    },
+    {
+     "target": 3.1,
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.1234,
+     "ncc": 0.988,
+     "leadingZeroSamples": 3673,
+     "landingContentErrorS": 0.0234
+    },
+    {
+     "target": 4.575,
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "audibleStartContentT": 4.6385,
+     "ncc": 0.988,
+     "leadingZeroSamples": 5825,
+     "landingContentErrorS": 0.0635
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 0,
+    "ncc": 1,
+    "leadingZeroSamples": 896
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 10513
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.A1.mp3",
+   "kind": "A1",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.0068,
+     "ncc": 0.984,
+     "leadingZeroSamples": 2301,
+     "landingContentErrorS": 0.0068
+    },
+    {
+     "target": 1.525,
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "audibleStartContentT": 1.5561,
+     "ncc": 0.982,
+     "leadingZeroSamples": 2858,
+     "landingContentErrorS": 0.0311
+    },
+    {
+     "target": 3.05,
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.0966,
+     "ncc": 0.983,
+     "leadingZeroSamples": 6104,
+     "landingContentErrorS": 0.0466
+    },
+    {
+     "target": 3.1,
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "audibleStartContentT": 3.1234,
+     "ncc": 0.988,
+     "leadingZeroSamples": 3545,
+     "landingContentErrorS": 0.0234
+    },
+    {
+     "target": 4.575,
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "audibleStartContentT": 4.6385,
+     "ncc": 0.988,
+     "leadingZeroSamples": 3265,
+     "landingContentErrorS": 0.0635
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "audibleStartContentT": 0,
+    "ncc": 1,
+    "leadingZeroSamples": 2688
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 10495
+  }
+ ],
+ "console": [
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)"
+ ]
+}
