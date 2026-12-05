@@ -1,0 +1,33 @@
+test_every_group_has_negative_and_positive_coverage (__main__.IntegrityVectors.test_every_group_has_negative_and_positive_coverage) ... ok
+test_failed_statement_is_atomic (__main__.IntegrityVectors.test_failed_statement_is_atomic) ... ok
+test_fixture_is_valid (__main__.IntegrityVectors.test_fixture_is_valid) ... ok
+test_vectors (__main__.IntegrityVectors.test_vectors) ... ok
+test_changed_payload_replay_after_purge_rejected (__main__.ReplayProtection.test_changed_payload_replay_after_purge_rejected) ... ok
+test_counter_exhaustion (__main__.ReplayProtection.test_counter_exhaustion) ... ok
+test_delayed_legitimate_submission_other_stream_accepted (__main__.ReplayProtection.test_delayed_legitimate_submission_other_stream_accepted) ... ok
+test_device_reinstall_and_session_renewal (__main__.ReplayProtection.test_device_reinstall_and_session_renewal) ... ok
+test_identical_and_changed_payload_retries_within_retention (__main__.ReplayProtection.test_identical_and_changed_payload_retries_within_retention) ... ok
+test_partial_replay_keeps_original_payload_for_dedupe (__main__.ReplayProtection.test_partial_replay_keeps_original_payload_for_dedupe) ... ok
+test_pinned_base_is_r2_v4 (__main__.ReplayProtection.test_pinned_base_is_r2_v4) ... ok
+test_replay_after_purge_never_recreates_a_resolved_candidate (__main__.ReplayProtection.test_replay_after_purge_never_recreates_a_resolved_candidate) ... ok
+test_retention_bounds_technical_rows_without_touching_candidates (__main__.ReplayProtection.test_retention_bounds_technical_rows_without_touching_candidates) ... FAIL
+test_reused_ordinal_with_new_session_id_rejected (__main__.ReplayProtection.test_reused_ordinal_with_new_session_id_rejected) ... ok
+test_untrusted_device_clock_is_never_an_input (__main__.ReplayProtection.test_untrusted_device_clock_is_never_an_input) ... ok
+test_v4_validation_unchanged (__main__.ReplayProtection.test_v4_validation_unchanged) ... ok
+
+======================================================================
+FAIL: test_retention_bounds_technical_rows_without_touching_candidates (__main__.ReplayProtection.test_retention_bounds_technical_rows_without_touching_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carloskfe/Noetia-e1b/docs/reports/nem027-e1b-20261205/p1/harness/test_p1.py", line 206, in test_retention_bounds_technical_rows_without_touching_candidates
+    self.assertEqual(r.reconcile_at(U, req('s39', 39, final={'reading': R(39)}), now=1001 * DAY)[0], 'REJECTED_REPLAY')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DUPLICATE' != 'REJECTED_REPLAY'
+- DUPLICATE
++ REJECTED_REPLAY
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.140s
+
+FAILED (failures=1)

@@ -1,0 +1,38 @@
+[R1 v3] PASS  CV-1 two claims with the same observed generation  order AB: A=CLAIMED  B=CONTENDED
+[R1 v3] PASS  CV-1 two claims with the same observed generation  order BA: A=CONTENDED  B=CLAIMED
+[R1 v3] PASS  CV-2 claim by d2 vs owner write by d1  order AB: A=APPLIED  B=CLAIMED
+[R1 v3] PASS  CV-2 claim by d2 vs owner write by d1  order BA: A=SESSION_SUPERSEDED:CANDIDATE_CREATED  B=CLAIMED
+[R1 v3] PASS  CV-3 reading vs audio from the same session (independent streams)  order AB: A=APPLIED  B=APPLIED
+[R1 v3] PASS  CV-3 reading vs audio from the same session (independent streams)  order BA: A=APPLIED  B=APPLIED
+[R1 v3] PASS  CV-4 hybrid vs newer reading of the same session  order AB: A=APPLIED  B=APPLIED
+[R1 v3] PASS  CV-4 hybrid vs newer reading of the same session  order BA: A=PARTIAL:audio=APPLIED,reading=STALE_SEQUENCE  B=APPLIED
+[R1 v3] PASS  CV-5 two reconciles with the same offline session and different payloads  order AB: A=DONE:audio=APPLIED  B=REJECTED_PAYLOAD_MISMATCH
+[R1 v3] PASS  CV-5 two reconciles with the same offline session and different payloads  order BA: A=REJECTED_PAYLOAD_MISMATCH  B=DONE:audio=APPLIED
+[R1 v3] PASS  CV-6 reconcile vs claim by another device  order AB: A=DONE:reading=APPLIED  B=CLAIMED
+[R1 v3] PASS  CV-6 reconcile vs claim by another device  order BA: A=DONE:reading=CONFLICT:CANDIDATE_CREATED  B=CLAIMED
+[R1 v3] PASS  CV-7 delayed superseded write vs newer candidate (same device, same stream)  order AB: A=SESSION_SUPERSEDED:CANDIDATE_CREATED  B=SESSION_SUPERSEDED:CANDIDATE_NOT_REPLACED_OLDER
+[R1 v3] PASS  CV-7 delayed superseded write vs newer candidate (same device, same stream)  order BA: A=SESSION_SUPERSEDED:CANDIDATE_REPLACED  B=SESSION_SUPERSEDED:CANDIDATE_CREATED
+[R1 v3] PASS  CV-8 resolve vs candidate replacement (view captured before both)  order AB: A=RESOLVED  B=SESSION_SUPERSEDED:CANDIDATE_CREATED
+[R1 v3] PASS  CV-8 resolve vs candidate replacement (view captured before both)  order BA: A=STALE_CANDIDATE  B=SESSION_SUPERSEDED:CANDIDATE_REPLACED
+[R1 v3] PASS  CV-9 legacy write vs first protocol-2 claim  order AB: A=APPLIED  B=CLAIMED
+[R1 v3] PASS  CV-9 legacy write vs first protocol-2 claim  order BA: A=CANDIDATE:CANDIDATE_CREATED  B=CLAIMED
+[R1 v3 @ 95e1c8d] 18/18 vector orders as specified
+[R2 v4] PASS  CV-1 two claims with the same observed generation  order AB: A=CLAIMED  B=CONTENDED
+[R2 v4] PASS  CV-1 two claims with the same observed generation  order BA: A=CONTENDED  B=CLAIMED
+[R2 v4] PASS  CV-2 claim by d2 vs owner write by d1  order AB: A=APPLIED  B=CLAIMED
+[R2 v4] PASS  CV-2 claim by d2 vs owner write by d1  order BA: A=SESSION_SUPERSEDED:CANDIDATE_CREATED  B=CLAIMED
+[R2 v4] PASS  CV-3 reading vs audio from the same session (independent streams)  order AB: A=APPLIED  B=APPLIED
+[R2 v4] PASS  CV-3 reading vs audio from the same session (independent streams)  order BA: A=APPLIED  B=APPLIED
+[R2 v4] PASS  CV-4 hybrid vs newer reading of the same session  order AB: A=APPLIED  B=APPLIED
+[R2 v4] PASS  CV-4 hybrid vs newer reading of the same session  order BA: A=PARTIAL:audio=APPLIED,reading=STALE_SEQUENCE  B=APPLIED
+[R2 v4] PASS  CV-5 two reconciles with the same offline session and different payloads  order AB: A=DONE:audio=APPLIED  B=REJECTED_PAYLOAD_MISMATCH
+[R2 v4] PASS  CV-5 two reconciles with the same offline session and different payloads  order BA: A=REJECTED_PAYLOAD_MISMATCH  B=DONE:audio=APPLIED
+[R2 v4] PASS  CV-6 reconcile vs claim by another device  order AB: A=DONE:reading=APPLIED  B=CLAIMED
+[R2 v4] PASS  CV-6 reconcile vs claim by another device  order BA: A=DONE:reading=CONFLICT:CANDIDATE_CREATED  B=CLAIMED
+[R2 v4] PASS  CV-7 delayed superseded write vs newer candidate (same device, same stream)  order AB: A=SESSION_SUPERSEDED:CANDIDATE_CREATED  B=SESSION_SUPERSEDED:CANDIDATE_NOT_REPLACED_OLDER
+[R2 v4] PASS  CV-7 delayed superseded write vs newer candidate (same device, same stream)  order BA: A=SESSION_SUPERSEDED:CANDIDATE_REPLACED  B=SESSION_SUPERSEDED:CANDIDATE_CREATED
+[R2 v4] PASS  CV-8 resolve vs candidate replacement (view captured before both)  order AB: A=RESOLVED  B=SESSION_SUPERSEDED:CANDIDATE_CREATED
+[R2 v4] PASS  CV-8 resolve vs candidate replacement (view captured before both)  order BA: A=STALE_CANDIDATE  B=SESSION_SUPERSEDED:CANDIDATE_REPLACED
+[R2 v4] PASS  CV-9 legacy write vs first protocol-2 claim  order AB: A=APPLIED  B=CLAIMED
+[R2 v4] PASS  CV-9 legacy write vs first protocol-2 claim  order BA: A=CANDIDATE:CANDIDATE_CREATED  B=CLAIMED
+[R2 v4 @ 38191ec] 18/18 vector orders as specified
