@@ -108,6 +108,7 @@ shutil.copyfile(os.path.join(H, 'cd4', 'engines', 'capture-worklet.js'), os.path
 json.dump(dict(files=files), open(os.path.join(st, 'manifest.json'), 'w'), indent=1); staged.append('manifest.json')
 open(os.path.join(st, 'index.html'), 'w').write('<!doctype html><html><body>NEM-027 C/D-5 Q-10P</body></html>'); staged.append('index.html')
 json.dump(match, open(os.path.join(st, 'q10p-match.json'), 'w'), indent=1); staged.append('q10p-match.json')
+staged.append('staged-media-hashes.json')                                   # listed before it is written (C/D-5 cleanup gap fixed)
 json.dump(sorted(staged + ['staged-files.json']), open(os.path.join(st, 'staged-files.json'), 'w'))
 json.dump(dict(files=[dict(file=n, sha256=sha(os.path.join(st, n))) for n in sorted(staged) if n.endswith('.mp3')]), open(os.path.join(st, 'staged-media-hashes.json'), 'w'), indent=1)
 print(len(files), 'media files;', sum(len(m['pairs']) for m in match), 'matched target pairs;', len(staged) + 1, 'files')
