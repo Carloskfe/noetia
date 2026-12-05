@@ -1,0 +1,6 @@
+{"step":"test_r2","exit":0,"wall_s":0.27,"max_rss_kib":28036}
+{"step":"mutation_r2","exit":0,"wall_s":9.43,"max_rss_kib":29716}
+{"step":"regression_test_e1a","exit":0,"wall_s":0.18,"max_rss_kib":19504}
+{"step":"regression_test_r1","exit":0,"wall_s":0.47,"max_rss_kib":24680}
+{"step":"regression_mutation_r1","exit":0,"wall_s":5.60,"max_rss_kib":25864}
+{"step":"r1_defect_demonstration","exit":0,"wall_s":0.02,"max_rss_kib":17384}
