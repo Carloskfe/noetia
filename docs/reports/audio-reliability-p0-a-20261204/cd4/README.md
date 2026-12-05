@@ -63,7 +63,8 @@ All paths are relative to `docs/reports/audio-reliability-p0-a-20261204/`. C/D-1
 | `d02304c` | identity gate v4, transcript identity, validator v4, navigation vectors, tests |
 | `1d41901` | listening, device, forced-alignment pilot, provenance and export-readiness packages |
 | `4daef1e` | browser harness v5b, sink image definition, Chromium/Firefox/Range evidence, WebKit stop |
-| *(this commit)* | consolidated report, header assessment §5, L-4 benchmark, cleanup evidence |
+| `0a1c277` | consolidated report, header assessment §5, verification-failure test, L-4 benchmark, cleanup evidence |
+| *(following commit)* | mission record and report SHA references |
 
 **Files:**
 
