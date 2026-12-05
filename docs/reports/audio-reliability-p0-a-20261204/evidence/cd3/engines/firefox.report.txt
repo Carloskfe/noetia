@@ -1,0 +1,21 @@
+firefox 148.0.2
+filipenses-localdev.original.mp3             BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-713.798 maxErr=None bnd=[] drift=None 2x=None
+filipenses-localdev.A1.mp3                   BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.1045 maxErr=None bnd=[] drift=None 2x=None
+filipenses-localdev.A2.mp3                   BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-0.0 maxErr=None bnd=[] drift=None 2x=None
+filipenses-localdev.A2-id3only.mp3           BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-0.0 maxErr=None bnd=[] drift=None 2x=None
+filipenses-localdev.A2-infoonly.mp3          BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-0.0 maxErr=None bnd=[] drift=None 2x=None
+J-mpeg1-44k-stereo-concat.original.mp3       BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-9.4892 maxErr=None bnd=[] drift=None 2x=None
+J-mpeg1-44k-stereo-concat.A1.mp3             BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0653 maxErr=None bnd=[] drift=None 2x=None
+J-mpeg1-44k-stereo-concat.A2.mp3             BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0 maxErr=None bnd=[] drift=None 2x=None
+N-mpeg2-24k-mono-concat.original.mp3         BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-3.562 maxErr=None bnd=[] drift=None 2x=None
+N-mpeg2-24k-mono-concat.A1.mp3               BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.048 maxErr=None bnd=[] drift=None 2x=None
+N-mpeg2-24k-mono-concat.A2.mp3               BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0 maxErr=None bnd=[] drift=None 2x=None
+L-mpeg25-8k-mono-concat.original.mp3         BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-4.2219 maxErr=None bnd=[] drift=None 2x=None
+L-mpeg25-8k-mono-concat.A1.mp3               BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.144 maxErr=None bnd=[] drift=None 2x=None
+L-mpeg25-8k-mono-concat.A2.mp3               BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0 maxErr=None bnd=[] drift=None 2x=None
+I-single-file.control.mp3                    BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0 maxErr=None bnd=[] drift=None 2x=None
+S22b-mpeg2-22k-single.control.mp3            BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=-0.0 maxErr=None bnd=[] drift=None 2x=None
+K-mpeg1-44k-stereo-single.control.mp3        BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0 maxErr=None bnd=[] drift=None 2x=None
+S44b-mpeg1-44k-single.control.mp3            BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0.0 maxErr=None bnd=[] drift=None 2x=None
+S24-mpeg2-24k-single.control.mp3             BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0 maxErr=None bnd=[] drift=None 2x=None
+S08-mpeg25-8k-single.control.mp3             BLOCKED    Q10=BLOCKED    Q11=BLOCKED    dur=0 maxErr=None bnd=[] drift=None 2x=None

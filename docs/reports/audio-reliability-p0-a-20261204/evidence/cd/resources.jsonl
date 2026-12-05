@@ -1,0 +1,5 @@
+{"label":"C-fixtures-L1-L3","status":"rc=0","elapsedS":1.54,"userCpuS":0.70,"sysCpuS":0.86,"peakRssMiB_processTree":55,"peakContainerMiB":0,"workDirDeltaBytes":18031616,"memAvailableAtStart":3976617984,"freeDiskAtStart":35825233920}
+{"label":"C-L4-build","status":"rc=0","elapsedS":2.19,"userCpuS":0.24,"sysCpuS":1.58,"peakRssMiB_processTree":8,"peakContainerMiB":0,"workDirDeltaBytes":636436480,"memAvailableAtStart":3950489600,"freeDiskAtStart":35806986240}
+{"label":"C-manifest","status":"rc=0","elapsedS":1.76,"userCpuS":0.52,"sysCpuS":0.50,"peakRssMiB_processTree":18,"peakContainerMiB":0,"workDirDeltaBytes":0,"memAvailableAtStart":4005408768,"freeDiskAtStart":35170533376}
+{"label":"C-step4-parsers","status":"rc=0","elapsedS":1.00,"userCpuS":0.65,"sysCpuS":0.28,"peakRssMiB_processTree":55,"peakContainerMiB":0,"workDirDeltaBytes":0,"memAvailableAtStart":3978551296,"freeDiskAtStart":35170500608}
+{"label":"C-step5-6-A1-offline","status":"rc=0","elapsedS":9.71,"userCpuS":4.44,"sysCpuS":6.22,"peakRssMiB_processTree":57,"peakContainerMiB":0,"workDirDeltaBytes":9022401,"memAvailableAtStart":3976282112,"freeDiskAtStart":35170578432}

@@ -1,0 +1,8 @@
+Marianela: transcript cues=9298 lastCueEnd=21684.7s mapLastEnd=21678.4s
+  begin               idx=[0, 2, 4, 5, 6] token-containment=[0.75, 1.0, 1.0, 1.0, 1.0]
+  middle              idx=[1726, 1727, 1728, 1729, 1730] token-containment=[0.94, 1.0, 1.0, 1.0, 1.0]
+  end                 idx=[3465, 3466, 3468, 3470, 3472] token-containment=[0.95, 1.0, 1.0, 1.0, 1.0]
+  chapter-transition  idx=[1324, 1540, 1608] token-containment=[1.0, 0.83, 0.75]
+  every-10th phrase (n=221): median=1.00 share<0.5=0.0%
+  start-regressed phrases (n=73): median containment=1.00 share<0.5=1.4%
+  regressed phrases whose text is ALSO present at the expected position: 41/73; median mis-anchor 3.6s early

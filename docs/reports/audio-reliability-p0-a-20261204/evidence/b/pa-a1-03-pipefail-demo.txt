@@ -1,0 +1,20 @@
+== A.1 form 3.3 (no pipefail): failing git | tee | wc -l
+0
+exit=0
+   -> prints 0 and exit=0: indistinguishable from a clean checkout
+== corrected form: set -o pipefail; ...; echo rc=PIPESTATUS
+0
+rc=128 0 0 exit=128
+   -> rc shows git's non-zero status; STOP rule: any non-zero rc
+== A.1 form 3.6: failing docker inspect | grep -c
+0
+exit=1
+   -> prints 0: reads as 'marker absent' although the inspect itself failed
+== corrected form 3.6
+0
+rc=1 1
+== A.1 form 3.7: grep -c ... || true on a missing file
+exit=0
+   -> prints nothing and exit=0
+== corrected form 3.7: test -f first, report rc
+MARKER_FILE_MISSING rc=2

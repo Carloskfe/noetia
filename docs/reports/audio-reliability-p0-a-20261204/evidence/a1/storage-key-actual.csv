@@ -1,0 +1,15 @@
+column_name,shape,url_host_class,ext_class,published,has_sync_map,books
+audioStreamKey,absolute_path,-,other_audio,t,f,1
+audioStreamKey,empty,-,-,t,f,1
+audioStreamKey,null,-,-,t,f,1
+audioStreamKey,object_key,-,mp3,t,t,1
+audioStreamKey,object_key,-,mp3,t,f,1
+audioStreamKey,other_scheme,-,mp3,t,f,1
+audioStreamKey,url,archive.org,m4b,t,t,1
+audioStreamKey,url,archive.org,mp3,f,f,1
+audioStreamKey,url,other_host,no_or_unknown_ext,t,f,1
+audioStreamKey,url,storage.noetia.app,mp3,t,f,1
+audioFileKey,null,-,-,t,f,7
+audioFileKey,null,-,-,f,f,1
+audioFileKey,object_key,-,zip,t,t,1
+audioFileKey,url,archive.org,zip,t,t,1

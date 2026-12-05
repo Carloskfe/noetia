@@ -1,0 +1,32 @@
+{
+ "summary": {
+  "tool": "NEM-027-B.1-identity",
+  "readOnly": true,
+  "mode": "walk",
+  "options": {
+   "bookIds": 2,
+   "emit": false,
+   "chunkBytes": 1048576,
+   "maxBytesPerObject": 52428800,
+   "maxBytesTotal": 134217728,
+   "maxChapters": 0,
+   "requestTimeoutMs": 15000,
+   "deadlineMs": 600000,
+   "attempts": 2,
+   "startByte": -1,
+   "length": 0
+  },
+  "requested": 2,
+  "eligible": 0,
+  "sharedKeyGroups": [],
+  "equalPayloadGroups": [],
+  "requestsTotal": 0,
+  "bytesReadTotal": 0,
+  "durationMs": 292,
+  "resource": {
+   "maxRssMiB": 63,
+   "userCpuMs": 232
+  }
+ },
+ "rows": []
+}

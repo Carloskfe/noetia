@@ -1,0 +1,24 @@
+Bucket created successfully `q/qual`.
+firefox filipenses-localdev.seg0.ctrlA2v2.mp3 done in 58285 ms
+firefox filipenses-localdev.seg1.ctrlA2v2.mp3 done in 56105 ms
+firefox filipenses-localdev.seg2.ctrlA2v2.mp3 done in 55962 ms
+firefox filipenses-localdev.seg3.ctrlA2v2.mp3 done in 55963 ms
+firefox filipenses-localdev.A2v2.mp3 done in 206436 ms
+firefox J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3 done in 42109 ms
+firefox J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3 done in 42087 ms
+firefox J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3 done in 11668 ms
+firefox J-mpeg1-44k-stereo-concat.A2v2.mp3 done in 90282 ms
+firefox N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3 done in 40128 ms
+firefox N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3 done in 11450 ms
+firefox N-mpeg2-24k-mono-concat.A2v2.mp3 done in 67308 ms
+firefox L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3 done in 40881 ms
+firefox L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3 done in 26216 ms
+firefox L-mpeg25-8k-mono-concat.A2v2.mp3 done in 61478 ms
+firefox W08a-pcm-control.wav done in 70308 ms
+firefox W08b-pcm-control.wav done in 40938 ms
+firefox W22a-pcm-control.wav done in 70882 ms
+firefox W22b-pcm-control.wav done in 70657 ms
+firefox W24a-pcm-control.wav done in 40006 ms
+firefox W24b-pcm-control.wav done in 68990 ms
+firefox W44a-pcm-control.wav done in 73368 ms
+firefox W44b-pcm-control.wav done in 72404 ms

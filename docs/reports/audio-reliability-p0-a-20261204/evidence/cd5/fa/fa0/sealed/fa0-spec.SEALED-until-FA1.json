@@ -1,0 +1,3936 @@
+{
+ "asset": "/home/carloskfe/nem027-cd/inputs/L1/filipenses-localdev.mp3",
+ "asset_sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 280.0348,
+   "payload_sha256": "9b90e62c2dd9f1e1b519ff6ab8ead8a89cd54235d3da1c34c3b4823068c66815"
+  },
+  {
+   "index": 1,
+   "start": 280.0348,
+   "end": 548.5213,
+   "payload_sha256": "0262064c123103dafa3f84cd1988f3868aca577260fba4fd6afe955a4f348ddf"
+  },
+  {
+   "index": 2,
+   "start": 548.5213,
+   "end": 761.3932,
+   "payload_sha256": "3c642faf45d06be324884950f27bc9f5d4ff7d55268a8167eb4dca3bd8a29995"
+  },
+  {
+   "index": 3,
+   "start": 761.3932,
+   "end": 993.8307,
+   "payload_sha256": "5a55974a4f944d47460db4724d386c8498435701ef2a4e0c30fd56898ad5a99e"
+  }
+ ],
+ "decoded_samples": 21913967,
+ "sr": 22050,
+ "trim_samples": 1105,
+ "excerpts": [
+  {
+   "id": "E1",
+   "kind": "segment 1/2 transition; chapter-2 announcement vs stored title/footer text (mismatch)",
+   "core": [
+    260.535,
+    299.535
+   ],
+   "region": [
+    257.535,
+    302.535
+   ]
+  },
+  {
+   "id": "E2",
+   "kind": "A-unmatched (alignment_gap) region: 6 gap phrases",
+   "core": [
+    894.72,
+    933.72
+   ],
+   "region": [
+    891.72,
+    936.72
+   ]
+  },
+  {
+   "id": "E3",
+   "kind": "repeated passage (A ambiguous_repeat phrase 126)",
+   "core": [
+    538.521,
+    577.521
+   ],
+   "region": [
+    535.521,
+    580.521
+   ]
+  },
+  {
+   "id": "E4",
+   "kind": "normal prose (fully A-timed)",
+   "core": [
+    688.271,
+    727.271
+   ],
+   "region": [
+    685.271,
+    730.271
+   ]
+  }
+ ],
+ "distinct_audio_s": 180.0,
+ "utterances": {
+  "B1": [
+   {
+    "id": "E1-p60",
+    "excerpt": "E1",
+    "speaker": "seg0",
+    "window": [
+     266.439,
+     275.36
+    ],
+    "tokens": [
+     {
+      "phrase": 60,
+      "pos": 1,
+      "word": "Teniendo",
+      "norm": "teniendo"
+     },
+     {
+      "phrase": 60,
+      "pos": 2,
+      "word": "el",
+      "norm": "el"
+     },
+     {
+      "phrase": 60,
+      "pos": 3,
+      "word": "mismo",
+      "norm": "mismo"
+     },
+     {
+      "phrase": 60,
+      "pos": 4,
+      "word": "conflicto",
+      "norm": "conflicto"
+     },
+     {
+      "phrase": 60,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 60,
+      "pos": 6,
+      "word": "habéis",
+      "norm": "habéis"
+     },
+     {
+      "phrase": 60,
+      "pos": 7,
+      "word": "visto",
+      "norm": "visto"
+     },
+     {
+      "phrase": 60,
+      "pos": 8,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 60,
+      "pos": 9,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 60,
+      "pos": 10,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 60,
+      "pos": 11,
+      "word": "ahora",
+      "norm": "ahora"
+     },
+     {
+      "phrase": 60,
+      "pos": 12,
+      "word": "oís",
+      "norm": "oís"
+     },
+     {
+      "phrase": 60,
+      "pos": 13,
+      "word": "estar",
+      "norm": "estar"
+     },
+     {
+      "phrase": 60,
+      "pos": 14,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 60,
+      "pos": 15,
+      "word": "mí",
+      "norm": "mí"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E1-p64",
+    "excerpt": "E1",
+    "speaker": "seg1",
+    "window": [
+     284.665,
+     286.242
+    ],
+    "tokens": [
+     {
+      "phrase": 64,
+      "pos": 0,
+      "word": "La",
+      "norm": "la"
+     },
+     {
+      "phrase": 64,
+      "pos": 1,
+      "word": "Biblia",
+      "norm": "biblia"
+     },
+     {
+      "phrase": 64,
+      "pos": 2,
+      "word": "Epístola",
+      "norm": "epístola"
+     },
+     {
+      "phrase": 64,
+      "pos": 3,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 64,
+      "pos": 4,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 64,
+      "pos": 5,
+      "word": "Filipenses",
+      "norm": "filipenses"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E3-p128",
+    "excerpt": "E3",
+    "speaker": "seg2",
+    "window": [
+     553.147,
+     554.715
+    ],
+    "tokens": [
+     {
+      "phrase": 128,
+      "pos": 0,
+      "word": "La",
+      "norm": "la"
+     },
+     {
+      "phrase": 128,
+      "pos": 1,
+      "word": "Biblia",
+      "norm": "biblia"
+     },
+     {
+      "phrase": 128,
+      "pos": 2,
+      "word": "Epístola",
+      "norm": "epístola"
+     },
+     {
+      "phrase": 128,
+      "pos": 3,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 128,
+      "pos": 4,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 128,
+      "pos": 5,
+      "word": "Filipenses",
+      "norm": "filipenses"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E3-p130",
+    "excerpt": "E3",
+    "speaker": "seg2",
+    "window": [
+     568.191,
+     578.711
+    ],
+    "tokens": [
+     {
+      "phrase": 130,
+      "pos": 1,
+      "word": "Resta",
+      "norm": "resta"
+     },
+     {
+      "phrase": 130,
+      "pos": 2,
+      "word": "hermanos",
+      "norm": "hermanos"
+     },
+     {
+      "phrase": 130,
+      "pos": 3,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 130,
+      "pos": 4,
+      "word": "os",
+      "norm": "os"
+     },
+     {
+      "phrase": 130,
+      "pos": 5,
+      "word": "gocéis",
+      "norm": "gocéis"
+     },
+     {
+      "phrase": 130,
+      "pos": 6,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 130,
+      "pos": 7,
+      "word": "el",
+      "norm": "el"
+     },
+     {
+      "phrase": 130,
+      "pos": 8,
+      "word": "Señor",
+      "norm": "señor"
+     },
+     {
+      "phrase": 130,
+      "pos": 9,
+      "word": "A",
+      "norm": "a"
+     },
+     {
+      "phrase": 130,
+      "pos": 10,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 130,
+      "pos": 11,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 130,
+      "pos": 12,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 130,
+      "pos": 13,
+      "word": "verdad",
+      "norm": "verdad"
+     },
+     {
+      "phrase": 130,
+      "pos": 14,
+      "word": "no",
+      "norm": "no"
+     },
+     {
+      "phrase": 130,
+      "pos": 15,
+      "word": "es",
+      "norm": "es"
+     },
+     {
+      "phrase": 130,
+      "pos": 16,
+      "word": "molesto",
+      "norm": "molesto"
+     },
+     {
+      "phrase": 130,
+      "pos": 17,
+      "word": "el",
+      "norm": "el"
+     },
+     {
+      "phrase": 130,
+      "pos": 18,
+      "word": "escribiros",
+      "norm": "escribiros"
+     },
+     {
+      "phrase": 130,
+      "pos": 19,
+      "word": "las",
+      "norm": "las"
+     },
+     {
+      "phrase": 130,
+      "pos": 20,
+      "word": "mismas",
+      "norm": "mismas"
+     },
+     {
+      "phrase": 130,
+      "pos": 21,
+      "word": "cosas",
+      "norm": "cosas"
+     },
+     {
+      "phrase": 130,
+      "pos": 22,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 130,
+      "pos": 23,
+      "word": "para",
+      "norm": "para"
+     },
+     {
+      "phrase": 130,
+      "pos": 24,
+      "word": "vosotros",
+      "norm": "vosotros"
+     },
+     {
+      "phrase": 130,
+      "pos": 25,
+      "word": "es",
+      "norm": "es"
+     },
+     {
+      "phrase": 130,
+      "pos": 26,
+      "word": "seguro",
+      "norm": "seguro"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E4-p156",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     688.271,
+     693.731
+    ],
+    "tokens": [
+     {
+      "phrase": 156,
+      "pos": 1,
+      "word": "Prosigo",
+      "norm": "prosigo"
+     },
+     {
+      "phrase": 156,
+      "pos": 2,
+      "word": "al",
+      "norm": "al"
+     },
+     {
+      "phrase": 156,
+      "pos": 3,
+      "word": "blanco",
+      "norm": "blanco"
+     },
+     {
+      "phrase": 156,
+      "pos": 4,
+      "word": "al",
+      "norm": "al"
+     },
+     {
+      "phrase": 156,
+      "pos": 5,
+      "word": "premio",
+      "norm": "premio"
+     },
+     {
+      "phrase": 156,
+      "pos": 6,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 156,
+      "pos": 7,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 156,
+      "pos": 8,
+      "word": "soberana",
+      "norm": "soberana"
+     },
+     {
+      "phrase": 156,
+      "pos": 9,
+      "word": "vocación",
+      "norm": "vocación"
+     },
+     {
+      "phrase": 156,
+      "pos": 10,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 156,
+      "pos": 11,
+      "word": "Dios",
+      "norm": "dios"
+     },
+     {
+      "phrase": 156,
+      "pos": 12,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 156,
+      "pos": 13,
+      "word": "Cristo",
+      "norm": "cristo"
+     },
+     {
+      "phrase": 156,
+      "pos": 14,
+      "word": "Jesús",
+      "norm": "jesús"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E4-p158",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     693.731,
+     702.851
+    ],
+    "tokens": [
+     {
+      "phrase": 158,
+      "pos": 1,
+      "word": "Así",
+      "norm": "así"
+     },
+     {
+      "phrase": 158,
+      "pos": 2,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 158,
+      "pos": 3,
+      "word": "todos",
+      "norm": "todos"
+     },
+     {
+      "phrase": 158,
+      "pos": 4,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 158,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 158,
+      "pos": 6,
+      "word": "somos",
+      "norm": "somos"
+     },
+     {
+      "phrase": 158,
+      "pos": 7,
+      "word": "perfectos",
+      "norm": "perfectos"
+     },
+     {
+      "phrase": 158,
+      "pos": 8,
+      "word": "esto",
+      "norm": "esto"
+     },
+     {
+      "phrase": 158,
+      "pos": 9,
+      "word": "mismo",
+      "norm": "mismo"
+     },
+     {
+      "phrase": 158,
+      "pos": 10,
+      "word": "sintamos",
+      "norm": "sintamos"
+     },
+     {
+      "phrase": 158,
+      "pos": 11,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 158,
+      "pos": 12,
+      "word": "si",
+      "norm": "si"
+     },
+     {
+      "phrase": 158,
+      "pos": 13,
+      "word": "otra",
+      "norm": "otra"
+     },
+     {
+      "phrase": 158,
+      "pos": 14,
+      "word": "cosa",
+      "norm": "cosa"
+     },
+     {
+      "phrase": 158,
+      "pos": 15,
+      "word": "sentís",
+      "norm": "sentís"
+     },
+     {
+      "phrase": 158,
+      "pos": 16,
+      "word": "esto",
+      "norm": "esto"
+     },
+     {
+      "phrase": 158,
+      "pos": 17,
+      "word": "también",
+      "norm": "también"
+     },
+     {
+      "phrase": 158,
+      "pos": 18,
+      "word": "os",
+      "norm": "os"
+     },
+     {
+      "phrase": 158,
+      "pos": 19,
+      "word": "revelará",
+      "norm": "revelará"
+     },
+     {
+      "phrase": 158,
+      "pos": 20,
+      "word": "Dios",
+      "norm": "dios"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E4-p160",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     704.24,
+     710.071
+    ],
+    "tokens": [
+     {
+      "phrase": 160,
+      "pos": 1,
+      "word": "Empero",
+      "norm": "empero"
+     },
+     {
+      "phrase": 160,
+      "pos": 2,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 160,
+      "pos": 3,
+      "word": "aquello",
+      "norm": "aquello"
+     },
+     {
+      "phrase": 160,
+      "pos": 4,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 160,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 160,
+      "pos": 6,
+      "word": "hemos",
+      "norm": "hemos"
+     },
+     {
+      "phrase": 160,
+      "pos": 7,
+      "word": "llegado",
+      "norm": "llegado"
+     },
+     {
+      "phrase": 160,
+      "pos": 8,
+      "word": "vamos",
+      "norm": "vamos"
+     },
+     {
+      "phrase": 160,
+      "pos": 9,
+      "word": "por",
+      "norm": "por"
+     },
+     {
+      "phrase": 160,
+      "pos": 10,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 160,
+      "pos": 11,
+      "word": "misma",
+      "norm": "misma"
+     },
+     {
+      "phrase": 160,
+      "pos": 12,
+      "word": "regla",
+      "norm": "regla"
+     },
+     {
+      "phrase": 160,
+      "pos": 13,
+      "word": "sintamos",
+      "norm": "sintamos"
+     },
+     {
+      "phrase": 160,
+      "pos": 14,
+      "word": "una",
+      "norm": "una"
+     },
+     {
+      "phrase": 160,
+      "pos": 15,
+      "word": "misma",
+      "norm": "misma"
+     },
+     {
+      "phrase": 160,
+      "pos": 16,
+      "word": "cosa",
+      "norm": "cosa"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E4-p162",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     711.371,
+     717.731
+    ],
+    "tokens": [
+     {
+      "phrase": 162,
+      "pos": 1,
+      "word": "Hermanos",
+      "norm": "hermanos"
+     },
+     {
+      "phrase": 162,
+      "pos": 2,
+      "word": "sed",
+      "norm": "sed"
+     },
+     {
+      "phrase": 162,
+      "pos": 3,
+      "word": "imitadores",
+      "norm": "imitadores"
+     },
+     {
+      "phrase": 162,
+      "pos": 4,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 162,
+      "pos": 5,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 162,
+      "pos": 6,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 162,
+      "pos": 7,
+      "word": "mirad",
+      "norm": "mirad"
+     },
+     {
+      "phrase": 162,
+      "pos": 8,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 162,
+      "pos": 9,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 162,
+      "pos": 10,
+      "word": "así",
+      "norm": "así"
+     },
+     {
+      "phrase": 162,
+      "pos": 11,
+      "word": "anduvieren",
+      "norm": "anduvieren"
+     },
+     {
+      "phrase": 162,
+      "pos": 12,
+      "word": "como",
+      "norm": "como"
+     },
+     {
+      "phrase": 162,
+      "pos": 13,
+      "word": "nos",
+      "norm": "nos"
+     },
+     {
+      "phrase": 162,
+      "pos": 14,
+      "word": "tenéis",
+      "norm": "tenéis"
+     },
+     {
+      "phrase": 162,
+      "pos": 15,
+      "word": "por",
+      "norm": "por"
+     },
+     {
+      "phrase": 162,
+      "pos": 16,
+      "word": "ejemplo",
+      "norm": "ejemplo"
+     }
+    ],
+    "edges": false
+   },
+   {
+    "id": "E4-p164",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     717.731,
+     726.351
+    ],
+    "tokens": [
+     {
+      "phrase": 164,
+      "pos": 1,
+      "word": "Porque",
+      "norm": "porque"
+     },
+     {
+      "phrase": 164,
+      "pos": 2,
+      "word": "muchos",
+      "norm": "muchos"
+     },
+     {
+      "phrase": 164,
+      "pos": 3,
+      "word": "andan",
+      "norm": "andan"
+     },
+     {
+      "phrase": 164,
+      "pos": 4,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 164,
+      "pos": 5,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 164,
+      "pos": 6,
+      "word": "cuales",
+      "norm": "cuales"
+     },
+     {
+      "phrase": 164,
+      "pos": 7,
+      "word": "os",
+      "norm": "os"
+     },
+     {
+      "phrase": 164,
+      "pos": 8,
+      "word": "dije",
+      "norm": "dije"
+     },
+     {
+      "phrase": 164,
+      "pos": 9,
+      "word": "muchas",
+      "norm": "muchas"
+     },
+     {
+      "phrase": 164,
+      "pos": 10,
+      "word": "veces",
+      "norm": "veces"
+     },
+     {
+      "phrase": 164,
+      "pos": 11,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 164,
+      "pos": 12,
+      "word": "aun",
+      "norm": "aun"
+     },
+     {
+      "phrase": 164,
+      "pos": 13,
+      "word": "ahora",
+      "norm": "ahora"
+     },
+     {
+      "phrase": 164,
+      "pos": 14,
+      "word": "lo",
+      "norm": "lo"
+     },
+     {
+      "phrase": 164,
+      "pos": 15,
+      "word": "digo",
+      "norm": "digo"
+     },
+     {
+      "phrase": 164,
+      "pos": 16,
+      "word": "llorando",
+      "norm": "llorando"
+     },
+     {
+      "phrase": 164,
+      "pos": 17,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 164,
+      "pos": 18,
+      "word": "son",
+      "norm": "son"
+     },
+     {
+      "phrase": 164,
+      "pos": 19,
+      "word": "enemigos",
+      "norm": "enemigos"
+     },
+     {
+      "phrase": 164,
+      "pos": 20,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 164,
+      "pos": 21,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 164,
+      "pos": 22,
+      "word": "cruz",
+      "norm": "cruz"
+     },
+     {
+      "phrase": 164,
+      "pos": 23,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 164,
+      "pos": 24,
+      "word": "Cristo",
+      "norm": "cristo"
+     }
+    ],
+    "edges": false
+   }
+  ],
+  "B2": [
+   {
+    "id": "E1-w0-257.5",
+    "excerpt": "E1",
+    "speaker": "seg0",
+    "window": [
+     257.535,
+     280.035
+    ],
+    "tokens": [
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     },
+     {
+      "phrase": 60,
+      "pos": 1,
+      "word": "Teniendo",
+      "norm": "teniendo"
+     },
+     {
+      "phrase": 60,
+      "pos": 2,
+      "word": "el",
+      "norm": "el"
+     },
+     {
+      "phrase": 60,
+      "pos": 3,
+      "word": "mismo",
+      "norm": "mismo"
+     },
+     {
+      "phrase": 60,
+      "pos": 4,
+      "word": "conflicto",
+      "norm": "conflicto"
+     },
+     {
+      "phrase": 60,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 60,
+      "pos": 6,
+      "word": "habéis",
+      "norm": "habéis"
+     },
+     {
+      "phrase": 60,
+      "pos": 7,
+      "word": "visto",
+      "norm": "visto"
+     },
+     {
+      "phrase": 60,
+      "pos": 8,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 60,
+      "pos": 9,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 60,
+      "pos": 10,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 60,
+      "pos": 11,
+      "word": "ahora",
+      "norm": "ahora"
+     },
+     {
+      "phrase": 60,
+      "pos": 12,
+      "word": "oís",
+      "norm": "oís"
+     },
+     {
+      "phrase": 60,
+      "pos": 13,
+      "word": "estar",
+      "norm": "estar"
+     },
+     {
+      "phrase": 60,
+      "pos": 14,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 60,
+      "pos": 15,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     }
+    ],
+    "edges": true,
+    "phrases": [
+     60
+    ],
+    "mismatch_candidates": []
+   },
+   {
+    "id": "E2-w0-891.7",
+    "excerpt": "E2",
+    "speaker": "seg3",
+    "window": [
+     891.72,
+     926.72
+    ],
+    "tokens": [
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     },
+     {
+      "phrase": 200,
+      "pos": 1,
+      "word": "Todo",
+      "norm": "todo"
+     },
+     {
+      "phrase": 200,
+      "pos": 2,
+      "word": "lo",
+      "norm": "lo"
+     },
+     {
+      "phrase": 200,
+      "pos": 3,
+      "word": "puedo",
+      "norm": "puedo"
+     },
+     {
+      "phrase": 200,
+      "pos": 4,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 200,
+      "pos": 5,
+      "word": "Cristo",
+      "norm": "cristo"
+     },
+     {
+      "phrase": 200,
+      "pos": 6,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 200,
+      "pos": 7,
+      "word": "me",
+      "norm": "me"
+     },
+     {
+      "phrase": 200,
+      "pos": 8,
+      "word": "fortalece",
+      "norm": "fortalece"
+     },
+     {
+      "phrase": 202,
+      "pos": 1,
+      "word": "Sin",
+      "norm": "sin"
+     },
+     {
+      "phrase": 202,
+      "pos": 2,
+      "word": "embargo",
+      "norm": "embargo"
+     },
+     {
+      "phrase": 202,
+      "pos": 3,
+      "word": "bien",
+      "norm": "bien"
+     },
+     {
+      "phrase": 202,
+      "pos": 4,
+      "word": "hicisteis",
+      "norm": "hicisteis"
+     },
+     {
+      "phrase": 202,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 202,
+      "pos": 6,
+      "word": "comunicasteis",
+      "norm": "comunicasteis"
+     },
+     {
+      "phrase": 202,
+      "pos": 7,
+      "word": "juntamente",
+      "norm": "juntamente"
+     },
+     {
+      "phrase": 202,
+      "pos": 8,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 202,
+      "pos": 9,
+      "word": "mi",
+      "norm": "mi"
+     },
+     {
+      "phrase": 202,
+      "pos": 10,
+      "word": "tribulación",
+      "norm": "tribulación"
+     },
+     {
+      "phrase": 204,
+      "pos": 1,
+      "word": "Y",
+      "norm": "y"
+     },
+     {
+      "phrase": 204,
+      "pos": 2,
+      "word": "sabéis",
+      "norm": "sabéis"
+     },
+     {
+      "phrase": 204,
+      "pos": 3,
+      "word": "también",
+      "norm": "también"
+     },
+     {
+      "phrase": 204,
+      "pos": 4,
+      "word": "vosotros",
+      "norm": "vosotros"
+     },
+     {
+      "phrase": 204,
+      "pos": 5,
+      "word": "oh",
+      "norm": "oh"
+     },
+     {
+      "phrase": 204,
+      "pos": 6,
+      "word": "Filipenses",
+      "norm": "filipenses"
+     },
+     {
+      "phrase": 204,
+      "pos": 7,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 204,
+      "pos": 8,
+      "word": "al",
+      "norm": "al"
+     },
+     {
+      "phrase": 204,
+      "pos": 9,
+      "word": "principio",
+      "norm": "principio"
+     },
+     {
+      "phrase": 204,
+      "pos": 10,
+      "word": "del",
+      "norm": "del"
+     },
+     {
+      "phrase": 204,
+      "pos": 11,
+      "word": "evangelio",
+      "norm": "evangelio"
+     },
+     {
+      "phrase": 204,
+      "pos": 12,
+      "word": "cuando",
+      "norm": "cuando"
+     },
+     {
+      "phrase": 204,
+      "pos": 13,
+      "word": "partí",
+      "norm": "partí"
+     },
+     {
+      "phrase": 204,
+      "pos": 14,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 204,
+      "pos": 15,
+      "word": "Macedonia",
+      "norm": "macedonia"
+     },
+     {
+      "phrase": 204,
+      "pos": 16,
+      "word": "ninguna",
+      "norm": "ninguna"
+     },
+     {
+      "phrase": 204,
+      "pos": 17,
+      "word": "iglesia",
+      "norm": "iglesia"
+     },
+     {
+      "phrase": 204,
+      "pos": 18,
+      "word": "me",
+      "norm": "me"
+     },
+     {
+      "phrase": 204,
+      "pos": 19,
+      "word": "comunicó",
+      "norm": "comunicó"
+     },
+     {
+      "phrase": 204,
+      "pos": 20,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 204,
+      "pos": 21,
+      "word": "razón",
+      "norm": "razón"
+     },
+     {
+      "phrase": 204,
+      "pos": 22,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 204,
+      "pos": 23,
+      "word": "dar",
+      "norm": "dar"
+     },
+     {
+      "phrase": 204,
+      "pos": 24,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 204,
+      "pos": 25,
+      "word": "recibir",
+      "norm": "recibir"
+     },
+     {
+      "phrase": 204,
+      "pos": 26,
+      "word": "sino",
+      "norm": "sino"
+     },
+     {
+      "phrase": 204,
+      "pos": 27,
+      "word": "vosotros",
+      "norm": "vosotros"
+     },
+     {
+      "phrase": 204,
+      "pos": 28,
+      "word": "solos",
+      "norm": "solos"
+     },
+     {
+      "phrase": 206,
+      "pos": 1,
+      "word": "Porque",
+      "norm": "porque"
+     },
+     {
+      "phrase": 206,
+      "pos": 2,
+      "word": "aun",
+      "norm": "aun"
+     },
+     {
+      "phrase": 206,
+      "pos": 3,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 206,
+      "pos": 4,
+      "word": "Tesalónica",
+      "norm": "tesalónica"
+     },
+     {
+      "phrase": 206,
+      "pos": 5,
+      "word": "me",
+      "norm": "me"
+     },
+     {
+      "phrase": 206,
+      "pos": 6,
+      "word": "enviasteis",
+      "norm": "enviasteis"
+     },
+     {
+      "phrase": 206,
+      "pos": 7,
+      "word": "lo",
+      "norm": "lo"
+     },
+     {
+      "phrase": 206,
+      "pos": 8,
+      "word": "necesario",
+      "norm": "necesario"
+     },
+     {
+      "phrase": 206,
+      "pos": 9,
+      "word": "una",
+      "norm": "una"
+     },
+     {
+      "phrase": 206,
+      "pos": 10,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 206,
+      "pos": 11,
+      "word": "dos",
+      "norm": "dos"
+     },
+     {
+      "phrase": 206,
+      "pos": 12,
+      "word": "veces",
+      "norm": "veces"
+     },
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     }
+    ],
+    "edges": true,
+    "phrases": [
+     200,
+     202,
+     204,
+     206
+    ],
+    "mismatch_candidates": []
+   },
+   {
+    "id": "E2-w1-901.7",
+    "excerpt": "E2",
+    "speaker": "seg3",
+    "window": [
+     901.72,
+     936.72
+    ],
+    "tokens": [
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     },
+     {
+      "phrase": 204,
+      "pos": 1,
+      "word": "Y",
+      "norm": "y"
+     },
+     {
+      "phrase": 204,
+      "pos": 2,
+      "word": "sabéis",
+      "norm": "sabéis"
+     },
+     {
+      "phrase": 204,
+      "pos": 3,
+      "word": "también",
+      "norm": "también"
+     },
+     {
+      "phrase": 204,
+      "pos": 4,
+      "word": "vosotros",
+      "norm": "vosotros"
+     },
+     {
+      "phrase": 204,
+      "pos": 5,
+      "word": "oh",
+      "norm": "oh"
+     },
+     {
+      "phrase": 204,
+      "pos": 6,
+      "word": "Filipenses",
+      "norm": "filipenses"
+     },
+     {
+      "phrase": 204,
+      "pos": 7,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 204,
+      "pos": 8,
+      "word": "al",
+      "norm": "al"
+     },
+     {
+      "phrase": 204,
+      "pos": 9,
+      "word": "principio",
+      "norm": "principio"
+     },
+     {
+      "phrase": 204,
+      "pos": 10,
+      "word": "del",
+      "norm": "del"
+     },
+     {
+      "phrase": 204,
+      "pos": 11,
+      "word": "evangelio",
+      "norm": "evangelio"
+     },
+     {
+      "phrase": 204,
+      "pos": 12,
+      "word": "cuando",
+      "norm": "cuando"
+     },
+     {
+      "phrase": 204,
+      "pos": 13,
+      "word": "partí",
+      "norm": "partí"
+     },
+     {
+      "phrase": 204,
+      "pos": 14,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 204,
+      "pos": 15,
+      "word": "Macedonia",
+      "norm": "macedonia"
+     },
+     {
+      "phrase": 204,
+      "pos": 16,
+      "word": "ninguna",
+      "norm": "ninguna"
+     },
+     {
+      "phrase": 204,
+      "pos": 17,
+      "word": "iglesia",
+      "norm": "iglesia"
+     },
+     {
+      "phrase": 204,
+      "pos": 18,
+      "word": "me",
+      "norm": "me"
+     },
+     {
+      "phrase": 204,
+      "pos": 19,
+      "word": "comunicó",
+      "norm": "comunicó"
+     },
+     {
+      "phrase": 204,
+      "pos": 20,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 204,
+      "pos": 21,
+      "word": "razón",
+      "norm": "razón"
+     },
+     {
+      "phrase": 204,
+      "pos": 22,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 204,
+      "pos": 23,
+      "word": "dar",
+      "norm": "dar"
+     },
+     {
+      "phrase": 204,
+      "pos": 24,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 204,
+      "pos": 25,
+      "word": "recibir",
+      "norm": "recibir"
+     },
+     {
+      "phrase": 204,
+      "pos": 26,
+      "word": "sino",
+      "norm": "sino"
+     },
+     {
+      "phrase": 204,
+      "pos": 27,
+      "word": "vosotros",
+      "norm": "vosotros"
+     },
+     {
+      "phrase": 204,
+      "pos": 28,
+      "word": "solos",
+      "norm": "solos"
+     },
+     {
+      "phrase": 206,
+      "pos": 1,
+      "word": "Porque",
+      "norm": "porque"
+     },
+     {
+      "phrase": 206,
+      "pos": 2,
+      "word": "aun",
+      "norm": "aun"
+     },
+     {
+      "phrase": 206,
+      "pos": 3,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 206,
+      "pos": 4,
+      "word": "Tesalónica",
+      "norm": "tesalónica"
+     },
+     {
+      "phrase": 206,
+      "pos": 5,
+      "word": "me",
+      "norm": "me"
+     },
+     {
+      "phrase": 206,
+      "pos": 6,
+      "word": "enviasteis",
+      "norm": "enviasteis"
+     },
+     {
+      "phrase": 206,
+      "pos": 7,
+      "word": "lo",
+      "norm": "lo"
+     },
+     {
+      "phrase": 206,
+      "pos": 8,
+      "word": "necesario",
+      "norm": "necesario"
+     },
+     {
+      "phrase": 206,
+      "pos": 9,
+      "word": "una",
+      "norm": "una"
+     },
+     {
+      "phrase": 206,
+      "pos": 10,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 206,
+      "pos": 11,
+      "word": "dos",
+      "norm": "dos"
+     },
+     {
+      "phrase": 206,
+      "pos": 12,
+      "word": "veces",
+      "norm": "veces"
+     },
+     {
+      "phrase": 208,
+      "pos": 1,
+      "word": "No",
+      "norm": "no"
+     },
+     {
+      "phrase": 208,
+      "pos": 2,
+      "word": "porque",
+      "norm": "porque"
+     },
+     {
+      "phrase": 208,
+      "pos": 3,
+      "word": "busque",
+      "norm": "busque"
+     },
+     {
+      "phrase": 208,
+      "pos": 4,
+      "word": "dádivas",
+      "norm": "dádivas"
+     },
+     {
+      "phrase": 208,
+      "pos": 5,
+      "word": "mas",
+      "norm": "mas"
+     },
+     {
+      "phrase": 208,
+      "pos": 6,
+      "word": "busco",
+      "norm": "busco"
+     },
+     {
+      "phrase": 208,
+      "pos": 7,
+      "word": "fruto",
+      "norm": "fruto"
+     },
+     {
+      "phrase": 208,
+      "pos": 8,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 208,
+      "pos": 9,
+      "word": "abunde",
+      "norm": "abunde"
+     },
+     {
+      "phrase": 208,
+      "pos": 10,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 208,
+      "pos": 11,
+      "word": "vuestra",
+      "norm": "vuestra"
+     },
+     {
+      "phrase": 208,
+      "pos": 12,
+      "word": "cuenta",
+      "norm": "cuenta"
+     },
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     }
+    ],
+    "edges": true,
+    "phrases": [
+     204,
+     206,
+     208
+    ],
+    "mismatch_candidates": []
+   },
+   {
+    "id": "E3-w1-548.5",
+    "excerpt": "E3",
+    "speaker": "seg2",
+    "window": [
+     548.521,
+     580.521
+    ],
+    "tokens": [
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     },
+     {
+      "phrase": 130,
+      "pos": 1,
+      "word": "Resta",
+      "norm": "resta"
+     },
+     {
+      "phrase": 130,
+      "pos": 2,
+      "word": "hermanos",
+      "norm": "hermanos"
+     },
+     {
+      "phrase": 130,
+      "pos": 3,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 130,
+      "pos": 4,
+      "word": "os",
+      "norm": "os"
+     },
+     {
+      "phrase": 130,
+      "pos": 5,
+      "word": "gocéis",
+      "norm": "gocéis"
+     },
+     {
+      "phrase": 130,
+      "pos": 6,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 130,
+      "pos": 7,
+      "word": "el",
+      "norm": "el"
+     },
+     {
+      "phrase": 130,
+      "pos": 8,
+      "word": "Señor",
+      "norm": "señor"
+     },
+     {
+      "phrase": 130,
+      "pos": 9,
+      "word": "A",
+      "norm": "a"
+     },
+     {
+      "phrase": 130,
+      "pos": 10,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 130,
+      "pos": 11,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 130,
+      "pos": 12,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 130,
+      "pos": 13,
+      "word": "verdad",
+      "norm": "verdad"
+     },
+     {
+      "phrase": 130,
+      "pos": 14,
+      "word": "no",
+      "norm": "no"
+     },
+     {
+      "phrase": 130,
+      "pos": 15,
+      "word": "es",
+      "norm": "es"
+     },
+     {
+      "phrase": 130,
+      "pos": 16,
+      "word": "molesto",
+      "norm": "molesto"
+     },
+     {
+      "phrase": 130,
+      "pos": 17,
+      "word": "el",
+      "norm": "el"
+     },
+     {
+      "phrase": 130,
+      "pos": 18,
+      "word": "escribiros",
+      "norm": "escribiros"
+     },
+     {
+      "phrase": 130,
+      "pos": 19,
+      "word": "las",
+      "norm": "las"
+     },
+     {
+      "phrase": 130,
+      "pos": 20,
+      "word": "mismas",
+      "norm": "mismas"
+     },
+     {
+      "phrase": 130,
+      "pos": 21,
+      "word": "cosas",
+      "norm": "cosas"
+     },
+     {
+      "phrase": 130,
+      "pos": 22,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 130,
+      "pos": 23,
+      "word": "para",
+      "norm": "para"
+     },
+     {
+      "phrase": 130,
+      "pos": 24,
+      "word": "vosotros",
+      "norm": "vosotros"
+     },
+     {
+      "phrase": 130,
+      "pos": 25,
+      "word": "es",
+      "norm": "es"
+     },
+     {
+      "phrase": 130,
+      "pos": 26,
+      "word": "seguro",
+      "norm": "seguro"
+     },
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     }
+    ],
+    "edges": true,
+    "phrases": [
+     130
+    ],
+    "mismatch_candidates": [
+     128
+    ]
+   },
+   {
+    "id": "E4-w0-685.3",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     685.271,
+     720.271
+    ],
+    "tokens": [
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     },
+     {
+      "phrase": 156,
+      "pos": 1,
+      "word": "Prosigo",
+      "norm": "prosigo"
+     },
+     {
+      "phrase": 156,
+      "pos": 2,
+      "word": "al",
+      "norm": "al"
+     },
+     {
+      "phrase": 156,
+      "pos": 3,
+      "word": "blanco",
+      "norm": "blanco"
+     },
+     {
+      "phrase": 156,
+      "pos": 4,
+      "word": "al",
+      "norm": "al"
+     },
+     {
+      "phrase": 156,
+      "pos": 5,
+      "word": "premio",
+      "norm": "premio"
+     },
+     {
+      "phrase": 156,
+      "pos": 6,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 156,
+      "pos": 7,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 156,
+      "pos": 8,
+      "word": "soberana",
+      "norm": "soberana"
+     },
+     {
+      "phrase": 156,
+      "pos": 9,
+      "word": "vocación",
+      "norm": "vocación"
+     },
+     {
+      "phrase": 156,
+      "pos": 10,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 156,
+      "pos": 11,
+      "word": "Dios",
+      "norm": "dios"
+     },
+     {
+      "phrase": 156,
+      "pos": 12,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 156,
+      "pos": 13,
+      "word": "Cristo",
+      "norm": "cristo"
+     },
+     {
+      "phrase": 156,
+      "pos": 14,
+      "word": "Jesús",
+      "norm": "jesús"
+     },
+     {
+      "phrase": 158,
+      "pos": 1,
+      "word": "Así",
+      "norm": "así"
+     },
+     {
+      "phrase": 158,
+      "pos": 2,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 158,
+      "pos": 3,
+      "word": "todos",
+      "norm": "todos"
+     },
+     {
+      "phrase": 158,
+      "pos": 4,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 158,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 158,
+      "pos": 6,
+      "word": "somos",
+      "norm": "somos"
+     },
+     {
+      "phrase": 158,
+      "pos": 7,
+      "word": "perfectos",
+      "norm": "perfectos"
+     },
+     {
+      "phrase": 158,
+      "pos": 8,
+      "word": "esto",
+      "norm": "esto"
+     },
+     {
+      "phrase": 158,
+      "pos": 9,
+      "word": "mismo",
+      "norm": "mismo"
+     },
+     {
+      "phrase": 158,
+      "pos": 10,
+      "word": "sintamos",
+      "norm": "sintamos"
+     },
+     {
+      "phrase": 158,
+      "pos": 11,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 158,
+      "pos": 12,
+      "word": "si",
+      "norm": "si"
+     },
+     {
+      "phrase": 158,
+      "pos": 13,
+      "word": "otra",
+      "norm": "otra"
+     },
+     {
+      "phrase": 158,
+      "pos": 14,
+      "word": "cosa",
+      "norm": "cosa"
+     },
+     {
+      "phrase": 158,
+      "pos": 15,
+      "word": "sentís",
+      "norm": "sentís"
+     },
+     {
+      "phrase": 158,
+      "pos": 16,
+      "word": "esto",
+      "norm": "esto"
+     },
+     {
+      "phrase": 158,
+      "pos": 17,
+      "word": "también",
+      "norm": "también"
+     },
+     {
+      "phrase": 158,
+      "pos": 18,
+      "word": "os",
+      "norm": "os"
+     },
+     {
+      "phrase": 158,
+      "pos": 19,
+      "word": "revelará",
+      "norm": "revelará"
+     },
+     {
+      "phrase": 158,
+      "pos": 20,
+      "word": "Dios",
+      "norm": "dios"
+     },
+     {
+      "phrase": 160,
+      "pos": 1,
+      "word": "Empero",
+      "norm": "empero"
+     },
+     {
+      "phrase": 160,
+      "pos": 2,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 160,
+      "pos": 3,
+      "word": "aquello",
+      "norm": "aquello"
+     },
+     {
+      "phrase": 160,
+      "pos": 4,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 160,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 160,
+      "pos": 6,
+      "word": "hemos",
+      "norm": "hemos"
+     },
+     {
+      "phrase": 160,
+      "pos": 7,
+      "word": "llegado",
+      "norm": "llegado"
+     },
+     {
+      "phrase": 160,
+      "pos": 8,
+      "word": "vamos",
+      "norm": "vamos"
+     },
+     {
+      "phrase": 160,
+      "pos": 9,
+      "word": "por",
+      "norm": "por"
+     },
+     {
+      "phrase": 160,
+      "pos": 10,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 160,
+      "pos": 11,
+      "word": "misma",
+      "norm": "misma"
+     },
+     {
+      "phrase": 160,
+      "pos": 12,
+      "word": "regla",
+      "norm": "regla"
+     },
+     {
+      "phrase": 160,
+      "pos": 13,
+      "word": "sintamos",
+      "norm": "sintamos"
+     },
+     {
+      "phrase": 160,
+      "pos": 14,
+      "word": "una",
+      "norm": "una"
+     },
+     {
+      "phrase": 160,
+      "pos": 15,
+      "word": "misma",
+      "norm": "misma"
+     },
+     {
+      "phrase": 160,
+      "pos": 16,
+      "word": "cosa",
+      "norm": "cosa"
+     },
+     {
+      "phrase": 162,
+      "pos": 1,
+      "word": "Hermanos",
+      "norm": "hermanos"
+     },
+     {
+      "phrase": 162,
+      "pos": 2,
+      "word": "sed",
+      "norm": "sed"
+     },
+     {
+      "phrase": 162,
+      "pos": 3,
+      "word": "imitadores",
+      "norm": "imitadores"
+     },
+     {
+      "phrase": 162,
+      "pos": 4,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 162,
+      "pos": 5,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 162,
+      "pos": 6,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 162,
+      "pos": 7,
+      "word": "mirad",
+      "norm": "mirad"
+     },
+     {
+      "phrase": 162,
+      "pos": 8,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 162,
+      "pos": 9,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 162,
+      "pos": 10,
+      "word": "así",
+      "norm": "así"
+     },
+     {
+      "phrase": 162,
+      "pos": 11,
+      "word": "anduvieren",
+      "norm": "anduvieren"
+     },
+     {
+      "phrase": 162,
+      "pos": 12,
+      "word": "como",
+      "norm": "como"
+     },
+     {
+      "phrase": 162,
+      "pos": 13,
+      "word": "nos",
+      "norm": "nos"
+     },
+     {
+      "phrase": 162,
+      "pos": 14,
+      "word": "tenéis",
+      "norm": "tenéis"
+     },
+     {
+      "phrase": 162,
+      "pos": 15,
+      "word": "por",
+      "norm": "por"
+     },
+     {
+      "phrase": 162,
+      "pos": 16,
+      "word": "ejemplo",
+      "norm": "ejemplo"
+     },
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     }
+    ],
+    "edges": true,
+    "phrases": [
+     156,
+     158,
+     160,
+     162
+    ],
+    "mismatch_candidates": []
+   },
+   {
+    "id": "E4-w1-695.3",
+    "excerpt": "E4",
+    "speaker": "seg2",
+    "window": [
+     695.271,
+     730.271
+    ],
+    "tokens": [
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     },
+     {
+      "phrase": 160,
+      "pos": 1,
+      "word": "Empero",
+      "norm": "empero"
+     },
+     {
+      "phrase": 160,
+      "pos": 2,
+      "word": "en",
+      "norm": "en"
+     },
+     {
+      "phrase": 160,
+      "pos": 3,
+      "word": "aquello",
+      "norm": "aquello"
+     },
+     {
+      "phrase": 160,
+      "pos": 4,
+      "word": "á",
+      "norm": "a"
+     },
+     {
+      "phrase": 160,
+      "pos": 5,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 160,
+      "pos": 6,
+      "word": "hemos",
+      "norm": "hemos"
+     },
+     {
+      "phrase": 160,
+      "pos": 7,
+      "word": "llegado",
+      "norm": "llegado"
+     },
+     {
+      "phrase": 160,
+      "pos": 8,
+      "word": "vamos",
+      "norm": "vamos"
+     },
+     {
+      "phrase": 160,
+      "pos": 9,
+      "word": "por",
+      "norm": "por"
+     },
+     {
+      "phrase": 160,
+      "pos": 10,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 160,
+      "pos": 11,
+      "word": "misma",
+      "norm": "misma"
+     },
+     {
+      "phrase": 160,
+      "pos": 12,
+      "word": "regla",
+      "norm": "regla"
+     },
+     {
+      "phrase": 160,
+      "pos": 13,
+      "word": "sintamos",
+      "norm": "sintamos"
+     },
+     {
+      "phrase": 160,
+      "pos": 14,
+      "word": "una",
+      "norm": "una"
+     },
+     {
+      "phrase": 160,
+      "pos": 15,
+      "word": "misma",
+      "norm": "misma"
+     },
+     {
+      "phrase": 160,
+      "pos": 16,
+      "word": "cosa",
+      "norm": "cosa"
+     },
+     {
+      "phrase": 162,
+      "pos": 1,
+      "word": "Hermanos",
+      "norm": "hermanos"
+     },
+     {
+      "phrase": 162,
+      "pos": 2,
+      "word": "sed",
+      "norm": "sed"
+     },
+     {
+      "phrase": 162,
+      "pos": 3,
+      "word": "imitadores",
+      "norm": "imitadores"
+     },
+     {
+      "phrase": 162,
+      "pos": 4,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 162,
+      "pos": 5,
+      "word": "mí",
+      "norm": "mí"
+     },
+     {
+      "phrase": 162,
+      "pos": 6,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 162,
+      "pos": 7,
+      "word": "mirad",
+      "norm": "mirad"
+     },
+     {
+      "phrase": 162,
+      "pos": 8,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 162,
+      "pos": 9,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 162,
+      "pos": 10,
+      "word": "así",
+      "norm": "así"
+     },
+     {
+      "phrase": 162,
+      "pos": 11,
+      "word": "anduvieren",
+      "norm": "anduvieren"
+     },
+     {
+      "phrase": 162,
+      "pos": 12,
+      "word": "como",
+      "norm": "como"
+     },
+     {
+      "phrase": 162,
+      "pos": 13,
+      "word": "nos",
+      "norm": "nos"
+     },
+     {
+      "phrase": 162,
+      "pos": 14,
+      "word": "tenéis",
+      "norm": "tenéis"
+     },
+     {
+      "phrase": 162,
+      "pos": 15,
+      "word": "por",
+      "norm": "por"
+     },
+     {
+      "phrase": 162,
+      "pos": 16,
+      "word": "ejemplo",
+      "norm": "ejemplo"
+     },
+     {
+      "phrase": 164,
+      "pos": 1,
+      "word": "Porque",
+      "norm": "porque"
+     },
+     {
+      "phrase": 164,
+      "pos": 2,
+      "word": "muchos",
+      "norm": "muchos"
+     },
+     {
+      "phrase": 164,
+      "pos": 3,
+      "word": "andan",
+      "norm": "andan"
+     },
+     {
+      "phrase": 164,
+      "pos": 4,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 164,
+      "pos": 5,
+      "word": "los",
+      "norm": "los"
+     },
+     {
+      "phrase": 164,
+      "pos": 6,
+      "word": "cuales",
+      "norm": "cuales"
+     },
+     {
+      "phrase": 164,
+      "pos": 7,
+      "word": "os",
+      "norm": "os"
+     },
+     {
+      "phrase": 164,
+      "pos": 8,
+      "word": "dije",
+      "norm": "dije"
+     },
+     {
+      "phrase": 164,
+      "pos": 9,
+      "word": "muchas",
+      "norm": "muchas"
+     },
+     {
+      "phrase": 164,
+      "pos": 10,
+      "word": "veces",
+      "norm": "veces"
+     },
+     {
+      "phrase": 164,
+      "pos": 11,
+      "word": "y",
+      "norm": "y"
+     },
+     {
+      "phrase": 164,
+      "pos": 12,
+      "word": "aun",
+      "norm": "aun"
+     },
+     {
+      "phrase": 164,
+      "pos": 13,
+      "word": "ahora",
+      "norm": "ahora"
+     },
+     {
+      "phrase": 164,
+      "pos": 14,
+      "word": "lo",
+      "norm": "lo"
+     },
+     {
+      "phrase": 164,
+      "pos": 15,
+      "word": "digo",
+      "norm": "digo"
+     },
+     {
+      "phrase": 164,
+      "pos": 16,
+      "word": "llorando",
+      "norm": "llorando"
+     },
+     {
+      "phrase": 164,
+      "pos": 17,
+      "word": "que",
+      "norm": "que"
+     },
+     {
+      "phrase": 164,
+      "pos": 18,
+      "word": "son",
+      "norm": "son"
+     },
+     {
+      "phrase": 164,
+      "pos": 19,
+      "word": "enemigos",
+      "norm": "enemigos"
+     },
+     {
+      "phrase": 164,
+      "pos": 20,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 164,
+      "pos": 21,
+      "word": "la",
+      "norm": "la"
+     },
+     {
+      "phrase": 164,
+      "pos": 22,
+      "word": "cruz",
+      "norm": "cruz"
+     },
+     {
+      "phrase": 164,
+      "pos": 23,
+      "word": "de",
+      "norm": "de"
+     },
+     {
+      "phrase": 164,
+      "pos": 24,
+      "word": "Cristo",
+      "norm": "cristo"
+     },
+     {
+      "phrase": null,
+      "pos": null,
+      "word": "<unk>",
+      "norm": "<unk>"
+     }
+    ],
+    "edges": true,
+    "phrases": [
+     160,
+     162,
+     164
+    ],
+    "mismatch_candidates": []
+   }
+  ]
+ },
+ "method_A": {
+  "0": [
+   4.124,
+   5.696
+  ],
+  "2": [
+   18.075,
+   29.628
+  ],
+  "4": [
+   30.092,
+   36.024
+  ],
+  "6": [
+   36.024,
+   40.436
+  ],
+  "8": [
+   40.436,
+   46.28
+  ],
+  "10": [
+   46.28,
+   52.213
+  ],
+  "12": [
+   52.213,
+   61.453
+  ],
+  "14": [
+   61.89,
+   75.618
+  ],
+  "16": [
+   75.618,
+   83.233
+  ],
+  "18": [
+   83.233,
+   92.401
+  ],
+  "20": [
+   92.401,
+   102.44
+  ],
+  "24": [
+   103.727,
+   111.624
+  ],
+  "26": [
+   111.624,
+   118.653
+  ],
+  "28": [
+   118.653,
+   127.696
+  ],
+  "30": [
+   127.696,
+   136.46
+  ],
+  "32": [
+   136.46,
+   144.38
+  ],
+  "34": [
+   145.16,
+   150.76
+  ],
+  "36": [
+   150.76,
+   161.769
+  ],
+  "38": [
+   161.769,
+   170.16
+  ],
+  "40": [
+   170.16,
+   185.263
+  ],
+  "42": [
+   185.263,
+   190.074
+  ],
+  "44": [
+   190.074,
+   197.807
+  ],
+  "46": [
+   197.807,
+   208.066
+  ],
+  "48": [
+   208.96,
+   213.006
+  ],
+  "50": [
+   213.006,
+   221.807
+  ],
+  "52": [
+   221.807,
+   229.334
+  ],
+  "54": [
+   229.334,
+   246.38
+  ],
+  "56": [
+   246.38,
+   257.469
+  ],
+  "58": [
+   257.469,
+   266.439
+  ],
+  "60": [
+   266.439,
+   275.36
+  ],
+  "64": [
+   284.665,
+   286.242
+  ],
+  "66": [
+   300.345,
+   311.424
+  ],
+  "68": [
+   311.424,
+   320.736
+  ],
+  "70": [
+   320.736,
+   330.668
+  ],
+  "72": [
+   330.668,
+   338.035
+  ],
+  "74": [
+   338.035,
+   342.841
+  ],
+  "76": [
+   342.841,
+   349.07
+  ],
+  "78": [
+   349.07,
+   356.233
+  ],
+  "80": [
+   356.233,
+   365.39
+  ],
+  "82": [
+   365.39,
+   371.946
+  ],
+  "84": [
+   371.946,
+   382.936
+  ],
+  "86": [
+   382.936,
+   389.085
+  ],
+  "88": [
+   389.085,
+   402.589
+  ],
+  "90": [
+   402.589,
+   410.793
+  ],
+  "92": [
+   410.793,
+   413.825
+  ],
+  "94": [
+   413.825,
+   426.014
+  ],
+  "96": [
+   426.014,
+   434.779
+  ],
+  "98": [
+   434.779,
+   444.923
+  ],
+  "100": [
+   446.314,
+   449.179
+  ],
+  "102": [
+   449.179,
+   458.808
+  ],
+  "104": [
+   458.808,
+   465.154
+  ],
+  "106": [
+   465.154,
+   470.467
+  ],
+  "108": [
+   470.467,
+   477.599
+  ],
+  "110": [
+   477.599,
+   483.095
+  ],
+  "112": [
+   483.095,
+   488.255
+  ],
+  "114": [
+   488.255,
+   498.798
+  ],
+  "116": [
+   498.798,
+   507.201
+  ],
+  "118": [
+   507.201,
+   518.979
+  ],
+  "120": [
+   518.979,
+   526.605
+  ],
+  "122": [
+   526.605,
+   532.618
+  ],
+  "124": [
+   532.618,
+   543.185
+  ],
+  "128": [
+   553.147,
+   554.715
+  ],
+  "130": [
+   568.191,
+   578.711
+  ],
+  "132": [
+   579.651,
+   585.851
+  ],
+  "134": [
+   586.751,
+   596.711
+  ],
+  "136": [
+   596.711,
+   603.906
+  ],
+  "138": [
+   605.471,
+   615.011
+  ],
+  "140": [
+   615.311,
+   621.711
+  ],
+  "142": [
+   621.711,
+   628.351
+  ],
+  "144": [
+   628.891,
+   643.112
+  ],
+  "146": [
+   643.112,
+   653.351
+  ],
+  "148": [
+   653.911,
+   661.631
+  ],
+  "150": [
+   661.911,
+   665.588
+  ],
+  "152": [
+   665.588,
+   676.191
+  ],
+  "154": [
+   677.351,
+   688.031
+  ],
+  "156": [
+   688.271,
+   693.731
+  ],
+  "158": [
+   693.731,
+   702.851
+  ],
+  "160": [
+   704.24,
+   710.071
+  ],
+  "162": [
+   711.371,
+   717.731
+  ],
+  "164": [
+   717.731,
+   726.351
+  ],
+  "166": [
+   727.031,
+   734.391
+  ],
+  "168": [
+   734.991,
+   740.851
+  ],
+  "170": [
+   740.851,
+   753.211
+  ],
+  "216": [
+   958.583,
+   965.037
+  ],
+  "218": [
+   965.037,
+   971.49
+  ],
+  "220": [
+   971.49,
+   976.223
+  ]
+ },
+ "A_unmatched": {
+  "22": "alignment_gap",
+  "62": "alignment_gap",
+  "126": "ambiguous_repeat",
+  "172": "ambiguous_repeat",
+  "174": "ambiguous_repeat",
+  "176": "alignment_gap",
+  "178": "alignment_gap",
+  "180": "alignment_gap",
+  "182": "alignment_gap",
+  "184": "alignment_gap",
+  "186": "alignment_gap",
+  "188": "alignment_gap",
+  "190": "alignment_gap",
+  "192": "alignment_gap",
+  "194": "alignment_gap",
+  "196": "alignment_gap",
+  "198": "alignment_gap",
+  "200": "alignment_gap",
+  "202": "alignment_gap",
+  "204": "alignment_gap",
+  "206": "alignment_gap",
+  "208": "alignment_gap",
+  "210": "alignment_gap",
+  "212": "alignment_gap",
+  "214": "alignment_gap",
+  "222": "no_transcript"
+ },
+ "expected": {
+  "0": {
+   "start": 4.124,
+   "end": 5.696,
+   "basis": "A"
+  },
+  "2": {
+   "start": 18.075,
+   "end": 29.628,
+   "basis": "A"
+  },
+  "4": {
+   "start": 30.092,
+   "end": 36.024,
+   "basis": "A"
+  },
+  "6": {
+   "start": 36.024,
+   "end": 40.436,
+   "basis": "A"
+  },
+  "8": {
+   "start": 40.436,
+   "end": 46.28,
+   "basis": "A"
+  },
+  "10": {
+   "start": 46.28,
+   "end": 52.213,
+   "basis": "A"
+  },
+  "12": {
+   "start": 52.213,
+   "end": 61.453,
+   "basis": "A"
+  },
+  "14": {
+   "start": 61.89,
+   "end": 75.618,
+   "basis": "A"
+  },
+  "16": {
+   "start": 75.618,
+   "end": 83.233,
+   "basis": "A"
+  },
+  "18": {
+   "start": 83.233,
+   "end": 92.401,
+   "basis": "A"
+  },
+  "20": {
+   "start": 92.401,
+   "end": 102.44,
+   "basis": "A"
+  },
+  "24": {
+   "start": 103.727,
+   "end": 111.624,
+   "basis": "A"
+  },
+  "26": {
+   "start": 111.624,
+   "end": 118.653,
+   "basis": "A"
+  },
+  "28": {
+   "start": 118.653,
+   "end": 127.696,
+   "basis": "A"
+  },
+  "30": {
+   "start": 127.696,
+   "end": 136.46,
+   "basis": "A"
+  },
+  "32": {
+   "start": 136.46,
+   "end": 144.38,
+   "basis": "A"
+  },
+  "34": {
+   "start": 145.16,
+   "end": 150.76,
+   "basis": "A"
+  },
+  "36": {
+   "start": 150.76,
+   "end": 161.769,
+   "basis": "A"
+  },
+  "38": {
+   "start": 161.769,
+   "end": 170.16,
+   "basis": "A"
+  },
+  "40": {
+   "start": 170.16,
+   "end": 185.263,
+   "basis": "A"
+  },
+  "42": {
+   "start": 185.263,
+   "end": 190.074,
+   "basis": "A"
+  },
+  "44": {
+   "start": 190.074,
+   "end": 197.807,
+   "basis": "A"
+  },
+  "46": {
+   "start": 197.807,
+   "end": 208.066,
+   "basis": "A"
+  },
+  "48": {
+   "start": 208.96,
+   "end": 213.006,
+   "basis": "A"
+  },
+  "50": {
+   "start": 213.006,
+   "end": 221.807,
+   "basis": "A"
+  },
+  "52": {
+   "start": 221.807,
+   "end": 229.334,
+   "basis": "A"
+  },
+  "54": {
+   "start": 229.334,
+   "end": 246.38,
+   "basis": "A"
+  },
+  "56": {
+   "start": 246.38,
+   "end": 257.469,
+   "basis": "A"
+  },
+  "58": {
+   "start": 257.469,
+   "end": 266.439,
+   "basis": "A"
+  },
+  "60": {
+   "start": 266.439,
+   "end": 275.36,
+   "basis": "A"
+  },
+  "64": {
+   "start": 284.665,
+   "end": 286.242,
+   "basis": "A"
+  },
+  "66": {
+   "start": 300.345,
+   "end": 311.424,
+   "basis": "A"
+  },
+  "68": {
+   "start": 311.424,
+   "end": 320.736,
+   "basis": "A"
+  },
+  "70": {
+   "start": 320.736,
+   "end": 330.668,
+   "basis": "A"
+  },
+  "72": {
+   "start": 330.668,
+   "end": 338.035,
+   "basis": "A"
+  },
+  "74": {
+   "start": 338.035,
+   "end": 342.841,
+   "basis": "A"
+  },
+  "76": {
+   "start": 342.841,
+   "end": 349.07,
+   "basis": "A"
+  },
+  "78": {
+   "start": 349.07,
+   "end": 356.233,
+   "basis": "A"
+  },
+  "80": {
+   "start": 356.233,
+   "end": 365.39,
+   "basis": "A"
+  },
+  "82": {
+   "start": 365.39,
+   "end": 371.946,
+   "basis": "A"
+  },
+  "84": {
+   "start": 371.946,
+   "end": 382.936,
+   "basis": "A"
+  },
+  "86": {
+   "start": 382.936,
+   "end": 389.085,
+   "basis": "A"
+  },
+  "88": {
+   "start": 389.085,
+   "end": 402.589,
+   "basis": "A"
+  },
+  "90": {
+   "start": 402.589,
+   "end": 410.793,
+   "basis": "A"
+  },
+  "92": {
+   "start": 410.793,
+   "end": 413.825,
+   "basis": "A"
+  },
+  "94": {
+   "start": 413.825,
+   "end": 426.014,
+   "basis": "A"
+  },
+  "96": {
+   "start": 426.014,
+   "end": 434.779,
+   "basis": "A"
+  },
+  "98": {
+   "start": 434.779,
+   "end": 444.923,
+   "basis": "A"
+  },
+  "100": {
+   "start": 446.314,
+   "end": 449.179,
+   "basis": "A"
+  },
+  "102": {
+   "start": 449.179,
+   "end": 458.808,
+   "basis": "A"
+  },
+  "104": {
+   "start": 458.808,
+   "end": 465.154,
+   "basis": "A"
+  },
+  "106": {
+   "start": 465.154,
+   "end": 470.467,
+   "basis": "A"
+  },
+  "108": {
+   "start": 470.467,
+   "end": 477.599,
+   "basis": "A"
+  },
+  "110": {
+   "start": 477.599,
+   "end": 483.095,
+   "basis": "A"
+  },
+  "112": {
+   "start": 483.095,
+   "end": 488.255,
+   "basis": "A"
+  },
+  "114": {
+   "start": 488.255,
+   "end": 498.798,
+   "basis": "A"
+  },
+  "116": {
+   "start": 498.798,
+   "end": 507.201,
+   "basis": "A"
+  },
+  "118": {
+   "start": 507.201,
+   "end": 518.979,
+   "basis": "A"
+  },
+  "120": {
+   "start": 518.979,
+   "end": 526.605,
+   "basis": "A"
+  },
+  "122": {
+   "start": 526.605,
+   "end": 532.618,
+   "basis": "A"
+  },
+  "124": {
+   "start": 532.618,
+   "end": 543.185,
+   "basis": "A"
+  },
+  "128": {
+   "start": 553.147,
+   "end": 554.715,
+   "basis": "A"
+  },
+  "130": {
+   "start": 568.191,
+   "end": 578.711,
+   "basis": "A"
+  },
+  "132": {
+   "start": 579.651,
+   "end": 585.851,
+   "basis": "A"
+  },
+  "134": {
+   "start": 586.751,
+   "end": 596.711,
+   "basis": "A"
+  },
+  "136": {
+   "start": 596.711,
+   "end": 603.906,
+   "basis": "A"
+  },
+  "138": {
+   "start": 605.471,
+   "end": 615.011,
+   "basis": "A"
+  },
+  "140": {
+   "start": 615.311,
+   "end": 621.711,
+   "basis": "A"
+  },
+  "142": {
+   "start": 621.711,
+   "end": 628.351,
+   "basis": "A"
+  },
+  "144": {
+   "start": 628.891,
+   "end": 643.112,
+   "basis": "A"
+  },
+  "146": {
+   "start": 643.112,
+   "end": 653.351,
+   "basis": "A"
+  },
+  "148": {
+   "start": 653.911,
+   "end": 661.631,
+   "basis": "A"
+  },
+  "150": {
+   "start": 661.911,
+   "end": 665.588,
+   "basis": "A"
+  },
+  "152": {
+   "start": 665.588,
+   "end": 676.191,
+   "basis": "A"
+  },
+  "154": {
+   "start": 677.351,
+   "end": 688.031,
+   "basis": "A"
+  },
+  "156": {
+   "start": 688.271,
+   "end": 693.731,
+   "basis": "A"
+  },
+  "158": {
+   "start": 693.731,
+   "end": 702.851,
+   "basis": "A"
+  },
+  "160": {
+   "start": 704.24,
+   "end": 710.071,
+   "basis": "A"
+  },
+  "162": {
+   "start": 711.371,
+   "end": 717.731,
+   "basis": "A"
+  },
+  "164": {
+   "start": 717.731,
+   "end": 726.351,
+   "basis": "A"
+  },
+  "166": {
+   "start": 727.031,
+   "end": 734.391,
+   "basis": "A"
+  },
+  "168": {
+   "start": 734.991,
+   "end": 740.851,
+   "basis": "A"
+  },
+  "170": {
+   "start": 740.851,
+   "end": 753.211,
+   "basis": "A"
+  },
+  "216": {
+   "start": 958.583,
+   "end": 965.037,
+   "basis": "A"
+  },
+  "218": {
+   "start": 965.037,
+   "end": 971.49,
+   "basis": "A"
+  },
+  "220": {
+   "start": 971.49,
+   "end": 976.223,
+   "basis": "A"
+  },
+  "22": {
+   "start": 102.44,
+   "end": 103.727,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "62": {
+   "start": 280.035,
+   "end": 284.665,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "126": {
+   "start": 548.521,
+   "end": 553.147,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "172": {
+   "start": 761.393,
+   "end": 763.846,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "174": {
+   "start": 763.846,
+   "end": 766.789,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "176": {
+   "start": 766.789,
+   "end": 775.618,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "178": {
+   "start": 775.618,
+   "end": 782.486,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "180": {
+   "start": 782.486,
+   "end": 799.654,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "182": {
+   "start": 799.654,
+   "end": 805.05,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "184": {
+   "start": 805.05,
+   "end": 810.936,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "186": {
+   "start": 810.936,
+   "end": 821.237,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "188": {
+   "start": 821.237,
+   "end": 830.066,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "190": {
+   "start": 830.066,
+   "end": 848.706,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "192": {
+   "start": 848.706,
+   "end": 859.007,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "194": {
+   "start": 859.007,
+   "end": 874.213,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "196": {
+   "start": 874.213,
+   "end": 882.062,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "198": {
+   "start": 882.062,
+   "end": 895.796,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "200": {
+   "start": 895.796,
+   "end": 899.72,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "202": {
+   "start": 899.72,
+   "end": 904.626,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "204": {
+   "start": 904.626,
+   "end": 918.36,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "206": {
+   "start": 918.36,
+   "end": 924.246,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "208": {
+   "start": 924.246,
+   "end": 930.133,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "210": {
+   "start": 930.133,
+   "end": 942.396,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "212": {
+   "start": 942.396,
+   "end": 951.225,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "214": {
+   "start": 951.225,
+   "end": 958.583,
+   "basis": "interpolated_within_chapter_segment"
+  },
+  "222": {
+   "start": 976.223,
+   "end": 993.831,
+   "basis": "interpolated_within_chapter_segment"
+  }
+ },
+ "text_phrases": 112,
+ "phrase_set_sha256": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+ "mismatch_candidates": [
+  0,
+  62,
+  64,
+  126,
+  128,
+  172,
+  174,
+  222
+ ],
+ "chapter_of_phrase": {
+  "0": 1,
+  "2": 1,
+  "4": 1,
+  "6": 1,
+  "8": 1,
+  "10": 1,
+  "12": 1,
+  "14": 1,
+  "16": 1,
+  "18": 1,
+  "20": 1,
+  "22": 1,
+  "24": 1,
+  "26": 1,
+  "28": 1,
+  "30": 1,
+  "32": 1,
+  "34": 1,
+  "36": 1,
+  "38": 1,
+  "40": 1,
+  "42": 1,
+  "44": 1,
+  "46": 1,
+  "48": 1,
+  "50": 1,
+  "52": 1,
+  "54": 1,
+  "56": 1,
+  "58": 1,
+  "60": 1,
+  "62": 2,
+  "64": 2,
+  "66": 2,
+  "68": 2,
+  "70": 2,
+  "72": 2,
+  "74": 2,
+  "76": 2,
+  "78": 2,
+  "80": 2,
+  "82": 2,
+  "84": 2,
+  "86": 2,
+  "88": 2,
+  "90": 2,
+  "92": 2,
+  "94": 2,
+  "96": 2,
+  "98": 2,
+  "100": 2,
+  "102": 2,
+  "104": 2,
+  "106": 2,
+  "108": 2,
+  "110": 2,
+  "112": 2,
+  "114": 2,
+  "116": 2,
+  "118": 2,
+  "120": 2,
+  "122": 2,
+  "124": 2,
+  "126": 3,
+  "128": 3,
+  "130": 3,
+  "132": 3,
+  "134": 3,
+  "136": 3,
+  "138": 3,
+  "140": 3,
+  "142": 3,
+  "144": 3,
+  "146": 3,
+  "148": 3,
+  "150": 3,
+  "152": 3,
+  "154": 3,
+  "156": 3,
+  "158": 3,
+  "160": 3,
+  "162": 3,
+  "164": 3,
+  "166": 3,
+  "168": 3,
+  "170": 3,
+  "172": 4,
+  "174": 4,
+  "176": 4,
+  "178": 4,
+  "180": 4,
+  "182": 4,
+  "184": 4,
+  "186": 4,
+  "188": 4,
+  "190": 4,
+  "192": 4,
+  "194": 4,
+  "196": 4,
+  "198": 4,
+  "200": 4,
+  "202": 4,
+  "204": 4,
+  "206": 4,
+  "208": 4,
+  "210": 4,
+  "212": 4,
+  "214": 4,
+  "216": 4,
+  "218": 4,
+  "220": 4,
+  "222": 4
+ }
+}

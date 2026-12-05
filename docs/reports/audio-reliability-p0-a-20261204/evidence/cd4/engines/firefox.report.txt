@@ -1,0 +1,36 @@
+firefox 148.0.2 v5b-clockfit-worklet
+  calibration 8000 {'latencyS': 0.0222, 'uncertaintyS': 0.0043, 'seeksPerControl': {'W08a-pcm-control': 16, 'W08b-pcm-control': 8}, 'controlMedianSpreadS': 0.0018, 'validation': 'PASS'}
+  calibration 22050 {'latencyS': 0.0229, 'uncertaintyS': 0.0051, 'seeksPerControl': {'W22a-pcm-control': 12, 'W22b-pcm-control': 16}, 'controlMedianSpreadS': 0.0011, 'validation': 'PASS'}
+  calibration 24000 {'latencyS': 0.0224, 'uncertaintyS': 0.004, 'seeksPerControl': {'W24a-pcm-control': 8, 'W24b-pcm-control': 16}, 'controlMedianSpreadS': 0.0014, 'validation': 'PASS'}
+  calibration 44100 {'latencyS': 0.0237, 'uncertaintyS': 0.0053, 'seeksPerControl': {'W44a-pcm-control': 16, 'W44b-pcm-control': 16}, 'controlMedianSpreadS': 0.0003, 'validation': 'PASS'}
+filipenses-localdev.original.mp3         FAIL       Q10=UNVERIFIED Q11=FAIL       dur=-713.798 maxErr=0.0238 shift=[-0.0261, -2.2475, None] absAfter=[-0.0013, 280.7465, None] 2x=PASS begin=PASS end=FAIL
+filipenses-localdev.A1.mp3               FAIL       Q10=FAIL       Q11=UNVERIFIED dur=0.1045 maxErr=0.0827 shift=[-0.0261, -0.0261, -0.0261] absAfter=[0.0518, 0.0263, -0.0248] 2x=PASS begin=PASS end=PASS
+filipenses-localdev.A2v2.mp3             UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=-0.0 maxErr=0.0303 shift=[0, 0, 0] absAfter=[0.0256, 0.0263, 0.0258] 2x=PASS begin=PASS end=PASS
+filipenses-localdev.A2v2-lame-compat.mp3 UNVERIFIED Q10=UNVERIFIED Q11=PASS       dur=-0.0 maxErr=0.0301 shift=[0, 0, 0] absAfter=[0.0257, 0.0254, 0.0248] 2x=PASS begin=PASS end=PASS
+filipenses-localdev.A2v2-honest.mp3      PASS       Q10=PASS       Q11=PASS       dur=0.0261 maxErr=0.0286 shift=[0, 0, 0] absAfter=[-0.001, -0.0007, 0.0012] 2x=PASS begin=PASS end=PASS
+J-mpeg1-44k-stereo-concat.A1.mp3         FAIL       Q10=FAIL       Q11=PASS       dur=0.0653 maxErr=0.0415 shift=[-0.0261, -0.0261] absAfter=[-0.0149, -0.0414] 2x=PASS begin=PASS end=PASS
+J-mpeg1-44k-stereo-concat.A2v2.mp3       PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0289 shift=[0, 0] absAfter=[0.0244, 0.0267] 2x=PASS begin=PASS end=PASS
+N-mpeg2-24k-mono-concat.A1.mp3           PASS       Q10=PASS       Q11=PASS       dur=0.048 maxErr=0.0265 shift=[-0.024] absAfter=[-0.0235] 2x=PASS begin=PASS end=PASS
+N-mpeg2-24k-mono-concat.A2v2.mp3         PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0285 shift=[0] absAfter=[0.0247] 2x=PASS begin=PASS end=PASS
+L-mpeg25-8k-mono-concat.A1.mp3           FAIL       Q10=FAIL       Q11=FAIL       dur=0.144 maxErr=0.1475 shift=[-0.072] absAfter=[-0.0725] 2x=PASS begin=FAIL end=PASS
+L-mpeg25-8k-mono-concat.A2v2.mp3         FAIL       Q10=FAIL       Q11=PASS       dur=0.0 maxErr=0.0772 shift=[0] absAfter=[0.0012] 2x=PASS begin=PASS end=PASS
+I-single-file.control.mp3                PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0293 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+I-single-file.A2v2.mp3                   PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.027 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+I-single-file.A2v2-honest.mp3            PASS       Q10=PASS       Q11=PASS       dur=0.0368 maxErr=0.0023 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+S22b-mpeg2-22k-single.control.mp3        PASS       Q10=PASS       Q11=PASS       dur=-0.0 maxErr=0.029 shift=[] absAfter=[] 2x=PASS begin=PASS end=PASS
+S22c-mpeg2-22k-single.control.mp3        PASS       Q10=PASS       Q11=PASS       dur=0 maxErr=0.0284 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+K-mpeg1-44k-stereo-single.control.mp3    PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0288 shift=[] absAfter=[] 2x=PASS begin=PASS end=PASS
+S44b-mpeg1-44k-single.control.mp3        UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0.0 maxErr=0.0279 shift=[] absAfter=[] 2x=UNVERIFIED (2x content not loc begin=PASS end=PASS
+S44c-mpeg1-44k-single.control.mp3        PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0283 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+S24-mpeg2-24k-single.control.mp3         UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0 maxErr=0.0283 shift=[] absAfter=[] 2x=UNVERIFIED (2x content not loc begin=PASS end=PASS
+S24c-mpeg2-24k-single.control.mp3        PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0291 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+S08-mpeg25-8k-single.control.mp3         FAIL       Q10=FAIL       Q11=PASS       dur=0 maxErr=0.0746 shift=[] absAfter=[] 2x=PASS begin=PASS end=PASS
+S08c-mpeg25-8k-single.control.mp3        FAIL       Q10=FAIL       Q11=UNVERIFIED dur=0 maxErr=0.0748 shift=[] absAfter=[] 2x=UNVERIFIED (2x content not loc begin=PASS end=PASS
+W08a-pcm-control.wav                     PASS       Q10=PASS       Q11=PASS       dur=0 maxErr=0.0039 shift=[] absAfter=[] 2x=PASS begin=PASS end=PASS
+W08b-pcm-control.wav                     UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0 maxErr=0.0043 shift=[] absAfter=[] 2x=UNVERIFIED (2x content not loc begin=PASS end=PASS
+W22a-pcm-control.wav                     PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0051 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+W22b-pcm-control.wav                     PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.004 shift=[] absAfter=[] 2x=PASS begin=PASS end=PASS
+W24a-pcm-control.wav                     UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0 maxErr=0.004 shift=[] absAfter=[] 2x=UNVERIFIED (2x content not loc begin=PASS end=PASS
+W24b-pcm-control.wav                     PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0022 shift=[] absAfter=[] 2x=NOT APPLICABLE (single file sh begin=PASS end=PASS
+W44a-pcm-control.wav                     PASS       Q10=PASS       Q11=PASS       dur=0.0 maxErr=0.0053 shift=[] absAfter=[] 2x=PASS begin=PASS end=PASS
+W44b-pcm-control.wav                     UNVERIFIED Q10=PASS       Q11=UNVERIFIED dur=0.0 maxErr=0.0035 shift=[] absAfter=[] 2x=UNVERIFIED (2x content not loc begin=PASS end=PASS

@@ -1,0 +1,332 @@
+{
+ "note": "Local operator bundle v2; audio is NOT in GitHub. Verify these hashes before use.",
+ "files": [
+  {
+   "file": "filipenses-localdev.seg0.ctrlA2v2.mp3",
+   "bytes": 2240861,
+   "sha256": "2b691fd9d40559d977641eb29d3e006365248ee51187799c1cd9b8ec4a91e79f"
+  },
+  {
+   "file": "filipenses-localdev.seg0.ctrlA2v2.ref.pcm",
+   "bytes": 12349440,
+   "sha256": "be66da9db32489cc29c2406ca7e23fae7d3f70a848d9e5d87119f74cdd7d6e4c"
+  },
+  {
+   "file": "filipenses-localdev.seg1.ctrlA2v2.mp3",
+   "bytes": 2148074,
+   "sha256": "cdad48935848bbcdfb5d9ba126b544cb0031cf43d5a0e25a9ab4f72706cf5c1b"
+  },
+  {
+   "file": "filipenses-localdev.seg1.ctrlA2v2.ref.pcm",
+   "bytes": 11837032,
+   "sha256": "2968424e852c4df17253135c850e09bff532d145873fb5be66ac78df315ac92e"
+  },
+  {
+   "file": "filipenses-localdev.seg2.ctrlA2v2.mp3",
+   "bytes": 1703156,
+   "sha256": "98b724044885c7e4a5f77edef64149be42867df00945f59b4684993859a69ead"
+  },
+  {
+   "file": "filipenses-localdev.seg2.ctrlA2v2.ref.pcm",
+   "bytes": 9385266,
+   "sha256": "1dfd5250a9d19431e5bb6a22d83e0b5fcf31e7006baa9457e5178608c090d3c8"
+  },
+  {
+   "file": "filipenses-localdev.seg3.ctrlA2v2.mp3",
+   "bytes": 1859682,
+   "sha256": "d230f3ab65c45a7a4c6f0ed10687f2becf0b15c887917bf1c9e83741fef74832"
+  },
+  {
+   "file": "filipenses-localdev.seg3.ctrlA2v2.ref.pcm",
+   "bytes": 10247754,
+   "sha256": "12e8e3cdd1dc3a6473c20bde6f376e004e82755384deaa8e9e5bd33242904e55"
+  },
+  {
+   "file": "filipenses-localdev.A2v2.mp3",
+   "bytes": 7951227,
+   "sha256": "3d6622285ba7c8f7aedb9b9a717cfbb545a891c3c6e6f3e8921d550d5ebcaf8d"
+  },
+  {
+   "file": "filipenses-localdev.served.ref.pcm",
+   "bytes": 43827934,
+   "sha256": "77ddac4bbf6eddebbd1186d0c95181e3f7da7ff751d8fe40925912b17cd2d87f"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3",
+   "bytes": 67917,
+   "sha256": "3ec055b76d87f3e1b483f7a211ac228bd4b9b3c16c1cc7e1e8b1d32e4a9d06d2"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.ref.pcm",
+   "bytes": 370440,
+   "sha256": "7813aa4849055650273bb421d046e5e653e7777e44b0666f9589ae22ea618c06"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3",
+   "bytes": 98428,
+   "sha256": "0ee31794192bea6abcb0adee8bf0910210e182f2746a659ff253421760f90d76"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.ref.pcm",
+   "bytes": 538020,
+   "sha256": "29ace62a6fc338cb891b87030c77cfda33bbb168dc7dd0cbf8c42e8945e3ee68"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3",
+   "bytes": 53706,
+   "sha256": "7b13887c756f7afed10421907c3579664e522772e0bc0276d3d6c6e59029c980"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.ref.pcm",
+   "bytes": 291060,
+   "sha256": "4e7d3535b30b850a31554a9956d9e4ae55bb720972b832f8394af6e56ef31ede"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2v2.mp3",
+   "bytes": 219635,
+   "sha256": "c47563fc291992d9ec67051edcf39d4868b8adbaaeb1f30a0d182fa49f5b6d75"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.served.ref.pcm",
+   "bytes": 1207390,
+   "sha256": "31aa76b6d133a58bf04ed70be4e73bf7731f2c56bc4e7a45142b4fd9d026c889"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3",
+   "bytes": 32640,
+   "sha256": "8c09955b9305d7d968721bf24d18845de973052393511e375fd748faeb249ac1"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.ref.pcm",
+   "bytes": 192000,
+   "sha256": "62e9b7abff767431618a628294168d58942d49572c19a7c294f8f6ba5184f404"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3",
+   "bytes": 28608,
+   "sha256": "365ee3d54e6d669b02bf1a8be0478c46dbf694e87361fdf5fba19950b1b7763f"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.ref.pcm",
+   "bytes": 168000,
+   "sha256": "653150064df99ba8885992a63c26c6edd4c52bbc48580449a1b1cc69f7483be3"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2v2.mp3",
+   "bytes": 61056,
+   "sha256": "0c2dae64c5b6c8538ff66da4e68bbf6922898f8552d0c6a0564e29e36416d4f8"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.served.ref.pcm",
+   "bytes": 362974,
+   "sha256": "49dbe78f7ed9f131307c602f01e5e02d699e0dfe5d77f0992c8f3c38946db2eb"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3",
+   "bytes": 10584,
+   "sha256": "27c9a4b8d6a4c462fbd9443e0618dccd7f1a8c890b19f5173b50c57e56e63b08"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.ref.pcm",
+   "bytes": 80000,
+   "sha256": "0976a802e6669ce6c451aa279a6dab9ef50f0d03752249a66ddf75496397a50a"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3",
+   "bytes": 8568,
+   "sha256": "828717e87ec7061e6eb447d94bb1eec55fd665deda5ffb780f1ab8e5a3b2f770"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.ref.pcm",
+   "bytes": 64000,
+   "sha256": "6eb44053ed9ef2d077487ad370420b79d394492092c39c5e53666552e2183098"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A2v2.mp3",
+   "bytes": 18936,
+   "sha256": "d4fd991b6931c7b48231203f0b926f29a3da45ca6658b77425afda555ed4cd2b"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.served.ref.pcm",
+   "bytes": 147550,
+   "sha256": "796f8c725cc89c403da6c1aac59e824ab5495421fcc8c74017881e9b5f52bb32"
+  },
+  {
+   "file": "W08a-pcm-control.wav",
+   "bytes": 80044,
+   "sha256": "300f8070bd0c477a1056014a157e88aa18368bd1a5d7225aa597992472dba401"
+  },
+  {
+   "file": "W08a-pcm-control.ref.pcm",
+   "bytes": 80000,
+   "sha256": "0976a802e6669ce6c451aa279a6dab9ef50f0d03752249a66ddf75496397a50a"
+  },
+  {
+   "file": "W08b-pcm-control.wav",
+   "bytes": 64044,
+   "sha256": "be6b4141afde5a9e247447137c5c33b9fb5308518c56558dae129c3ea8524b4a"
+  },
+  {
+   "file": "W08b-pcm-control.ref.pcm",
+   "bytes": 64000,
+   "sha256": "6eb44053ed9ef2d077487ad370420b79d394492092c39c5e53666552e2183098"
+  },
+  {
+   "file": "W22a-pcm-control.wav",
+   "bytes": 136754,
+   "sha256": "073e6b7e08d68111e98bf8ac1ce79f5d71552cee973db9cc590fd5686974a911"
+  },
+  {
+   "file": "W22a-pcm-control.ref.pcm",
+   "bytes": 136710,
+   "sha256": "331540d21010df7952f9be0605ab4903373cf35cac3d898e3a0b616f8cf272d5"
+  },
+  {
+   "file": "W22b-pcm-control.wav",
+   "bytes": 229386,
+   "sha256": "9a428d146944b56f96b91af707e747d0f17b3f466bce92bb5be536f162a304cc"
+  },
+  {
+   "file": "W22b-pcm-control.ref.pcm",
+   "bytes": 229342,
+   "sha256": "dd09aee8ccbb3d80b2bd2a5b28444a448c8e8bf47fed47f3d71a6b136c055d32"
+  },
+  {
+   "file": "W24a-pcm-control.wav",
+   "bytes": 192044,
+   "sha256": "7dccb90c890e35cd3a8b99471cb001661ed974fee4feafed49a3fdc19cd077ca"
+  },
+  {
+   "file": "W24a-pcm-control.ref.pcm",
+   "bytes": 192000,
+   "sha256": "62e9b7abff767431618a628294168d58942d49572c19a7c294f8f6ba5184f404"
+  },
+  {
+   "file": "W24b-pcm-control.wav",
+   "bytes": 168044,
+   "sha256": "fa35451e2ff077bef635dc4c8fbf5a3451313721bea00f5dc53185e79a90e5e9"
+  },
+  {
+   "file": "W24b-pcm-control.ref.pcm",
+   "bytes": 168000,
+   "sha256": "653150064df99ba8885992a63c26c6edd4c52bbc48580449a1b1cc69f7483be3"
+  },
+  {
+   "file": "W44a-pcm-control.wav",
+   "bytes": 538064,
+   "sha256": "4b2856bf9e45eeb857806add5502553fe76547d75f1336ae7e865c2deebea022"
+  },
+  {
+   "file": "W44a-pcm-control.ref.pcm",
+   "bytes": 538020,
+   "sha256": "29ace62a6fc338cb891b87030c77cfda33bbb168dc7dd0cbf8c42e8945e3ee68"
+  },
+  {
+   "file": "W44b-pcm-control.wav",
+   "bytes": 370484,
+   "sha256": "805422e7adeaa15e01e1100f08339e0ff031d93516f0d352dac047fe4f7fc915"
+  },
+  {
+   "file": "W44b-pcm-control.ref.pcm",
+   "bytes": 370440,
+   "sha256": "7813aa4849055650273bb421d046e5e653e7777e44b0666f9589ae22ea618c06"
+  }
+ ],
+ "generated": [
+  {
+   "file": "manifest.json",
+   "sha256": "9872aa062fa424c762f21adb48646da1d490a455771de8632d015c63593f4c30"
+  },
+  {
+   "file": "q10p-match.json",
+   "sha256": "ae52c265e0d8765d9726bf197c731c4afef69fdd8359bbc899634838077d3f97"
+  },
+  {
+   "file": "capture-worklet.js",
+   "sha256": "c23b1b8984f3f721c89e7fa9bcfa914fd6182f9d5616a9af69ff6a2b21885d6d"
+  },
+  {
+   "file": "probe.html",
+   "sha256": "a8ea7b4e49d174eef01379f1ed075e125b0e85abbad107abed11100c3d3d4eeb"
+  },
+  {
+   "file": "manual-observation.html",
+   "sha256": "5235848c5bdd3bc2c249af4977e6f0ca61b2122d49859fe7070829fdfaa38630"
+  }
+ ],
+ "filipenses_targets": [
+  {
+   "target_s": 2.0,
+   "cue_containing_target": "Capítulo 1. Carta del Apóstol Pablo a los filipenses. Versión de la Biblia, Reina Valera",
+   "next_cue_start_s": 17.02,
+   "next_cue_text": "Filipenses capítulo 1. Pablo y Timoteo, siervos de Jesucristo, a todos los santos en Cristo Jesús,"
+  },
+  {
+   "target_s": 140.042,
+   "cue_containing_target": "anuncian a Cristo por contención, no sinceramente, pensando añadir aflicción a mis prisiones,",
+   "next_cue_start_s": 145.16,
+   "next_cue_text": "pero los otros por amor, sabiendo que soy puesto por la defensa del Evangelio. ¿Qué pues? Que no"
+  },
+  {
+   "target_s": 224.068,
+   "cue_containing_target": "crezca vuestra gloria de mí en Cristo Jesús, por mi venida otra vez a vosotros. Solamente",
+   "next_cue_start_s": 229.78,
+   "next_cue_text": "que converséis como es digno del Evangelio de Cristo. Para que, o sea que vaya a veros,"
+  },
+  {
+   "target_s": 282.035,
+   "cue_containing_target": "Filipenses, capítulo 2. Carta del Apóstol Pablo a los Filipenses. Versión de la Biblia",
+   "next_cue_start_s": 294.985,
+   "next_cue_text": "por Claudia Barrett. Filipenses, capítulo 2."
+  },
+  {
+   "target_s": 414.278,
+   "cue_containing_target": "para que seáis irreprensibles y sencillos, hijos de Dios sin culpa, en medio de la nación",
+   "next_cue_start_s": 420.305,
+   "next_cue_text": "maligna y perversa, entre los cuales resplandecéis como luminares en el mundo, reteniendo la"
+  },
+  {
+   "target_s": 494.824,
+   "cue_containing_target": "cosa necesaria enviaros a Epafrodito, mi hermano y colaborador y compañero de milicia, y vuestro",
+   "next_cue_start_s": 496.225,
+   "next_cue_text": "mensajero y ministrador de mis necesidades. Porque tenía gran deseo de ver a todos vosotros. Y"
+  },
+  {
+   "target_s": 550.521,
+   "cue_containing_target": "Filipenses capítulo 3. Carta del Apóstol Pablo a los Filipenses. Versión de la Biblia Reina Valera Antigua.",
+   "next_cue_start_s": 565.691,
+   "next_cue_text": "Filipenses capítulo 3."
+  },
+  {
+   "target_s": 654.957,
+   "cue_containing_target": "a fin de conocerle y la virtud de su resurrección y la participación de sus padecimientos en conformidad a su muerte.",
+   "next_cue_start_s": 661.911,
+   "next_cue_text": "Si en alguna manera llegase a la resurrección de los muertos, no que ya haya alcanzado, ni que ya sea perfecto,"
+  },
+  {
+   "target_s": 718.819,
+   "cue_containing_target": "porque muchos andan de los cuales os dije muchas veces, y aún ahora lo digo llorando, que son enemigos de la cruz de Cri",
+   "next_cue_start_s": 727.031,
+   "next_cue_text": "cuyo fin será perdición, cuyo Dios es el vientre, y su gloria es en confusión, que sigue en lo terreno."
+  },
+  {
+   "target_s": 763.393,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": 777.643,
+   "next_cue_text": "Filipenses capítulo 4."
+  },
+  {
+   "target_s": 877.612,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": 895.463,
+   "next_cue_text": "Carta del Apóstol Pablo a los Filipenses."
+  },
+  {
+   "target_s": 947.343,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": 958.583,
+   "next_cue_text": "Saludad a todos los santos en Cristo Jesús. Los hermanos que están conmigo os saludan. Todos los santos os saludan. Y ma"
+  }
+ ],
+ "transcript_warning": "cue texts in segment 4 between ~780 s and ~958 s are known transcript hallucinations (C/D-5 FA-0); expect narration that differs from the listed cue text there"
+}

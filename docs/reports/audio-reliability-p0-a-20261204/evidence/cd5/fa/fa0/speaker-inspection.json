@@ -1,0 +1,46 @@
+[
+ {
+  "segment": 0,
+  "seconds": 280.03,
+  "median_f0_hz": 211.7,
+  "f0_iqr_hz": [
+   186.5,
+   236.1
+  ],
+  "rms_dbfs": -27.0,
+  "median_centroid_hz": 1343.7
+ },
+ {
+  "segment": 1,
+  "seconds": 268.49,
+  "median_f0_hz": 215.0,
+  "f0_iqr_hz": [
+   186.6,
+   239.4
+  ],
+  "rms_dbfs": -26.61,
+  "median_centroid_hz": 1320.2
+ },
+ {
+  "segment": 2,
+  "seconds": 212.87,
+  "median_f0_hz": 217.3,
+  "f0_iqr_hz": [
+   189.1,
+   242.1
+  ],
+  "rms_dbfs": -26.09,
+  "median_centroid_hz": 1408.2
+ },
+ {
+  "segment": 3,
+  "seconds": 232.44,
+  "median_f0_hz": 220.4,
+  "f0_iqr_hz": [
+   191.6,
+   248.1
+  ],
+  "rms_dbfs": -26.64,
+  "median_centroid_hz": 1324.5
+ }
+]

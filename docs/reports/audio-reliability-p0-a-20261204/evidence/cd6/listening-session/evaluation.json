@@ -1,0 +1,177 @@
+{
+ "status": "EVALUATED",
+ "checks": {
+  "asset": true,
+  "sealed_transcript_ref": true,
+  "canonical_ref": true,
+  "complete": true
+ },
+ "transcript_binding": {
+  "merged_source_sha256": "b315f842200d3d18b34880b4c8f7490ffa9fe3dcbcfdbf93fa023de50cc3b8bf",
+  "derived_per_segment_sha256": [
+   "f8b7eeddf9d9ec8666517a41bfb5e62dc210d3c2f2497bbb62f3c734c42d1402",
+   "4635b7e00717c72c3aa22f2af18a4fb3e8a884cc80592f30505c08149bd898c7",
+   "0cc83b0f2fb62dd38ffbbcc75372a2b6211e5e6ce34550b4ac979eec4e293132",
+   "66b1a56037d7327f5943b055d0a37e41e91a4e40f9907be096d1d1d46ac5f268"
+  ],
+  "derivation": "cues by start time into segments; times minus segment start; render_vtt"
+ },
+ "layer1_recording_identity": {
+  "state": "UNVERIFIED",
+  "whole_book_identity": false,
+  "sampled_ranges": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "notes": [],
+  "contradictions": []
+ },
+ "layer2_transcript_accuracy": [
+  {
+   "id": "E01",
+   "segment": 0,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 0.833,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E02",
+   "segment": 0,
+   "unintelligible": false,
+   "first_word_mark_s": 120.63,
+   "transcript_lcs": 0.786,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "outside excerpt audio (e.g. pressed after playback ended)"
+  },
+  {
+   "id": "E03",
+   "segment": 0,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 0.917,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E04",
+   "segment": 1,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 1.0,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E05",
+   "segment": 1,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 0.7,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E06",
+   "segment": 1,
+   "unintelligible": false,
+   "first_word_mark_s": 486.055,
+   "transcript_lcs": 0.75,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "outside excerpt audio (e.g. pressed after playback ended)"
+  },
+  {
+   "id": "E07",
+   "segment": 2,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 0.75,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E08",
+   "segment": 2,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 1.0,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E09",
+   "segment": 2,
+   "unintelligible": false,
+   "first_word_mark_s": 715.621,
+   "transcript_lcs": 0.75,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "outside excerpt audio (e.g. pressed after playback ended)"
+  },
+  {
+   "id": "E10",
+   "segment": 3,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 1.0,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E11",
+   "segment": 3,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 0.0,
+   "transcript_match": false,
+   "canonical_candidates_lcs": 0.556,
+   "canonical_chapter4_lcs": 0.556,
+   "canonical_match": false,
+   "e11_classification": "unresolved_neither_reference_heard",
+   "mark_valid": false,
+   "mark_issue": "missing"
+  },
+  {
+   "id": "E12",
+   "segment": 3,
+   "unintelligible": false,
+   "first_word_mark_s": null,
+   "transcript_lcs": 1.0,
+   "transcript_match": true,
+   "mark_valid": false,
+   "mark_issue": "missing"
+  }
+ ],
+ "layer3_canonical_correspondence": {
+  "id": "E11",
+  "segment": 3,
+  "unintelligible": false,
+  "first_word_mark_s": null,
+  "transcript_lcs": 0.0,
+  "transcript_match": false,
+  "canonical_candidates_lcs": 0.556,
+  "canonical_chapter4_lcs": 0.556,
+  "canonical_match": false,
+  "e11_classification": "unresolved_neither_reference_heard",
+  "mark_valid": false,
+  "mark_issue": "missing"
+ },
+ "marks": {
+  "valid": 0,
+  "missing": 9,
+  "invalid": 3
+ },
+ "layer4_timestamp_accuracy": "NOT ESTABLISHED (key-press marks; reaction bias ~0.2 s)"
+}

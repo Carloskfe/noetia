@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>NEM-027 FA-1 · referencia humana de tiempos</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#1d1d1f}
+h1{font-size:20px} .guide{background:#f4f6f8;border-left:4px solid #5b7cba;padding:10px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin-top:12px} td,th{border-bottom:1px solid #ddd;padding:6px 4px;vertical-align:top;text-align:left}
+td.t{max-width:380px;font-size:13px} input[type=number]{width:92px} .meta input{width:260px} .locked{opacity:.45}
+button{font:inherit;padding:6px 14px;margin:8px 8px 0 0} .warn{color:#a33}
+</style></head><body>
+<h1>NEM-027 FA-1 · referencia humana de tiempos (16 frases)</h1>
+<p class="guide" id="guide"></p>
+<ol>
+<li>Abre cada archivo <code>fa1-E*.wav</code> en Audacity (o similar). Usa el espectrograma y amplía hasta ver ~0,1 s por división.</li>
+<li><b>Pasada 1:</b> marca inicio y fin de cada frase en segundos <i>dentro del archivo</i> (3 decimales). Indica tu incertidumbre (± s).</li>
+<li>Pulsa <b>Bloquear pasada 1</b>. Los valores se ocultan.</li>
+<li><b>Pasada 2:</b> vuelve a marcar todo desde cero, sin mirar la pasada 1. Después pulsa <b>Descargar JSON</b>.</li>
+</ol>
+<p class="warn">No mires ninguna salida de alineador ni el archivo sellado de resultados FA-0 antes de enviar este formulario.</p>
+<div class="meta">
+<p>Operador <input id="op"> · Herramienta y versión <input id="tool" placeholder="Audacity 3.x"></p>
+<p>Auriculares/altavoces <input id="dev"> · Fecha <input id="date" type="date"></p>
+</div>
+<table id="tb"><thead><tr><th>#</th><th>Archivo</th><th>Texto de la frase</th><th>Inicio (s)</th><th>Fin (s)</th><th>± (s)</th><th>Situación</th></tr></thead><tbody></tbody></table>
+<button id="lock">Bloquear pasada 1</button><button id="dl" disabled>Descargar JSON</button>
+<p id="status"></p>
+<script>
+const ROWS = /*ROWS*/;
+document.getElementById('guide').textContent = /*GUIDE*/;
+const OPTS = [['narrated','narrada (marcar tiempos)'],['narrated_differently','se dice otra cosa (anuncio / otra edición)'],['not_narrated','no se dice'],['ambiguous','ambigua / no puedo decidir'],['outside_excerpt','parcialmente fuera del archivo']];
+let pass = 1; const result = {pass1: null, pass2: null};
+function render() {
+  const tb = document.querySelector('#tb tbody'); tb.innerHTML = '';
+  ROWS.forEach((r, k) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.phrase}</td><td>${r.file}</td><td class="t"></td>
+      <td><input type="number" step="0.001" min="0" id="s${k}"></td><td><input type="number" step="0.001" min="0" id="e${k}"></td>
+      <td><input type="number" step="0.001" min="0" id="u${k}" value=""></td>
+      <td><select id="c${k}">${OPTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></td>`;
+    tr.querySelector('.t').textContent = r.text;
+    tb.appendChild(tr);
+  });
+}
+function collect() {
+  return ROWS.map((r, k) => {
+    const num = (id) => { const v = document.getElementById(id).value; return v === '' ? null : Number(v); };
+    return {phrase: r.phrase, file: r.file, start_s: num('s' + k), end_s: num('e' + k), uncertainty_s: num('u' + k), situation: document.getElementById('c' + k).value};
+  });
+}
+function check(rows) {
+  for (const x of rows) {
+    if (x.situation === 'narrated' && (x.start_s === null || x.end_s === null || !(x.end_s > x.start_s) || x.uncertainty_s === null))
+      return `frase ${x.phrase}: inicio < fin e incertidumbre son obligatorios si está narrada`;
+  }
+  return null;
+}
+document.getElementById('lock').onclick = () => {
+  const rows = collect(); const err = check(rows);
+  if (err) { document.getElementById('status').textContent = err; return; }
+  result.pass1 = {rows, locked_at: new Date().toISOString()}; pass = 2; render();
+  document.getElementById('lock').disabled = true; document.getElementById('dl').disabled = false;
+  document.getElementById('status').textContent = 'Pasada 1 bloqueada y oculta. Marca la pasada 2 desde cero.';
+};
+document.getElementById('dl').onclick = () => {
+  const rows = collect(); const err = check(rows);
+  if (err) { document.getElementById('status').textContent = err; return; }
+  result.pass2 = {rows, completed_at: new Date().toISOString()};
+  const out = {form: 'NEM-027 FA-1 v1', operator: document.getElementById('op').value, tool: document.getElementById('tool').value,
+    playback_device: document.getElementById('dev').value, date: document.getElementById('date').value, ...result};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'}));
+  a.download = 'nem027-fa1-reference.json'; a.click();
+};
+render();
+</script></body></html>

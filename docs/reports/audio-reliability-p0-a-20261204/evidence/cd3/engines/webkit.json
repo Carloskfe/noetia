@@ -1,0 +1,5961 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "kind": "original",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 280.032653061,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0635,
+     "continuityErrS": 0,
+     "contentT": 1.2791
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0692,
+     "continuityErrS": 0,
+     "contentT": 248.7371
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.032653061,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.114,
+     "delta": 276.3864,
+     "continuityErrS": 6.5638,
+     "contentT": 277.716
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.032653061,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.13,
+     "delta": 277.9278,
+     "continuityErrS": 5.0267,
+     "contentT": 279.179
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.032653061,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.291,
+     "delta": 275.9822,
+     "continuityErrS": 3.6797,
+     "contentT": 277.3118
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.032653061,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.264,
+     "delta": 276.3975,
+     "continuityErrS": 3.259,
+     "contentT": 277.7271
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.032653061,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.114,
+     "delta": 276.3864,
+     "continuityErrS": 6.5638,
+     "contentT": 277.716
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.032653061,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.114,
+     "delta": 276.3864,
+     "continuityErrS": 6.5638,
+     "contentT": 277.716
+    }
+   ],
+   "playErrors": 6,
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8048,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 280.6069,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0021,
+     "deltaBefore": -1.0758,
+     "deltaAfter": -1.057,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0503,
+     "maxStepS": 0.104,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 280.032653061,
+     "before": {
+      "contentT": 280.2912,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 283.0854,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": -0.0058,
+     "deltaBefore": -1.0689,
+     "deltaAfter": -1.0863,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0823,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 282.542020873,
+     "before": {
+      "contentT": 282.8196,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 285.6138,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": -0.0058,
+     "deltaBefore": -1.0744,
+     "deltaAfter": -1.0657,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0022,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.265,
+    "nccB": 0.021,
+    "contentAdvanceS": 3.3083,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.9083
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.0463,
+    "continuityErrS": 0,
+    "contentT": 0.2979
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 9.223355662,
+    "prematureEnded": false,
+    "restartDetected": true,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 0
+     },
+     {
+      "ev": "waiting",
+      "t": 0
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 248.478856895
+    },
+    {
+     "ev": "stalled",
+     "t": 252.998040398
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 0.968662094
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.02090699
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.02090699
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 0.49845803
+    },
+    {
+     "ev": "waiting",
+     "t": 278.545794542
+    },
+    {
+     "ev": "waiting",
+     "t": 281.05141803
+    },
+    {
+     "ev": "waiting",
+     "t": 283.559173038
+    },
+    {
+     "ev": "waiting",
+     "t": 277.0348
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    }
+   ],
+   "wallMs": 58740
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "kind": "A1",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.959183673,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.7494,
+     "continuityErrS": 0,
+     "contentT": 1.2311
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1092,
+     "continuityErrS": 0,
+     "contentT": 248.6892
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1179,
+     "continuityErrS": 0,
+     "contentT": 280.7647
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1168,
+     "continuityErrS": 0,
+     "contentT": 497.1526
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1188,
+     "continuityErrS": 0,
+     "contentT": 549.2502
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0962,
+     "continuityErrS": 0,
+     "contentT": 745.618
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1127,
+     "continuityErrS": 0,
+     "contentT": 762.1283
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1313,
+     "continuityErrS": 0,
+     "contentT": 991.0613
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 990.831,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 761.893,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 745.373,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 549.021,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 496.915,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 280.535,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 248.458,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1239,
+     "continuityErrS": 0,
+     "contentT": 1.2311
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1325,
+     "continuityErrS": 0,
+     "contentT": 248.6717
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1179,
+     "continuityErrS": 0,
+     "contentT": 280.7647
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1197,
+     "continuityErrS": 0,
+     "contentT": 497.1351
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.557,
+     "delta": -1.1101,
+     "continuityErrS": 0.0111,
+     "contentT": 549.2328
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 0.777,
+     "delta": -1.1049,
+     "continuityErrS": 0,
+     "contentT": 745.6005
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 0.897,
+     "delta": -1.1301,
+     "continuityErrS": 0,
+     "contentT": 762.1108
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1167,
+     "continuityErrS": 0,
+     "contentT": 991.0613
+    }
+   ],
+   "playErrors": 19,
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": false,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.7684,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 280.5684,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.1304,
+     "deltaAfter": -1.1159,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0525,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.2434,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 549.0434,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.1217,
+     "deltaAfter": -1.1071,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0733,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.1269,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 761.9269,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.1099,
+     "deltaAfter": -1.1216,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0541,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.026,
+    "nccB": 0.123,
+    "contentAdvanceS": 5.6584,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 3.2584
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.1153,
+    "continuityErrS": 0,
+    "contentT": 0.2122
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 993.959183673,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 991.60812608
+     },
+     {
+      "ev": "ended",
+      "t": 993.959183673
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 249.4693784
+    },
+    {
+     "ev": "stalled",
+     "t": 252.99590888
+    },
+    {
+     "ev": "waiting",
+     "t": 281.573866992
+    },
+    {
+     "ev": "waiting",
+     "t": 497.946103776
+    },
+    {
+     "ev": "waiting",
+     "t": 550.060387536
+    },
+    {
+     "ev": "waiting",
+     "t": 746.396706704
+    },
+    {
+     "ev": "waiting",
+     "t": 761.913440817
+    },
+    {
+     "ev": "waiting",
+     "t": 991.764860768
+    },
+    {
+     "ev": "ended",
+     "t": 993.959183673
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 249.495500848
+    },
+    {
+     "ev": "waiting",
+     "t": 280.816316
+    },
+    {
+     "ev": "waiting",
+     "t": 497.919981328
+    },
+    {
+     "ev": "waiting",
+     "t": 550.060387536
+    },
+    {
+     "ev": "waiting",
+     "t": 746.396706704
+    },
+    {
+     "ev": "waiting",
+     "t": 762.90609384
+    },
+    {
+     "ev": "waiting",
+     "t": 990.831694028
+    },
+    {
+     "ev": "ended",
+     "t": 993.959183673
+    },
+    {
+     "ev": "waiting",
+     "t": 277.5348
+    },
+    {
+     "ev": "waiting",
+     "t": 547.056306016
+    },
+    {
+     "ev": "waiting",
+     "t": 759.457930704
+    },
+    {
+     "ev": "waiting",
+     "t": 278.310873916
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 991.60812608
+    },
+    {
+     "ev": "ended",
+     "t": 993.959183673
+    }
+   ],
+   "wallMs": 205279
+  },
+  {
+   "file": "filipenses-localdev.A2.mp3",
+   "kind": "A2",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.854693877,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.879,
+     "delta": -1.049,
+     "continuityErrS": 0,
+     "contentT": 1.3139
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0547,
+     "continuityErrS": 0,
+     "contentT": 248.7255
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0836,
+     "continuityErrS": 0,
+     "contentT": 280.8011
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0564,
+     "continuityErrS": 0,
+     "contentT": 497.2005
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.073,
+     "continuityErrS": 0,
+     "contentT": 549.2986
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0677,
+     "continuityErrS": 0,
+     "contentT": 745.6659
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0813,
+     "continuityErrS": 0,
+     "contentT": 762.1704
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0709,
+     "continuityErrS": 0,
+     "contentT": 991.1093
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 990.831,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 761.893,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 745.373,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 549.021,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 496.915,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 280.535,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 248.458,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0838,
+     "continuityErrS": 0,
+     "contentT": 1.2791
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0547,
+     "continuityErrS": 0,
+     "contentT": 248.7255
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0807,
+     "continuityErrS": 0,
+     "contentT": 280.8127
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0738,
+     "continuityErrS": 0,
+     "contentT": 497.1831
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 0.919,
+     "delta": -1.073,
+     "continuityErrS": 0,
+     "contentT": 549.2986
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0503,
+     "continuityErrS": 0,
+     "contentT": 745.6659
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0726,
+     "continuityErrS": 0,
+     "contentT": 762.1704
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0709,
+     "continuityErrS": 0,
+     "contentT": 991.1093
+    }
+   ],
+   "playErrors": 19,
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": false,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8165,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 280.6107,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": -0.0058,
+     "deltaBefore": -1.0787,
+     "deltaAfter": -1.07,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0525,
+     "maxStepS": 0.418,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.3029,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 549.1029,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0642,
+     "deltaAfter": -1.0758,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0733,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.1749,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 761.9749,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0641,
+     "deltaAfter": -1.0496,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0541,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.265,
+    "nccB": 0.022,
+    "contentAdvanceS": 3.3157,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.9157
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.0434,
+    "continuityErrS": 0,
+    "contentT": 0.2863
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 993.854693877,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 991.558012702
+     },
+     {
+      "ev": "ended",
+      "t": 993.854693877
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 249.288652782
+    },
+    {
+     "ev": "stalled",
+     "t": 252.998040398
+    },
+    {
+     "ev": "waiting",
+     "t": 281.549876062
+    },
+    {
+     "ev": "waiting",
+     "t": 497.687010814
+    },
+    {
+     "ev": "waiting",
+     "t": 550.062519054
+    },
+    {
+     "ev": "waiting",
+     "t": 745.380062751
+    },
+    {
+     "ev": "waiting",
+     "t": 762.594755982
+    },
+    {
+     "ev": "waiting",
+     "t": 991.84535963
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 249.367020126
+    },
+    {
+     "ev": "waiting",
+     "t": 281.57599851
+    },
+    {
+     "ev": "waiting",
+     "t": 497.948235294
+    },
+    {
+     "ev": "waiting",
+     "t": 549.043743582
+    },
+    {
+     "ev": "waiting",
+     "t": 745.38006275
+    },
+    {
+     "ev": "waiting",
+     "t": 762.09842947
+    },
+    {
+     "ev": "waiting",
+     "t": 991.531890254
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    },
+    {
+     "ev": "waiting",
+     "t": 277.5348
+    },
+    {
+     "ev": "waiting",
+     "t": 546.927825294
+    },
+    {
+     "ev": "waiting",
+     "t": 759.22496019
+    },
+    {
+     "ev": "waiting",
+     "t": 277.477087098
+    },
+    {
+     "ev": "waiting",
+     "t": 0.002131518
+    },
+    {
+     "ev": "waiting",
+     "t": 991.558012702
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    }
+   ],
+   "wallMs": 204978
+  },
+  {
+   "file": "filipenses-localdev.A2-id3only.mp3",
+   "kind": "A2-id3only",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.854693877,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.3001,
+     "continuityErrS": 0,
+     "contentT": 1.2791
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0692,
+     "continuityErrS": 0,
+     "contentT": 248.7371
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0575,
+     "continuityErrS": 0,
+     "contentT": 280.8011
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0767,
+     "continuityErrS": 0,
+     "contentT": 497.2005
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.073,
+     "continuityErrS": 0,
+     "contentT": 549.2986
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.059,
+     "continuityErrS": 0,
+     "contentT": 745.6485
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0784,
+     "continuityErrS": 0,
+     "contentT": 762.1646
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0651,
+     "continuityErrS": 0,
+     "contentT": 991.1151
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 990.831,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 761.893,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 745.373,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 549.021,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 496.915,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 280.535,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 248.458,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0896,
+     "continuityErrS": 0,
+     "contentT": 1.2791
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 0.84,
+     "delta": -1.0779,
+     "continuityErrS": 0,
+     "contentT": 248.7371
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0662,
+     "continuityErrS": 0,
+     "contentT": 280.8188
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0651,
+     "continuityErrS": 0,
+     "contentT": 497.2005
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.073,
+     "continuityErrS": 0,
+     "contentT": 549.2986
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0503,
+     "continuityErrS": 0,
+     "contentT": 745.6659
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0726,
+     "continuityErrS": 0,
+     "contentT": 762.1704
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0767,
+     "continuityErrS": 0,
+     "contentT": 991.1035
+    }
+   ],
+   "playErrors": 19,
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": false,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8165,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 280.6165,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0584,
+     "deltaAfter": -1.07,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0525,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.3029,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 549.1029,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0642,
+     "deltaAfter": -1.0758,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0733,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.1575,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 761.9575,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0554,
+     "deltaAfter": -1.067,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0541,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.329,
+    "nccB": 0.026,
+    "contentAdvanceS": 3.2742,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.8742
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.055,
+    "continuityErrS": 0,
+    "contentT": 0.2746
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 993.854693877,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 992.36780859
+     },
+     {
+      "ev": "ended",
+      "t": 993.854693877
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 249.497632366
+    },
+    {
+     "ev": "stalled",
+     "t": 252.998040398
+    },
+    {
+     "ev": "waiting",
+     "t": 280.870692414
+    },
+    {
+     "ev": "waiting",
+     "t": 497.948235294
+    },
+    {
+     "ev": "waiting",
+     "t": 549.958029262
+    },
+    {
+     "ev": "waiting",
+     "t": 746.398838222
+    },
+    {
+     "ev": "waiting",
+     "t": 762.934347806
+    },
+    {
+     "ev": "waiting",
+     "t": 991.84535963
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 249.497632366
+    },
+    {
+     "ev": "waiting",
+     "t": 281.549876062
+    },
+    {
+     "ev": "waiting",
+     "t": 497.948235294
+    },
+    {
+     "ev": "waiting",
+     "t": 550.036396606
+    },
+    {
+     "ev": "waiting",
+     "t": 746.398838222
+    },
+    {
+     "ev": "waiting",
+     "t": 762.934347806
+    },
+    {
+     "ev": "waiting",
+     "t": 990.852706607
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    },
+    {
+     "ev": "waiting",
+     "t": 277.5348
+    },
+    {
+     "ev": "waiting",
+     "t": 546.039662063
+    },
+    {
+     "ev": "waiting",
+     "t": 759.303327534
+    },
+    {
+     "ev": "waiting",
+     "t": 277.0348
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 992.36780859
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    }
+   ],
+   "wallMs": 205148
+  },
+  {
+   "file": "filipenses-localdev.A2-infoonly.mp3",
+   "kind": "A2-infoonly",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.854693877,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0577,
+     "continuityErrS": 0,
+     "contentT": 1.2791
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0634,
+     "continuityErrS": 0,
+     "contentT": 248.7429
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0633,
+     "continuityErrS": 0,
+     "contentT": 280.7954
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0564,
+     "continuityErrS": 0,
+     "contentT": 497.2005
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0817,
+     "continuityErrS": 0,
+     "contentT": 549.2986
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0329,
+     "continuityErrS": 0,
+     "contentT": 745.6485
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0842,
+     "continuityErrS": 0,
+     "contentT": 762.1588
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0651,
+     "continuityErrS": 0,
+     "contentT": 991.1151
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 990.831,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 761.893,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 745.373,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 549.021,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 496.915,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 280.535,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 248.458,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0838,
+     "continuityErrS": 0,
+     "contentT": 1.2791
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0605,
+     "continuityErrS": 0,
+     "contentT": 248.7197
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0807,
+     "continuityErrS": 0,
+     "contentT": 280.8127
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0651,
+     "continuityErrS": 0,
+     "contentT": 497.2005
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.073,
+     "continuityErrS": 0,
+     "contentT": 549.2986
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0503,
+     "continuityErrS": 0,
+     "contentT": 745.6659
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0726,
+     "continuityErrS": 0,
+     "contentT": 762.1704
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.97,
+     "delta": -1.0767,
+     "continuityErrS": 0,
+     "contentT": 991.1035
+    }
+   ],
+   "playErrors": 19,
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": false,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8165,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 280.6165,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0526,
+     "deltaAfter": -1.0642,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0525,
+     "maxStepS": 0.104,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.3029,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 549.1029,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0729,
+     "deltaAfter": -1.0816,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0733,
+     "maxStepS": 0.131,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.1575,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 761.9575,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0815,
+     "deltaAfter": -1.067,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0541,
+     "maxStepS": 0.157,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.261,
+    "nccB": 0.021,
+    "contentAdvanceS": 3.3157,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.9157
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.0666,
+    "continuityErrS": 0,
+    "contentT": 0.2979
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 993.854693877,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 992.36780859
+     },
+     {
+      "ev": "ended",
+      "t": 993.854693877
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 249.471509918
+    },
+    {
+     "ev": "stalled",
+     "t": 252.998040398
+    },
+    {
+     "ev": "waiting",
+     "t": 280.583345487
+    },
+    {
+     "ev": "waiting",
+     "t": 497.948235294
+    },
+    {
+     "ev": "waiting",
+     "t": 550.062519054
+    },
+    {
+     "ev": "waiting",
+     "t": 746.372715774
+    },
+    {
+     "ev": "waiting",
+     "t": 762.934347806
+    },
+    {
+     "ev": "waiting",
+     "t": 991.871482078
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 249.497632366
+    },
+    {
+     "ev": "waiting",
+     "t": 281.57599851
+    },
+    {
+     "ev": "waiting",
+     "t": 497.922112846
+    },
+    {
+     "ev": "waiting",
+     "t": 550.062519054
+    },
+    {
+     "ev": "waiting",
+     "t": 746.398838222
+    },
+    {
+     "ev": "waiting",
+     "t": 762.438021294
+    },
+    {
+     "ev": "waiting",
+     "t": 991.45352291
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    },
+    {
+     "ev": "waiting",
+     "t": 277.5348
+    },
+    {
+     "ev": "waiting",
+     "t": 547.058437534
+    },
+    {
+     "ev": "waiting",
+     "t": 759.930266286
+    },
+    {
+     "ev": "waiting",
+     "t": 277.0348
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 992.36780859
+    },
+    {
+     "ev": "ended",
+     "t": 993.854693877
+    }
+   ],
+   "wallMs": 204829
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 4.231836734,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.906,
+     "delta": -0.318,
+     "continuityErrS": 0.0087,
+     "contentT": 1.2562
+    },
+    {
+     "target": 3.422,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0671,
+     "continuityErrS": -0.0029,
+     "contentT": 3.6969
+    },
+    {
+     "target": 4.707,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.231836734,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0874,
+     "continuityErrS": 0,
+     "contentT": 4.4857
+    },
+    {
+     "target": 6.845,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 0.812,
+     "delta": -1.0623,
+     "continuityErrS": -0.0001,
+     "contentT": 7.1179
+    },
+    {
+     "target": 10.267,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 9.235774599,
+     "content": "LOCATED",
+     "ncc": 0.849,
+     "delta": -1.0902,
+     "continuityErrS": -0.0029,
+     "contentT": 9.4991
+    },
+    {
+     "target": 10.689,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.846,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 8,
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": false,
+     "landing": 1.7068000000000003,
+     "before": {
+      "contentT": 1.9644,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.7615,
+      "ncc": 0.905
+     },
+     "shiftAcrossBoundaryS": -0.0029,
+     "deltaBefore": -1.0726,
+     "deltaAfter": -1.0988,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.005,
+     "maxStepS": 0.104,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.8456,
+     "before": {
+      "contentT": 8.1032,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 10.9032,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0755,
+     "deltaAfter": -1.0871,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0051,
+     "maxStepS": 0.131,
+     "stalledTicks": 1
+    }
+   ],
+   "rate2x": {
+    "seekOk": false,
+    "nccA": 0.097,
+    "nccB": 0.052,
+    "contentAdvanceS": 2.3817,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": -0.0183
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.099,
+    "continuityErrS": 0,
+    "contentT": 0.2401
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 13.714285201,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 12.225305664
+     },
+     {
+      "ev": "ended",
+      "t": 13.714285201
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 4.205714128
+    },
+    {
+     "ev": "stalled",
+     "t": 7.96734664
+    },
+    {
+     "ev": "waiting",
+     "t": 5.276734496
+    },
+    {
+     "ev": "waiting",
+     "t": 7.888979296
+    },
+    {
+     "ev": "waiting",
+     "t": 10.266122064
+    },
+    {
+     "ev": "ended",
+     "t": 13.714285201
+    },
+    {
+     "ev": "waiting",
+     "t": 1.7068000000000003
+    },
+    {
+     "ev": "waiting",
+     "t": 8.88163232
+    },
+    {
+     "ev": "ended",
+     "t": 13.714285201
+    },
+    {
+     "ev": "waiting",
+     "t": 1.2068000000000003
+    },
+    {
+     "ev": "waiting",
+     "t": 0.757550992
+    },
+    {
+     "ev": "waiting",
+     "t": 12.225305664
+    },
+    {
+     "ev": "ended",
+     "t": 13.714285201
+    }
+   ],
+   "wallMs": 97110
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.766530612,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.2658,
+     "continuityErrS": 0,
+     "contentT": 1.2562
+    },
+    {
+     "target": 3.422,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0613,
+     "continuityErrS": 0,
+     "contentT": 3.694
+    },
+    {
+     "target": 4.707,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0775,
+     "continuityErrS": 0,
+     "contentT": 4.9607
+    },
+    {
+     "target": 6.845,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0914,
+     "continuityErrS": 0,
+     "contentT": 7.0947
+    },
+    {
+     "target": 10.267,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0915,
+     "continuityErrS": 0,
+     "contentT": 10.5167
+    },
+    {
+     "target": 10.689,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.846,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0828,
+     "continuityErrS": 0,
+     "contentT": 11.1
+    },
+    {
+     "target": 10.689,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.267,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.267,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.845,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.845,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.707,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.707,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.422,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.422,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.959,
+     "delta": -1.0901,
+     "continuityErrS": 0,
+     "contentT": 1.2446
+    },
+    {
+     "target": 3.422,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0642,
+     "continuityErrS": 0,
+     "contentT": 3.694
+    },
+    {
+     "target": 4.707,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0804,
+     "continuityErrS": 0,
+     "contentT": 4.9637
+    },
+    {
+     "target": 6.845,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0827,
+     "continuityErrS": 0,
+     "contentT": 7.0947
+    },
+    {
+     "target": 10.267,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0827,
+     "continuityErrS": 0,
+     "contentT": 10.5167
+    },
+    {
+     "target": 10.689,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.846,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 12,
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": false,
+     "landing": 1.7068000000000003,
+     "before": {
+      "contentT": 1.9644,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.7644,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0929,
+     "deltaAfter": -1.09,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.005,
+     "maxStepS": 0.104,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.8456,
+     "before": {
+      "contentT": 8.1032,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 10.9032,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0755,
+     "deltaAfter": -1.0871,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0051,
+     "maxStepS": 0.131,
+     "stalledTicks": 1
+    }
+   ],
+   "rate2x": {
+    "seekOk": false,
+    "nccA": 0.132,
+    "nccB": 0.045,
+    "contentAdvanceS": 2.4197,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0.0197
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.0961,
+    "continuityErrS": 0,
+    "contentT": 0.2401
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 13.766530612,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 11.49387712
+     },
+     {
+      "ev": "ended",
+      "t": 13.766530612
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 4.466938608
+    },
+    {
+     "ev": "stalled",
+     "t": 7.96734664
+    },
+    {
+     "ev": "waiting",
+     "t": 5.564081424
+    },
+    {
+     "ev": "waiting",
+     "t": 7.784489504
+    },
+    {
+     "ev": "waiting",
+     "t": 11.311019984
+    },
+    {
+     "ev": "ended",
+     "t": 13.766530612
+    },
+    {
+     "ev": "waiting",
+     "t": 10.846
+    },
+    {
+     "ev": "ended",
+     "t": 13.766530612
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 4.04897944
+    },
+    {
+     "ev": "waiting",
+     "t": 5.74693856
+    },
+    {
+     "ev": "waiting",
+     "t": 6.871122448
+    },
+    {
+     "ev": "waiting",
+     "t": 10.344489408
+    },
+    {
+     "ev": "ended",
+     "t": 13.766530612
+    },
+    {
+     "ev": "waiting",
+     "t": 1.7068000000000003
+    },
+    {
+     "ev": "waiting",
+     "t": 8.88163232
+    },
+    {
+     "ev": "ended",
+     "t": 13.766530612
+    },
+    {
+     "ev": "waiting",
+     "t": 1.2068000000000003
+    },
+    {
+     "ev": "waiting",
+     "t": 1.04489792
+    },
+    {
+     "ev": "waiting",
+     "t": 11.49387712
+    },
+    {
+     "ev": "ended",
+     "t": 13.766530612
+    }
+   ],
+   "wallMs": 204263
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2.mp3",
+   "kind": "A2",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.701224489,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.879,
+     "delta": -0.6115,
+     "continuityErrS": -0.0001,
+     "contentT": 1.2802
+    },
+    {
+     "target": 3.422,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 0.821,
+     "delta": -1.0326,
+     "continuityErrS": -0.0029,
+     "contentT": 3.7238
+    },
+    {
+     "target": 4.707,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0575,
+     "continuityErrS": 0,
+     "contentT": 4.9847
+    },
+    {
+     "target": 6.845,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 0.871,
+     "delta": -1.0423,
+     "continuityErrS": -0.0029,
+     "contentT": 7.1448
+    },
+    {
+     "target": 10.267,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 0.768,
+     "delta": -1.0366,
+     "continuityErrS": -0.0029,
+     "contentT": 10.5668
+    },
+    {
+     "target": 10.689,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.846,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 0.638,
+     "delta": -1.06,
+     "continuityErrS": -0.0028,
+     "contentT": 11.1239
+    },
+    {
+     "target": 10.689,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.267,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.267,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.845,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.845,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.707,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.707,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.422,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.422,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0498,
+     "continuityErrS": 0,
+     "contentT": 1.2802
+    },
+    {
+     "target": 3.422,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0384,
+     "continuityErrS": 0,
+     "contentT": 3.7209
+    },
+    {
+     "target": 4.707,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0517,
+     "continuityErrS": 0,
+     "contentT": 4.9847
+    },
+    {
+     "target": 6.845,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0394,
+     "continuityErrS": 0,
+     "contentT": 7.1419
+    },
+    {
+     "target": 10.267,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0424,
+     "continuityErrS": 0,
+     "contentT": 10.5668
+    },
+    {
+     "target": 10.689,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.689,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 10.846,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 10.846,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 12,
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": false,
+     "landing": 1.7068000000000003,
+     "before": {
+      "contentT": 1.9884,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.7884,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0497,
+     "deltaAfter": -1.0468,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0032,
+     "maxStepS": 0.104,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.8456,
+     "before": {
+      "contentT": 8.1272,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 10.9243,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": -0.0029,
+     "deltaBefore": -1.0439,
+     "deltaAfter": -1.07,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0001,
+     "maxStepS": 0.131,
+     "stalledTicks": 1
+    }
+   ],
+   "rate2x": {
+    "seekOk": false,
+    "nccA": 0.104,
+    "nccB": 0.048,
+    "contentAdvanceS": 2.3796,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": -0.0204
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.951,
+    "delta": -1.0238,
+    "continuityErrS": 0,
+    "contentT": 0.2873
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 13.701224489,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 11.416575535
+     },
+     {
+      "ev": "ended",
+      "t": 13.701224489
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 4.415759471
+    },
+    {
+     "ev": "stalled",
+     "t": 7.968412399
+    },
+    {
+     "ev": "waiting",
+     "t": 5.748004319
+    },
+    {
+     "ev": "waiting",
+     "t": 7.890045055
+    },
+    {
+     "ev": "waiting",
+     "t": 10.685146991
+    },
+    {
+     "ev": "ended",
+     "t": 13.701224489
+    },
+    {
+     "ev": "waiting",
+     "t": 10.846
+    },
+    {
+     "ev": "ended",
+     "t": 13.701224489
+    },
+    {
+     "ev": "waiting",
+     "t": 2.038616703
+    },
+    {
+     "ev": "waiting",
+     "t": 3.919432959
+    },
+    {
+     "ev": "waiting",
+     "t": 5.748004319
+    },
+    {
+     "ev": "waiting",
+     "t": 7.628820575
+    },
+    {
+     "ev": "waiting",
+     "t": 11.285963295
+    },
+    {
+     "ev": "ended",
+     "t": 13.701224489
+    },
+    {
+     "ev": "waiting",
+     "t": 1.7068000000000003
+    },
+    {
+     "ev": "waiting",
+     "t": 8.203514431
+    },
+    {
+     "ev": "ended",
+     "t": 13.701224489
+    },
+    {
+     "ev": "waiting",
+     "t": 1.2068000000000003
+    },
+    {
+     "ev": "waiting",
+     "t": 1.045963679
+    },
+    {
+     "ev": "waiting",
+     "t": 11.416575535
+    },
+    {
+     "ev": "ended",
+     "t": 13.701224489
+    }
+   ],
+   "wallMs": 203996
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 4.056,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0994,
+     "continuityErrS": 0,
+     "contentT": 1.246
+    },
+    {
+     "target": 1.89,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0954,
+     "continuityErrS": 0,
+     "contentT": 2.122
+    },
+    {
+     "target": 3.781,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.562,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.671,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 4,
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": false,
+     "landing": 1.5099999999999998,
+     "before": {
+      "contentT": 1.762,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.562,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.0954,
+     "deltaAfter": -1.0847,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0075,
+     "maxStepS": 0.12,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.091,
+    "nccB": 0.047,
+    "contentAdvanceS": 2.3952,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": -0.0048
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.102,
+    "continuityErrS": 0,
+    "contentT": 0.2383
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 5.28
+     },
+     {
+      "ev": "ended",
+      "t": 7.608
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 2.112
+    },
+    {
+     "ev": "stalled",
+     "t": 6.408
+    },
+    {
+     "ev": "ended",
+     "t": 7.608
+    },
+    {
+     "ev": "waiting",
+     "t": 1.5099999999999998
+    },
+    {
+     "ev": "waiting",
+     "t": 1.01
+    },
+    {
+     "ev": "ended",
+     "t": 7.608
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 5.28
+    },
+    {
+     "ev": "ended",
+     "t": 7.608
+    }
+   ],
+   "wallMs": 95479
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.632,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0994,
+     "continuityErrS": 0,
+     "contentT": 1.246
+    },
+    {
+     "target": 1.89,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0847,
+     "continuityErrS": 0,
+     "contentT": 2.138
+    },
+    {
+     "target": 3.781,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.562,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.671,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1067,
+     "continuityErrS": 0,
+     "contentT": 5.908
+    },
+    {
+     "target": 4.562,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.781,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.89,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.89,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.094,
+     "continuityErrS": 0,
+     "contentT": 1.246
+    },
+    {
+     "target": 1.89,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0954,
+     "continuityErrS": 0,
+     "contentT": 2.138
+    },
+    {
+     "target": 3.781,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.562,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.671,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 5,
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": false,
+     "landing": 1.5099999999999998,
+     "before": {
+      "contentT": 1.762,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.5566,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": -0.0053,
+     "deltaBefore": -1.0714,
+     "deltaAfter": -1.09,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0075,
+     "maxStepS": 0.12,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.092,
+    "nccB": 0.048,
+    "contentAdvanceS": 2.3915,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": -0.0085
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.1154,
+    "continuityErrS": 0,
+    "contentT": 0.2383
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 7.632,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 5.06293967
+     },
+     {
+      "ev": "ended",
+      "t": 7.632
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 2.904
+    },
+    {
+     "ev": "stalled",
+     "t": 6.408
+    },
+    {
+     "ev": "ended",
+     "t": 7.632
+    },
+    {
+     "ev": "waiting",
+     "t": 5.671
+    },
+    {
+     "ev": "ended",
+     "t": 7.632
+    },
+    {
+     "ev": "waiting",
+     "t": 2.016
+    },
+    {
+     "ev": "waiting",
+     "t": 2.904
+    },
+    {
+     "ev": "ended",
+     "t": 7.632
+    },
+    {
+     "ev": "waiting",
+     "t": 1.5099999999999998
+    },
+    {
+     "ev": "waiting",
+     "t": 2.446
+    },
+    {
+     "ev": "ended",
+     "t": 7.632
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 5.06293967
+    },
+    {
+     "ev": "ended",
+     "t": 7.632
+    }
+   ],
+   "wallMs": 195715
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2.mp3",
+   "kind": "A2",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.584,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.052,
+     "continuityErrS": 0,
+     "contentT": 1.29
+    },
+    {
+     "target": 1.89,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0533,
+     "continuityErrS": 0,
+     "contentT": 2.166
+    },
+    {
+     "target": 3.781,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.562,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.671,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.046,
+     "continuityErrS": 0,
+     "contentT": 5.952
+    },
+    {
+     "target": 4.562,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.781,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.89,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.89,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0573,
+     "continuityErrS": 0,
+     "contentT": 1.29
+    },
+    {
+     "target": 1.89,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0427,
+     "continuityErrS": 0,
+     "contentT": 2.1766
+    },
+    {
+     "target": 3.781,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.781,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.51,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.51,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.562,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.562,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.671,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.671,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 5,
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": false,
+     "landing": 1.5099999999999998,
+     "before": {
+      "contentT": 1.806,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.606,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.04,
+     "deltaAfter": -1.0293,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0005,
+     "maxStepS": 0.12,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.055,
+    "nccB": 0.058,
+    "contentAdvanceS": 1.2685,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": -1.1315
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.0359,
+    "continuityErrS": 0,
+    "contentT": 0.298
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 7.584,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 6.073958334
+     },
+     {
+      "ev": "ended",
+      "t": 7.584
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 2.257958334
+    },
+    {
+     "ev": "stalled",
+     "t": 6.409958334
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "waiting",
+     "t": 5.671
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "waiting",
+     "t": 1.441958334
+    },
+    {
+     "ev": "waiting",
+     "t": 2.641958334
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "waiting",
+     "t": 1.5099999999999998
+    },
+    {
+     "ev": "waiting",
+     "t": 1.01
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 6.073958334
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    }
+   ],
+   "wallMs": 195859
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 5.184,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.9221,
+     "continuityErrS": 0,
+     "contentT": 1.1539
+    },
+    {
+     "target": 2.305,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.3361,
+     "continuityErrS": 0,
+     "contentT": 2.3959
+    },
+    {
+     "target": 4.611,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2921,
+     "continuityErrS": 0,
+     "contentT": 4.6559
+    },
+    {
+     "target": 5.546,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.222,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.916,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 5,
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": false,
+     "landing": 2.5458999999999996,
+     "before": {
+      "contentT": 2.6616,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.4616,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.2864,
+     "deltaAfter": -1.2784,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0244,
+     "maxStepS": 0.144,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.013,
+    "nccB": 0.115,
+    "contentAdvanceS": 4.63,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 2.23
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.3301,
+    "continuityErrS": 0,
+    "contentT": 0.1119
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 7.776
+     },
+     {
+      "ev": "ended",
+      "t": 9.36
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 2.376
+    },
+    {
+     "ev": "stalled",
+     "t": 6.84
+    },
+    {
+     "ev": "waiting",
+     "t": 5.688
+    },
+    {
+     "ev": "ended",
+     "t": 9.36
+    },
+    {
+     "ev": "waiting",
+     "t": 2.5458999999999996
+    },
+    {
+     "ev": "waiting",
+     "t": 2.0459
+    },
+    {
+     "ev": "ended",
+     "t": 9.36
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 7.776
+    },
+    {
+     "ev": "ended",
+     "t": 9.36
+    }
+   ],
+   "wallMs": 90173
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.432,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2341,
+     "continuityErrS": 0,
+     "contentT": 1.1539
+    },
+    {
+     "target": 2.305,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2801,
+     "continuityErrS": 0,
+     "contentT": 2.3639
+    },
+    {
+     "target": 4.611,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.3321,
+     "continuityErrS": 0,
+     "contentT": 4.7039
+    },
+    {
+     "target": 5.546,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.222,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.916,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2981,
+     "continuityErrS": 0,
+     "contentT": 7.0099
+    },
+    {
+     "target": 6.222,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.546,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.611,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.611,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.305,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.305,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2341,
+     "continuityErrS": 0,
+     "contentT": 1.1539
+    },
+    {
+     "target": 2.305,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.3361,
+     "continuityErrS": 0,
+     "contentT": 2.3959
+    },
+    {
+     "target": 4.611,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.3001,
+     "continuityErrS": 0,
+     "contentT": 4.7199
+    },
+    {
+     "target": 5.546,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.222,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.916,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 7,
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": false,
+     "landing": 2.5458999999999996,
+     "before": {
+      "contentT": 2.6616,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.4616,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.2704,
+     "deltaAfter": -1.2624,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0244,
+     "maxStepS": 0.144,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.021,
+    "nccB": 0.107,
+    "contentAdvanceS": 4.6729,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 2.2729
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.2581,
+    "continuityErrS": 0,
+    "contentT": 0.1119
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 9.432,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 7.776
+     },
+     {
+      "ev": "ended",
+      "t": 9.432
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 3.384
+    },
+    {
+     "ev": "stalled",
+     "t": 6.84
+    },
+    {
+     "ev": "waiting",
+     "t": 5.616
+    },
+    {
+     "ev": "ended",
+     "t": 9.432
+    },
+    {
+     "ev": "waiting",
+     "t": 6.916
+    },
+    {
+     "ev": "ended",
+     "t": 9.432
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 3.312
+    },
+    {
+     "ev": "waiting",
+     "t": 5.688
+    },
+    {
+     "ev": "ended",
+     "t": 9.432
+    },
+    {
+     "ev": "waiting",
+     "t": 2.5458999999999996
+    },
+    {
+     "ev": "waiting",
+     "t": 2.0459
+    },
+    {
+     "ev": "ended",
+     "t": 9.432
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 7.776
+    },
+    {
+     "ev": "ended",
+     "t": 9.432
+    }
+   ],
+   "wallMs": 185307
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A2.mp3",
+   "kind": "A2",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.288,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.3878,
+     "continuityErrS": 0,
+     "contentT": 1.2861
+    },
+    {
+     "target": 2.305,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0978,
+     "continuityErrS": 0,
+     "contentT": 2.5521
+    },
+    {
+     "target": 4.611,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1337,
+     "continuityErrS": 0,
+     "contentT": 4.8921
+    },
+    {
+     "target": 5.546,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.222,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.916,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1158,
+     "continuityErrS": 0,
+     "contentT": 7.2141
+    },
+    {
+     "target": 6.222,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 5.546,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.611,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.611,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.305,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.305,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1398,
+     "continuityErrS": 0,
+     "contentT": 1.2861
+    },
+    {
+     "target": 2.305,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0817,
+     "continuityErrS": 0,
+     "contentT": 2.5681
+    },
+    {
+     "target": 4.611,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1337,
+     "continuityErrS": 0,
+     "contentT": 4.9081
+    },
+    {
+     "target": 5.546,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 5.546,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.222,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.222,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 6.916,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 6.916,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 6,
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": false,
+     "landing": 2.5458999999999996,
+     "before": {
+      "contentT": 2.7939,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.5939,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.144,
+     "deltaAfter": -1.136,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0132,
+     "maxStepS": 0.144,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.058,
+    "nccB": 0.096,
+    "contentAdvanceS": 2.4009,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0.0009
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.1238,
+    "continuityErrS": 0,
+    "contentT": 0.2941
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 9.288,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 6.845875
+     },
+     {
+      "ev": "ended",
+      "t": 9.288
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 3.317875
+    },
+    {
+     "ev": "stalled",
+     "t": 6.845875
+    },
+    {
+     "ev": "waiting",
+     "t": 5.693875
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "waiting",
+     "t": 6.916
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "waiting",
+     "t": 1.949875
+    },
+    {
+     "ev": "waiting",
+     "t": 5.621875
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "waiting",
+     "t": 2.5458999999999996
+    },
+    {
+     "ev": "waiting",
+     "t": 2.0459
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 6.845875
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    }
+   ],
+   "wallMs": 182823
+  },
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.160816326,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1011,
+     "continuityErrS": 0,
+     "contentT": 0.3454
+    },
+    {
+     "target": 0.775,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.325,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.325,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.325,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": -0.6159,
+     "continuityErrS": -3.1488,
+     "contentT": 2.5488
+    },
+    {
+     "target": 1.55,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.775,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1069,
+     "continuityErrS": 0,
+     "contentT": 0.3454
+    },
+    {
+     "target": 0.775,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.325,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.325,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.1182,
+    "continuityErrS": 0,
+    "contentT": 0.2328
+   },
+   "end": {
+    "seekOk": false,
+    "ended": true,
+    "endedAt": 3.160816326,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 1.645714224
+     },
+     {
+      "ev": "ended",
+      "t": 3.160816326
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 0.775
+    },
+    {
+     "ev": "waiting",
+     "t": 3.160816326
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 1.123265264
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 0.705306096
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 1.645714224
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    }
+   ],
+   "wallMs": 152008
+  },
+  {
+   "file": "S22b-mpeg2-22k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 5.200499,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 5.276734693,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1297,
+     "continuityErrS": 0,
+     "contentT": 1.2311
+    },
+    {
+     "target": 1.3,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.3,
+     "content": "LOCATED",
+     "ncc": 0.838,
+     "delta": -1.0985,
+     "continuityErrS": -0.0058,
+     "contentT": 1.5438
+    },
+    {
+     "target": 2.2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.6,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.6,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.9,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.9,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.9,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.9,
+     "content": "LOCATED",
+     "ncc": 0.625,
+     "delta": -1.1143,
+     "continuityErrS": -1.011,
+     "contentT": 4.1315
+    },
+    {
+     "target": 2.6,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.6,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.3,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.3,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1297,
+     "continuityErrS": 0,
+     "contentT": 1.2311
+    },
+    {
+     "target": 1.3,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.3,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1218,
+     "continuityErrS": 0,
+     "contentT": 1.538
+    },
+    {
+     "target": 2.2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.6,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.6,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.9,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.9,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 3,
+   "boundaries": [],
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.1327,
+    "continuityErrS": 0,
+    "contentT": 0.2332
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 5.276734693,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 3.52653048
+     },
+     {
+      "ev": "ended",
+      "t": 5.276734693
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 1.985306048
+    },
+    {
+     "ev": "ended",
+     "t": 5.276734693
+    },
+    {
+     "ev": "stalled",
+     "t": 5.276734693
+    },
+    {
+     "ev": "waiting",
+     "t": 3.9
+    },
+    {
+     "ev": "ended",
+     "t": 5.276734693
+    },
+    {
+     "ev": "waiting",
+     "t": 1.671836672
+    },
+    {
+     "ev": "waiting",
+     "t": 2.324897872
+    },
+    {
+     "ev": "ended",
+     "t": 5.276734693
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 3.52653048
+    },
+    {
+     "ev": "ended",
+     "t": 5.276734693
+    }
+   ],
+   "wallMs": 143738
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.control.mp3",
+   "kind": "control",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.13877551,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0727,
+     "continuityErrS": 0,
+     "contentT": 1.2562
+    },
+    {
+     "target": 1.525,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0937,
+     "continuityErrS": 0,
+     "contentT": 1.7837
+    },
+    {
+     "target": 3.05,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.05,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.575,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.575,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.575,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "ncc": 0.921,
+     "delta": -1.0773,
+     "continuityErrS": 0.0028,
+     "contentT": 4.8274
+    },
+    {
+     "target": 3.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.05,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.05,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.525,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.525,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.685,
+     "delta": -1.0842,
+     "continuityErrS": -0.0001,
+     "contentT": 1.2504
+    },
+    {
+     "target": 1.525,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0908,
+     "continuityErrS": 0,
+     "contentT": 1.7837
+    },
+    {
+     "target": 3.05,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.05,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 4.575,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 4.575,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 3,
+   "boundaries": [],
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.0845,
+    "continuityErrS": 0,
+    "contentT": 0.2539
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 6.13877551,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 4.597550848
+     },
+     {
+      "ev": "ended",
+      "t": 6.13877551
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 2.559999904
+    },
+    {
+     "ev": "stalled",
+     "t": 6.060407936
+    },
+    {
+     "ev": "ended",
+     "t": 6.13877551
+    },
+    {
+     "ev": "waiting",
+     "t": 4.575
+    },
+    {
+     "ev": "ended",
+     "t": 6.13877551
+    },
+    {
+     "ev": "waiting",
+     "t": 1
+    },
+    {
+     "ev": "waiting",
+     "t": 2.533877456
+    },
+    {
+     "ev": "ended",
+     "t": 6.13877551
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 4.597550848
+    },
+    {
+     "ev": "ended",
+     "t": 6.13877551
+    }
+   ],
+   "wallMs": 144840
+  },
+  {
+   "file": "S44b-mpeg1-44k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 4.2,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 4.231836734,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0698,
+     "continuityErrS": 0,
+     "contentT": 1.2562
+    },
+    {
+     "target": 1.05,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.05,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.15,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.15,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.15,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.15,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": -4.2416,
+     "continuityErrS": -0.57,
+     "contentT": 0
+    },
+    {
+     "target": 2.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.05,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.05,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.093,
+     "continuityErrS": 0,
+     "contentT": 1.2359
+    },
+    {
+     "target": 1.05,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.05,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.15,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.15,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.957,
+    "delta": -1.0845,
+    "continuityErrS": 0,
+    "contentT": 0.2506
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 4.231836734,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 4.231836734
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 4.231836734
+    },
+    {
+     "ev": "stalled",
+     "t": 1.05
+    },
+    {
+     "ev": "ended",
+     "t": 4.231836734
+    },
+    {
+     "ev": "ended",
+     "t": 4.231836734
+    },
+    {
+     "ev": "ended",
+     "t": 4.231836734
+    }
+   ],
+   "wallMs": 142525
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 4,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 4.056,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.7474,
+     "continuityErrS": 0,
+     "contentT": 1.2566
+    },
+    {
+     "target": 2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.542,
+     "delta": -0.8434,
+     "continuityErrS": -1.0054,
+     "contentT": 3.23
+    },
+    {
+     "target": 2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0887,
+     "continuityErrS": 0,
+     "contentT": 1.246
+    },
+    {
+     "target": 2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.11,
+    "continuityErrS": 0,
+    "contentT": 0.2383
+   },
+   "playErrors": 1,
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 4.056,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 2.52
+     },
+     {
+      "ev": "ended",
+      "t": 4.056
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 4.056
+    },
+    {
+     "ev": "stalled",
+     "t": 2
+    },
+    {
+     "ev": "waiting",
+     "t": 3
+    },
+    {
+     "ev": "ended",
+     "t": 4.056
+    },
+    {
+     "ev": "waiting",
+     "t": 1.632
+    },
+    {
+     "ev": "ended",
+     "t": 4.056
+    },
+    {
+     "ev": "waiting",
+     "t": 1.032
+    },
+    {
+     "ev": "waiting",
+     "t": 2.52
+    },
+    {
+     "ev": "ended",
+     "t": 4.056
+    }
+   ],
+   "wallMs": 93654
+  },
+  {
+   "file": "S08-mpeg25-8k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 5,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 5.184,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.9221,
+     "continuityErrS": 0,
+     "contentT": 1.1539
+    },
+    {
+     "target": 1.25,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.25,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2861,
+     "continuityErrS": 0,
+     "contentT": 1.3499
+    },
+    {
+     "target": 2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.5,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.5,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.75,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.75,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.75,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.75,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.3821,
+     "continuityErrS": 0,
+     "contentT": 3.8459
+    },
+    {
+     "target": 2.5,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.5,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.25,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.25,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2661,
+     "continuityErrS": 0,
+     "contentT": 1.1539
+    },
+    {
+     "target": 1.25,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.25,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2701,
+     "continuityErrS": 0,
+     "contentT": 1.3659
+    },
+    {
+     "target": 2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.5,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.5,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 3.75,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 3.75,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playErrors": 3,
+   "boundaries": [],
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -1.3301,
+    "continuityErrS": 0,
+    "contentT": 0.1119
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 5.184,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 3.456
+     },
+     {
+      "ev": "ended",
+      "t": 5.184
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "waiting",
+     "t": 2.232
+    },
+    {
+     "ev": "ended",
+     "t": 5.184
+    },
+    {
+     "ev": "stalled",
+     "t": 5.184
+    },
+    {
+     "ev": "waiting",
+     "t": 3.75
+    },
+    {
+     "ev": "ended",
+     "t": 5.184
+    },
+    {
+     "ev": "waiting",
+     "t": 1.008
+    },
+    {
+     "ev": "waiting",
+     "t": 2.304
+    },
+    {
+     "ev": "ended",
+     "t": 5.184
+    },
+    {
+     "ev": "waiting",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 3.456
+    },
+    {
+     "ev": "ended",
+     "t": 5.184
+    }
+   ],
+   "wallMs": 143528
+  }
+ ],
+ "console": []
+}

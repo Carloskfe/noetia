@@ -1,0 +1,64 @@
+{
+ "files": [
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2v2.mp3",
+   "sha256": "c47563fc291992d9ec67051edcf39d4868b8adbaaeb1f30a0d182fa49f5b6d75"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3",
+   "sha256": "3ec055b76d87f3e1b483f7a211ac228bd4b9b3c16c1cc7e1e8b1d32e4a9d06d2"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3",
+   "sha256": "0ee31794192bea6abcb0adee8bf0910210e182f2746a659ff253421760f90d76"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3",
+   "sha256": "7b13887c756f7afed10421907c3579664e522772e0bc0276d3d6c6e59029c980"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A2v2.mp3",
+   "sha256": "d4fd991b6931c7b48231203f0b926f29a3da45ca6658b77425afda555ed4cd2b"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3",
+   "sha256": "27c9a4b8d6a4c462fbd9443e0618dccd7f1a8c890b19f5173b50c57e56e63b08"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3",
+   "sha256": "828717e87ec7061e6eb447d94bb1eec55fd665deda5ffb780f1ab8e5a3b2f770"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2v2.mp3",
+   "sha256": "0c2dae64c5b6c8538ff66da4e68bbf6922898f8552d0c6a0564e29e36416d4f8"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3",
+   "sha256": "8c09955b9305d7d968721bf24d18845de973052393511e375fd748faeb249ac1"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3",
+   "sha256": "365ee3d54e6d669b02bf1a8be0478c46dbf694e87361fdf5fba19950b1b7763f"
+  },
+  {
+   "file": "filipenses-localdev.A2v2.mp3",
+   "sha256": "3d6622285ba7c8f7aedb9b9a717cfbb545a891c3c6e6f3e8921d550d5ebcaf8d"
+  },
+  {
+   "file": "filipenses-localdev.seg0.ctrlA2v2.mp3",
+   "sha256": "2b691fd9d40559d977641eb29d3e006365248ee51187799c1cd9b8ec4a91e79f"
+  },
+  {
+   "file": "filipenses-localdev.seg1.ctrlA2v2.mp3",
+   "sha256": "cdad48935848bbcdfb5d9ba126b544cb0031cf43d5a0e25a9ab4f72706cf5c1b"
+  },
+  {
+   "file": "filipenses-localdev.seg2.ctrlA2v2.mp3",
+   "sha256": "98b724044885c7e4a5f77edef64149be42867df00945f59b4684993859a69ead"
+  },
+  {
+   "file": "filipenses-localdev.seg3.ctrlA2v2.mp3",
+   "sha256": "d230f3ab65c45a7a4c6f0ed10687f2becf0b15c887917bf1c9e83741fef74832"
+  }
+ ]
+}

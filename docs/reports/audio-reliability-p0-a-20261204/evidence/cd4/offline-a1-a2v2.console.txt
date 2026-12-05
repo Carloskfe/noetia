@@ -1,0 +1,69 @@
+Incorrect BOM value
+Error reading comment frame, skipped
+Incorrect BOM value
+Error reading comment frame, skipped
+filipenses-localdev                A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+filipenses-localdev                A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+ header study filipenses-localdev {'A1': (0, 0, 21915072, 993.959184), 'A2v2-lame-compat': (0, 0, 21913967, 993.854694), 'A2v2-lame-nocrc': (0, 0, 21913967, 993.854694), 'A2v2-honest': (1105, 1105, 21915072, 993.880816), 'A2v2-xing-only': (1105, 1105, 21915072, 993.880816)}
+A-concat                           A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+A-concat                           A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+B-same-audio-other-tags            A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+B-same-audio-other-tags            A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+C-other-audio-same-durations       A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+C-other-audio-same-durations       A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+D-id3v1-trailers                   A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+D-id3v1-trailers                   A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+E-mixed-sample-rates precheck ['mixed_mpeg_parameters'] | A2v2: REJECTED: mixed MPEG parameters
+F-junk-between precheck ['junk_bytes'] | A2v2: REJECTED: malformed input: junk_bytes
+G-large-id3                        A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+G-large-id3                        A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+H-truncated-tail precheck ['truncated_frame'] | A2v2: REJECTED: malformed input: truncated_frame
+I-single-file                      A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+I-single-file                      A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+ header study I-single-file {'A1': (0, 0, 69696, 3.160816), 'A2v2-lame-compat': (0, 0, 68355, 3.1), 'A2v2-lame-nocrc': (0, 0, 68355, 3.1), 'A2v2-honest': (1341, 1105, 69696, 3.160816), 'A2v2-xing-only': (1341, 1105, 69696, 3.160816)}
+J-mpeg1-44k-stereo-concat          A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+J-mpeg1-44k-stereo-concat          A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+ header study J-mpeg1-44k-stereo-concat {'A1': (0, 0, 604800, 13.766531), 'A2v2-lame-compat': (0, 0, 603695, 13.701224), 'A2v2-lame-nocrc': (0, 0, 603695, 13.701224), 'A2v2-honest': (1105, 1105, 604800, 13.714286), 'A2v2-xing-only': (1105, 1105, 604800, 13.714286)}
+K-mpeg1-44k-stereo-single          A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+K-mpeg1-44k-stereo-single          A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+L-mpeg25-8k-mono-concat            A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+L-mpeg25-8k-mono-concat            A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+ header study L-mpeg25-8k-mono-concat {'A1': (0, 0, 74880, 9.432), 'A2v2-lame-compat': (0, 0, 73775, 9.288), 'A2v2-lame-nocrc': (0, 0, 73775, 9.288), 'A2v2-honest': (1105, 1105, 74880, 9.36), 'A2v2-xing-only': (1105, 1105, 74880, 9.36)}
+M-mpeg25-11k-mono-single           A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+M-mpeg25-11k-mono-single           A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+N-mpeg2-24k-mono-concat            A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+N-mpeg2-24k-mono-concat            A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+ header study N-mpeg2-24k-mono-concat {'A1': (0, 0, 182592, 7.632), 'A2v2-lame-compat': (0, 0, 181487, 7.584), 'A2v2-lame-nocrc': (0, 0, 181487, 7.584), 'A2v2-honest': (1105, 1105, 182592, 7.608), 'A2v2-xing-only': (1105, 1105, 182592, 7.608)}
+O-mixed-22k-24k-concat precheck ['mixed_mpeg_parameters'] | A2v2: REJECTED: mixed MPEG parameters
+P-reservoir-dependency-at-boundary A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+P-reservoir-dependency-at-boundary A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+P2-reservoir-after-segment-start precheck ['reservoir_dependency_at_segment_start'] | A2v2: REJECTED: reservoir dependency across a removed block at byte 24966 (main_data_b
+Q-free-format-patched precheck ['junk_bytes', 'no_valid_layer3_frames', 'unsupported_layer'] | A2v2: REJECTED: malformed input: junk_bytes,unsupported_layer
+R-corrupt-region-filipenses precheck ['junk_bytes', 'unsupported_layer'] | A2v2: REJECTED: malformed input: junk_bytes,unsupported_layer
+S08-mpeg25-8k-single               A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S08-mpeg25-8k-single               A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S22b-mpeg2-22k-single              A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S22b-mpeg2-22k-single              A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S24-mpeg2-24k-single               A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S24-mpeg2-24k-single               A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S44b-mpeg1-44k-single              A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S44b-mpeg1-44k-single              A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S08c-mpeg25-8k-single              A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S08c-mpeg25-8k-single              A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S22c-mpeg2-22k-single              A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S22c-mpeg2-22k-single              A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S24c-mpeg2-24k-single              A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S24c-mpeg2-24k-single              A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+ header study S24c-mpeg2-24k-single {'A1': (0, 0, 85248, 3.552), 'A2v2-lame-compat': (0, 0, 84000, 3.5), 'A2v2-lame-nocrc': (0, 0, 84000, 3.5), 'A2v2-honest': (1248, 1105, 85248, 3.552), 'A2v2-xing-only': (1248, 1105, 85248, 3.552)}
+S44c-mpeg1-44k-single              A1    {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+S44c-mpeg1-44k-single              A2v2  {'Q1': 'PASS', 'Q2': 'PASS', 'Q3': 'PASS', 'Q6': 'PASS', 'Q9': 'PASS', 'Q14_determinism': 'PASS', 'P1': 'PASS'}
+m01-id3-length-beyond-eof precheck ['id3v2_length_beyond_eof'] | A2v2: REJECTED: malformed input: id3v2_length_beyond_eof
+m02-id3-truncated-header precheck ['id3v2_truncated_header'] | A2v2: REJECTED: malformed input: id3v2_truncated_header
+m03-id3-invalid-synchsafe precheck ['id3v2_invalid_synchsafe', 'no_valid_layer3_frames'] | A2v2: REJECTED: malformed input: id3v2_invalid_synchsafe
+m04-id3-bad-version precheck ['id3v2_bad_version', 'no_valid_layer3_frames'] | A2v2: REJECTED: malformed input: id3v2_bad_version
+m05-id3-footer-flag-without-footer precheck ['id3v2_footer_invalid', 'no_valid_layer3_frames'] | A2v2: REJECTED: malformed input: id3v2_footer_invalid
+m06-xing-fields-truncated precheck ['no_valid_layer3_frames', 'xing_fields_truncated'] | A2v2: REJECTED: malformed input: xing_fields_truncated
+m07-xing-toc-exceeds-frame precheck ['no_valid_layer3_frames', 'xing_toc_exceeds_frame'] | A2v2: REJECTED: malformed input: xing_toc_exceeds_frame
+m08-truncated-final-frame precheck ['truncated_frame'] | A2v2: REJECTED: malformed input: truncated_frame
+m09-id3v1-truncated precheck ['id3v1_truncated'] | A2v2: REJECTED: malformed input: id3v1_truncated
+m10-layer2 precheck ['no_valid_layer3_frames', 'unsupported_layer'] | A2v2: REJECTED: malformed input: unsupported_layer

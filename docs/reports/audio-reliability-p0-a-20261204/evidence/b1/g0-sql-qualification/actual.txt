@@ -1,0 +1,13 @@
+== g0-1-null-audio-books
+book_id,title,language,collection,is_free,author_upload,has_audio_file_key,has_text_file_key,has_sync_map,sync_source,sync_coverage,phrase_records,created_on
+40000000-0000-0000-0000-000000000005,"Null audio, author upload",es,,t,t,f,f,f,,,,2026-05-28
+40000000-0000-0000-0000-000000000004,"Null audio, migration failed",es,,t,f,t,t,t,auto,,2,2026-05-28
+== g0-2-audio-assignment-inventory
+book_id,title,language,collection,key_fp,books_sharing_key,map_max_timed_end_s
+40000000-0000-0000-0000-000000000003,Genesis,en,KJV,648a6e3d6929,2,14481.6
+40000000-0000-0000-0000-000000000002,Génesis,es,RV,648a6e3d6929,2,13498.5
+40000000-0000-0000-0000-000000000001,Acts,en,KJV,fdb8ea2cea99,1,751.6
+== g0-5-phrase-dependants
+title,phrase_records,progress_rows,progress_out_of_range,fragments_indexed,fragments_out_of_range,club_anchors,club_anchors_out_of_range,club_sessions,club_sessions_out_of_range
+Acts,3,2,1,2,1,2,1,2,1
+Genesis,2,1,0,0,0,0,0,0,0

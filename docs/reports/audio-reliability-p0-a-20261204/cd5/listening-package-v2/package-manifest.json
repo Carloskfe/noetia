@@ -1,0 +1,246 @@
+{
+ "note": "Listening package v2. Audio is local only (never in GitHub). Verify every hash before use.",
+ "asset": {
+  "file": "filipenses-localdev.mp3",
+  "sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+  "payload_sha256": "181bf1789bd98e8923b8123aaabd683d0c46577c7c6888c2d2037a32a15b7668",
+  "params": [
+   "MPEG-2/22050/mono"
+  ],
+  "segments": [
+   {
+    "index": 0,
+    "payload_sha256": "9b90e62c2dd9f1e1b519ff6ab8ead8a89cd54235d3da1c34c3b4823068c66815",
+    "start_s": 0.0,
+    "end_s": 280.035
+   },
+   {
+    "index": 1,
+    "payload_sha256": "0262064c123103dafa3f84cd1988f3868aca577260fba4fd6afe955a4f348ddf",
+    "start_s": 280.035,
+    "end_s": 548.521
+   },
+   {
+    "index": 2,
+    "payload_sha256": "3c642faf45d06be324884950f27bc9f5d4ff7d55268a8167eb4dca3bd8a29995",
+    "start_s": 548.521,
+    "end_s": 761.393
+   },
+   {
+    "index": 3,
+    "payload_sha256": "5a55974a4f944d47460db4724d386c8498435701ef2a4e0c30fd56898ad5a99e",
+    "start_s": 761.393,
+    "end_s": 993.831
+   }
+  ]
+ },
+ "transcript_identity_under_test": {
+  "source_sha256": "b315f842200d3d18b34880b4c8f7490ffa9fe3dcbcfdbf93fa023de50cc3b8bf",
+  "canonical_sha256": "fd23e54cd3ab66ae9009a4d5dae91e105b01e3f0a8aab5b01842d0c396168585",
+  "parser_version": "nem027-vtt-parser/1",
+  "cue_count": 104
+ },
+ "sealed_expected_reference_sha256": "6a183a2fec46a2757511beced69f7b4a3975e826324f19983df371add95bd97f",
+ "cd4_excerpts_json_sha256": "f01dc23f578665cc5cfcefcbbce50f890431efd2213e04c03776bfeff94b980e",
+ "excerpt_files": [
+  {
+   "id": "E01",
+   "file": "listen-E01.wav",
+   "segment_index": 0,
+   "third": 1,
+   "excerpt_s": [
+    25.46,
+    29.46
+   ],
+   "file_starts_at_asset_s": 24.710023,
+   "asset_samples": [
+    544856,
+    655106
+   ],
+   "sha256": "298529509570858d8edd0e0472352007efc919076a844f2339f73159e98cd811"
+  },
+  {
+   "id": "E02",
+   "file": "listen-E02.wav",
+   "segment_index": 0,
+   "third": 2,
+   "excerpt_s": [
+    116.38,
+    120.38
+   ],
+   "file_starts_at_asset_s": 115.630023,
+   "asset_samples": [
+    2549642,
+    2659892
+   ],
+   "sha256": "f18aff9ea7cd0d1e4d7f1baa2b14a459d34f898532fca8a878b8e33efc1f0164"
+  },
+  {
+   "id": "E03",
+   "file": "listen-E03.wav",
+   "segment_index": 0,
+   "third": 3,
+   "excerpt_s": [
+    208.96,
+    212.96
+   ],
+   "file_starts_at_asset_s": 208.209977,
+   "asset_samples": [
+    4591030,
+    4701280
+   ],
+   "sha256": "2a395fba77b4691e2acfc7ce0e3f71fdd8cbfa2bb4550812c386a04ec1a4013b"
+  },
+  {
+   "id": "E04",
+   "file": "listen-E04.wav",
+   "segment_index": 1,
+   "third": 1,
+   "excerpt_s": [
+    300.345,
+    304.345
+   ],
+   "file_starts_at_asset_s": 299.595011,
+   "asset_samples": [
+    6606070,
+    6716320
+   ],
+   "sha256": "0ed210454f645983c3b912d9b18d4a8b1465561de7b6e45b0a129aaaed2ed873"
+  },
+  {
+   "id": "E05",
+   "file": "listen-E05.wav",
+   "segment_index": 1,
+   "third": 2,
+   "excerpt_s": [
+    392.405,
+    396.405
+   ],
+   "file_starts_at_asset_s": 391.655011,
+   "asset_samples": [
+    8635993,
+    8746243
+   ],
+   "sha256": "55b2b67f57e599be74b0dfd9bea56381e5e501cd66f97428bbff01bf52193e19"
+  },
+  {
+   "id": "E06",
+   "file": "listen-E06.wav",
+   "segment_index": 1,
+   "third": 3,
+   "excerpt_s": [
+    481.805,
+    485.805
+   ],
+   "file_starts_at_asset_s": 481.055011,
+   "asset_samples": [
+    10607263,
+    10717513
+   ],
+   "sha256": "cb51427dd353b7b0dc0bd5e9b4e83e618354a04264883d05bf8460bc3cf62a37"
+  },
+  {
+   "id": "E07",
+   "file": "listen-E07.wav",
+   "segment_index": 2,
+   "third": 1,
+   "excerpt_s": [
+    568.191,
+    572.191
+   ],
+   "file_starts_at_asset_s": 567.440998,
+   "asset_samples": [
+    12512074,
+    12622324
+   ],
+   "sha256": "374f3b12bb3aa976cdc6020fe2d1cb4d82a9710b0e9e649edc3aef9af4115bae"
+  },
+  {
+   "id": "E08",
+   "file": "listen-E08.wav",
+   "segment_index": 2,
+   "third": 2,
+   "excerpt_s": [
+    637.291,
+    641.291
+   ],
+   "file_starts_at_asset_s": 636.540998,
+   "asset_samples": [
+    14035729,
+    14145979
+   ],
+   "sha256": "91f5f92729a72704a4aee1b026a8a002230ada05d847b6360aea945477574ccf"
+  },
+  {
+   "id": "E09",
+   "file": "listen-E09.wav",
+   "segment_index": 2,
+   "third": 3,
+   "excerpt_s": [
+    711.371,
+    715.371
+   ],
+   "file_starts_at_asset_s": 710.620998,
+   "asset_samples": [
+    15669193,
+    15779443
+   ],
+   "sha256": "9d1a872a7f62ec48ebde223be93c3c0c9093417787b438bded12c15fb985a8d0"
+  },
+  {
+   "id": "E10",
+   "file": "listen-E10.wav",
+   "segment_index": 3,
+   "third": 1,
+   "excerpt_s": [
+    777.643,
+    781.643
+   ],
+   "file_starts_at_asset_s": 776.893016,
+   "asset_samples": [
+    17130491,
+    17240741
+   ],
+   "sha256": "63c052c05e0f8bcbd5353c79c488fac05783d8bb8f47d01f6562e3f4b814db2b"
+  },
+  {
+   "id": "E11",
+   "file": "listen-E11.wav",
+   "segment_index": 3,
+   "third": 2,
+   "excerpt_s": [
+    861.863,
+    865.863
+   ],
+   "file_starts_at_asset_s": 861.113016,
+   "asset_samples": [
+    18987542,
+    19097792
+   ],
+   "sha256": "7d582ba6f00b9af92e405aea12bf9ece89b432ec57674143b4338c1fc6c23632"
+  },
+  {
+   "id": "E12",
+   "file": "listen-E12.wav",
+   "segment_index": 3,
+   "third": 3,
+   "excerpt_s": [
+    958.583,
+    962.583
+   ],
+   "file_starts_at_asset_s": 957.833016,
+   "asset_samples": [
+    21120218,
+    21230468
+   ],
+   "sha256": "7cca7bba5c2bcb8a6f46a476ad016523434d99de125054cf5a9dc93838cac00f"
+  }
+ ],
+ "generated": [
+  {
+   "file": "listening-form-v2.html",
+   "sha256": "85055864963c772e3a118ba193e3bf5b003d6b78cf861ac4e364e776e7c0d911"
+  }
+ ],
+ "timeline_mapping": "source-as-served == A2 v2 candidate (identical decoded samples; offset 0)"
+}

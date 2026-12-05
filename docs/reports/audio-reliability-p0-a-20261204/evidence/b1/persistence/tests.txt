@@ -1,0 +1,38 @@
+# NEM-027 B.1 position model — tests (agent-reproduced, local, 2026-12-04T13:59:53Z, python 3.14.4)
+# position_model.py sha256 9eb4b88e5a5f70abcf33e9bfedbbe74e7e7daf6569d19a087d91f419b2e09684; test_position_model.py sha256 ea9f18b057f06b0a2ef9d2029ed396ad5171fc4a05c100d34e697ba042e626ec
+test_legacy_cannot_override_protocol2_progress (test_position_model.LegacyClients.test_legacy_cannot_override_protocol2_progress) ... ok
+test_legacy_only_record_keeps_todays_behaviour (test_position_model.LegacyClients.test_legacy_only_record_keeps_todays_behaviour) ... ok
+test_concurrent_devices_latest_claim_owns (test_position_model.MultiDevice.test_concurrent_devices_latest_claim_owns) ... ok
+test_delayed_claim_is_contended (test_position_model.MultiDevice.test_delayed_claim_is_contended) ... ok
+test_offline_reconcile_retry_is_idempotent (test_position_model.MultiDevice.test_offline_reconcile_retry_is_idempotent) ... ok
+test_offline_replay_no_intervening_write_applies (test_position_model.MultiDevice.test_offline_replay_no_intervening_write_applies) ... ok
+test_offline_replay_with_intervening_write_is_conflict (test_position_model.MultiDevice.test_offline_replay_with_intervening_write_is_conflict) ... ok
+test_resolve_candidate_requires_fresh_view (test_position_model.MultiDevice.test_resolve_candidate_requires_fresh_view) ... ok
+test_clock_independence (test_position_model.Properties.test_clock_independence) ... ok
+test_invariants_over_seeded_schedules (test_position_model.Properties.test_invariants_over_seeded_schedules) ... ok
+test_delayed_online_request_same_device (test_position_model.SingleDevice.test_delayed_online_request_same_device) ... ok
+test_duplicate_request_idempotent (test_position_model.SingleDevice.test_duplicate_request_idempotent) ... ok
+test_hybrid_is_atomic (test_position_model.SingleDevice.test_hybrid_is_atomic) ... ok
+test_hybrid_positions_must_agree (test_position_model.SingleDevice.test_hybrid_positions_must_agree) ... ok
+test_intentional_backward_movement (test_position_model.SingleDevice.test_intentional_backward_movement) ... ok
+test_session_replacement_same_device_new_tab (test_position_model.SingleDevice.test_session_replacement_same_device_new_tab) ... ok
+test_text_only_never_touches_audio (test_position_model.SingleDevice.test_text_only_never_touches_audio) ... ok
+test_b_skew_formula_lets_a_delayed_older_write_win (test_position_model.SupersededSkewDesign.test_b_skew_formula_lets_a_delayed_older_write_win) ... ok
+test_same_scenario_under_b1_protocol (test_position_model.SupersededSkewDesign.test_same_scenario_under_b1_protocol) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.117s
+
+OK
+rc=0
+
+# Outcome coverage of the 200 seeded schedules (seeds 0-199, zero skew)
+claim:CLAIMED                       3853
+claim:CONTENDED                     1334
+reconcile:APPLIED                   1894
+reconcile:CONFLICT                  4275
+reconcile:NOOP                      2562
+write:APPLIED                       9525
+write:DUPLICATE                     911
+write:SESSION_SUPERSEDED            18284
+write:STALE_SEQUENCE                1068

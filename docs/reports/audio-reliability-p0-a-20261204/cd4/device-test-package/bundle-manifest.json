@@ -1,0 +1,208 @@
+{
+ "note": "Local operator bundle; audio files are NOT in GitHub. Verify these hashes before use.",
+ "files": [
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "bytes": 7954295,
+   "sha256": "15e5c33c482c57649c27eae9a858452757785f9c62e69dcd381ede92d0452fb9"
+  },
+  {
+   "file": "filipenses-localdev.served.ref.pcm",
+   "bytes": 43827934,
+   "sha256": "77ddac4bbf6eddebbd1186d0c95181e3f7da7ff751d8fe40925912b17cd2d87f"
+  },
+  {
+   "file": "filipenses-localdev.A2v2.mp3",
+   "bytes": 7951227,
+   "sha256": "3d6622285ba7c8f7aedb9b9a717cfbb545a891c3c6e6f3e8921d550d5ebcaf8d"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2v2.mp3",
+   "bytes": 219635,
+   "sha256": "c47563fc291992d9ec67051edcf39d4868b8adbaaeb1f30a0d182fa49f5b6d75"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.served.ref.pcm",
+   "bytes": 1207390,
+   "sha256": "31aa76b6d133a58bf04ed70be4e73bf7731f2c56bc4e7a45142b4fd9d026c889"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2v2.mp3",
+   "bytes": 61056,
+   "sha256": "0c2dae64c5b6c8538ff66da4e68bbf6922898f8552d0c6a0564e29e36416d4f8"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.served.ref.pcm",
+   "bytes": 362974,
+   "sha256": "49dbe78f7ed9f131307c602f01e5e02d699e0dfe5d77f0992c8f3c38946db2eb"
+  },
+  {
+   "file": "I-single-file.control.mp3",
+   "bytes": 25559,
+   "sha256": "1c003e70459058cbf842d2140e286b9b6463e625095aaf814bb54ca02a2de73c"
+  },
+  {
+   "file": "I-single-file.served.ref.pcm",
+   "bytes": 136710,
+   "sha256": "331540d21010df7952f9be0605ab4903373cf35cac3d898e3a0b616f8cf272d5"
+  },
+  {
+   "file": "S22b-mpeg2-22k-single.control.mp3",
+   "bytes": 42486,
+   "sha256": "65a7c1378badb077e5b773f8f6975e14ae32f67a24777421a67aef164efc5b6d"
+  },
+  {
+   "file": "S22b-mpeg2-22k-single.served.ref.pcm",
+   "bytes": 229342,
+   "sha256": "dd09aee8ccbb3d80b2bd2a5b28444a448c8e8bf47fed47f3d71a6b136c055d32"
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.control.mp3",
+   "bytes": 98699,
+   "sha256": "999c2eeaa42c4b691215c760dd94c4a00bd809a5b057d8efe91c61fdf4bf55b0"
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.served.ref.pcm",
+   "bytes": 538020,
+   "sha256": "29ace62a6fc338cb891b87030c77cfda33bbb168dc7dd0cbf8c42e8945e3ee68"
+  },
+  {
+   "file": "S44b-mpeg1-44k-single.control.mp3",
+   "bytes": 68188,
+   "sha256": "f9840aae971b8f7a24fc0bbbb75693eb9f87a2a1f04df5b27fb038984dd49c74"
+  },
+  {
+   "file": "S44b-mpeg1-44k-single.served.ref.pcm",
+   "bytes": 370440,
+   "sha256": "7813aa4849055650273bb421d046e5e653e7777e44b0666f9589ae22ea618c06"
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "bytes": 32703,
+   "sha256": "43c36af3a719f48fbc93eb98be6516d98290c13f7d799ba26b4d3e0606b315f2"
+  },
+  {
+   "file": "S24-mpeg2-24k-single.served.ref.pcm",
+   "bytes": 192000,
+   "sha256": "62e9b7abff767431618a628294168d58942d49572c19a7c294f8f6ba5184f404"
+  },
+  {
+   "file": "S24c-mpeg2-24k-single.control.mp3",
+   "bytes": 28671,
+   "sha256": "ed59c20f5c98ca21ecd854aea8db265d686b811dd6598e69add5f82e674e2f7c"
+  },
+  {
+   "file": "S24c-mpeg2-24k-single.served.ref.pcm",
+   "bytes": 168000,
+   "sha256": "653150064df99ba8885992a63c26c6edd4c52bbc48580449a1b1cc69f7483be3"
+  },
+  {
+   "file": "W22a-pcm-control.wav",
+   "bytes": 136754,
+   "sha256": "073e6b7e08d68111e98bf8ac1ce79f5d71552cee973db9cc590fd5686974a911"
+  },
+  {
+   "file": "W22a-pcm-control.ref.pcm",
+   "bytes": 136710,
+   "sha256": "331540d21010df7952f9be0605ab4903373cf35cac3d898e3a0b616f8cf272d5"
+  },
+  {
+   "file": "W22b-pcm-control.wav",
+   "bytes": 229386,
+   "sha256": "9a428d146944b56f96b91af707e747d0f17b3f466bce92bb5be536f162a304cc"
+  },
+  {
+   "file": "W22b-pcm-control.ref.pcm",
+   "bytes": 229342,
+   "sha256": "dd09aee8ccbb3d80b2bd2a5b28444a448c8e8bf47fed47f3d71a6b136c055d32"
+  },
+  {
+   "file": "W24a-pcm-control.wav",
+   "bytes": 192044,
+   "sha256": "7dccb90c890e35cd3a8b99471cb001661ed974fee4feafed49a3fdc19cd077ca"
+  },
+  {
+   "file": "W24a-pcm-control.ref.pcm",
+   "bytes": 192000,
+   "sha256": "62e9b7abff767431618a628294168d58942d49572c19a7c294f8f6ba5184f404"
+  },
+  {
+   "file": "W44a-pcm-control.wav",
+   "bytes": 538064,
+   "sha256": "4b2856bf9e45eeb857806add5502553fe76547d75f1336ae7e865c2deebea022"
+  },
+  {
+   "file": "W44a-pcm-control.ref.pcm",
+   "bytes": 538020,
+   "sha256": "29ace62a6fc338cb891b87030c77cfda33bbb168dc7dd0cbf8c42e8945e3ee68"
+  }
+ ],
+ "generated": [
+  {
+   "file": "manifest.json",
+   "sha256": "dfe3f56c2e3aa5b07885e2337ae125b4bf6a4d407b1d80dbad9551b31cc6a5b9"
+  },
+  {
+   "file": "capture-worklet.js",
+   "sha256": "c23b1b8984f3f721c89e7fa9bcfa914fd6182f9d5616a9af69ff6a2b21885d6d"
+  },
+  {
+   "file": "probe.html",
+   "sha256": "a8ea7b4e49d174eef01379f1ed075e125b0e85abbad107abed11100c3d3d4eeb"
+  },
+  {
+   "file": "manual-observation.html",
+   "sha256": "311ace19a3e4a9d873f9ac0a1570bfc760b08f51b70b9e346579d0faf9a71940"
+  }
+ ],
+ "filipenses_targets": [
+  {
+   "target_s": 1.0,
+   "cue_containing_target": "Capítulo 1. Carta del Apóstol Pablo a los filipenses. Versión de la Biblia, Reina Valera",
+   "next_cue_start_s": 17.02,
+   "next_cue_text": "Filipenses capítulo 1. Pablo y Timoteo, siervos de Jesucristo, a todos los santos en Cristo Jesús,"
+  },
+  {
+   "target_s": 248.458,
+   "cue_containing_target": "juntamente por la fe del Evangelio. Y en nada intimidados de los que se oponen, que a ello",
+   "next_cue_start_s": 250.78,
+   "next_cue_text": "ciertamente es indicio de perdición, mas a vosotros de salud y esto de Dios. Porque a vosotros es"
+  },
+  {
+   "target_s": 280.535,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": 280.985,
+   "next_cue_text": "Filipenses, capítulo 2. Carta del Apóstol Pablo a los Filipenses. Versión de la Biblia"
+  },
+  {
+   "target_s": 496.915,
+   "cue_containing_target": "mensajero y ministrador de mis necesidades. Porque tenía gran deseo de ver a todos vosotros. Y",
+   "next_cue_start_s": 503.085,
+   "next_cue_text": "gravemente se angustió, porque habíais oído que había enfermado. Pues en verdad estuvo enfermo a"
+  },
+  {
+   "target_s": 549.021,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": 549.491,
+   "next_cue_text": "Filipenses capítulo 3. Carta del Apóstol Pablo a los Filipenses. Versión de la Biblia Reina Valera Antigua."
+  },
+  {
+   "target_s": 745.373,
+   "cue_containing_target": "el cual transformará el cuerpo de nuestra bajeza para ser semejante al cuerpo de su gloria,",
+   "next_cue_start_s": 748.011,
+   "next_cue_text": "por la operación con la cual puede también sujetar así todas las cosas."
+  },
+  {
+   "target_s": 761.893,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": 777.643,
+   "next_cue_text": "Filipenses capítulo 4."
+  },
+  {
+   "target_s": 990.831,
+   "cue_containing_target": "(pause)",
+   "next_cue_start_s": null,
+   "next_cue_text": ""
+  }
+ ]
+}

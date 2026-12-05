@@ -1,0 +1,1208 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "kind": "original",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 994.276875,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 248.458,
+     "ok": true,
+     "landing": 248.458,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 280.535,
+     "ok": true,
+     "landing": 280.535,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 496.915,
+     "ok": true,
+     "landing": 496.915,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 549.021,
+     "ok": true,
+     "landing": 549.021,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 745.373,
+     "ok": true,
+     "landing": 745.373,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 761.893,
+     "ok": true,
+     "landing": 761.893,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 990.831,
+     "ok": true,
+     "landing": 990.831,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 280.6167,
+      "ncc": 0.013
+     },
+     "after": {
+      "contentT": 283.0377,
+      "ncc": 0.052
+     },
+     "shiftAcrossBoundaryS": -0.379,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0262,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 542.6228,
+      "ncc": 0.058
+     },
+     "after": {
+      "contentT": 551.9924,
+      "ncc": 0.184
+     },
+     "shiftAcrossBoundaryS": 6.5696,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.001,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 761.891,
+      "ncc": 0.015
+     },
+     "after": {
+      "contentT": 763.2401,
+      "ncc": 0.331
+     },
+     "shiftAcrossBoundaryS": -1.4509,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0012,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.969017000000008,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 999.328962,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 35098
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "kind": "A1",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.933061,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 248.458,
+     "ok": true,
+     "landing": 248.458,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 280.535,
+     "ok": true,
+     "landing": 280.535,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 496.915,
+     "ok": true,
+     "landing": 496.915,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 549.021,
+     "ok": true,
+     "landing": 549.021,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 745.373,
+     "ok": true,
+     "landing": 745.373,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 761.893,
+     "ok": true,
+     "landing": 761.893,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 990.831,
+     "ok": true,
+     "landing": 990.831,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8717,
+      "ncc": 0.841
+     },
+     "after": {
+      "contentT": 280.6717,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0425,
+     "maxStepS": 0.11,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.3933,
+      "ncc": 0.977
+     },
+     "after": {
+      "contentT": 549.1933,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0059,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.2129,
+      "ncc": 0.958
+     },
+     "after": {
+      "contentT": 762.0187,
+      "ncc": 0.998
+     },
+     "shiftAcrossBoundaryS": 0.0058,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0067,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9641299999999546,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.933061,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.933061
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 993.933061
+    }
+   ],
+   "wallMs": 29214
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.774063,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.422,
+     "ok": true,
+     "landing": 3.422,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.707,
+     "ok": true,
+     "landing": 4.707,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 6.845,
+     "ok": true,
+     "landing": 6.845,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 10.267,
+     "ok": true,
+     "landing": 10.267,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 10.689,
+     "ok": true,
+     "landing": 10.689,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 10.846,
+     "ok": true,
+     "landing": 10.846,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 0.7916,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 3.6003,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0087,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0399,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 10.6101,
+      "ncc": 0.015
+     },
+     "after": {
+      "contentT": 9.7316,
+      "ncc": 0.793
+     },
+     "shiftAcrossBoundaryS": -3.6785,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0004,
+     "maxStepS": 0.11,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9750340000000004,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 19.175371,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 29032
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.753469,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.422,
+     "ok": true,
+     "landing": 3.422,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.707,
+     "ok": true,
+     "landing": 4.707,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 6.845,
+     "ok": true,
+     "landing": 6.845,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 10.267,
+     "ok": true,
+     "landing": 10.267,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 10.689,
+     "ok": true,
+     "landing": 10.689,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 10.846,
+     "ok": true,
+     "landing": 10.846,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 2.0121,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.8179,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0058,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0007,
+     "maxStepS": 0.102,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 8.1515,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 10.9602,
+      "ncc": 0.954
+     },
+     "shiftAcrossBoundaryS": 0.0087,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0004,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.366647,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 13.753469,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 13.753469
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 13.753469
+    }
+   ],
+   "wallMs": 23611
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.639875,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1.89,
+     "ok": true,
+     "landing": 1.89,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.781,
+     "ok": true,
+     "landing": 3.781,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.51,
+     "ok": true,
+     "landing": 4.51,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.562,
+     "ok": true,
+     "landing": 4.562,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 5.671,
+     "ok": true,
+     "landing": 5.671,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 1.095,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 3.895,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0022,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.891917,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.935917,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.935917
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.935917
+    }
+   ],
+   "wallMs": 20372
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.608,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1.89,
+     "ok": true,
+     "landing": 1.89,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.781,
+     "ok": true,
+     "landing": 3.781,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.51,
+     "ok": true,
+     "landing": 4.51,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.562,
+     "ok": true,
+     "landing": 4.562,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 5.671,
+     "ok": true,
+     "landing": 5.671,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 1.8145,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.6145,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0018,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.9695129999999996,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 7.608
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 7.608
+    }
+   ],
+   "wallMs": 17684
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.4995,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 2.305,
+     "ok": true,
+     "landing": 2.305,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.611,
+     "ok": true,
+     "landing": 4.611,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 5.546,
+     "ok": true,
+     "landing": 5.546,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 6.222,
+     "ok": true,
+     "landing": 6.222,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 6.916,
+     "ok": true,
+     "landing": 6.916,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 1.4819,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.2819,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.1449,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.8778409999999996,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 12.19975,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 12.19975
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 12.19975
+    }
+   ],
+   "wallMs": 20468
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.36,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 2.305,
+     "ok": true,
+     "landing": 2.305,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.611,
+     "ok": true,
+     "landing": 4.611,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 5.546,
+     "ok": true,
+     "landing": 5.546,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 6.222,
+     "ok": true,
+     "landing": 6.222,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 6.916,
+     "ok": true,
+     "landing": 6.916,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 2.7477,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.5477,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.1217,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "advancedS": 3.933988,
+    "crossedBoundary": true,
+    "content": "UNVERIFIED (time-stretched output not correlated)"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.36
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.36
+    }
+   ],
+   "wallMs": 17469
+  },
+  {
+   "file": "I-single-file.original.mp3",
+   "kind": "original",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "ok": true,
+     "landing": 0.1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 0.775,
+     "ok": true,
+     "landing": 0.775,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1.55,
+     "ok": true,
+     "landing": 1.55,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 2.325,
+     "ok": true,
+     "landing": 2.325,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 10018
+  },
+  {
+   "file": "I-single-file.A1.mp3",
+   "kind": "A1",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "ok": true,
+     "landing": 0.1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 0.775,
+     "ok": true,
+     "landing": 0.775,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1.55,
+     "ok": true,
+     "landing": 1.55,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 2.325,
+     "ok": true,
+     "landing": 2.325,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 10050
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.original.mp3",
+   "kind": "original",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1.525,
+     "ok": true,
+     "landing": 1.525,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.05,
+     "ok": true,
+     "landing": 3.05,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.1,
+     "ok": true,
+     "landing": 3.1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.575,
+     "ok": true,
+     "landing": 4.575,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 10054
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.A1.mp3",
+   "kind": "A1",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "ok": true,
+     "landing": 1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 1.525,
+     "ok": true,
+     "landing": 1.525,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.05,
+     "ok": true,
+     "landing": 3.05,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 3.1,
+     "ok": true,
+     "landing": 3.1,
+     "content": "SHORT_CAPTURE"
+    },
+    {
+     "target": 4.575,
+     "ok": true,
+     "landing": 4.575,
+     "content": "SHORT_CAPTURE"
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "SHORT_CAPTURE"
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 10129
+  }
+ ],
+ "console": [
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)"
+ ]
+}

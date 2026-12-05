@@ -1,0 +1,666 @@
+{
+ "engine": "firefox",
+ "version": "148.0.2",
+ "calibration": {
+  "8000": {
+   "latencyS": 0.022,
+   "uncertaintyS": 0.0066,
+   "seeksPerControl": {
+    "W08a-pcm-control": 16,
+    "W08b-pcm-control": 8
+   },
+   "controlMedianSpreadS": 0.0014,
+   "validation": "PASS"
+  },
+  "22050": {
+   "latencyS": 0.0232,
+   "uncertaintyS": 0.0038,
+   "seeksPerControl": {
+    "W22a-pcm-control": 12,
+    "W22b-pcm-control": 16
+   },
+   "controlMedianSpreadS": 0.0009,
+   "validation": "PASS"
+  },
+  "24000": {
+   "latencyS": 0.0232,
+   "uncertaintyS": 0.0057,
+   "seeksPerControl": {
+    "W24a-pcm-control": 7,
+    "W24b-pcm-control": 16
+   },
+   "controlMedianSpreadS": 0.0006,
+   "validation": "PASS"
+  },
+  "44100": {
+   "latencyS": 0.0236,
+   "uncertaintyS": 0.0033,
+   "seeksPerControl": {
+    "W44a-pcm-control": 16,
+    "W44b-pcm-control": 16
+   },
+   "controlMedianSpreadS": 0.0003,
+   "validation": "PASS"
+  }
+ },
+ "Q10E": {
+  "filipenses-localdev": {
+   "sr": 22050,
+   "u": 0.0038,
+   "calibration_validation": "PASS",
+   "controls": [
+    {
+     "control": "filipenses-localdev.seg0.ctrlA2v2.mp3",
+     "n": 12,
+     "median_error_s": 0.0261,
+     "median_error_samples": 577,
+     "dispersion_s": 0.0302,
+     "target_states": [
+      "PASS",
+      "PASS",
+      "PASS"
+     ]
+    },
+    {
+     "control": "filipenses-localdev.seg1.ctrlA2v2.mp3",
+     "n": 12,
+     "median_error_s": 0.0246,
+     "median_error_samples": 542,
+     "dispersion_s": 0.0318,
+     "target_states": [
+      "PASS",
+      "PASS",
+      "PASS"
+     ]
+    },
+    {
+     "control": "filipenses-localdev.seg2.ctrlA2v2.mp3",
+     "n": 12,
+     "median_error_s": 0.0248,
+     "median_error_samples": 546,
+     "dispersion_s": 0.0319,
+     "target_states": [
+      "PASS",
+      "PASS",
+      "PASS"
+     ]
+    },
+    {
+     "control": "filipenses-localdev.seg3.ctrlA2v2.mp3",
+     "n": 12,
+     "median_error_s": 0.0248,
+     "median_error_samples": 546,
+     "dispersion_s": 0.0317,
+     "target_states": [
+      "PASS",
+      "PASS",
+      "PASS"
+     ]
+    }
+   ],
+   "summary": {
+    "median_error_s": 0.0248,
+    "spread_between_controls_s": 0.0015,
+    "classification": "reproducible engine offset"
+   }
+  },
+  "J-mpeg1-44k-stereo-concat": {
+   "sr": 44100,
+   "u": 0.0033,
+   "calibration_validation": "PASS",
+   "controls": [
+    {
+     "control": "J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3",
+     "n": 8,
+     "median_error_s": 0.026,
+     "median_error_samples": 1144,
+     "dispersion_s": 0.0032,
+     "target_states": [
+      "PASS",
+      "PASS"
+     ]
+    },
+    {
+     "control": "J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3",
+     "n": 8,
+     "median_error_s": 0.0251,
+     "median_error_samples": 1107,
+     "dispersion_s": 0.0047,
+     "target_states": [
+      "PASS",
+      "PASS"
+     ]
+    },
+    {
+     "control": "J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3",
+     "n": 0,
+     "median_error_s": null,
+     "median_error_samples": null,
+     "dispersion_s": null,
+     "target_states": []
+    }
+   ],
+   "summary": {
+    "median_error_s": 0.0255,
+    "spread_between_controls_s": 0.0009,
+    "classification": "reproducible engine offset"
+   }
+  },
+  "N-mpeg2-24k-mono-concat": {
+   "sr": 24000,
+   "u": 0.0057,
+   "calibration_validation": "PASS",
+   "controls": [
+    {
+     "control": "N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3",
+     "n": 8,
+     "median_error_s": 0.0239,
+     "median_error_samples": 574,
+     "dispersion_s": 0.0062,
+     "target_states": [
+      "PASS",
+      "PASS"
+     ]
+    },
+    {
+     "control": "N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3",
+     "n": 0,
+     "median_error_s": null,
+     "median_error_samples": null,
+     "dispersion_s": null,
+     "target_states": []
+    }
+   ],
+   "summary": {
+    "median_error_s": 0.0239,
+    "spread_between_controls_s": 0.0,
+    "classification": "reproducible engine offset"
+   }
+  },
+  "L-mpeg25-8k-mono-concat": {
+   "sr": 8000,
+   "u": 0.0066,
+   "calibration_validation": "PASS",
+   "controls": [
+    {
+     "control": "L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3",
+     "n": 8,
+     "median_error_s": 0.0369,
+     "median_error_samples": 295,
+     "dispersion_s": 0.0776,
+     "target_states": [
+      "PASS",
+      "FAIL"
+     ]
+    },
+    {
+     "control": "L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3",
+     "n": 4,
+     "median_error_s": -0.0014,
+     "median_error_samples": -11,
+     "dispersion_s": 0.0035,
+     "target_states": [
+      "PASS"
+     ]
+    }
+   ],
+   "summary": {
+    "median_error_s": 0.0178,
+    "spread_between_controls_s": 0.0383,
+    "classification": "inconsistent across controls"
+   }
+  }
+ },
+ "Q10P": [
+  {
+   "source": "filipenses-localdev",
+   "segment": 0,
+   "candidate_target": 2.0,
+   "control_target": 2.0,
+   "sr": 22050,
+   "candidate_median_error_s": -0.0011,
+   "control_median_error_s": 0.0008,
+   "P_s": -0.0019,
+   "P_samples": -43,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 0,
+   "candidate_target": 140.042,
+   "control_target": 140.042,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0253,
+   "control_median_error_s": 0.027,
+   "P_s": -0.0017,
+   "P_samples": -37,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 0,
+   "candidate_target": 224.068,
+   "control_target": 224.068,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0275,
+   "control_median_error_s": 0.0272,
+   "P_s": 0.0003,
+   "P_samples": 6,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 1,
+   "candidate_target": 282.035,
+   "control_target": 1.9501,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0238,
+   "control_median_error_s": -0.002,
+   "P_s": 0.0259,
+   "P_samples": 570,
+   "u_P_s": 0.0054,
+   "neutral": false,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 1,
+   "candidate_target": 414.278,
+   "control_target": 134.1931,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0253,
+   "control_median_error_s": 0.0258,
+   "P_s": -0.0005,
+   "P_samples": -10,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 1,
+   "candidate_target": 494.824,
+   "control_target": 214.7391,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0255,
+   "control_median_error_s": 0.0261,
+   "P_s": -0.0006,
+   "P_samples": -13,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 2,
+   "candidate_target": 550.521,
+   "control_target": 1.9496,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0278,
+   "control_median_error_s": 0.0009,
+   "P_s": 0.0269,
+   "P_samples": 594,
+   "u_P_s": 0.0054,
+   "neutral": false,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 2,
+   "candidate_target": 654.957,
+   "control_target": 106.3856,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0253,
+   "control_median_error_s": 0.0248,
+   "P_s": 0.0005,
+   "P_samples": 11,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 2,
+   "candidate_target": 718.819,
+   "control_target": 170.2476,
+   "sr": 22050,
+   "candidate_median_error_s": 0.025,
+   "control_median_error_s": 0.0275,
+   "P_s": -0.0025,
+   "P_samples": -56,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 3,
+   "candidate_target": 763.393,
+   "control_target": 1.9497,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0261,
+   "control_median_error_s": -0.0019,
+   "P_s": 0.028,
+   "P_samples": 617,
+   "u_P_s": 0.0054,
+   "neutral": false,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 3,
+   "candidate_target": 877.612,
+   "control_target": 116.1687,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0271,
+   "control_median_error_s": 0.0272,
+   "P_s": -0.0002,
+   "P_samples": -3,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "filipenses-localdev",
+   "segment": 3,
+   "candidate_target": 947.343,
+   "control_target": 185.8997,
+   "sr": 22050,
+   "candidate_median_error_s": 0.0245,
+   "control_median_error_s": 0.0258,
+   "P_s": -0.0013,
+   "P_samples": -30,
+   "u_P_s": 0.0054,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "J-mpeg1-44k-stereo-concat",
+   "segment": 0,
+   "candidate_target": 1.058,
+   "control_target": 1.058,
+   "sr": 44100,
+   "candidate_median_error_s": 0.0255,
+   "control_median_error_s": 0.0267,
+   "P_s": -0.0012,
+   "P_samples": -51,
+   "u_P_s": 0.0047,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "J-mpeg1-44k-stereo-concat",
+   "segment": 0,
+   "candidate_target": 2.116,
+   "control_target": 2.116,
+   "sr": 44100,
+   "candidate_median_error_s": 0.025,
+   "control_median_error_s": 0.0246,
+   "P_s": 0.0004,
+   "P_samples": 18,
+   "u_P_s": 0.0047,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "J-mpeg1-44k-stereo-concat",
+   "segment": 1,
+   "candidate_target": 5.741,
+   "control_target": 1.5092,
+   "sr": 44100,
+   "candidate_median_error_s": 0.0239,
+   "control_median_error_s": 0.0255,
+   "P_s": -0.0016,
+   "P_samples": -71,
+   "u_P_s": 0.0047,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "J-mpeg1-44k-stereo-concat",
+   "segment": 1,
+   "candidate_target": 7.276,
+   "control_target": 3.0442,
+   "sr": 44100,
+   "candidate_median_error_s": 0.0248,
+   "control_median_error_s": 0.0237,
+   "P_s": 0.0011,
+   "P_samples": 46,
+   "u_P_s": 0.0047,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "N-mpeg2-24k-mono-concat",
+   "segment": 0,
+   "candidate_target": 1.014,
+   "control_target": 1.014,
+   "sr": 24000,
+   "candidate_median_error_s": 0.0238,
+   "control_median_error_s": 0.0244,
+   "P_s": -0.0006,
+   "P_samples": -14,
+   "u_P_s": 0.0081,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "N-mpeg2-24k-mono-concat",
+   "segment": 0,
+   "candidate_target": 2.028,
+   "control_target": 2.028,
+   "sr": 24000,
+   "candidate_median_error_s": 0.0248,
+   "control_median_error_s": 0.0234,
+   "P_s": 0.0014,
+   "P_samples": 34,
+   "u_P_s": 0.0081,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "L-mpeg25-8k-mono-concat",
+   "segment": 0,
+   "candidate_target": 1.296,
+   "control_target": 1.296,
+   "sr": 8000,
+   "candidate_median_error_s": -0.0009,
+   "control_median_error_s": -0.0009,
+   "P_s": -0.0001,
+   "P_samples": -1,
+   "u_P_s": 0.0093,
+   "neutral": true,
+   "state": "PASS",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "L-mpeg25-8k-mono-concat",
+   "segment": 0,
+   "candidate_target": 2.592,
+   "control_target": 2.592,
+   "sr": 8000,
+   "candidate_median_error_s": 0.0002,
+   "control_median_error_s": 0.0734,
+   "P_s": -0.0732,
+   "P_samples": -586,
+   "u_P_s": 0.0093,
+   "neutral": false,
+   "state": "FAIL",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  },
+  {
+   "source": "L-mpeg25-8k-mono-concat",
+   "segment": 1,
+   "candidate_target": 6.09,
+   "control_target": 0.906,
+   "sr": 8000,
+   "candidate_median_error_s": 0.0736,
+   "control_median_error_s": -0.0014,
+   "P_s": 0.075,
+   "P_samples": 600,
+   "u_P_s": 0.0093,
+   "neutral": false,
+   "state": "FAIL",
+   "candidate_usable": "4/4",
+   "control_usable": "4/4"
+  }
+ ],
+ "Q10U": {
+  "filipenses-localdev": {
+   "file": "filipenses-localdev.A2v2.mp3",
+   "Q10": "PASS",
+   "maxAbsErrS": 0.0292,
+   "target_states": [
+    [
+     2,
+     "PASS"
+    ],
+    [
+     140.042,
+     "PASS"
+    ],
+    [
+     224.068,
+     "PASS"
+    ],
+    [
+     282.035,
+     "PASS"
+    ],
+    [
+     414.278,
+     "PASS"
+    ],
+    [
+     494.824,
+     "PASS"
+    ],
+    [
+     550.521,
+     "PASS"
+    ],
+    [
+     654.957,
+     "PASS"
+    ],
+    [
+     718.819,
+     "PASS"
+    ],
+    [
+     763.393,
+     "PASS"
+    ],
+    [
+     877.612,
+     "PASS"
+    ],
+    [
+     947.343,
+     "PASS"
+    ]
+   ]
+  },
+  "J-mpeg1-44k-stereo-concat": {
+   "file": "J-mpeg1-44k-stereo-concat.A2v2.mp3",
+   "Q10": "PASS",
+   "maxAbsErrS": 0.0273,
+   "target_states": [
+    [
+     1.058,
+     "PASS"
+    ],
+    [
+     2.116,
+     "PASS"
+    ],
+    [
+     5.741,
+     "PASS"
+    ],
+    [
+     7.276,
+     "PASS"
+    ]
+   ]
+  },
+  "N-mpeg2-24k-mono-concat": {
+   "file": "N-mpeg2-24k-mono-concat.A2v2.mp3",
+   "Q10": "PASS",
+   "maxAbsErrS": 0.0269,
+   "target_states": [
+    [
+     1.014,
+     "PASS"
+    ],
+    [
+     2.028,
+     "PASS"
+    ]
+   ]
+  },
+  "L-mpeg25-8k-mono-concat": {
+   "file": "L-mpeg25-8k-mono-concat.A2v2.mp3",
+   "Q10": "FAIL",
+   "maxAbsErrS": 0.0747,
+   "target_states": [
+    [
+     1.296,
+     "PASS"
+    ],
+    [
+     2.592,
+     "PASS"
+    ],
+    [
+     6.09,
+     "FAIL"
+    ]
+   ]
+  }
+ }
+}

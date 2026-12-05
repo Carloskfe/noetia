@@ -1,0 +1,29 @@
+# NEM-027 B.1 seek model — unit tests (agent-reproduced, local, 2026-12-04T13:59:53Z, python 3.14.4)
+# seek_model.py sha256 5f709e93c63fedd0bac13a5bfe56fd9984b475fa8532ebd9ecc82df1cfe4e00a; test_seek_model.py sha256 462c363ac5e32d3ec73e8c7b44e4c184253d83eb99e69a05ab006edb140d658c
+test_asset_change_during_seek (test_seek_model.Confirmation.test_asset_change_during_seek) ... ok
+test_b_rule_would_confirm_wrong_phrase (test_seek_model.Confirmation.test_b_rule_would_confirm_wrong_phrase) ... ok
+test_chapter_transition (test_seek_model.Confirmation.test_chapter_transition) ... ok
+test_confirmed_happy_path (test_seek_model.Confirmation.test_confirmed_happy_path) ... ok
+test_landing_in_interval_but_resolver_returns_other (test_seek_model.Confirmation.test_landing_in_interval_but_resolver_returns_other) ... ok
+test_out_of_order_completion (test_seek_model.Confirmation.test_out_of_order_completion) ... ok
+test_rapid_consecutive_seeks (test_seek_model.Confirmation.test_rapid_consecutive_seeks) ... ok
+test_resolver_condition_alone_rejects (test_seek_model.Confirmation.test_resolver_condition_alone_rejects) ... ok
+test_shared_offset (test_seek_model.Confirmation.test_shared_offset) ... ok
+test_tolerance_rejects_neighbour (test_seek_model.Confirmation.test_tolerance_rejects_neighbour) ... ok
+test_unreachable_target_never_confirms (test_seek_model.Confirmation.test_unreachable_target_never_confirms) ... ok
+test_contained_phrase_hidden_by_equal_start_lower_position (test_seek_model.EffectiveIntervals.test_contained_phrase_hidden_by_equal_start_lower_position) ... ok
+test_fully_contained (test_seek_model.EffectiveIntervals.test_fully_contained) ... ok
+test_identical_starts_and_ends (test_seek_model.EffectiveIntervals.test_identical_starts_and_ends) ... ok
+test_identical_starts_tie_lowest_position (test_seek_model.EffectiveIntervals.test_identical_starts_tie_lowest_position) ... ok
+test_partial_overlap (test_seek_model.EffectiveIntervals.test_partial_overlap) ... ok
+test_very_short_phrase (test_seek_model.EffectiveIntervals.test_very_short_phrase) ... ok
+test_before_first_and_gap (test_seek_model.Resolution.test_before_first_and_gap) ... ok
+test_exact_boundaries (test_seek_model.Resolution.test_exact_boundaries) ... ok
+test_non_narratable_never_resolved (test_seek_model.Resolution.test_non_narratable_never_resolved) ... ok
+test_unsorted_array_order (test_seek_model.Resolution.test_unsorted_array_order) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+OK
+rc=0

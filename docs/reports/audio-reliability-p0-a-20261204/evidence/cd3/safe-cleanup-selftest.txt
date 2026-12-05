@@ -1,0 +1,17 @@
+# safe_cleanup self-test
+refused: /home/carloskfe/nem027-cd/work/cleanup-test/link.tmp: symlink in path
+rc=2 (expect 2)
+refused: /home/carloskfe/nem027-cd/inputs/L1/filipenses-localdev.mp3: protected location
+rc=2 (expect 2)
+refused: /etc/hostname: outside workspace
+rc=2 (expect 2)
+refused: /home/carloskfe/nem027-cd/work/cleanup-test/../cleanup-test/a.tmp: not an absolute normalised path
+rc=2 (expect 2)
+refused: relative.tmp: not an absolute normalised path
+rc=2 (expect 2)
+refused: /home/carloskfe/nem027-cd/work/cleanup-test: not a regular file
+rc=2 (expect 2)
+refused: /home/carloskfe/nem027-cd/work/cleanup-test/link.tmp: symlink in path
+rc=2 mixed list refused entirely (expect 2); a.tmp still exists: yes
+deleted /home/carloskfe/nem027-cd/work/cleanup-test/a.tmp
+rc=0 (expect 0)

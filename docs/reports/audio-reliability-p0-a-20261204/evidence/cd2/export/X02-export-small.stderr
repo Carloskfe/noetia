@@ -1,0 +1,10 @@
+(node:39) Warning: NodeVersionSupportWarning: The AWS SDK for JavaScript (v3)
+versions published after the first week of January 2027
+will require node >=22. You are running node v20.20.2.
+
+To continue receiving updates to AWS services, bug fixes,
+and security updates please upgrade to node >=22.
+
+More information can be found at: https://a.co/c895JFp
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"tool":"NEM-027-CD2-object-export","readOnly":true,"mode":"export","bookId":"60000000-0000-0000-0000-000000000001","requests":3,"bytes":7955456,"title":"Ephesians","language":"en","keyFingerprint":"6b1dfb8e22db","objectBytes":7955456,"etagFingerprint":"0e7683d757ca","allowlistedBytes":7955456,"sizeMatchesAllowlist":true,"status":"complete","sha256":"c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45","durationMs":502,"maxRssMiB":76}

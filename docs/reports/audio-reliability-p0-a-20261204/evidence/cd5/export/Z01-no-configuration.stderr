@@ -1,0 +1,1 @@
+{"status":"refused","reason":"configuration refused: missing DB_HOST,DB_PORT,DB_USER,DB_PASS,DB_NAME,MINIO_ENDPOINT,MINIO_PORT,MINIO_ACCESS_KEY,MINIO_SECRET_KEY,MINIO_USE_SSL","durationMs":2}

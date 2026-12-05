@@ -1,0 +1,43 @@
+{
+ "summary": {
+  "tool": "NEM-027-B.1-identity",
+  "readOnly": true,
+  "mode": "walk",
+  "options": {
+   "bookIds": 1,
+   "emit": false,
+   "chunkBytes": 1048576,
+   "maxBytesPerObject": 52428800,
+   "maxBytesTotal": 134217728,
+   "maxChapters": 0,
+   "requestTimeoutMs": 2000,
+   "deadlineMs": 600000,
+   "attempts": 2,
+   "startByte": -1,
+   "length": 0
+  },
+  "requested": 1,
+  "eligible": 1,
+  "sharedKeyGroups": [],
+  "equalPayloadGroups": [],
+  "requestsTotal": 1,
+  "bytesReadTotal": 0,
+  "durationMs": 464,
+  "resource": {
+   "maxRssMiB": 65,
+   "userCpuMs": 299
+  }
+ },
+ "rows": [
+  {
+   "title": "A-concat",
+   "bookId": "30000000-0000-0000-0000-000000000001",
+   "language": "es",
+   "keyFingerprint": "5259b34e880e",
+   "requests": 1,
+   "bytesRead": 0,
+   "status": "failed",
+   "reason": "network_ECONNREFUSED"
+  }
+ ]
+}

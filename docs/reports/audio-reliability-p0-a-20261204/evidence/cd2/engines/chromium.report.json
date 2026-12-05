@@ -1,0 +1,916 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "calibrationS": {
+  "22050": -0.0678,
+  "44100": -0.0367
+ },
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "loaded": true,
+   "reportedDuration": 994.276875,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.4462,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.344
+    },
+    {
+     "target": 248.458,
+     "landing": 248.458,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.118
+    },
+    {
+     "target": 280.535,
+     "landing": 280.535,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.151
+    },
+    {
+     "target": 496.915,
+     "landing": 496.915,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.143
+    },
+    {
+     "target": 549.021,
+     "landing": 549.021,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.08
+    },
+    {
+     "target": 745.373,
+     "landing": 745.373,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.059
+    },
+    {
+     "target": 761.893,
+     "landing": 761.893,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.058
+    },
+    {
+     "target": 990.831,
+     "landing": 990.831,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.587
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": -0.3862,
+     "state": "FAIL (content not located across boundary)",
+     "zeroRunMaxS": 0.0013
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 7.5763,
+     "state": "FAIL (content not located across boundary)",
+     "zeroRunMaxS": 0.001
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": -1.4509,
+     "state": "FAIL (content not located across boundary)",
+     "zeroRunMaxS": 0.0012
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.898
+   },
+   "end": {
+    "state": "FAIL",
+    "ended": false,
+    "endedAt": 999.311111,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0445
+   },
+   "state": "FAIL"
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "loaded": true,
+   "reportedDuration": 993.933061,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.1024,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "PASS",
+     "contentErrorS": -0.0002,
+     "ncc": 1
+    },
+    {
+     "target": 248.458,
+     "landing": 248.458,
+     "state": "FAIL",
+     "contentErrorS": 0.0726,
+     "ncc": 1
+    },
+    {
+     "target": 280.535,
+     "landing": 280.535,
+     "state": "PASS",
+     "contentErrorS": -0.026,
+     "ncc": 1
+    },
+    {
+     "target": 496.915,
+     "landing": 496.915,
+     "state": "FAIL",
+     "contentErrorS": 0.0521,
+     "ncc": 1
+    },
+    {
+     "target": 549.021,
+     "landing": 549.021,
+     "state": "FAIL",
+     "contentErrorS": -0.0522,
+     "ncc": 1
+    },
+    {
+     "target": 745.373,
+     "landing": 745.373,
+     "state": "PASS",
+     "contentErrorS": -0.0058,
+     "ncc": 1
+    },
+    {
+     "target": 761.893,
+     "landing": 761.893,
+     "state": "FAIL",
+     "contentErrorS": -0.1308,
+     "ncc": 1
+    },
+    {
+     "target": 990.831,
+     "landing": 990.831,
+     "state": "FAIL",
+     "contentErrorS": -0.0581,
+     "ncc": 0.965
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0083
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 0.0058,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0059
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0067
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.962
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 993.933061,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0443
+   },
+   "state": "FAIL"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "loaded": true,
+   "reportedDuration": 13.774063,
+   "refDuration": 13.689229,
+   "durationDiffS": 0.0848,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "FAIL",
+     "contentErrorS": -0.7099,
+     "ncc": 1
+    },
+    {
+     "target": 3.422,
+     "landing": 3.422,
+     "state": "FAIL",
+     "contentErrorS": -2.3772,
+     "ncc": 1
+    },
+    {
+     "target": 4.707,
+     "landing": 4.707,
+     "state": "FAIL",
+     "contentErrorS": -3.2763,
+     "ncc": 0.917
+    },
+    {
+     "target": 6.845,
+     "landing": 6.845,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.031
+    },
+    {
+     "target": 10.267,
+     "landing": 10.267,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.013
+    },
+    {
+     "target": 10.689,
+     "landing": 10.689,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.031
+    },
+    {
+     "target": 10.846,
+     "landing": 10.846,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.042
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0005
+    },
+    {
+     "boundary": 10.3456,
+     "shiftS": -3.6785,
+     "state": "FAIL (content not located across boundary)",
+     "zeroRunMaxS": 0.0004
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 4.005
+   },
+   "end": {
+    "state": "FAIL",
+    "ended": false,
+    "endedAt": 19.118844,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.019
+   },
+   "state": "FAIL"
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "loaded": true,
+   "reportedDuration": 13.753469,
+   "refDuration": 13.689229,
+   "durationDiffS": 0.0642,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "PASS",
+     "contentErrorS": 0.0056,
+     "ncc": 0.931
+    },
+    {
+     "target": 3.422,
+     "landing": 3.422,
+     "state": "PASS",
+     "contentErrorS": -0.003,
+     "ncc": 1
+    },
+    {
+     "target": 4.707,
+     "landing": 4.707,
+     "state": "PASS",
+     "contentErrorS": -0.0262,
+     "ncc": 1
+    },
+    {
+     "target": 6.845,
+     "landing": 6.845,
+     "state": "PASS",
+     "contentErrorS": -0.0319,
+     "ncc": 1
+    },
+    {
+     "target": 10.267,
+     "landing": 10.267,
+     "state": "PASS",
+     "contentErrorS": -0.0059,
+     "ncc": 0.896
+    },
+    {
+     "target": 10.689,
+     "landing": 10.689,
+     "state": "PASS",
+     "contentErrorS": -0.0262,
+     "ncc": 1
+    },
+    {
+     "target": 10.846,
+     "landing": 10.846,
+     "state": "PASS",
+     "contentErrorS": -0.0233,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0007
+    },
+    {
+     "boundary": 10.3456,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0004
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.987
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 13.753469,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0275
+   },
+   "state": "PASS"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "loaded": true,
+   "reportedDuration": 7.639875,
+   "refDuration": 7.561958,
+   "durationDiffS": 0.0779,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 1.89,
+     "landing": 1.89,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 3.781,
+     "landing": 3.781,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 4.51,
+     "landing": 4.51,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 4.562,
+     "landing": 4.562,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 5.671,
+     "landing": 5.671,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0022
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.974
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 10.208959,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": null
+   },
+   "state": "UNVERIFIED"
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "loaded": true,
+   "reportedDuration": 7.608,
+   "refDuration": 7.561958,
+   "durationDiffS": 0.046,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 1.89,
+     "landing": 1.89,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 3.781,
+     "landing": 3.781,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 4.51,
+     "landing": 4.51,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 4.562,
+     "landing": 4.562,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 5.671,
+     "landing": 5.671,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.0018
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.913
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": null
+   },
+   "state": "UNVERIFIED"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "loaded": true,
+   "reportedDuration": 9.4995,
+   "refDuration": 9.221875,
+   "durationDiffS": 0.2776,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 2.305,
+     "landing": 2.305,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 4.611,
+     "landing": 4.611,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 5.546,
+     "landing": 5.546,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 6.222,
+     "landing": 6.222,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 6.916,
+     "landing": 6.916,
+     "state": "FAIL (content not at landing)",
+     "contentErrorS": null,
+     "ncc": 0.023
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.1769
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.968
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 12.19975,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": null
+   },
+   "state": "FAIL"
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "loaded": true,
+   "reportedDuration": 9.36,
+   "refDuration": 9.221875,
+   "durationDiffS": 0.1381,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 2.305,
+     "landing": 2.305,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 4.611,
+     "landing": 4.611,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 5.546,
+     "landing": 5.546,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 6.222,
+     "landing": 6.222,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 6.916,
+     "landing": 6.916,
+     "state": "UNVERIFIED (no same-rate control)",
+     "contentErrorS": null,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "shiftS": 0,
+     "state": "PASS",
+     "zeroRunMaxS": 0.007
+    }
+   ],
+   "rate2x": {
+    "state": "PASS (timing); content UNVERIFIED",
+    "advancedS": 3.966
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": null
+   },
+   "state": "UNVERIFIED"
+  },
+  {
+   "file": "I-single-file.original.mp3",
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "refDuration": 3.1,
+   "durationDiffS": 0.0,
+   "seeks": [
+    {
+     "target": 0.1,
+     "landing": 0.1,
+     "state": "PASS",
+     "contentErrorS": -0.0007,
+     "ncc": 1
+    },
+    {
+     "target": 0.775,
+     "landing": 0.775,
+     "state": "PASS",
+     "contentErrorS": 0.0,
+     "ncc": 1
+    },
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "PASS",
+     "contentErrorS": 0.0002,
+     "ncc": 1
+    },
+    {
+     "target": 1.55,
+     "landing": 1.55,
+     "state": "NOT APPLICABLE",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 2.325,
+     "landing": 2.325,
+     "state": "NOT APPLICABLE",
+     "contentErrorS": null,
+     "ncc": 0
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0501
+   },
+   "state": "PASS"
+  },
+  {
+   "file": "I-single-file.A1.mp3",
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "refDuration": 3.1,
+   "durationDiffS": 0.0,
+   "seeks": [
+    {
+     "target": 0.1,
+     "landing": 0.1,
+     "state": "PASS",
+     "contentErrorS": 0.0001,
+     "ncc": 1
+    },
+    {
+     "target": 0.775,
+     "landing": 0.775,
+     "state": "PASS",
+     "contentErrorS": 0.0,
+     "ncc": 1
+    },
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "PASS",
+     "contentErrorS": 0.0,
+     "ncc": 1
+    },
+    {
+     "target": 1.55,
+     "landing": 1.55,
+     "state": "NOT APPLICABLE",
+     "contentErrorS": null,
+     "ncc": 1
+    },
+    {
+     "target": 2.325,
+     "landing": 2.325,
+     "state": "NOT APPLICABLE",
+     "contentErrorS": null,
+     "ncc": 0
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0444
+   },
+   "state": "PASS"
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.original.mp3",
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "refDuration": 6.1,
+   "durationDiffS": 0.0,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "PASS",
+     "contentErrorS": -0.0032,
+     "ncc": 1
+    },
+    {
+     "target": 1.525,
+     "landing": 1.525,
+     "state": "PASS",
+     "contentErrorS": 0.0,
+     "ncc": 1
+    },
+    {
+     "target": 3.05,
+     "landing": 3.05,
+     "state": "PASS",
+     "contentErrorS": 0.0,
+     "ncc": 1
+    },
+    {
+     "target": 3.1,
+     "landing": 3.1,
+     "state": "PASS",
+     "contentErrorS": 0.026,
+     "ncc": 1
+    },
+    {
+     "target": 4.575,
+     "landing": 4.575,
+     "state": "NOT APPLICABLE",
+     "contentErrorS": null,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0192
+   },
+   "state": "PASS"
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.A1.mp3",
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "refDuration": 6.1,
+   "durationDiffS": 0.0,
+   "seeks": [
+    {
+     "target": 1,
+     "landing": 1,
+     "state": "PASS",
+     "contentErrorS": -0.0007,
+     "ncc": 1
+    },
+    {
+     "target": 1.525,
+     "landing": 1.525,
+     "state": "PASS",
+     "contentErrorS": -0.0011,
+     "ncc": 1
+    },
+    {
+     "target": 3.05,
+     "landing": 3.05,
+     "state": "PASS",
+     "contentErrorS": -0.003,
+     "ncc": 1
+    },
+    {
+     "target": 3.1,
+     "landing": 3.1,
+     "state": "PASS",
+     "contentErrorS": 0.0281,
+     "ncc": 1
+    },
+    {
+     "target": 4.575,
+     "landing": 4.575,
+     "state": "NOT APPLICABLE",
+     "contentErrorS": null,
+     "ncc": 1
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "beginning": {
+    "content": "LOCATED",
+    "contentErrorS": 0.0218
+   },
+   "state": "PASS"
+  }
+ ]
+}

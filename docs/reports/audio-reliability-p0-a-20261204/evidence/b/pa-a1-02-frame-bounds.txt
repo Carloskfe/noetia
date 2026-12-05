@@ -1,0 +1,14 @@
+PASS A_fields_cross_frame_end (first frame len 24)
+     A.1      expected {"status":"present"} actual {"status":"present","type":"Info","location":"xing_offset","frames":4351,"bytes":4078223360}
+     corrected expected {"status":"malformed","reason":"vbr_fields_exceed_frame"} actual {"status":"malformed","type":"Info","reason":"vbr_fields_exceed_frame"}
+PASS B_vbri_tag_in_next_frame (first frame len 24)
+     A.1      expected {"status":"present","type":"VBRI"} actual {"status":"present","type":"VBRI","location":"vbri_offset","frames":348127232,"bytes":65523}
+     corrected expected {"status":"absent"} actual {"status":"absent"}
+PASS C_control_info_inside_frame (first frame len 417)
+     A.1      expected {"status":"present","frames":1000,"bytes":417000} actual {"status":"present","type":"Info","location":"xing_offset","frames":1000,"bytes":417000}
+     corrected expected {"status":"present","frames":1000,"bytes":417000} actual {"status":"present","type":"Info","location":"xing_offset","frames":1000,"bytes":417000}
+PASS D_buffer_ends_inside_frame (first frame len 417)
+     A.1      expected {"status":"truncated"} actual {"status":"truncated","type":"Info"}
+     corrected expected {"status":"truncated"} actual {"status":"truncated","type":"Info"}
+RESULT: ALL PASS
+exit=0

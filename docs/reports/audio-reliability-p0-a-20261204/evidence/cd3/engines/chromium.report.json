@@ -1,0 +1,3491 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "calibration": {
+  "22050": {
+   "latencyS": -0.071,
+   "uncertaintyS": 0.0036,
+   "controlA": 12,
+   "controlB": 10,
+   "validation": "PASS",
+   "controlBMedianOffsetS": 0.0028
+  },
+  "44100": {
+   "latencyS": -0.0344,
+   "uncertaintyS": 0.0266,
+   "controlA": 15,
+   "controlB": 12,
+   "validation": "PASS",
+   "controlBMedianOffsetS": -0.0027
+  },
+  "24000": {
+   "latencyS": -0.0676,
+   "uncertaintyS": 0.0053,
+   "controlA": 6,
+   "controlB": 0,
+   "validation": "single-control",
+   "controlBMedianOffsetS": null
+  },
+  "8000": {
+   "latencyS": -0.1516,
+   "uncertaintyS": 0.0372,
+   "controlA": 12,
+   "controlB": 0,
+   "validation": "single-control",
+   "controlBMedianOffsetS": null
+  }
+ },
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "kind": "original",
+   "loaded": true,
+   "reportedDuration": 994.276875,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.4462,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 248.458,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 280.535,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 496.915,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 549.021,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 745.373,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 761.893,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 990.831,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": -0.3862,
+     "state": "UNVERIFIED (content not located across boundary)",
+     "absoluteDriftAfterS": 2.4577
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 7.5763,
+     "state": "UNVERIFIED (content not located across boundary)",
+     "absoluteDriftAfterS": 3.8659
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": -1.4509,
+     "state": "UNVERIFIED (content not located across boundary)",
+     "absoluteDriftAfterS": 1.2726
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence, NCC < 0.6)",
+    "nccA": 0.032,
+    "nccB": 0.014,
+    "contentAdvanceS": 0.6129,
+    "rateErrS": -1.7871
+   },
+   "end": {
+    "state": "FAIL",
+    "endedFromEventLog": false,
+    "ended": false,
+    "endedAt": 999.073757,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "FAIL",
+   "state": "FAIL",
+   "cumulativeBoundaryDriftS": [
+    2.4577,
+    3.8659,
+    1.2726
+   ]
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "kind": "A1",
+   "loaded": true,
+   "reportedDuration": 993.933061,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.1024,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 3,
+     "errorsS": [
+      0.0032,
+      0.0031
+     ],
+     "maxAbsErrS": 0.0032,
+     "dispersionS": 0.0001,
+     "cold": [
+      0.0032
+     ],
+     "directions": {
+      "forward": [],
+      "backward": [
+       0.0032
+      ],
+      "forward2": [
+       0.0031
+      ]
+     }
+    },
+    {
+     "target": 248.458,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      0.0816,
+      0.0758,
+      0.0816
+     ],
+     "maxAbsErrS": 0.0816,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0816
+      ],
+      "backward": [
+       0.0758
+      ],
+      "forward2": [
+       0.0816
+      ]
+     }
+    },
+    {
+     "target": 280.535,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0229,
+      -0.0286,
+      -0.0228
+     ],
+     "maxAbsErrS": 0.0286,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0229
+      ],
+      "backward": [
+       -0.0286
+      ],
+      "forward2": [
+       -0.0228
+      ]
+     }
+    },
+    {
+     "target": 496.915,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      0.0497,
+      0.0555
+     ],
+     "maxAbsErrS": 0.0555,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [
+       0.0497
+      ],
+      "forward2": [
+       0.0555
+      ]
+     }
+    },
+    {
+     "target": 549.021,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      -0.0547,
+      -0.0548,
+      -0.0548
+     ],
+     "maxAbsErrS": 0.0548,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0547
+      ],
+      "backward": [
+       -0.0548
+      ],
+      "forward2": [
+       -0.0548
+      ]
+     }
+    },
+    {
+     "target": 745.373,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0029,
+      0.0033,
+      0.0032
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0004,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0029
+      ],
+      "backward": [
+       0.0033
+      ],
+      "forward2": [
+       0.0032
+      ]
+     }
+    },
+    {
+     "target": 761.893,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      -0.1277,
+      -0.133,
+      -0.1272
+     ],
+     "maxAbsErrS": 0.133,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.1277
+      ],
+      "backward": [
+       -0.133
+      ],
+      "forward2": [
+       -0.1272
+      ]
+     }
+    },
+    {
+     "target": 990.831,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      -0.0547,
+      -0.0491,
+      -0.0488
+     ],
+     "maxAbsErrS": 0.0547,
+     "dispersionS": 0.0059,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0547
+      ],
+      "backward": [
+       -0.0491
+      ],
+      "forward2": [
+       -0.0488
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.1018
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0557
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0024
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.763,
+    "nccB": 0.977,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 993.933061,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "FAIL",
+   "Q11": "PASS",
+   "state": "FAIL",
+   "cumulativeBoundaryDriftS": [
+    0.1018,
+    0.0557,
+    -0.0024
+   ]
+  },
+  {
+   "file": "filipenses-localdev.A2.mp3",
+   "kind": "A2",
+   "loaded": true,
+   "reportedDuration": 993.854694,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.024,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0033,
+      0.0033,
+      0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0,
+     "cold": [
+      0.0033
+     ],
+     "directions": {
+      "forward": [
+       0.0033
+      ],
+      "backward": [
+       0.0033
+      ],
+      "forward2": [
+       0.0033
+      ]
+     }
+    },
+    {
+     "target": 248.458,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0033,
+      -0.0027,
+      0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.006,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0033
+      ],
+      "backward": [
+       -0.0027
+      ],
+      "forward2": [
+       0.0033
+      ]
+     }
+    },
+    {
+     "target": 280.535,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0034,
+      0.003,
+      0.0032
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.0004,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0034
+      ],
+      "backward": [
+       0.003
+      ],
+      "forward2": [
+       0.0032
+      ]
+     }
+    },
+    {
+     "target": 496.915,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      0.0033,
+      -0.0029
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0062,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       0.0033
+      ],
+      "forward2": [
+       -0.0029
+      ]
+     }
+    },
+    {
+     "target": 549.021,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0029,
+      -0.0024,
+      0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0057,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0029
+      ],
+      "backward": [
+       -0.0024
+      ],
+      "forward2": [
+       0.0033
+      ]
+     }
+    },
+    {
+     "target": 745.373,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0294,
+      0.0237,
+      0.0237
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.0057,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0294
+      ],
+      "backward": [
+       0.0237
+      ],
+      "forward2": [
+       0.0237
+      ]
+     }
+    },
+    {
+     "target": 761.893,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0236,
+      0.0289,
+      0.0294
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0236
+      ],
+      "backward": [
+       0.0289
+      ],
+      "forward2": [
+       0.0294
+      ]
+     }
+    },
+    {
+     "target": 990.831,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0293,
+      0.0296,
+      0.0294
+     ],
+     "maxAbsErrS": 0.0296,
+     "dispersionS": 0.0003,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0293
+      ],
+      "backward": [
+       0.0296
+      ],
+      "forward2": [
+       0.0294
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0034
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.003
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0294
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.836,
+    "nccB": 0.963,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 993.854694,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    0.0034,
+    0.003,
+    0.0294
+   ]
+  },
+  {
+   "file": "filipenses-localdev.A2-id3only.mp3",
+   "kind": "A2-id3only",
+   "loaded": true,
+   "reportedDuration": 993.854694,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.024,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0034,
+      0.0029,
+      0.0034
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.0005,
+     "cold": [
+      0.0034
+     ],
+     "directions": {
+      "forward": [
+       0.0034
+      ],
+      "backward": [
+       0.0029
+      ],
+      "forward2": [
+       0.0034
+      ]
+     }
+    },
+    {
+     "target": 248.458,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0236,
+      0.0296,
+      0.0296
+     ],
+     "maxAbsErrS": 0.0296,
+     "dispersionS": 0.006,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0236
+      ],
+      "backward": [
+       0.0296
+      ],
+      "forward2": [
+       0.0296
+      ]
+     }
+    },
+    {
+     "target": 280.535,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      -0.0025,
+      0.0029
+     ],
+     "maxAbsErrS": 0.0029,
+     "dispersionS": 0.0054,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       -0.0025
+      ],
+      "forward2": [
+       0.0029
+      ]
+     }
+    },
+    {
+     "target": 496.915,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0294,
+      0.0293,
+      0.0237
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.0057,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0294
+      ],
+      "backward": [
+       0.0293
+      ],
+      "forward2": [
+       0.0237
+      ]
+     }
+    },
+    {
+     "target": 549.021,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0033,
+      -0.0025,
+      -0.0028
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0061,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0033
+      ],
+      "backward": [
+       -0.0025
+      ],
+      "forward2": [
+       -0.0028
+      ]
+     }
+    },
+    {
+     "target": 745.373,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0294,
+      0.0294,
+      0.0237
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.0057,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0294
+      ],
+      "backward": [
+       0.0294
+      ],
+      "forward2": [
+       0.0237
+      ]
+     }
+    },
+    {
+     "target": 761.893,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0033,
+      -0.0023,
+      0.003
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0056,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0033
+      ],
+      "backward": [
+       -0.0023
+      ],
+      "forward2": [
+       0.003
+      ]
+     }
+    },
+    {
+     "target": 990.831,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0295,
+      0.0236,
+      0.0237
+     ],
+     "maxAbsErrS": 0.0295,
+     "dispersionS": 0.0059,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0295
+      ],
+      "backward": [
+       0.0236
+      ],
+      "forward2": [
+       0.0237
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": -0.0261,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0025
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": -0.0261,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0025
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": -0.0261,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0033
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.826,
+    "nccB": 0.969,
+    "contentAdvanceS": 2.3739,
+    "rateErrS": -0.0261
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 993.854694,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    -0.0025,
+    -0.0025,
+    0.0033
+   ]
+  },
+  {
+   "file": "filipenses-localdev.A2-infoonly.mp3",
+   "kind": "A2-infoonly",
+   "loaded": true,
+   "reportedDuration": 993.854694,
+   "refDuration": 993.830703,
+   "durationDiffS": 0.024,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0027,
+      0.0033,
+      -0.003
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0063,
+     "cold": [
+      0.0027
+     ],
+     "directions": {
+      "forward": [
+       0.0027
+      ],
+      "backward": [
+       0.0033
+      ],
+      "forward2": [
+       -0.003
+      ]
+     }
+    },
+    {
+     "target": 248.458,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      0.076,
+      0.0817,
+      0.0759
+     ],
+     "maxAbsErrS": 0.0817,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.076
+      ],
+      "backward": [
+       0.0817
+      ],
+      "forward2": [
+       0.0759
+      ]
+     }
+    },
+    {
+     "target": 280.535,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0025,
+      -0.0024,
+      0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0057,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0025
+      ],
+      "backward": [
+       -0.0024
+      ],
+      "forward2": [
+       0.0033
+      ]
+     }
+    },
+    {
+     "target": 496.915,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      0.0817,
+      0.0816,
+      0.0817
+     ],
+     "maxAbsErrS": 0.0817,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0817
+      ],
+      "backward": [
+       0.0816
+      ],
+      "forward2": [
+       0.0817
+      ]
+     }
+    },
+    {
+     "target": 549.021,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0027,
+      -0.0025,
+      0.0031
+     ],
+     "maxAbsErrS": 0.0031,
+     "dispersionS": 0.0058,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0027
+      ],
+      "backward": [
+       -0.0025
+      ],
+      "forward2": [
+       0.0031
+      ]
+     }
+    },
+    {
+     "target": 745.373,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      0.0817,
+      0.0817,
+      0.0818
+     ],
+     "maxAbsErrS": 0.0818,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0817
+      ],
+      "backward": [
+       0.0817
+      ],
+      "forward2": [
+       0.0818
+      ]
+     }
+    },
+    {
+     "target": 761.893,
+     "state": "FAIL",
+     "repeats": 3,
+     "errorsS": [
+      -0.0491,
+      -0.049,
+      -0.0547
+     ],
+     "maxAbsErrS": 0.0547,
+     "dispersionS": 0.0057,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0491
+      ],
+      "backward": [
+       -0.049
+      ],
+      "forward2": [
+       -0.0547
+      ]
+     }
+    },
+    {
+     "target": 990.831,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0234,
+      0.0294,
+      0.0236
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.006,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0234
+      ],
+      "backward": [
+       0.0294
+      ],
+      "forward2": [
+       0.0236
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": 0.0261,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.1282
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 0.0319,
+     "state": "FAIL",
+     "absoluteDriftAfterS": 0.128
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": 0.0261,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.1079
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.765,
+    "nccB": 0.977,
+    "contentAdvanceS": 2.4261,
+    "rateErrS": 0.0261
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 993.854694,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "FAIL",
+   "Q11": "FAIL",
+   "state": "FAIL",
+   "cumulativeBoundaryDriftS": [
+    0.1282,
+    0.128,
+    0.1079
+   ]
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "kind": "original",
+   "loaded": true,
+   "reportedDuration": 13.774063,
+   "refDuration": 13.689229,
+   "durationDiffS": 0.0848,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -0.7151
+     ],
+     "maxAbsErrS": 0.7151,
+     "dispersionS": null,
+     "cold": [
+      -0.7151
+     ],
+     "directions": {
+      "forward": [
+       -0.7151
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 3.422,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -2.3824
+     ],
+     "maxAbsErrS": 2.3824,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.3824
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 4.707,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -3.27
+     ],
+     "maxAbsErrS": 3.27,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -3.27
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 6.845,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 10.267,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 10.689,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 10.846,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 1,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -1.1868
+    },
+    {
+     "boundary": 10.3456,
+     "shiftS": -3.6785,
+     "state": "UNVERIFIED (content not located across boundary)",
+     "absoluteDriftAfterS": -1.2371
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.993,
+    "nccB": 0.993,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "FAIL",
+    "endedFromEventLog": false,
+    "ended": false,
+    "endedAt": 19.188503,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "FAIL",
+   "state": "FAIL",
+   "cumulativeBoundaryDriftS": [
+    -1.1868,
+    -1.2371
+   ]
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "kind": "A1",
+   "loaded": true,
+   "reportedDuration": 13.753469,
+   "refDuration": 13.689229,
+   "durationDiffS": 0.0642,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      -0.0053,
+      -0.0055
+     ],
+     "maxAbsErrS": 0.0055,
+     "dispersionS": 0.0031,
+     "cold": [
+      -0.0024
+     ],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       -0.0053
+      ],
+      "forward2": [
+       -0.0055
+      ]
+     }
+    },
+    {
+     "target": 3.422,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      -0.0054,
+      -0.0053
+     ],
+     "maxAbsErrS": 0.0054,
+     "dispersionS": 0.003,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       -0.0054
+      ],
+      "forward2": [
+       -0.0053
+      ]
+     }
+    },
+    {
+     "target": 4.707,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0256,
+      -0.0257,
+      -0.0317
+     ],
+     "maxAbsErrS": 0.0317,
+     "dispersionS": 0.0061,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0256
+      ],
+      "backward": [
+       -0.0257
+      ],
+      "forward2": [
+       -0.0317
+      ]
+     }
+    },
+    {
+     "target": 6.845,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0257,
+      -0.0257,
+      -0.0316
+     ],
+     "maxAbsErrS": 0.0316,
+     "dispersionS": 0.0059,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0257
+      ],
+      "backward": [
+       -0.0257
+      ],
+      "forward2": [
+       -0.0316
+      ]
+     }
+    },
+    {
+     "target": 10.267,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0005,
+      0.0004,
+      0.0005
+     ],
+     "maxAbsErrS": 0.0005,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0005
+      ],
+      "backward": [
+       0.0004
+      ],
+      "forward2": [
+       0.0005
+      ]
+     }
+    },
+    {
+     "target": 10.689,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0257,
+      -0.0258,
+      -0.0257
+     ],
+     "maxAbsErrS": 0.0258,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0257
+      ],
+      "backward": [
+       -0.0258
+      ],
+      "forward2": [
+       -0.0257
+      ]
+     }
+    },
+    {
+     "target": 10.846,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0347,
+      -0.0257,
+      -0.0261
+     ],
+     "maxAbsErrS": 0.0347,
+     "dispersionS": 0.009,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0347
+      ],
+      "backward": [
+       -0.0257
+      ],
+      "forward2": [
+       -0.0261
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0081
+    },
+    {
+     "boundary": 10.3456,
+     "shiftS": 0.0029,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0005
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.939,
+    "nccB": 0.992,
+    "contentAdvanceS": 2.4058,
+    "rateErrS": 0.0058
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 13.753469,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    -0.0081,
+    0.0005
+   ]
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2.mp3",
+   "kind": "A2",
+   "loaded": true,
+   "reportedDuration": 13.701224,
+   "refDuration": 13.689229,
+   "durationDiffS": 0.012,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0052,
+      0.0005,
+      -0.0053
+     ],
+     "maxAbsErrS": 0.0053,
+     "dispersionS": 0.0058,
+     "cold": [
+      -0.0052
+     ],
+     "directions": {
+      "forward": [
+       -0.0052
+      ],
+      "backward": [
+       0.0005
+      ],
+      "forward2": [
+       -0.0053
+      ]
+     }
+    },
+    {
+     "target": 3.422,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0006,
+      0.0004,
+      -0.0053
+     ],
+     "maxAbsErrS": 0.0053,
+     "dispersionS": 0.0059,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0006
+      ],
+      "backward": [
+       0.0004
+      ],
+      "forward2": [
+       -0.0053
+      ]
+     }
+    },
+    {
+     "target": 4.707,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0032,
+      0.0004,
+      -0.0025
+     ],
+     "maxAbsErrS": 0.0032,
+     "dispersionS": 0.0036,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0032
+      ],
+      "backward": [
+       0.0004
+      ],
+      "forward2": [
+       -0.0025
+      ]
+     }
+    },
+    {
+     "target": 6.845,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0005,
+      0.0004,
+      0.0005
+     ],
+     "maxAbsErrS": 0.0005,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0005
+      ],
+      "backward": [
+       0.0004
+      ],
+      "forward2": [
+       0.0005
+      ]
+     }
+    },
+    {
+     "target": 10.267,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0025,
+      -0.0012,
+      0.0004
+     ],
+     "maxAbsErrS": 0.0025,
+     "dispersionS": 0.0029,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0025
+      ],
+      "backward": [
+       -0.0012
+      ],
+      "forward2": [
+       0.0004
+      ]
+     }
+    },
+    {
+     "target": 10.689,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0053,
+      0.0005,
+      0.0006
+     ],
+     "maxAbsErrS": 0.0053,
+     "dispersionS": 0.0059,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0053
+      ],
+      "backward": [
+       0.0005
+      ],
+      "forward2": [
+       0.0006
+      ]
+     }
+    },
+    {
+     "target": 10.846,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      -0.0023,
+      -0.0024
+     ],
+     "maxAbsErrS": 0.0024,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       -0.0023
+      ],
+      "forward2": [
+       -0.0024
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0004
+    },
+    {
+     "boundary": 10.3456,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0064
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.993,
+    "nccB": 0.992,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 13.701224,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    0.0004,
+    -0.0064
+   ]
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "kind": "original",
+   "loaded": true,
+   "reportedDuration": 7.639875,
+   "refDuration": 7.561958,
+   "durationDiffS": 0.0779,
+   "targets": [
+    {
+     "target": 1,
+     "state": "FAIL",
+     "repeats": 1,
+     "errorsS": [
+      -0.4677
+     ],
+     "maxAbsErrS": 0.4677,
+     "dispersionS": null,
+     "cold": [
+      -0.4677
+     ],
+     "directions": {
+      "forward": [
+       -0.4677
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 1.89,
+     "state": "FAIL",
+     "repeats": 1,
+     "errorsS": [
+      -0.8766
+     ],
+     "maxAbsErrS": 0.8766,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.8766
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 3.781,
+     "state": "FAIL",
+     "repeats": 1,
+     "errorsS": [
+      -1.7595
+     ],
+     "maxAbsErrS": 1.7595,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -1.7595
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 4.51,
+     "state": "FAIL",
+     "repeats": 1,
+     "errorsS": [
+      -2.105
+     ],
+     "maxAbsErrS": 2.105,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.105
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 4.562,
+     "state": "FAIL",
+     "repeats": 1,
+     "errorsS": [
+      -2.138
+     ],
+     "maxAbsErrS": 2.138,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.138
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 5.671,
+     "state": "FAIL",
+     "repeats": 1,
+     "errorsS": [
+      -2.6468
+     ],
+     "maxAbsErrS": 2.6468,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.6468
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.7179
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.988,
+    "nccB": 0.987,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 10.208959,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "FAIL",
+   "Q11": "UNVERIFIED",
+   "state": "FAIL",
+   "cumulativeBoundaryDriftS": [
+    -0.7179
+   ]
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "loaded": true,
+   "reportedDuration": 7.608,
+   "refDuration": 7.561958,
+   "durationDiffS": 0.046,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0054,
+      0.0001,
+      0.0053
+     ],
+     "maxAbsErrS": 0.0054,
+     "dispersionS": 0.0053,
+     "cold": [
+      0.0054
+     ],
+     "directions": {
+      "forward": [
+       0.0054
+      ],
+      "backward": [
+       0.0001
+      ],
+      "forward2": [
+       0.0053
+      ]
+     }
+    },
+    {
+     "target": 1.89,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0107,
+      0.0053,
+      0.0053
+     ],
+     "maxAbsErrS": 0.0107,
+     "dispersionS": 0.0054,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0107
+      ],
+      "backward": [
+       0.0053
+      ],
+      "forward2": [
+       0.0053
+      ]
+     }
+    },
+    {
+     "target": 3.781,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0293,
+      0.0294,
+      0.024
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.0054,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0293
+      ],
+      "backward": [
+       0.0294
+      ],
+      "forward2": [
+       0.024
+      ]
+     }
+    },
+    {
+     "target": 4.51,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0188,
+      -0.0185,
+      -0.024
+     ],
+     "maxAbsErrS": 0.024,
+     "dispersionS": 0.0055,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0188
+      ],
+      "backward": [
+       -0.0185
+      ],
+      "forward2": [
+       -0.024
+      ]
+     }
+    },
+    {
+     "target": 4.562,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0192,
+      -0.0187,
+      -0.0186
+     ],
+     "maxAbsErrS": 0.0192,
+     "dispersionS": 0.0006,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0192
+      ],
+      "backward": [
+       -0.0187
+      ],
+      "forward2": [
+       -0.0186
+      ]
+     }
+    },
+    {
+     "target": 5.671,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.001,
+      0.0001,
+      -0.0001
+     ],
+     "maxAbsErrS": 0.001,
+     "dispersionS": 0.0011,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.001
+      ],
+      "backward": [
+       0.0001
+      ],
+      "forward2": [
+       -0.0001
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0052
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.988,
+    "nccB": 0.987,
+    "contentAdvanceS": 2.4107,
+    "rateErrS": 0.0107
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeBoundaryDriftS": [
+    0.0052
+   ]
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2.mp3",
+   "kind": "A2",
+   "loaded": true,
+   "reportedDuration": 7.584,
+   "refDuration": 7.561958,
+   "durationDiffS": 0.022,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0052,
+      0.0052,
+      0.0053
+     ],
+     "maxAbsErrS": 0.0053,
+     "dispersionS": 0.0001,
+     "cold": [
+      0.0052
+     ],
+     "directions": {
+      "forward": [
+       0.0052
+      ],
+      "backward": [
+       0.0052
+      ],
+      "forward2": [
+       0.0053
+      ]
+     }
+    },
+    {
+     "target": 1.89,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0001,
+      0.0052,
+      0.0055
+     ],
+     "maxAbsErrS": 0.0055,
+     "dispersionS": 0.0054,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0001
+      ],
+      "backward": [
+       0.0052
+      ],
+      "forward2": [
+       0.0055
+      ]
+     }
+    },
+    {
+     "target": 3.781,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0055,
+      0.0001,
+      0.0055
+     ],
+     "maxAbsErrS": 0.0055,
+     "dispersionS": 0.0054,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0055
+      ],
+      "backward": [
+       0.0001
+      ],
+      "forward2": [
+       0.0055
+      ]
+     }
+    },
+    {
+     "target": 4.51,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0294,
+      0.0293,
+      0.0294
+     ],
+     "maxAbsErrS": 0.0294,
+     "dispersionS": 0.0001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0294
+      ],
+      "backward": [
+       0.0293
+      ],
+      "forward2": [
+       0.0294
+      ]
+     }
+    },
+    {
+     "target": 4.562,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.024,
+      0.0241,
+      0.0234
+     ],
+     "maxAbsErrS": 0.0241,
+     "dispersionS": 0.0007,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.024
+      ],
+      "backward": [
+       0.0241
+      ],
+      "forward2": [
+       0.0234
+      ]
+     }
+    },
+    {
+     "target": 5.671,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0291,
+      0.0241,
+      0.0293
+     ],
+     "maxAbsErrS": 0.0293,
+     "dispersionS": 0.0052,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0291
+      ],
+      "backward": [
+       0.0241
+      ],
+      "forward2": [
+       0.0293
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0007
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.923,
+    "nccB": 0.987,
+    "contentAdvanceS": 2.4213,
+    "rateErrS": 0.0213
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 7.584,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeBoundaryDriftS": [
+    -0.0007
+   ]
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "kind": "original",
+   "loaded": true,
+   "reportedDuration": 9.4995,
+   "refDuration": 9.221875,
+   "durationDiffS": 0.2776,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -0.5308
+     ],
+     "maxAbsErrS": 0.5308,
+     "dispersionS": null,
+     "cold": [
+      -0.5308
+     ],
+     "directions": {
+      "forward": [
+       -0.5308
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 2.305,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -1.1161
+     ],
+     "maxAbsErrS": 1.1161,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -1.1161
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 4.611,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -2.1256
+     ],
+     "maxAbsErrS": 2.1256,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.1256
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 5.546,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -2.5573
+     ],
+     "maxAbsErrS": 2.5573,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.5573
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 6.222,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -2.8012
+     ],
+     "maxAbsErrS": 2.8012,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -2.8012
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    },
+    {
+     "target": 6.916,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 1,
+     "errorsS": [
+      -3.1348
+     ],
+     "maxAbsErrS": 3.1348,
+     "dispersionS": null,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -3.1348
+      ],
+      "backward": [],
+      "forward2": []
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -1.2156
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.925,
+    "nccB": 0.926,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 12.19975,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    -1.2156
+   ]
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "loaded": true,
+   "reportedDuration": 9.36,
+   "refDuration": 9.221875,
+   "durationDiffS": 0.1381,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0354,
+      -0.0346,
+      -0.0362
+     ],
+     "maxAbsErrS": 0.0362,
+     "dispersionS": 0.0016,
+     "cold": [
+      -0.0354
+     ],
+     "directions": {
+      "forward": [
+       -0.0354
+      ],
+      "backward": [
+       -0.0346
+      ],
+      "forward2": [
+       -0.0362
+      ]
+     }
+    },
+    {
+     "target": 2.305,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0369,
+      0.0363,
+      0.0373
+     ],
+     "maxAbsErrS": 0.0373,
+     "dispersionS": 0.001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0369
+      ],
+      "backward": [
+       0.0363
+      ],
+      "forward2": [
+       0.0373
+      ]
+     }
+    },
+    {
+     "target": 4.611,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0371,
+      0.0371,
+      0.0361
+     ],
+     "maxAbsErrS": 0.0371,
+     "dispersionS": 0.001,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0371
+      ],
+      "backward": [
+       0.0371
+      ],
+      "forward2": [
+       0.0361
+      ]
+     }
+    },
+    {
+     "target": 5.546,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0347,
+      -0.0349,
+      -0.035
+     ],
+     "maxAbsErrS": 0.035,
+     "dispersionS": 0.0003,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0347
+      ],
+      "backward": [
+       -0.0349
+      ],
+      "forward2": [
+       -0.035
+      ]
+     }
+    },
+    {
+     "target": 6.222,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0356,
+      -0.0347,
+      -0.0353
+     ],
+     "maxAbsErrS": 0.0356,
+     "dispersionS": 0.0009,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0356
+      ],
+      "backward": [
+       -0.0347
+      ],
+      "forward2": [
+       -0.0353
+      ]
+     }
+    },
+    {
+     "target": 6.916,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0357,
+      -0.0351,
+      -0.0352
+     ],
+     "maxAbsErrS": 0.0357,
+     "dispersionS": 0.0006,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0357
+      ],
+      "backward": [
+       -0.0351
+      ],
+      "forward2": [
+       -0.0352
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": 0.0372
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.921,
+    "nccB": 0.925,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    0.0372
+   ]
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A2.mp3",
+   "kind": "A2",
+   "loaded": true,
+   "reportedDuration": 9.288,
+   "refDuration": 9.221875,
+   "durationDiffS": 0.0661,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0356,
+      -0.0354,
+      -0.0353
+     ],
+     "maxAbsErrS": 0.0356,
+     "dispersionS": 0.0003,
+     "cold": [
+      -0.0356
+     ],
+     "directions": {
+      "forward": [
+       -0.0356
+      ],
+      "backward": [
+       -0.0354
+      ],
+      "forward2": [
+       -0.0353
+      ]
+     }
+    },
+    {
+     "target": 2.305,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0353,
+      -0.0354,
+      -0.0349
+     ],
+     "maxAbsErrS": 0.0354,
+     "dispersionS": 0.0005,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0353
+      ],
+      "backward": [
+       -0.0354
+      ],
+      "forward2": [
+       -0.0349
+      ]
+     }
+    },
+    {
+     "target": 4.611,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0366,
+      0.037,
+      0.0367
+     ],
+     "maxAbsErrS": 0.037,
+     "dispersionS": 0.0004,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0366
+      ],
+      "backward": [
+       0.037
+      ],
+      "forward2": [
+       0.0367
+      ]
+     }
+    },
+    {
+     "target": 5.546,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.037,
+      0.0365,
+      0.0373
+     ],
+     "maxAbsErrS": 0.0373,
+     "dispersionS": 0.0008,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.037
+      ],
+      "backward": [
+       0.0365
+      ],
+      "forward2": [
+       0.0373
+      ]
+     }
+    },
+    {
+     "target": 6.222,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0373,
+      0.0364,
+      0.0371
+     ],
+     "maxAbsErrS": 0.0373,
+     "dispersionS": 0.0009,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0373
+      ],
+      "backward": [
+       0.0364
+      ],
+      "forward2": [
+       0.0371
+      ]
+     }
+    },
+    {
+     "target": 6.916,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0374,
+      0.0373,
+      0.0372
+     ],
+     "maxAbsErrS": 0.0374,
+     "dispersionS": 0.0002,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0374
+      ],
+      "backward": [
+       0.0373
+      ],
+      "forward2": [
+       0.0372
+      ]
+     }
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "shiftS": 0,
+     "state": "PASS",
+     "absoluteDriftAfterS": -0.0351
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x rate/content verified; boundary crossing not demonstrated by instrumentation placement)",
+    "nccA": 0.923,
+    "nccB": 0.921,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0
+   },
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 9.288,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": [
+    -0.0351
+   ]
+  },
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "refDuration": 3.1,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 0.1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0036,
+      -0.0025,
+      -0.0024
+     ],
+     "maxAbsErrS": 0.0036,
+     "dispersionS": 0.0012,
+     "cold": [
+      -0.0036
+     ],
+     "directions": {
+      "forward": [
+       -0.0036
+      ],
+      "backward": [
+       -0.0025
+      ],
+      "forward2": [
+       -0.0024
+      ]
+     }
+    },
+    {
+     "target": 0.775,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0025,
+      0.0025,
+      0.0034
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.0059,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0025
+      ],
+      "backward": [
+       0.0025
+      ],
+      "forward2": [
+       0.0034
+      ]
+     }
+    },
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0028,
+      0.003,
+      0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0061,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0028
+      ],
+      "backward": [
+       0.003
+      ],
+      "forward2": [
+       0.0033
+      ]
+     }
+    },
+    {
+     "target": 1.55,
+     "state": "NOT APPLICABLE"
+    },
+    {
+     "target": 2.325,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeBoundaryDriftS": []
+  },
+  {
+   "file": "S22b-mpeg2-22k-single.control.mp3",
+   "kind": "control",
+   "loaded": true,
+   "reportedDuration": 5.200499,
+   "refDuration": 5.200499,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0057,
+     "cold": [
+      -0.0024
+     ],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       0.0033
+      ],
+      "forward2": []
+     }
+    },
+    {
+     "target": 1.3,
+     "state": "UNVERIFIED (content not located with confidence on every repeat)",
+     "repeats": 3,
+     "errorsS": [
+      -0.003,
+      0.0034
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.0064,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.003
+      ],
+      "backward": [
+       0.0034
+      ],
+      "forward2": []
+     }
+    },
+    {
+     "target": 2.2,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0025,
+      -0.0032,
+      0.0034
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.0066,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0025
+      ],
+      "backward": [
+       -0.0032
+      ],
+      "forward2": [
+       0.0034
+      ]
+     }
+    },
+    {
+     "target": 2.6,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0031,
+      0.0032,
+      -0.0028
+     ],
+     "maxAbsErrS": 0.0032,
+     "dispersionS": 0.006,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0031
+      ],
+      "backward": [
+       0.0032
+      ],
+      "forward2": [
+       -0.0028
+      ]
+     }
+    },
+    {
+     "target": 3.9,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 5.200499,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": []
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.control.mp3",
+   "kind": "control",
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "refDuration": 6.1,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0028,
+      0.0,
+      -0.0023
+     ],
+     "maxAbsErrS": 0.0028,
+     "dispersionS": 0.0028,
+     "cold": [
+      -0.0028
+     ],
+     "directions": {
+      "forward": [
+       -0.0028
+      ],
+      "backward": [
+       0.0
+      ],
+      "forward2": [
+       -0.0023
+      ]
+     }
+    },
+    {
+     "target": 1.525,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0001,
+      -0.0032,
+      0.0003
+     ],
+     "maxAbsErrS": 0.0032,
+     "dispersionS": 0.0035,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0001
+      ],
+      "backward": [
+       -0.0032
+      ],
+      "forward2": [
+       0.0003
+      ]
+     }
+    },
+    {
+     "target": 3.05,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0057,
+      -0.0001,
+      -0.0028
+     ],
+     "maxAbsErrS": 0.0057,
+     "dispersionS": 0.0056,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0057
+      ],
+      "backward": [
+       -0.0001
+      ],
+      "forward2": [
+       -0.0028
+      ]
+     }
+    },
+    {
+     "target": 3.1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0238,
+      0.0265,
+      0.0265
+     ],
+     "maxAbsErrS": 0.0265,
+     "dispersionS": 0.0027,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0238
+      ],
+      "backward": [
+       0.0265
+      ],
+      "forward2": [
+       0.0265
+      ]
+     }
+    },
+    {
+     "target": 4.575,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": []
+  },
+  {
+   "file": "S44b-mpeg1-44k-single.control.mp3",
+   "kind": "control",
+   "loaded": true,
+   "reportedDuration": 4.2,
+   "refDuration": 4.2,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0024,
+      -0.0053,
+      -0.0084
+     ],
+     "maxAbsErrS": 0.0084,
+     "dispersionS": 0.006,
+     "cold": [
+      -0.0024
+     ],
+     "directions": {
+      "forward": [
+       -0.0024
+      ],
+      "backward": [
+       -0.0053
+      ],
+      "forward2": [
+       -0.0084
+      ]
+     }
+    },
+    {
+     "target": 1.05,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0034,
+      -0.0053,
+      -0.0023
+     ],
+     "maxAbsErrS": 0.0053,
+     "dispersionS": 0.003,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0034
+      ],
+      "backward": [
+       -0.0053
+      ],
+      "forward2": [
+       -0.0023
+      ]
+     }
+    },
+    {
+     "target": 1.2,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0004,
+      -0.0027,
+      -0.0083
+     ],
+     "maxAbsErrS": 0.0083,
+     "dispersionS": 0.0079,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0004
+      ],
+      "backward": [
+       -0.0027
+      ],
+      "forward2": [
+       -0.0083
+      ]
+     }
+    },
+    {
+     "target": 2.1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0025,
+      -0.0027,
+      0.0004
+     ],
+     "maxAbsErrS": 0.0027,
+     "dispersionS": 0.0031,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0025
+      ],
+      "backward": [
+       -0.0027
+      ],
+      "forward2": [
+       0.0004
+      ]
+     }
+    },
+    {
+     "target": 3.15,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 4.2,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": []
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "loaded": true,
+   "reportedDuration": 4,
+   "refDuration": 4,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      0.0053,
+      0.0001,
+      -0.0001
+     ],
+     "maxAbsErrS": 0.0053,
+     "dispersionS": 0.0054,
+     "cold": [
+      0.0053
+     ],
+     "directions": {
+      "forward": [
+       0.0053
+      ],
+      "backward": [
+       0.0001
+      ],
+      "forward2": [
+       -0.0001
+      ]
+     }
+    },
+    {
+     "target": 2,
+     "state": "PASS",
+     "repeats": 3,
+     "errorsS": [
+      -0.0004,
+      0.0046,
+      -0.0007
+     ],
+     "maxAbsErrS": 0.0046,
+     "dispersionS": 0.0053,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0004
+      ],
+      "backward": [
+       0.0046
+      ],
+      "forward2": [
+       -0.0007
+      ]
+     }
+    },
+    {
+     "target": 3,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeBoundaryDriftS": []
+  },
+  {
+   "file": "S08-mpeg25-8k-single.control.mp3",
+   "kind": "control",
+   "loaded": true,
+   "reportedDuration": 5,
+   "refDuration": 5,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0348,
+      -0.0366,
+      -0.0349
+     ],
+     "maxAbsErrS": 0.0366,
+     "dispersionS": 0.0018,
+     "cold": [
+      -0.0348
+     ],
+     "directions": {
+      "forward": [
+       -0.0348
+      ],
+      "backward": [
+       -0.0366
+      ],
+      "forward2": [
+       -0.0349
+      ]
+     }
+    },
+    {
+     "target": 1.25,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      -0.0351,
+      -0.0351,
+      -0.0348
+     ],
+     "maxAbsErrS": 0.0351,
+     "dispersionS": 0.0003,
+     "cold": [],
+     "directions": {
+      "forward": [
+       -0.0351
+      ],
+      "backward": [
+       -0.0351
+      ],
+      "forward2": [
+       -0.0348
+      ]
+     }
+    },
+    {
+     "target": 2,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0367,
+      0.0372,
+      0.0349
+     ],
+     "maxAbsErrS": 0.0372,
+     "dispersionS": 0.0023,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0367
+      ],
+      "backward": [
+       0.0372
+      ],
+      "forward2": [
+       0.0349
+      ]
+     }
+    },
+    {
+     "target": 2.5,
+     "state": "UNVERIFIED (instrumentation uncertainty > 10 ms)",
+     "repeats": 3,
+     "errorsS": [
+      0.0366,
+      0.0368,
+      0.0368
+     ],
+     "maxAbsErrS": 0.0368,
+     "dispersionS": 0.0002,
+     "cold": [],
+     "directions": {
+      "forward": [
+       0.0366
+      ],
+      "backward": [
+       0.0368
+      ],
+      "forward2": [
+       0.0368
+      ]
+     }
+    },
+    {
+     "target": 3.75,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "end": {
+    "state": "PASS",
+    "endedFromEventLog": false,
+    "ended": true,
+    "endedAt": 5,
+    "prematureEnded": false,
+    "restartDetected": false
+   },
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeBoundaryDriftS": []
+  }
+ ]
+}

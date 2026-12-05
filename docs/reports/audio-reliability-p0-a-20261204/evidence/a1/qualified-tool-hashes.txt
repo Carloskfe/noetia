@@ -1,0 +1,7 @@
+# SHA-256 of the tool files at the time of the final A.1 qualification runs (= committed versions)
+56328eab2c735e9f39484e588ebff9500d5589bdef6eba2dd739d806ba68f660  harness/prod-readonly-audio-header-check.js
+1176b3268d87259ee9666aa4e9f37e336a0b5e9f9520c4f6a228a4a34ce2d5a6  harness/prod-readonly-storage-key-shape.sql
+ef71ef5119cc1f7adddf069b2cdce1caeb117e1c2a148615b0ae2a8b2c15c270  harness/prod-readonly-syncmap-presize.sql
+620b58d989ca0a13dbec97c143d8750fdcefa39cfba0aaa471081bc1b1fc9e5e  harness/prod-readonly-syncmap-stats.sql
+6750c4d534858ea39079d2345ba4d1e1f1ac147855ddbf7b2f02466cc231abdd  harness/checkpoint-a-original/prod-readonly-audio-header-check.js
+57ec1530bf55e328b87d460e44f2e95d427a7baf774187080ede1d956f488d34  harness/checkpoint-a-original/prod-readonly-syncmap-stats.sql

@@ -1,0 +1,954 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "instrumentation": "v5b-clockfit-worklet",
+ "env": {
+  "secure": true,
+  "worklet": "function",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15"
+ },
+ "files": [
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "captureMode": "audioworklet",
+   "loaded": true,
+   "reportedDuration": 3.160816326,
+   "seeks": [
+    {
+     "target": 0.1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 0.633,
+     "delta": 0.5083,
+     "deltaB": -1.2522,
+     "clockFit": {
+      "b": 0.9997,
+      "n": 67,
+      "rmsS": 0.00773,
+      "maxResS": 0.0143,
+      "rateOk": true
+     },
+     "continuityErrS": -1.7606,
+     "contentT": 1.6507,
+     "onsetErrS_diagnostic": 1.2507,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.267,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.084,
+     "deltaB": -1.0858,
+     "clockFit": {
+      "b": 1.00293,
+      "n": 67,
+      "rmsS": 0.00772,
+      "maxResS": 0.015,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 1.022,
+     "onsetErrS_diagnostic": -0.053,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.161,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1007,
+     "deltaB": -1.0989,
+     "clockFit": {
+      "b": 0.99712,
+      "n": 53,
+      "rmsS": 0.00766,
+      "maxResS": 0.0143,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 1.2369,
+     "onsetErrS_diagnostic": -0.0631,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3816,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0944,
+     "deltaB": -1.1035,
+     "clockFit": {
+      "b": 1.01524,
+      "n": 22,
+      "rmsS": 0.00753,
+      "maxResS": 0.0119,
+      "rateOk": false
+     },
+     "continuityErrS": 0,
+     "contentT": 1.7883,
+     "onsetErrS_diagnostic": -0.0617,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.9215,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 2.325,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -3.1605,
+     "contentT": 2.5605,
+     "onsetErrS_diagnostic": -0.0645,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.6877,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 0.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0872,
+     "deltaB": -1.0861,
+     "clockFit": {
+      "b": 0.99827,
+      "n": 50,
+      "rmsS": 0.00812,
+      "maxResS": 0.0158,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 0.3512,
+     "onsetErrS_diagnostic": -0.0488,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4876,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.325,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.325,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.325,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -3.1546,
+     "contentT": 2.5546,
+     "onsetErrS_diagnostic": -0.0704,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.6993,
+     "eventsDuring": [
+      "waiting",
+      "ended"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.775,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0835,
+     "deltaB": -1.0843,
+     "clockFit": {
+      "b": 1.00141,
+      "n": 104,
+      "rmsS": 0.00765,
+      "maxResS": 0.016,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 0.3454,
+     "onsetErrS_diagnostic": -0.0546,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.476,
+     "eventsDuring": [
+      "waiting",
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 2.325,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 2.325,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playRejections": 5,
+   "playRejectionNames": {
+    "AbortError": 5
+   },
+   "boundaries": [],
+   "rate2x": {
+    "seekOk": false,
+    "landing": 0.775,
+    "boundary": null,
+    "nccA": 0.121,
+    "nccB": 0,
+    "contentA": 1.329,
+    "contentB": 0,
+    "onsetErrS": -0.046,
+    "contentAdvanceS": -1.329,
+    "expectedAdvanceS": 2.4,
+    "rateErrS": -3.729,
+    "crossedByContent": null,
+    "clockFit": null,
+    "zeroRunMaxS": 1.817,
+    "eventsDuring": [
+     "waiting",
+     "ended"
+    ]
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "SEEK_TIMEOUT"
+   },
+   "end": {
+    "seekOk": false,
+    "ended": true,
+    "endedAt": 3.160816326,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 0.6000000000000001
+     },
+     {
+      "ev": "ended",
+      "t": 3.160816326
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 0.757550992
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.776326464
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 2.037550944
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 2.559999904
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 3.160816326
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.097142816
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "stalled",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 2.325
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 1.123265264
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 0.775
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "waiting",
+     "t": 0.6000000000000001
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    }
+   ],
+   "wallMs": 184659
+  },
+  {
+   "file": "W22a-pcm-control.wav",
+   "kind": "wavcontrol",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "captureMode": "audioworklet",
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "seeks": [
+    {
+     "target": 0.1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 0.657,
+     "delta": 0.1628,
+     "deltaB": 0.8805,
+     "clockFit": {
+      "b": 0.99917,
+      "n": 96,
+      "rmsS": 0.02665,
+      "maxResS": 0.0448,
+      "rateOk": true
+     },
+     "continuityErrS": 0.7173,
+     "contentT": 0.3129,
+     "onsetErrS_diagnostic": -0.0871,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.3425,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1618,
+     "deltaB": -1.1538,
+     "clockFit": {
+      "b": 0.98659,
+      "n": 54,
+      "rmsS": 0.02695,
+      "maxResS": 0.0463,
+      "rateOk": false
+     },
+     "continuityErrS": 0,
+     "contentT": 0.9879,
+     "onsetErrS_diagnostic": -0.0871,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.132,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1555,
+     "deltaB": -1.1569,
+     "clockFit": {
+      "b": 1.0023,
+      "n": 39,
+      "rmsS": 0.02715,
+      "maxResS": 0.0456,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 1.2129,
+     "onsetErrS_diagnostic": -0.0871,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.37,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": 0,
+     "contentT": 1.7629,
+     "onsetErrS_diagnostic": -0.0871,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.9098,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 0.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1583,
+     "deltaB": -1.158,
+     "clockFit": {
+      "b": 0.99954,
+      "n": 92,
+      "rmsS": 0.02738,
+      "maxResS": 0.0495,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 0.3129,
+     "onsetErrS_diagnostic": -0.0871,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4586,
+     "eventsDuring": [
+      "waiting",
+      "ended",
+      "stalled"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "forward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": 0,
+     "contentT": 1.7571,
+     "onsetErrS_diagnostic": -0.0929,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.8924,
+     "eventsDuring": [
+      "waiting",
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.775,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 0.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.1606,
+     "deltaB": -1.1595,
+     "clockFit": {
+      "b": 0.99806,
+      "n": 93,
+      "rmsS": 0.02685,
+      "maxResS": 0.0493,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 0.3129,
+     "onsetErrS_diagnostic": -0.0871,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4644,
+     "eventsDuring": [
+      "waiting",
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 0.775,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1,
+     "content": "SEEK_TIMEOUT"
+    },
+    {
+     "target": 1.55,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": false,
+     "landing": 1.55,
+     "content": "SEEK_TIMEOUT"
+    }
+   ],
+   "playRejections": 4,
+   "playRejectionNames": {
+    "AbortError": 4
+   },
+   "boundaries": [],
+   "rate2x": {
+    "seekOk": false,
+    "landing": 0.775,
+    "boundary": null,
+    "nccA": 0.097,
+    "nccB": 0,
+    "contentA": 1.0836,
+    "contentB": 0,
+    "onsetErrS": -0.2914,
+    "contentAdvanceS": -1.0836,
+    "expectedAdvanceS": 2.4,
+    "rateErrS": -3.4836,
+    "crossedByContent": null,
+    "clockFit": null,
+    "zeroRunMaxS": 1.7009,
+    "eventsDuring": [
+     "waiting",
+     "ended"
+    ]
+   },
+   "beginning": {
+    "ok": false,
+    "landing": 0,
+    "content": "SEEK_TIMEOUT"
+   },
+   "end": {
+    "seekOk": false,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "waiting",
+      "t": 1.714557824
+     },
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.214557824
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "stalled",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.796689343
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "stalled",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 2.021678005
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "stalled",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 2.664535148
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "stalled",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "waiting",
+     "t": 1.121678005
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "stalled",
+     "t": 3.1
+    },
+    {
+     "ev": "waiting",
+     "t": 1.55
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "waiting",
+     "t": 1.214557824
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "waiting",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "waiting",
+     "t": 1.714557824
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 150470
+  }
+ ],
+ "console": []
+}

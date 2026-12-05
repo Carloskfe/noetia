@@ -1,0 +1,11 @@
+self-test tree: 2 files, 1 relative symlink, 2 subdirectories (created by the test)
+enumerated 6 entries {'file:': 2, 'link:': 1, 'dir:': 3} list sha256 a1bef6cef8d9ca8592847563490aa1a881cdb7e2da8db53d0ec1bb89cd063628
+--- tampered list (an entry outside the declared subtree) must be refused with nothing deleted
+refused: file:/home/carloskfe/nem027-cd/work/fa1-package-cd5/fa1-form.html: outside the declared subtree
+refused: 1 entries; nothing deleted
+rc=2
+6
+--- real run
+deleted files=2 links=1 dirs=3; subtree removed=True
+rc=0
+outside file still present: yes

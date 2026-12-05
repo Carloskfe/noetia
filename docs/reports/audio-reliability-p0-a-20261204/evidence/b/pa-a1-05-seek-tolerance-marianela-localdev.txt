@@ -1,0 +1,7 @@
+narratable timed phrases: 2208; duration median 9.36s; <1.5s: 92; <0.5s: 17
+time-only tolerance ±0.75s: sampled 736; edge landing resolves to a DIFFERENT phrase — early side 736, late side 20
+time-only tolerance ±0.50s: sampled 736; edge landing resolves to a DIFFERENT phrase — early side 736, late side 18
+time-only tolerance ±0.25s: sampled 736; edge landing resolves to a DIFFERENT phrase — early side 9, late side 12
+time-only tolerance ±0.10s: sampled 736; edge landing resolves to a DIFFERENT phrase — early side 7, late side 9
+exact landing on target resolves to the intended phrase: 729/736 (the rest are overlap/regression cases where another phrase wins by rule)
+phrase-aware rule over 5 landings per target: accepted 2203, accepted outside the target interval 0 (0 by construction); +/-0.75 s landings accepted: 0

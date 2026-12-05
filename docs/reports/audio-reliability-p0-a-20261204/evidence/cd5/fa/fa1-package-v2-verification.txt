@@ -1,0 +1,5 @@
+FA-1 package v2: each excerpt compared with the full source-as-served decode at its labelled sample offset
+  fa1-E1.wav: region [257.535, 302.535] s, samples [5678647, 6670897], identical=True
+  fa1-E2.wav: region [891.72, 936.72] s, samples [19662426, 20654676], identical=True
+  fa1-E3.wav: region [535.521, 580.521] s, samples [11808238, 12800488], identical=True
+  fa1-E4.wav: region [685.271, 730.271] s, samples [15110226, 16102476], identical=True

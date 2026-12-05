@@ -1,0 +1,21 @@
+Bucket created successfully `q/qual`.
+webkit filipenses-localdev.original.mp3 done in 58740 ms
+webkit filipenses-localdev.A1.mp3 done in 205279 ms
+webkit filipenses-localdev.A2.mp3 done in 204978 ms
+webkit filipenses-localdev.A2-id3only.mp3 done in 205148 ms
+webkit filipenses-localdev.A2-infoonly.mp3 done in 204829 ms
+webkit J-mpeg1-44k-stereo-concat.original.mp3 done in 97110 ms
+webkit J-mpeg1-44k-stereo-concat.A1.mp3 done in 204263 ms
+webkit J-mpeg1-44k-stereo-concat.A2.mp3 done in 203996 ms
+webkit N-mpeg2-24k-mono-concat.original.mp3 done in 95479 ms
+webkit N-mpeg2-24k-mono-concat.A1.mp3 done in 195715 ms
+webkit N-mpeg2-24k-mono-concat.A2.mp3 done in 195859 ms
+webkit L-mpeg25-8k-mono-concat.original.mp3 done in 90173 ms
+webkit L-mpeg25-8k-mono-concat.A1.mp3 done in 185307 ms
+webkit L-mpeg25-8k-mono-concat.A2.mp3 done in 182823 ms
+webkit I-single-file.control.mp3 done in 152008 ms
+webkit S22b-mpeg2-22k-single.control.mp3 done in 143738 ms
+webkit K-mpeg1-44k-stereo-single.control.mp3 done in 144840 ms
+webkit S44b-mpeg1-44k-single.control.mp3 done in 142525 ms
+webkit S24-mpeg2-24k-single.control.mp3 done in 93654 ms
+webkit S08-mpeg25-8k-single.control.mp3 done in 143528 ms

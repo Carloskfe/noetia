@@ -1,0 +1,3642 @@
+{
+ "engine": "firefox",
+ "version": "148.0.2",
+ "gatedChecks": [],
+ "instrumentation": "v5b-clockfit-worklet",
+ "env": {
+  "secure": true,
+  "worklet": "function",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"
+ },
+ "calibration": {
+  "8000": {
+   "latencyS": 0.022,
+   "uncertaintyS": 0.0066,
+   "seeksPerControl": {
+    "W08a-pcm-control": 16,
+    "W08b-pcm-control": 8
+   },
+   "controlMedianSpreadS": 0.0014,
+   "validation": "PASS"
+  },
+  "22050": {
+   "latencyS": 0.0232,
+   "uncertaintyS": 0.0038,
+   "seeksPerControl": {
+    "W22a-pcm-control": 12,
+    "W22b-pcm-control": 16
+   },
+   "controlMedianSpreadS": 0.0009,
+   "validation": "PASS"
+  },
+  "24000": {
+   "latencyS": 0.0232,
+   "uncertaintyS": 0.0057,
+   "seeksPerControl": {
+    "W24a-pcm-control": 7,
+    "W24b-pcm-control": 16
+   },
+   "controlMedianSpreadS": 0.0006,
+   "validation": "PASS"
+  },
+  "44100": {
+   "latencyS": 0.0236,
+   "uncertaintyS": 0.0033,
+   "seeksPerControl": {
+    "W44a-pcm-control": 16,
+    "W44b-pcm-control": 16
+   },
+   "controlMedianSpreadS": 0.0003,
+   "validation": "PASS"
+  }
+ },
+ "files": [
+  {
+   "file": "filipenses-localdev.seg0.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 280.032653,
+   "refDuration": 280.032653,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 2,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0017,
+      0.0048,
+      0.001,
+      0.0006
+     ],
+     "maxAbsErrS": 0.0048,
+     "dispersionS": 0.0065,
+     "cold": [
+      -0.0017
+     ],
+     "warm": [
+      0.0048,
+      0.001,
+      0.0006
+     ],
+     "directions": {
+      "cold": [
+       -0.0017
+      ],
+      "forward": [
+       0.0048
+      ],
+      "backward": [
+       0.001
+      ],
+      "forward2": [
+       0.0006
+      ]
+     },
+     "fitRmsMaxS": 0.01529
+    },
+    {
+     "target": 140.042,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0278,
+      0.0263,
+      0.0285,
+      0.026
+     ],
+     "maxAbsErrS": 0.0285,
+     "dispersionS": 0.0025,
+     "cold": [
+      0.0278
+     ],
+     "warm": [
+      0.0263,
+      0.0285,
+      0.026
+     ],
+     "directions": {
+      "cold": [
+       0.0278
+      ],
+      "forward": [
+       0.0263
+      ],
+      "backward": [
+       0.0285
+      ],
+      "forward2": [
+       0.026
+      ]
+     },
+     "fitRmsMaxS": 0.01581
+    },
+    {
+     "target": 224.068,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.028,
+      0.0285,
+      0.0235,
+      0.0264
+     ],
+     "maxAbsErrS": 0.0285,
+     "dispersionS": 0.005,
+     "cold": [
+      0.028
+     ],
+     "warm": [
+      0.0285,
+      0.0235,
+      0.0264
+     ],
+     "directions": {
+      "cold": [
+       0.028
+      ],
+      "forward": [
+       0.0285
+      ],
+      "backward": [
+       0.0235
+      ],
+      "forward2": [
+       0.0264
+      ]
+     },
+     "fitRmsMaxS": 0.01676
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.983,
+    "nccB": 0.984,
+    "contentA": 70.6424,
+    "contentB": 73.0403,
+    "contentAdvanceS": 2.3979,
+    "rateErrS": -0.0021,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0009,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 280.032653,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "filipenses-localdev.seg1.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 268.413424,
+   "refDuration": 268.413424,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.9501,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0034,
+      -0.0031,
+      -0.001,
+      0.0026
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.006,
+     "cold": [
+      -0.0034
+     ],
+     "warm": [
+      -0.0031,
+      -0.001,
+      0.0026
+     ],
+     "directions": {
+      "cold": [
+       -0.0034
+      ],
+      "forward": [
+       -0.0031
+      ],
+      "backward": [
+       -0.001
+      ],
+      "forward2": [
+       0.0026
+      ]
+     },
+     "fitRmsMaxS": 0.016
+    },
+    {
+     "target": 134.1931,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0244,
+      0.0284,
+      0.0248,
+      0.0268
+     ],
+     "maxAbsErrS": 0.0284,
+     "dispersionS": 0.004,
+     "cold": [
+      0.0244
+     ],
+     "warm": [
+      0.0284,
+      0.0248,
+      0.0268
+     ],
+     "directions": {
+      "cold": [
+       0.0244
+      ],
+      "forward": [
+       0.0284
+      ],
+      "backward": [
+       0.0248
+      ],
+      "forward2": [
+       0.0268
+      ]
+     },
+     "fitRmsMaxS": 0.016
+    },
+    {
+     "target": 214.7391,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0256,
+      0.0282,
+      0.0239,
+      0.0265
+     ],
+     "maxAbsErrS": 0.0282,
+     "dispersionS": 0.0043,
+     "cold": [
+      0.0256
+     ],
+     "warm": [
+      0.0282,
+      0.0239,
+      0.0265
+     ],
+     "directions": {
+      "cold": [
+       0.0256
+      ],
+      "forward": [
+       0.0282
+      ],
+      "backward": [
+       0.0239
+      ],
+      "forward2": [
+       0.0265
+      ]
+     },
+     "fitRmsMaxS": 0.01561
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.999,
+    "nccB": 0.985,
+    "contentA": 67.7373,
+    "contentB": 70.1354,
+    "contentAdvanceS": 2.3981,
+    "rateErrS": -0.0019,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0017,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 268.413424,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "filipenses-localdev.seg2.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 212.817823,
+   "refDuration": 212.817823,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.9496,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0006,
+      -0.0013,
+      0.0013,
+      0.0011
+     ],
+     "maxAbsErrS": 0.0013,
+     "dispersionS": 0.0026,
+     "cold": [
+      0.0006
+     ],
+     "warm": [
+      -0.0013,
+      0.0013,
+      0.0011
+     ],
+     "directions": {
+      "cold": [
+       0.0006
+      ],
+      "forward": [
+       -0.0013
+      ],
+      "backward": [
+       0.0013
+      ],
+      "forward2": [
+       0.0011
+      ]
+     },
+     "fitRmsMaxS": 0.01587
+    },
+    {
+     "target": 106.3856,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0226,
+      0.0248,
+      0.0261,
+      0.0247
+     ],
+     "maxAbsErrS": 0.0261,
+     "dispersionS": 0.0035,
+     "cold": [
+      0.0226
+     ],
+     "warm": [
+      0.0248,
+      0.0261,
+      0.0247
+     ],
+     "directions": {
+      "cold": [
+       0.0226
+      ],
+      "forward": [
+       0.0248
+      ],
+      "backward": [
+       0.0261
+      ],
+      "forward2": [
+       0.0247
+      ]
+     },
+     "fitRmsMaxS": 0.01512
+    },
+    {
+     "target": 170.2476,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0277,
+      0.025,
+      0.0274,
+      0.0306
+     ],
+     "maxAbsErrS": 0.0306,
+     "dispersionS": 0.0056,
+     "cold": [
+      0.0277
+     ],
+     "warm": [
+      0.025,
+      0.0274,
+      0.0306
+     ],
+     "directions": {
+      "cold": [
+       0.0277
+      ],
+      "forward": [
+       0.025
+      ],
+      "backward": [
+       0.0274
+      ],
+      "forward2": [
+       0.0306
+      ]
+     },
+     "fitRmsMaxS": 0.01555
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.999,
+    "nccB": 0.96,
+    "contentA": 53.8349,
+    "contentB": 56.237,
+    "contentAdvanceS": 2.4021,
+    "rateErrS": 0.0021,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0021,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 212.817823,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "filipenses-localdev.seg3.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 232.375374,
+   "refDuration": 232.375374,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.9497,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0009,
+      -0.0009,
+      -0.0035,
+      -0.003
+     ],
+     "maxAbsErrS": 0.0035,
+     "dispersionS": 0.0044,
+     "cold": [
+      0.0009
+     ],
+     "warm": [
+      -0.0009,
+      -0.0035,
+      -0.003
+     ],
+     "directions": {
+      "cold": [
+       0.0009
+      ],
+      "forward": [
+       -0.0009
+      ],
+      "backward": [
+       -0.0035
+      ],
+      "forward2": [
+       -0.003
+      ]
+     },
+     "fitRmsMaxS": 0.01551
+    },
+    {
+     "target": 116.1687,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0237,
+      0.0277,
+      0.0282,
+      0.0268
+     ],
+     "maxAbsErrS": 0.0282,
+     "dispersionS": 0.0045,
+     "cold": [
+      0.0237
+     ],
+     "warm": [
+      0.0277,
+      0.0282,
+      0.0268
+     ],
+     "directions": {
+      "cold": [
+       0.0237
+      ],
+      "forward": [
+       0.0277
+      ],
+      "backward": [
+       0.0282
+      ],
+      "forward2": [
+       0.0268
+      ]
+     },
+     "fitRmsMaxS": 0.01533
+    },
+    {
+     "target": 185.8997,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0258,
+      0.0227,
+      0.0259,
+      0.0278
+     ],
+     "maxAbsErrS": 0.0278,
+     "dispersionS": 0.0051,
+     "cold": [
+      0.0258
+     ],
+     "warm": [
+      0.0227,
+      0.0259,
+      0.0278
+     ],
+     "directions": {
+      "cold": [
+       0.0258
+      ],
+      "forward": [
+       0.0227
+      ],
+      "backward": [
+       0.0259
+      ],
+      "forward2": [
+       0.0278
+      ]
+     },
+     "fitRmsMaxS": 0.01502
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.998,
+    "nccB": 0.992,
+    "contentA": 58.7258,
+    "contentB": 61.1258,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0014,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 232.375374,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "filipenses-localdev.A2v2.mp3",
+   "kind": "A2v2",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 993.830702,
+   "refDuration": 993.830703,
+   "durationDiffS": -0.0,
+   "targets": [
+    {
+     "target": 2,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0029,
+      -0.0014,
+      -0.0003,
+      -0.0009
+     ],
+     "maxAbsErrS": 0.0029,
+     "dispersionS": 0.0026,
+     "cold": [
+      -0.0029
+     ],
+     "warm": [
+      -0.0014,
+      -0.0003,
+      -0.0009
+     ],
+     "directions": {
+      "cold": [
+       -0.0029
+      ],
+      "forward": [
+       -0.0014
+      ],
+      "backward": [
+       -0.0003
+      ],
+      "forward2": [
+       -0.0009
+      ]
+     },
+     "fitRmsMaxS": 0.01565
+    },
+    {
+     "target": 140.042,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0276,
+      0.0265,
+      0.0242,
+      0.024
+     ],
+     "maxAbsErrS": 0.0276,
+     "dispersionS": 0.0036,
+     "cold": [
+      0.0276
+     ],
+     "warm": [
+      0.0265,
+      0.0242,
+      0.024
+     ],
+     "directions": {
+      "cold": [
+       0.0276
+      ],
+      "forward": [
+       0.0265
+      ],
+      "backward": [
+       0.0242
+      ],
+      "forward2": [
+       0.024
+      ]
+     },
+     "fitRmsMaxS": 0.01551
+    },
+    {
+     "target": 224.068,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.025,
+      0.0268,
+      0.0292,
+      0.0281
+     ],
+     "maxAbsErrS": 0.0292,
+     "dispersionS": 0.0042,
+     "cold": [
+      0.025
+     ],
+     "warm": [
+      0.0268,
+      0.0292,
+      0.0281
+     ],
+     "directions": {
+      "cold": [
+       0.025
+      ],
+      "forward": [
+       0.0268
+      ],
+      "backward": [
+       0.0292
+      ],
+      "forward2": [
+       0.0281
+      ]
+     },
+     "fitRmsMaxS": 0.01524
+    },
+    {
+     "target": 282.035,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0227,
+      0.0231,
+      0.0265,
+      0.0245
+     ],
+     "maxAbsErrS": 0.0265,
+     "dispersionS": 0.0038,
+     "cold": [
+      0.0227
+     ],
+     "warm": [
+      0.0231,
+      0.0265,
+      0.0245
+     ],
+     "directions": {
+      "cold": [
+       0.0227
+      ],
+      "forward": [
+       0.0231
+      ],
+      "backward": [
+       0.0265
+      ],
+      "forward2": [
+       0.0245
+      ]
+     },
+     "fitRmsMaxS": 0.01566
+    },
+    {
+     "target": 414.278,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0255,
+      0.0252,
+      0.023,
+      0.027
+     ],
+     "maxAbsErrS": 0.027,
+     "dispersionS": 0.004,
+     "cold": [
+      0.0255
+     ],
+     "warm": [
+      0.0252,
+      0.023,
+      0.027
+     ],
+     "directions": {
+      "cold": [
+       0.0255
+      ],
+      "forward": [
+       0.0252
+      ],
+      "backward": [
+       0.023
+      ],
+      "forward2": [
+       0.027
+      ]
+     },
+     "fitRmsMaxS": 0.0162
+    },
+    {
+     "target": 494.824,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.026,
+      0.0256,
+      0.025,
+      0.0253
+     ],
+     "maxAbsErrS": 0.026,
+     "dispersionS": 0.001,
+     "cold": [
+      0.026
+     ],
+     "warm": [
+      0.0256,
+      0.025,
+      0.0253
+     ],
+     "directions": {
+      "cold": [
+       0.026
+      ],
+      "forward": [
+       0.0256
+      ],
+      "backward": [
+       0.025
+      ],
+      "forward2": [
+       0.0253
+      ]
+     },
+     "fitRmsMaxS": 0.01567
+    },
+    {
+     "target": 550.521,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0285,
+      0.0271,
+      0.0291,
+      0.0259
+     ],
+     "maxAbsErrS": 0.0291,
+     "dispersionS": 0.0032,
+     "cold": [
+      0.0285
+     ],
+     "warm": [
+      0.0271,
+      0.0291,
+      0.0259
+     ],
+     "directions": {
+      "cold": [
+       0.0285
+      ],
+      "forward": [
+       0.0271
+      ],
+      "backward": [
+       0.0291
+      ],
+      "forward2": [
+       0.0259
+      ]
+     },
+     "fitRmsMaxS": 0.01565
+    },
+    {
+     "target": 654.957,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0255,
+      0.025,
+      0.0236,
+      0.027
+     ],
+     "maxAbsErrS": 0.027,
+     "dispersionS": 0.0034,
+     "cold": [
+      0.0255
+     ],
+     "warm": [
+      0.025,
+      0.0236,
+      0.027
+     ],
+     "directions": {
+      "cold": [
+       0.0255
+      ],
+      "forward": [
+       0.025
+      ],
+      "backward": [
+       0.0236
+      ],
+      "forward2": [
+       0.027
+      ]
+     },
+     "fitRmsMaxS": 0.01613
+    },
+    {
+     "target": 718.819,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0247,
+      0.0253,
+      0.024,
+      0.0277
+     ],
+     "maxAbsErrS": 0.0277,
+     "dispersionS": 0.0037,
+     "cold": [
+      0.0247
+     ],
+     "warm": [
+      0.0253,
+      0.024,
+      0.0277
+     ],
+     "directions": {
+      "cold": [
+       0.0247
+      ],
+      "forward": [
+       0.0253
+      ],
+      "backward": [
+       0.024
+      ],
+      "forward2": [
+       0.0277
+      ]
+     },
+     "fitRmsMaxS": 0.01539
+    },
+    {
+     "target": 763.393,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0264,
+      0.0254,
+      0.0262,
+      0.0259
+     ],
+     "maxAbsErrS": 0.0264,
+     "dispersionS": 0.001,
+     "cold": [
+      0.0264
+     ],
+     "warm": [
+      0.0254,
+      0.0262,
+      0.0259
+     ],
+     "directions": {
+      "cold": [
+       0.0264
+      ],
+      "forward": [
+       0.0254
+      ],
+      "backward": [
+       0.0262
+      ],
+      "forward2": [
+       0.0259
+      ]
+     },
+     "fitRmsMaxS": 0.01632
+    },
+    {
+     "target": 877.612,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0238,
+      0.0276,
+      0.0281,
+      0.0266
+     ],
+     "maxAbsErrS": 0.0281,
+     "dispersionS": 0.0043,
+     "cold": [
+      0.0238
+     ],
+     "warm": [
+      0.0276,
+      0.0281,
+      0.0266
+     ],
+     "directions": {
+      "cold": [
+       0.0238
+      ],
+      "forward": [
+       0.0276
+      ],
+      "backward": [
+       0.0281
+      ],
+      "forward2": [
+       0.0266
+      ]
+     },
+     "fitRmsMaxS": 0.01541
+    },
+    {
+     "target": 947.343,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0271,
+      0.0253,
+      0.0237,
+      0.0228
+     ],
+     "maxAbsErrS": 0.0271,
+     "dispersionS": 0.0043,
+     "cold": [
+      0.0271
+     ],
+     "warm": [
+      0.0253,
+      0.0237,
+      0.0228
+     ],
+     "directions": {
+      "cold": [
+       0.0271
+      ],
+      "forward": [
+       0.0253
+      ],
+      "backward": [
+       0.0237
+      ],
+      "forward2": [
+       0.0228
+      ]
+     },
+     "fitRmsMaxS": 0.01609
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": 0.0253,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0.0032,
+     "eventsDuring": []
+    },
+    {
+     "boundary": 548.5213,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": 0.0273,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0.0035,
+     "eventsDuring": []
+    },
+    {
+     "boundary": 761.3932,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": 0.0261,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0.0031,
+     "eventsDuring": []
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.868,
+    "nccB": 0.997,
+    "contentA": 278.6681,
+    "contentB": 281.0681,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": true,
+    "boundary": 280.0348
+   },
+   "beginning": {
+    "errS": -0.0001,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 993.830702,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [
+    0.0253,
+    0.0273,
+    0.0261
+   ]
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 44100,
+   "reportedDuration": 4.2,
+   "refDuration": 4.2,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.058,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0267,
+      0.025,
+      0.0267,
+      0.0267
+     ],
+     "maxAbsErrS": 0.0267,
+     "dispersionS": 0.0017,
+     "cold": [
+      0.0267
+     ],
+     "warm": [
+      0.025,
+      0.0267,
+      0.0267
+     ],
+     "directions": {
+      "cold": [
+       0.0267
+      ],
+      "forward": [
+       0.025
+      ],
+      "backward": [
+       0.0267
+      ],
+      "forward2": [
+       0.0267
+      ]
+     },
+     "fitRmsMaxS": 0.01537
+    },
+    {
+     "target": 2.116,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0252,
+      0.024,
+      0.027,
+      0.0238
+     ],
+     "maxAbsErrS": 0.027,
+     "dispersionS": 0.0032,
+     "cold": [
+      0.0252
+     ],
+     "warm": [
+      0.024,
+      0.027,
+      0.0238
+     ],
+     "directions": {
+      "cold": [
+       0.0252
+      ],
+      "forward": [
+       0.024
+      ],
+      "backward": [
+       0.027
+      ],
+      "forward2": [
+       0.0238
+      ]
+     },
+     "fitRmsMaxS": 0.01486
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.993,
+    "nccB": 0.406,
+    "contentA": 1.6819,
+    "contentB": 2.0185,
+    "contentAdvanceS": 0.3366,
+    "rateErrS": -2.0634,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0052,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4.2,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 44100,
+   "reportedDuration": 6.1,
+   "refDuration": 6.1,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.5092,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0251,
+      0.0268,
+      0.0251,
+      0.0259
+     ],
+     "maxAbsErrS": 0.0268,
+     "dispersionS": 0.0017,
+     "cold": [
+      0.0251
+     ],
+     "warm": [
+      0.0268,
+      0.0251,
+      0.0259
+     ],
+     "directions": {
+      "cold": [
+       0.0251
+      ],
+      "forward": [
+       0.0268
+      ],
+      "backward": [
+       0.0251
+      ],
+      "forward2": [
+       0.0259
+      ]
+     },
+     "fitRmsMaxS": 0.01515
+    },
+    {
+     "target": 3.0442,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0221,
+      0.0238,
+      0.0262,
+      0.0236
+     ],
+     "maxAbsErrS": 0.0262,
+     "dispersionS": 0.0041,
+     "cold": [
+      0.0221
+     ],
+     "warm": [
+      0.0238,
+      0.0262,
+      0.0236
+     ],
+     "directions": {
+      "cold": [
+       0.0221
+      ],
+      "forward": [
+       0.0238
+      ],
+      "backward": [
+       0.0262
+      ],
+      "forward2": [
+       0.0236
+      ]
+     },
+     "fitRmsMaxS": 0.01532
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.993,
+    "nccB": 0.993,
+    "contentA": 2.1585,
+    "contentB": 4.5585,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0003,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 44100,
+   "reportedDuration": 3.3,
+   "refDuration": 3.3,
+   "durationDiffS": 0.0,
+   "targets": [],
+   "boundaries": [],
+   "rate2x": {
+    "state": "NOT APPLICABLE (single file shorter than 4 s)",
+    "nccA": 0.993,
+    "nccB": 0,
+    "contentA": 1.4591,
+    "contentB": 0,
+    "contentAdvanceS": -1.4591,
+    "rateErrS": -3.8591,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0017,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.3,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2v2.mp3",
+   "kind": "A2v2",
+   "captureMode": "audioworklet",
+   "ctxRate": 44100,
+   "reportedDuration": 13.689229,
+   "refDuration": 13.689229,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.058,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0273,
+      0.0254,
+      0.0257,
+      0.025
+     ],
+     "maxAbsErrS": 0.0273,
+     "dispersionS": 0.0023,
+     "cold": [
+      0.0273
+     ],
+     "warm": [
+      0.0254,
+      0.0257,
+      0.025
+     ],
+     "directions": {
+      "cold": [
+       0.0273
+      ],
+      "forward": [
+       0.0254
+      ],
+      "backward": [
+       0.0257
+      ],
+      "forward2": [
+       0.025
+      ]
+     },
+     "fitRmsMaxS": 0.01495
+    },
+    {
+     "target": 2.116,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0257,
+      0.0265,
+      0.0239,
+      0.0243
+     ],
+     "maxAbsErrS": 0.0265,
+     "dispersionS": 0.0026,
+     "cold": [
+      0.0257
+     ],
+     "warm": [
+      0.0265,
+      0.0239,
+      0.0243
+     ],
+     "directions": {
+      "cold": [
+       0.0257
+      ],
+      "forward": [
+       0.0265
+      ],
+      "backward": [
+       0.0239
+      ],
+      "forward2": [
+       0.0243
+      ]
+     },
+     "fitRmsMaxS": 0.01548
+    },
+    {
+     "target": 5.741,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0239,
+      0.0239,
+      0.0265,
+      0.0195
+     ],
+     "maxAbsErrS": 0.0265,
+     "dispersionS": 0.007,
+     "cold": [
+      0.0239
+     ],
+     "warm": [
+      0.0239,
+      0.0265,
+      0.0195
+     ],
+     "directions": {
+      "cold": [
+       0.0239
+      ],
+      "forward": [
+       0.0239
+      ],
+      "backward": [
+       0.0265
+      ],
+      "forward2": [
+       0.0195
+      ]
+     },
+     "fitRmsMaxS": 0.01535
+    },
+    {
+     "target": 7.276,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0234,
+      0.0246,
+      0.0253,
+      0.0249
+     ],
+     "maxAbsErrS": 0.0253,
+     "dispersionS": 0.0019,
+     "cold": [
+      0.0234
+     ],
+     "warm": [
+      0.0246,
+      0.0253,
+      0.0249
+     ],
+     "directions": {
+      "cold": [
+       0.0234
+      ],
+      "forward": [
+       0.0246
+      ],
+      "backward": [
+       0.0253
+      ],
+      "forward2": [
+       0.0249
+      ]
+     },
+     "fitRmsMaxS": 0.01505
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": 0.0246,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0.0005,
+     "eventsDuring": []
+    },
+    {
+     "boundary": 10.3456,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": 0.0248,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0,
+     "eventsDuring": []
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.993,
+    "nccB": 0.993,
+    "contentA": 2.8406,
+    "contentB": 5.2406,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": true,
+    "boundary": 4.2068
+   },
+   "beginning": {
+    "errS": -0.0015,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 13.689229,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [
+    0.0246,
+    0.0248
+   ]
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 4,
+   "refDuration": 4,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1.014,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0237,
+      0.0241,
+      0.0248,
+      0.0257
+     ],
+     "maxAbsErrS": 0.0257,
+     "dispersionS": 0.002,
+     "cold": [
+      0.0237
+     ],
+     "warm": [
+      0.0241,
+      0.0248,
+      0.0257
+     ],
+     "directions": {
+      "cold": [
+       0.0237
+      ],
+      "forward": [
+       0.0241
+      ],
+      "backward": [
+       0.0248
+      ],
+      "forward2": [
+       0.0257
+      ]
+     },
+     "fitRmsMaxS": 0.01591
+    },
+    {
+     "target": 2.028,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0206,
+      0.0232,
+      0.0237,
+      0.0268
+     ],
+     "maxAbsErrS": 0.0268,
+     "dispersionS": 0.0062,
+     "cold": [
+      0.0206
+     ],
+     "warm": [
+      0.0232,
+      0.0237,
+      0.0268
+     ],
+     "directions": {
+      "cold": [
+       0.0206
+      ],
+      "forward": [
+       0.0232
+      ],
+      "backward": [
+       0.0237
+      ],
+      "forward2": [
+       0.0268
+      ]
+     },
+     "fitRmsMaxS": 0.01498
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.6302,
+    "contentB": 0,
+    "contentAdvanceS": -1.6302,
+    "rateErrS": -4.0302,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0021,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 3.5,
+   "refDuration": 3.5,
+   "durationDiffS": 0.0,
+   "targets": [],
+   "boundaries": [],
+   "rate2x": {
+    "state": "NOT APPLICABLE (single file shorter than 4 s)",
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.5045,
+    "contentB": 0,
+    "contentAdvanceS": -1.5045,
+    "rateErrS": -3.9045,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0008,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "PASS",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2v2.mp3",
+   "kind": "A2v2",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 7.561958,
+   "refDuration": 7.561958,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.014,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0226,
+      0.0251,
+      0.0265,
+      0.0224
+     ],
+     "maxAbsErrS": 0.0265,
+     "dispersionS": 0.0041,
+     "cold": [
+      0.0226
+     ],
+     "warm": [
+      0.0251,
+      0.0265,
+      0.0224
+     ],
+     "directions": {
+      "cold": [
+       0.0226
+      ],
+      "forward": [
+       0.0251
+      ],
+      "backward": [
+       0.0265
+      ],
+      "forward2": [
+       0.0224
+      ]
+     },
+     "fitRmsMaxS": 0.01534
+    },
+    {
+     "target": 2.028,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0269,
+      0.026,
+      0.0228,
+      0.0237
+     ],
+     "maxAbsErrS": 0.0269,
+     "dispersionS": 0.0041,
+     "cold": [
+      0.0269
+     ],
+     "warm": [
+      0.026,
+      0.0228,
+      0.0237
+     ],
+     "directions": {
+      "cold": [
+       0.0269
+      ],
+      "forward": [
+       0.026
+      ],
+      "backward": [
+       0.0228
+      ],
+      "forward2": [
+       0.0237
+      ]
+     },
+     "fitRmsMaxS": 0.01681
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": 0.0256,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0.0004,
+     "eventsDuring": []
+    }
+   ],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located)",
+    "nccA": null,
+    "nccB": null,
+    "contentA": null,
+    "contentB": null,
+    "contentAdvanceS": null,
+    "rateErrS": null,
+    "crossedByContent": null,
+    "boundary": 4.01
+   },
+   "beginning": {
+    "errS": -0.0003,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 7.561958,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": [
+    0.0256
+   ]
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 8000,
+   "reportedDuration": 5,
+   "refDuration": 5,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1.296,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0006,
+      -0.0011,
+      0.0029,
+      -0.002
+     ],
+     "maxAbsErrS": 0.0029,
+     "dispersionS": 0.0049,
+     "cold": [
+      -0.0006
+     ],
+     "warm": [
+      -0.0011,
+      0.0029,
+      -0.002
+     ],
+     "directions": {
+      "cold": [
+       -0.0006
+      ],
+      "forward": [
+       -0.0011
+      ],
+      "backward": [
+       0.0029
+      ],
+      "forward2": [
+       -0.002
+      ]
+     },
+     "fitRmsMaxS": 0.01589
+    },
+    {
+     "target": 2.592,
+     "state": "FAIL",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0709,
+      0.0756,
+      0.0749,
+      0.0719
+     ],
+     "maxAbsErrS": 0.0756,
+     "dispersionS": 0.0047,
+     "cold": [
+      0.0709
+     ],
+     "warm": [
+      0.0756,
+      0.0749,
+      0.0719
+     ],
+     "directions": {
+      "cold": [
+       0.0709
+      ],
+      "forward": [
+       0.0756
+      ],
+      "backward": [
+       0.0749
+      ],
+      "forward2": [
+       0.0719
+      ]
+     },
+     "fitRmsMaxS": 0.01623
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.927,
+    "nccB": 0.926,
+    "contentA": 1.8562,
+    "contentB": 4.2562,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0025,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "FAIL",
+   "Q11": "PASS",
+   "state": "FAIL",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3",
+   "kind": "matchedcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 8000,
+   "reportedDuration": 4,
+   "refDuration": 4,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 0.906,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0017,
+      -0.0035,
+      0.0,
+      -0.001
+     ],
+     "maxAbsErrS": 0.0035,
+     "dispersionS": 0.0035,
+     "cold": [
+      -0.0017
+     ],
+     "warm": [
+      -0.0035,
+      0.0,
+      -0.001
+     ],
+     "directions": {
+      "cold": [
+       -0.0017
+      ],
+      "forward": [
+       -0.0035
+      ],
+      "backward": [
+       0.0
+      ],
+      "forward2": [
+       -0.001
+      ]
+     },
+     "fitRmsMaxS": 0.01592
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.921,
+    "nccB": 0,
+    "contentA": 1.6021,
+    "contentB": 0,
+    "contentAdvanceS": -1.6021,
+    "rateErrS": -4.0021,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0021,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A2v2.mp3",
+   "kind": "A2v2",
+   "captureMode": "audioworklet",
+   "ctxRate": 8000,
+   "reportedDuration": 9.221875,
+   "refDuration": 9.221875,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1.296,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0006,
+      -0.0028,
+      -0.0007,
+      -0.0012
+     ],
+     "maxAbsErrS": 0.0028,
+     "dispersionS": 0.0022,
+     "cold": [
+      -0.0006
+     ],
+     "warm": [
+      -0.0028,
+      -0.0007,
+      -0.0012
+     ],
+     "directions": {
+      "cold": [
+       -0.0006
+      ],
+      "forward": [
+       -0.0028
+      ],
+      "backward": [
+       -0.0007
+      ],
+      "forward2": [
+       -0.0012
+      ]
+     },
+     "fitRmsMaxS": 0.01662
+    },
+    {
+     "target": 2.592,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0001,
+      -0.0015,
+      0.0013,
+      0.0002
+     ],
+     "maxAbsErrS": 0.0015,
+     "dispersionS": 0.0028,
+     "cold": [
+      0.0001
+     ],
+     "warm": [
+      -0.0015,
+      0.0013,
+      0.0002
+     ],
+     "directions": {
+      "cold": [
+       0.0001
+      ],
+      "forward": [
+       -0.0015
+      ],
+      "backward": [
+       0.0013
+      ],
+      "forward2": [
+       0.0002
+      ]
+     },
+     "fitRmsMaxS": 0.01675
+    },
+    {
+     "target": 6.09,
+     "state": "FAIL",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0732,
+      0.0737,
+      0.0736,
+      0.0747
+     ],
+     "maxAbsErrS": 0.0747,
+     "dispersionS": 0.0015,
+     "cold": [
+      0.0732
+     ],
+     "warm": [
+      0.0737,
+      0.0736,
+      0.0747
+     ],
+     "directions": {
+      "cold": [
+       0.0732
+      ],
+      "forward": [
+       0.0737
+      ],
+      "backward": [
+       0.0736
+      ],
+      "forward2": [
+       0.0747
+      ]
+     },
+     "fitRmsMaxS": 0.0159
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "shiftS": 0,
+     "shiftState": "PASS",
+     "absoluteErrAfterS": -0.0006,
+     "absoluteState": "PASS",
+     "crossed": true,
+     "zeroRunMaxS": 0.0051,
+     "eventsDuring": []
+    }
+   ],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.929,
+    "nccB": 0.915,
+    "contentA": 3.6503,
+    "contentB": 6.0496,
+    "contentAdvanceS": 2.3994,
+    "rateErrS": -0.0006,
+    "crossedByContent": true,
+    "boundary": 5.0459
+   },
+   "beginning": {
+    "errS": 0.0007,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 9.2219,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "FAIL",
+   "Q11": "PASS",
+   "state": "FAIL",
+   "cumulativeAbsoluteErrAfterBoundariesS": [
+    -0.0006
+   ]
+  },
+  {
+   "file": "W08a-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 8000,
+   "reportedDuration": 5,
+   "refDuration": 5,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0011,
+      0.0006,
+      0.0,
+      0.002
+     ],
+     "maxAbsErrS": 0.002,
+     "dispersionS": 0.0031,
+     "cold": [
+      -0.0011
+     ],
+     "warm": [
+      0.0006,
+      0.0,
+      0.002
+     ],
+     "directions": {
+      "cold": [
+       -0.0011
+      ],
+      "forward": [
+       0.0006
+      ],
+      "backward": [
+       0.0
+      ],
+      "forward2": [
+       0.002
+      ]
+     },
+     "fitRmsMaxS": 0.01698
+    },
+    {
+     "target": 1.25,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0005,
+      0.0044,
+      -0.001,
+      -0.0005
+     ],
+     "maxAbsErrS": 0.0044,
+     "dispersionS": 0.0054,
+     "cold": [
+      -0.0005
+     ],
+     "warm": [
+      0.0044,
+      -0.001,
+      -0.0005
+     ],
+     "directions": {
+      "cold": [
+       -0.0005
+      ],
+      "forward": [
+       0.0044
+      ],
+      "backward": [
+       -0.001
+      ],
+      "forward2": [
+       -0.0005
+      ]
+     },
+     "fitRmsMaxS": 0.01617
+    },
+    {
+     "target": 2,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0028,
+      0.0009,
+      0.0013,
+      -0.0001
+     ],
+     "maxAbsErrS": 0.0028,
+     "dispersionS": 0.0029,
+     "cold": [
+      0.0028
+     ],
+     "warm": [
+      0.0009,
+      0.0013,
+      -0.0001
+     ],
+     "directions": {
+      "cold": [
+       0.0028
+      ],
+      "forward": [
+       0.0009
+      ],
+      "backward": [
+       0.0013
+      ],
+      "forward2": [
+       -0.0001
+      ]
+     },
+     "fitRmsMaxS": 0.01667
+    },
+    {
+     "target": 2.5,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0001,
+      0.0001,
+      0.0034,
+      -0.002
+     ],
+     "maxAbsErrS": 0.0034,
+     "dispersionS": 0.0054,
+     "cold": [
+      0.0001
+     ],
+     "warm": [
+      0.0001,
+      0.0034,
+      -0.002
+     ],
+     "directions": {
+      "cold": [
+       0.0001
+      ],
+      "forward": [
+       0.0001
+      ],
+      "backward": [
+       0.0034
+      ],
+      "forward2": [
+       -0.002
+      ]
+     },
+     "fitRmsMaxS": 0.01701
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.924,
+    "nccB": 0.927,
+    "contentA": 1.8544,
+    "contentB": 4.2544,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0037,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W08b-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 8000,
+   "reportedDuration": 4,
+   "refDuration": 4,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0014,
+      -0.001,
+      0.0026,
+      -0.0051
+     ],
+     "maxAbsErrS": 0.0051,
+     "dispersionS": 0.0077,
+     "cold": [
+      0.0014
+     ],
+     "warm": [
+      -0.001,
+      0.0026,
+      -0.0051
+     ],
+     "directions": {
+      "cold": [
+       0.0014
+      ],
+      "forward": [
+       -0.001
+      ],
+      "backward": [
+       0.0026
+      ],
+      "forward2": [
+       -0.0051
+      ]
+     },
+     "fitRmsMaxS": 0.01574
+    },
+    {
+     "target": 2,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0022,
+      0.0,
+      -0.0066,
+      -0.0015
+     ],
+     "maxAbsErrS": 0.0066,
+     "dispersionS": 0.0066,
+     "cold": [
+      -0.0022
+     ],
+     "warm": [
+      0.0,
+      -0.0066,
+      -0.0015
+     ],
+     "directions": {
+      "cold": [
+       -0.0022
+      ],
+      "forward": [
+       0.0
+      ],
+      "backward": [
+       -0.0066
+      ],
+      "forward2": [
+       -0.0015
+      ]
+     },
+     "fitRmsMaxS": 0.01651
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.918,
+    "nccB": 0,
+    "contentA": 1.6055,
+    "contentB": 0,
+    "contentAdvanceS": -1.6055,
+    "rateErrS": -4.0055,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0006,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W22a-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 3.1,
+   "refDuration": 3.1,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 0.1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0002,
+      -0.0008,
+      -0.0001,
+      0.0031
+     ],
+     "maxAbsErrS": 0.0031,
+     "dispersionS": 0.0039,
+     "cold": [
+      -0.0002
+     ],
+     "warm": [
+      -0.0008,
+      -0.0001,
+      0.0031
+     ],
+     "directions": {
+      "cold": [
+       -0.0002
+      ],
+      "forward": [
+       -0.0008
+      ],
+      "backward": [
+       -0.0001
+      ],
+      "forward2": [
+       0.0031
+      ]
+     },
+     "fitRmsMaxS": 0.01539
+    },
+    {
+     "target": 0.775,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0003,
+      -0.0009,
+      -0.0016,
+      0.0009
+     ],
+     "maxAbsErrS": 0.0016,
+     "dispersionS": 0.0025,
+     "cold": [
+      0.0003
+     ],
+     "warm": [
+      -0.0009,
+      -0.0016,
+      0.0009
+     ],
+     "directions": {
+      "cold": [
+       0.0003
+      ],
+      "forward": [
+       -0.0009
+      ],
+      "backward": [
+       -0.0016
+      ],
+      "forward2": [
+       0.0009
+      ]
+     },
+     "fitRmsMaxS": 0.01551
+    },
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0002,
+      -0.002,
+      0.0001,
+      -0.0003
+     ],
+     "maxAbsErrS": 0.002,
+     "dispersionS": 0.0021,
+     "cold": [
+      -0.0002
+     ],
+     "warm": [
+      -0.002,
+      0.0001,
+      -0.0003
+     ],
+     "directions": {
+      "cold": [
+       -0.0002
+      ],
+      "forward": [
+       -0.002
+      ],
+      "backward": [
+       0.0001
+      ],
+      "forward2": [
+       -0.0003
+      ]
+     },
+     "fitRmsMaxS": 0.01523
+    },
+    {
+     "target": 1.55,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "NOT APPLICABLE (single file shorter than 4 s)",
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.3818,
+    "contentB": 0,
+    "contentAdvanceS": -1.3818,
+    "rateErrS": -3.7818,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0018,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.100034,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W22b-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 5.200499,
+   "refDuration": 5.200499,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0004,
+      0.0009,
+      0.0017,
+      -0.0008
+     ],
+     "maxAbsErrS": 0.0017,
+     "dispersionS": 0.0025,
+     "cold": [
+      0.0004
+     ],
+     "warm": [
+      0.0009,
+      0.0017,
+      -0.0008
+     ],
+     "directions": {
+      "cold": [
+       0.0004
+      ],
+      "forward": [
+       0.0009
+      ],
+      "backward": [
+       0.0017
+      ],
+      "forward2": [
+       -0.0008
+      ]
+     },
+     "fitRmsMaxS": 0.01557
+    },
+    {
+     "target": 1.3,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.001,
+      0.0006,
+      -0.0004,
+      -0.0005
+     ],
+     "maxAbsErrS": 0.001,
+     "dispersionS": 0.0015,
+     "cold": [
+      0.001
+     ],
+     "warm": [
+      0.0006,
+      -0.0004,
+      -0.0005
+     ],
+     "directions": {
+      "cold": [
+       0.001
+      ],
+      "forward": [
+       0.0006
+      ],
+      "backward": [
+       -0.0004
+      ],
+      "forward2": [
+       -0.0005
+      ]
+     },
+     "fitRmsMaxS": 0.01532
+    },
+    {
+     "target": 2.2,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0015,
+      0.001,
+      -0.0002,
+      0.0038
+     ],
+     "maxAbsErrS": 0.0038,
+     "dispersionS": 0.004,
+     "cold": [
+      0.0015
+     ],
+     "warm": [
+      0.001,
+      -0.0002,
+      0.0038
+     ],
+     "directions": {
+      "cold": [
+       0.0015
+      ],
+      "forward": [
+       0.001
+      ],
+      "backward": [
+       -0.0002
+      ],
+      "forward2": [
+       0.0038
+      ]
+     },
+     "fitRmsMaxS": 0.01537
+    },
+    {
+     "target": 2.6,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0017,
+      -0.0028,
+      0.0019,
+      -0.0018
+     ],
+     "maxAbsErrS": 0.0028,
+     "dispersionS": 0.0047,
+     "cold": [
+      0.0017
+     ],
+     "warm": [
+      -0.0028,
+      0.0019,
+      -0.0018
+     ],
+     "directions": {
+      "cold": [
+       0.0017
+      ],
+      "forward": [
+       -0.0028
+      ],
+      "backward": [
+       0.0019
+      ],
+      "forward2": [
+       -0.0018
+      ]
+     },
+     "fitRmsMaxS": 0.01605
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.988,
+    "nccB": 0.987,
+    "contentA": 1.906,
+    "contentB": 4.306,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0013,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 5.200533,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W24a-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 4,
+   "refDuration": 4,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0016,
+      -0.001,
+      -0.0043,
+      -0.0002
+     ],
+     "maxAbsErrS": 0.0043,
+     "dispersionS": 0.0059,
+     "cold": [
+      0.0016
+     ],
+     "warm": [
+      -0.001,
+      -0.0043,
+      -0.0002
+     ],
+     "directions": {
+      "cold": [
+       0.0016
+      ],
+      "forward": [
+       -0.001
+      ],
+      "backward": [
+       -0.0043
+      ],
+      "forward2": [
+       -0.0002
+      ]
+     },
+     "fitRmsMaxS": 0.01552
+    },
+    {
+     "target": 2,
+     "state": "UNVERIFIED (content not located / not usable on every repeat)",
+     "repeats": 4,
+     "usable": 3,
+     "errorsS": [
+      -0.0004,
+      -0.0028,
+      0.0004
+     ],
+     "maxAbsErrS": 0.0028,
+     "dispersionS": 0.0032,
+     "cold": [
+      -0.0004
+     ],
+     "warm": [
+      -0.0028,
+      0.0004
+     ],
+     "directions": {
+      "cold": [
+       -0.0004
+      ],
+      "forward": [
+       -0.0028
+      ],
+      "backward": [],
+      "forward2": [
+       0.0004
+      ]
+     },
+     "fitRmsMaxS": 0.01518
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.989,
+    "nccB": 0,
+    "contentA": 1.6052,
+    "contentB": 0,
+    "contentAdvanceS": -1.6052,
+    "rateErrS": -4.0052,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0017,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W24b-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 3.5,
+   "refDuration": 3.5,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 0.5,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0003,
+      -0.0006,
+      0.0003,
+      0.0003
+     ],
+     "maxAbsErrS": 0.0006,
+     "dispersionS": 0.0009,
+     "cold": [
+      -0.0003
+     ],
+     "warm": [
+      -0.0006,
+      0.0003,
+      0.0003
+     ],
+     "directions": {
+      "cold": [
+       -0.0003
+      ],
+      "forward": [
+       -0.0006
+      ],
+      "backward": [
+       0.0003
+      ],
+      "forward2": [
+       0.0003
+      ]
+     },
+     "fitRmsMaxS": 0.01548
+    },
+    {
+     "target": 0.875,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0012,
+      0.0022,
+      0.0,
+      -0.0012
+     ],
+     "maxAbsErrS": 0.0022,
+     "dispersionS": 0.0034,
+     "cold": [
+      0.0012
+     ],
+     "warm": [
+      0.0022,
+      0.0,
+      -0.0012
+     ],
+     "directions": {
+      "cold": [
+       0.0012
+      ],
+      "forward": [
+       0.0022
+      ],
+      "backward": [
+       0.0
+      ],
+      "forward2": [
+       -0.0012
+      ]
+     },
+     "fitRmsMaxS": 0.01526
+    },
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0011,
+      0.0004,
+      0.0017,
+      -0.0047
+     ],
+     "maxAbsErrS": 0.0047,
+     "dispersionS": 0.0064,
+     "cold": [
+      -0.0011
+     ],
+     "warm": [
+      0.0004,
+      0.0017,
+      -0.0047
+     ],
+     "directions": {
+      "cold": [
+       -0.0011
+      ],
+      "forward": [
+       0.0004
+      ],
+      "backward": [
+       0.0017
+      ],
+      "forward2": [
+       -0.0047
+      ]
+     },
+     "fitRmsMaxS": 0.01552
+    },
+    {
+     "target": 1.75,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0002,
+      0.0057,
+      -0.0001,
+      0.0002
+     ],
+     "maxAbsErrS": 0.0057,
+     "dispersionS": 0.0058,
+     "cold": [
+      0.0002
+     ],
+     "warm": [
+      0.0057,
+      -0.0001,
+      0.0002
+     ],
+     "directions": {
+      "cold": [
+       0.0002
+      ],
+      "forward": [
+       0.0057
+      ],
+      "backward": [
+       -0.0001
+      ],
+      "forward2": [
+       0.0002
+      ]
+     },
+     "fitRmsMaxS": 0.01524
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "NOT APPLICABLE (single file shorter than 4 s)",
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.479,
+    "contentB": 0,
+    "contentAdvanceS": -1.479,
+    "rateErrS": -3.879,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0015,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W44a-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 44100,
+   "reportedDuration": 6.1,
+   "refDuration": 6.1,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0032,
+      -0.0018,
+      0.0015,
+      0.0009
+     ],
+     "maxAbsErrS": 0.0032,
+     "dispersionS": 0.0047,
+     "cold": [
+      -0.0032
+     ],
+     "warm": [
+      -0.0018,
+      0.0015,
+      0.0009
+     ],
+     "directions": {
+      "cold": [
+       -0.0032
+      ],
+      "forward": [
+       -0.0018
+      ],
+      "backward": [
+       0.0015
+      ],
+      "forward2": [
+       0.0009
+      ]
+     },
+     "fitRmsMaxS": 0.01658
+    },
+    {
+     "target": 1.525,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0006,
+      0.0027,
+      0.0011,
+      -0.001
+     ],
+     "maxAbsErrS": 0.0027,
+     "dispersionS": 0.0037,
+     "cold": [
+      -0.0006
+     ],
+     "warm": [
+      0.0027,
+      0.0011,
+      -0.001
+     ],
+     "directions": {
+      "cold": [
+       -0.0006
+      ],
+      "forward": [
+       0.0027
+      ],
+      "backward": [
+       0.0011
+      ],
+      "forward2": [
+       -0.001
+      ]
+     },
+     "fitRmsMaxS": 0.01581
+    },
+    {
+     "target": 3.05,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0007,
+      0.0,
+      0.0013,
+      -0.0033
+     ],
+     "maxAbsErrS": 0.0033,
+     "dispersionS": 0.0046,
+     "cold": [
+      -0.0007
+     ],
+     "warm": [
+      0.0,
+      0.0013,
+      -0.0033
+     ],
+     "directions": {
+      "cold": [
+       -0.0007
+      ],
+      "forward": [
+       0.0
+      ],
+      "backward": [
+       0.0013
+      ],
+      "forward2": [
+       -0.0033
+      ]
+     },
+     "fitRmsMaxS": 0.01482
+    },
+    {
+     "target": 3.1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0005,
+      0.0022,
+      0.0021,
+      -0.0005
+     ],
+     "maxAbsErrS": 0.0022,
+     "dispersionS": 0.0027,
+     "cold": [
+      -0.0005
+     ],
+     "warm": [
+      0.0022,
+      0.0021,
+      -0.0005
+     ],
+     "directions": {
+      "cold": [
+       -0.0005
+      ],
+      "forward": [
+       0.0022
+      ],
+      "backward": [
+       0.0021
+      ],
+      "forward2": [
+       -0.0005
+      ]
+     },
+     "fitRmsMaxS": 0.01519
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "PASS",
+    "nccA": 0.993,
+    "nccB": 0.993,
+    "contentA": 2.1307,
+    "contentB": 4.5307,
+    "contentAdvanceS": 2.4,
+    "rateErrS": 0,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0001,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 6.100011,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "PASS",
+   "state": "PASS",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  },
+  {
+   "file": "W44b-pcm-control.wav",
+   "kind": "wavcontrol",
+   "captureMode": "audioworklet",
+   "ctxRate": 44100,
+   "reportedDuration": 4.2,
+   "refDuration": 4.2,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0,
+      0.0014,
+      -0.0011,
+      0.0002
+     ],
+     "maxAbsErrS": 0.0014,
+     "dispersionS": 0.0025,
+     "cold": [
+      0.0
+     ],
+     "warm": [
+      0.0014,
+      -0.0011,
+      0.0002
+     ],
+     "directions": {
+      "cold": [
+       0.0
+      ],
+      "forward": [
+       0.0014
+      ],
+      "backward": [
+       -0.0011
+      ],
+      "forward2": [
+       0.0002
+      ]
+     },
+     "fitRmsMaxS": 0.01531
+    },
+    {
+     "target": 1.05,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0012,
+      0.0023,
+      -0.001,
+      0.0006
+     ],
+     "maxAbsErrS": 0.0023,
+     "dispersionS": 0.0033,
+     "cold": [
+      0.0012
+     ],
+     "warm": [
+      0.0023,
+      -0.001,
+      0.0006
+     ],
+     "directions": {
+      "cold": [
+       0.0012
+      ],
+      "forward": [
+       0.0023
+      ],
+      "backward": [
+       -0.001
+      ],
+      "forward2": [
+       0.0006
+      ]
+     },
+     "fitRmsMaxS": 0.01537
+    },
+    {
+     "target": 1.2,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0026,
+      0.0,
+      -0.0018,
+      -0.0023
+     ],
+     "maxAbsErrS": 0.0026,
+     "dispersionS": 0.0026,
+     "cold": [
+      -0.0026
+     ],
+     "warm": [
+      0.0,
+      -0.0018,
+      -0.0023
+     ],
+     "directions": {
+      "cold": [
+       -0.0026
+      ],
+      "forward": [
+       0.0
+      ],
+      "backward": [
+       -0.0018
+      ],
+      "forward2": [
+       -0.0023
+      ]
+     },
+     "fitRmsMaxS": 0.01474
+    },
+    {
+     "target": 2.1,
+     "state": "PASS",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0013,
+      0.0004,
+      0.0003,
+      -0.0022
+     ],
+     "maxAbsErrS": 0.0022,
+     "dispersionS": 0.0035,
+     "cold": [
+      0.0013
+     ],
+     "warm": [
+      0.0004,
+      0.0003,
+      -0.0022
+     ],
+     "directions": {
+      "cold": [
+       0.0013
+      ],
+      "forward": [
+       0.0004
+      ],
+      "backward": [
+       0.0003
+      ],
+      "forward2": [
+       -0.0022
+      ]
+     },
+     "fitRmsMaxS": 0.01553
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.993,
+    "nccB": 0.469,
+    "contentA": 1.6589,
+    "contentB": 1.9878,
+    "contentAdvanceS": 0.3289,
+    "rateErrS": -2.0711,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": 0.0011,
+    "state": "PASS"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4.2,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "PASS",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": [],
+   "role": "calibration control (not a candidate)"
+  }
+ ]
+}

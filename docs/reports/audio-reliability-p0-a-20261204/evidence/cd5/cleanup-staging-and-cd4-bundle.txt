@@ -1,0 +1,22 @@
+== Q-10P staging /home/carloskfe/nem027-cd/work/engine-staging-cd5 (enumerated by staged-files.json)
+deleted /home/carloskfe/nem027-cd/work/engine-staging-cd5/q10p-match.json
+deleted /home/carloskfe/nem027-cd/work/engine-staging-cd5/staged-files.json
+refused: dir:/home/carloskfe/nem027-cd/work/engine-staging-cd5: directory not empty
+exists after: yes
+== superseded C/D-4 device bundle /home/carloskfe/nem027-cd/work/device-bundle-cd4 (enumerated by .bundle-files.json; replaced by device-bundle-cd5)
+deleted /home/carloskfe/nem027-cd/work/device-bundle-cd4/probe.html
+deleted /home/carloskfe/nem027-cd/work/device-bundle-cd4/.bundle-files.json
+removed dir:/home/carloskfe/nem027-cd/work/device-bundle-cd4
+exists after: no
+== remaining C/D-5 workspace items (kept for operators)
+7.6M	/home/carloskfe/nem027-cd/work/fa1-package-cd5
+2.6M	/home/carloskfe/nem027-cd/work/listening-package-v2-cd5
+107M	/home/carloskfe/nem027-cd/work/device-bundle-cd5
+== docker
+0
+0
+0
+== follow-up: staged-media-hashes.json was written after staged-files.json (staging-script listing gap; a copy is committed in evidence/cd5/engines/q10p/)
+deleted /home/carloskfe/nem027-cd/work/engine-staging-cd5/staged-media-hashes.json
+removed dir:/home/carloskfe/nem027-cd/work/engine-staging-cd5
+exists after: no

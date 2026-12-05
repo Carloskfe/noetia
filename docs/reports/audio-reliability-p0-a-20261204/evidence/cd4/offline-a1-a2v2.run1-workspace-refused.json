@@ -1,0 +1,426 @@
+{
+ "rows": [
+  {
+   "input": "inputs/L1/filipenses-localdev.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/A-concat.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/B-same-audio-other-tags.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/C-other-audio-same-durations.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/D-id3v1-trailers.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/E-mixed-sample-rates.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "mixed_mpeg_parameters"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/F-junk-between.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "junk_bytes"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/G-large-id3.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/H-truncated-tail.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "truncated_frame"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L2/I-single-file.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/J-mpeg1-44k-stereo-concat.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/K-mpeg1-44k-stereo-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/L-mpeg25-8k-mono-concat.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/M-mpeg25-11k-mono-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/N-mpeg2-24k-mono-concat.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/O-mixed-22k-24k-concat.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "mixed_mpeg_parameters"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/P-reservoir-dependency-at-boundary.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/P2-reservoir-after-segment-start.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/Q-free-format-patched.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "junk_bytes",
+    "no_valid_layer3_frames",
+    "unsupported_layer"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L3/R-corrupt-region-filipenses.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "junk_bytes",
+    "unsupported_layer"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L5/S08-mpeg25-8k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L5/S22b-mpeg2-22k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L5/S24-mpeg2-24k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L5/S44b-mpeg1-44k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L6/S08c-mpeg25-8k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L6/S22c-mpeg2-22k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L6/S24c-mpeg2-24k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "inputs/L6/S44c-mpeg1-44k-single.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "ACCEPTED",
+   "reasons": [],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m01-id3-length-beyond-eof.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "id3v2_length_beyond_eof"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m02-id3-truncated-header.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "id3v2_truncated_header"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m03-id3-invalid-synchsafe.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "id3v2_invalid_synchsafe",
+    "no_valid_layer3_frames"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m04-id3-bad-version.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "id3v2_bad_version",
+    "no_valid_layer3_frames"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m05-id3-footer-flag-without-footer.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "id3v2_footer_invalid",
+    "no_valid_layer3_frames"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m06-xing-fields-truncated.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "no_valid_layer3_frames",
+    "xing_fields_truncated"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m07-xing-toc-exceeds-frame.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "no_valid_layer3_frames",
+    "xing_toc_exceeds_frame"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m08-truncated-final-frame.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "truncated_frame"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m09-id3v1-truncated.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "id3v1_truncated"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  },
+  {
+   "input": "work/adversarial-metadata/m10-layer2.mp3",
+   "results": [],
+   "a2v2_own_validation": "REJECTED: destination outside the approved workspace",
+   "precheck": "REJECTED",
+   "reasons": [
+    "no_valid_layer3_frames",
+    "unsupported_layer"
+   ],
+   "a2v2_rejects": true,
+   "consistent": true,
+   "input_unchanged": true
+  }
+ ],
+ "header_study": []
+}

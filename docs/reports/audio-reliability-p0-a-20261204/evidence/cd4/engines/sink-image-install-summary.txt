@@ -1,0 +1,21 @@
+11
+Need to get 2186 kB of archives.
+After this operation, 8867 kB of additional disk space will be used.
+Setting up libfftw3-single3:amd64
+Setting up libtdb1:amd64
+Setting up libwrap0:amd64
+Setting up pulseaudio-utils
+Setting up libltdl7:amd64
+Setting up libsnapd-glib-2-1:amd64
+Setting up libspeexdsp1:amd64
+Setting up libasound2-plugins:amd64
+Setting up pulseaudio
+http://archive.ubuntu.com/ubuntu amd64 libfftw3-single3 amd64
+http://archive.ubuntu.com/ubuntu amd64 libltdl7 amd64
+http://archive.ubuntu.com/ubuntu amd64 libsnapd-glib-2-1 amd64
+http://archive.ubuntu.com/ubuntu amd64 libspeexdsp1 amd64
+http://archive.ubuntu.com/ubuntu amd64 libtdb1 amd64
+http://archive.ubuntu.com/ubuntu amd64 libwrap0 amd64
+http://archive.ubuntu.com/ubuntu amd64 libasound2-plugins amd64
+http://archive.ubuntu.com/ubuntu amd64 pulseaudio-utils amd64
+http://archive.ubuntu.com/ubuntu amd64 pulseaudio amd64

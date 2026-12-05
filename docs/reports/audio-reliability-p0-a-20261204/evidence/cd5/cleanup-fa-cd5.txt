@@ -1,0 +1,9 @@
+C/D-5 cleanup of the disposable forced-alignment workspace /home/carloskfe/nem027-cd/work/fa-cd5 (not retained: no approval requested/granted; re-creatable from evidence/cd5/fa/preflight/explicit.txt + model hashes)
+3231632556	/home/carloskfe/nem027-cd/work/fa-cd5
+enumerated 79130 entries {'file:': 66337, 'link:': 4640, 'dir:': 8153} list sha256 f8151d85c3f45b8d91f3bc09868ea1a93218b0451ee2014e1a1976123cde8a9c
+dry run:
+would delete files=66337 links=4640 dirs=8153; subtree removed=n/a (dry run)
+real run:
+deleted files=66337 links=4640 dirs=8153; subtree removed=True
+rc=0
+exists after: no

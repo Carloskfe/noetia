@@ -1,0 +1,86 @@
+test_tag_crc_and_fields (__main__.Header.test_tag_crc_and_fields) ... ok
+test_corrupted_temporary_never_published (__main__.Paths.test_corrupted_temporary_never_published)
+Verification before publication: one byte flipped in the temporary file, inside the main data of the ... ERROR
+test_destination_appearing_before_publication (__main__.Paths.test_destination_appearing_before_publication) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:140: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/race.mp3'>
+  open(dst, 'wb').write(b'appeared concurrently'); CREATED.append(dst)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:143: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/race.mp3'>
+  self.assertEqual(open(dst, 'rb').read(), b'appeared concurrently')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_destination_in_immutable_or_outside_workspace (__main__.Paths.test_destination_in_immutable_or_outside_workspace) ... ok
+test_existing_destination_never_overwritten (__main__.Paths.test_existing_destination_never_overwritten) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:23: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/existing.mp3'>
+  open(p, 'wb').write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:51: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/existing.mp3'>
+  before = os.path.lexists(dst) and open(dst, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:57: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/existing.mp3'>
+  self.assertEqual(open(dst, 'rb').read(), before, 'existing destination modified')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_hardlinked_source (__main__.Paths.test_hardlinked_source) ... ok
+test_identical_paths (__main__.Paths.test_identical_paths) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:51: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/src-test_identical_paths.mp3'>
+  before = os.path.lexists(dst) and open(dst, 'rb').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:57: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/src-test_identical_paths.mp3'>
+  self.assertEqual(open(dst, 'rb').read(), before, 'existing destination modified')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_interrupted_write_leaves_nothing (__main__.Paths.test_interrupted_write_leaves_nothing) ... ok
+test_preexisting_temporary_path (__main__.Paths.test_preexisting_temporary_path) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:23: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/x8.mp3.tmp'>
+  open(p, 'wb').write(data)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:96: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/x8.mp3.tmp'>
+  self.assertEqual(open(stale, 'rb').read(), b'stale', 'pre-existing file must not be touched')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_relative_and_unnormalised (__main__.Paths.test_relative_and_unnormalised) ... ok
+test_source_change_between_passes (__main__.Paths.test_source_change_between_passes) ... ok
+test_symlink_source_and_destination_dir (__main__.Paths.test_symlink_source_and_destination_dir) ... ok
+test_valid_publication (__main__.Paths.test_valid_publication) ... ok
+test_crc_protected_frames_rejected (__main__.Reservoir.test_crc_protected_frames_rejected) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:174: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/crc.mp3'>
+  b = bytearray(open(src, 'rb').read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:177: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/crc.mp3'>
+  open(src, 'wb').write(bytes(b))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_first_frame_nonzero_main_data_begin (__main__.Reservoir.test_first_frame_nonzero_main_data_begin) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:34: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/res-first.mp3'>
+  b = bytearray(open(path, 'rb').read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:42: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/res-first.mp3'>
+  open(path, 'wb').write(bytes(b))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_invalid_reference_beyond_available (__main__.Reservoir.test_invalid_reference_beyond_available) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:34: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/res-invalid.mp3'>
+  b = bytearray(open(path, 'rb').read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:42: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/res-invalid.mp3'>
+  open(path, 'wb').write(bytes(b))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_removed_metadata_followed_by_dependent_frame (__main__.Reservoir.test_removed_metadata_followed_by_dependent_frame) ... ok
+test_valid_independent_segment_starts (__main__.Reservoir.test_valid_independent_segment_starts) ... ok
+
+[cleanup rc=0] removed dir:/home/carloskfe/nem027-cd/work/a2v2-tests
+
+======================================================================
+ERROR: test_corrupted_temporary_never_published (__main__.Paths.test_corrupted_temporary_never_published)
+Verification before publication: one byte flipped in the temporary file, inside the main data of the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py", line 131, in test_corrupted_temporary_never_published
+    a2.repack(self.src, dst, _hook=hook)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/a2_repack.py", line 268, in repack
+    _hook('mid-write')
+    ~~~~~^^^^^^^^^^^^^
+  File "/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py", line 127, in hook
+    i = data.index(first)                  # first audio frame, after the placeholder Info frame
+ValueError: subsection not found
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.067s
+
+FAILED (errors=1)

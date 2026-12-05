@@ -1,0 +1,536 @@
+{
+ "results": {
+  "chromium": {
+   "version": "147.0.7727.15",
+   "files": [
+    {
+     "file": "filipenses-local.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 994.276875,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 994.277,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 994.277,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 300,
+       "duration": 994.277,
+       "readyState": 3
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 600,
+       "duration": 994.277,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 900,
+       "duration": 994.277,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 985,
+       "duration": 994.277,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 900,
+      "t1": 901.46,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 994.276875
+    },
+    {
+     "file": "remux-control.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 993.933061,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 300,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 600,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 900,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 985,
+       "duration": 993.933,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 900,
+      "t1": 901.46,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 993.933061
+    },
+    {
+     "file": "ch1-only.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 280.032653,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.236,
+       "readyState": 4
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 280.236,
+       "duration": 280.445,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 280.445,
+       "duration": 280.497,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 280.497,
+       "duration": 280.497,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 280.497,
+      "t1": 280.497,
+      "paused": true,
+      "ended": true
+     },
+     "durationFinal": 280.49711
+    }
+   ]
+  },
+  "firefox": {
+   "version": "148.0.2",
+   "files": [
+    {
+     "file": "filipenses-local.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 280.032653,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 1
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      }
+     ],
+     "playFrom900": {
+      "t0": 280.033,
+      "t1": 280.033,
+      "paused": true,
+      "ended": true
+     },
+     "durationFinal": 280.032653
+    },
+    {
+     "file": "remux-control.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 993.90907,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 993.909,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 993.909,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 300,
+       "duration": 993.909,
+       "readyState": 4
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 600,
+       "duration": 993.909,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 900,
+       "duration": 993.909,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 985,
+       "duration": 993.909,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 900,
+      "t1": 901.408,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 993.90907
+    },
+    {
+     "file": "ch1-only.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 280.032653,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 2
+      }
+     ],
+     "playFrom900": {
+      "t0": 0,
+      "t1": 1.374,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 280.032653
+    }
+   ]
+  },
+  "webkit": {
+   "version": "26.4",
+   "files": [
+    {
+     "file": "filipenses-local.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 280.032653061,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 0,
+      "t1": 1.325,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 280.032653061
+    },
+    {
+     "file": "remux-control.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 993.933061224,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 300,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 600,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 900,
+       "duration": 993.933,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 985,
+       "duration": 993.933,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 900.001,
+      "t1": 901.501,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 993.933061224
+    },
+    {
+     "file": "ch1-only.mp3",
+     "err": null,
+     "loadedmetadata": "ok",
+     "durationAtMetadata": 280.032653061,
+     "seeks": [
+      {
+       "target": 10,
+       "seeked": "ok",
+       "currentTime": 10,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 270,
+       "seeked": "ok",
+       "currentTime": 270,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 300,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 600,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 900,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      },
+      {
+       "target": 985,
+       "seeked": "ok",
+       "currentTime": 280.033,
+       "duration": 280.033,
+       "readyState": 4
+      }
+     ],
+     "playFrom900": {
+      "t0": 0,
+      "t1": 1.477,
+      "paused": false,
+      "ended": false
+     },
+     "durationFinal": 280.032653061
+    }
+   ]
+  }
+ },
+ "http": {
+  "requests": 37,
+  "withRange": 34
+ }
+}

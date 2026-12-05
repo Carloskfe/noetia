@@ -1,0 +1,13 @@
+== FA-1 package /home/carloskfe/nem027-cd/work/fa1-package-cd5
+  fa1-E1.wav: sha=True samples=992250==992250 rate=22050
+  fa1-E2.wav: sha=True samples=992250==992250 rate=22050
+  fa1-E3.wav: sha=True samples=992250==992250 rate=22050
+  fa1-E4.wav: sha=True samples=992250==992250 rate=22050
+  fa1-form.html: sha=True
+  phrases in manifest: 16
+  sealed FA-0 results hash still matches commitment: True
+  candidate timings present in the form (concealment): none
+  files present exactly as listed: True
+== device bundle /home/carloskfe/nem027-cd/work/device-bundle-cd5
+  media/ref files: 46, mismatches: none; generated pages: 5, mismatches: none
+  files present exactly as listed: True

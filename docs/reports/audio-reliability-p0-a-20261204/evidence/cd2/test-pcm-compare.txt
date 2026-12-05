@@ -1,0 +1,39 @@
+test_control_identical_complete_outputs_pass (test_pcm_compare.FailureInjection.test_control_identical_complete_outputs_pass) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/pcm_compare.py:81: ResourceWarning: unclosed file <_io.BufferedReader name=5>
+  a = decode(src, expect_sr, expect_ch, inner_src, dec_src)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/pcm_compare.py:81: ResourceWarning: unclosed file <_io.BufferedReader name=3>
+  a = decode(src, expect_sr, expect_ch, inner_src, dec_src)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/pcm_compare.py:82: ResourceWarning: unclosed file <_io.BufferedReader name=5>
+  b = decode(cand, expect_sr, expect_ch, inner_cand, dec_cand)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/pcm_compare.py:82: ResourceWarning: unclosed file <_io.BufferedReader name=3>
+  b = decode(cand, expect_sr, expect_ch, inner_cand, dec_cand)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_empty_pcm_fails (test_pcm_compare.FailureInjection.test_empty_pcm_fails) ... ok
+test_identical_partial_outputs_from_two_failing_decoders_fail (test_pcm_compare.FailureInjection.test_identical_partial_outputs_from_two_failing_decoders_fail) ... ok
+test_invalid_sample_alignment_fails (test_pcm_compare.FailureInjection.test_invalid_sample_alignment_fails) ... ok
+test_nonzero_exit_fails (test_pcm_compare.FailureInjection.test_nonzero_exit_fails) ... ok
+test_partial_then_failure_fails (test_pcm_compare.FailureInjection.test_partial_then_failure_fails) ... ok
+test_permitted_diagnostic_needs_inner_metadata_to_explain_it (test_pcm_compare.FailureInjection.test_permitted_diagnostic_needs_inner_metadata_to_explain_it) ... ok
+test_unknown_diagnostic_is_fatal (test_pcm_compare.FailureInjection.test_unknown_diagnostic_is_fatal) ... ok
+test_real_single_file_decodes_ok (test_pcm_compare.RealDecoder.test_real_single_file_decodes_ok) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_pcm_compare.py:53: ResourceWarning: unclosed file <_io.BufferedReader name=5>
+  r = pc.decode(os.path.join(ROOT, 'inputs/L2/I-single-file.mp3'), 22050, 1, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_pcm_compare.py:53: ResourceWarning: unclosed file <_io.BufferedReader name=3>
+  r = pc.decode(os.path.join(ROOT, 'inputs/L2/I-single-file.mp3'), 22050, 1, 0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_stream_parameter_mismatch_fails (test_pcm_compare.RealDecoder.test_stream_parameter_mismatch_fails) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_pcm_compare.py:50: ResourceWarning: unclosed file <_io.BufferedReader name=5>
+  self.assertIn('stream_params_mismatch', ' '.join(pc.decode(f, 44100, 2, 0)['errors']))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd2/test_pcm_compare.py:50: ResourceWarning: unclosed file <_io.BufferedReader name=3>
+  self.assertIn('stream_params_mismatch', ' '.join(pc.decode(f, 44100, 2, 0)['errors']))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.749s
+
+OK

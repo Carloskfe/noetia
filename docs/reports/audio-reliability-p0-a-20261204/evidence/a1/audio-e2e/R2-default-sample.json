@@ -1,0 +1,230 @@
+{
+ "summary": {
+  "tool": "NEM-027-A.1",
+  "readOnly": true,
+  "runtimeSeekability": "NOT_TESTED — classifications describe packaging metadata only",
+  "options": {
+   "bookIds": 0,
+   "maxObjects": 5,
+   "offset": 0,
+   "concurrency": 1,
+   "maxBytes": 131072,
+   "requestTimeoutMs": 10000,
+   "deadlineMs": 180000,
+   "attempts": 2
+  },
+  "eligible": {
+   "books": 27,
+   "with_stream_key": 26,
+   "http_keys": 1,
+   "object_keys": 25
+  },
+  "selected": 5,
+  "inspected": 5,
+  "consistent": 3,
+  "suspect": 2,
+  "indeterminate": 0,
+  "indeterminateAfterAnalysis": 0,
+  "indeterminateTransfer": 0,
+  "unsupported": 0,
+  "failed": 0,
+  "skipped": 0,
+  "requestsTotal": 10,
+  "bytesReadTotal": 327680,
+  "durationMs": 312,
+  "resource": {
+   "maxRssMiB": 67,
+   "userCpuMs": 239
+  }
+ },
+ "rows": [
+  {
+   "title": "01-valid-single",
+   "bookId": "20000000-0000-0000-0000-000000000001",
+   "keyFingerprint": "4c0075766b05",
+   "mapMaxTimedEndSeconds": 29.9,
+   "requests": 2,
+   "bytesRead": 65536,
+   "analysed": true,
+   "objectBytes": 481114,
+   "contentType": "audio/mpeg",
+   "secondWindow": false,
+   "format": "mp3",
+   "id3Tags": 1,
+   "audioStart": 44,
+   "firstFrame": {
+    "offset": 44,
+    "mpeg": "1",
+    "layer": "III",
+    "sampleRate": 44100,
+    "kbps": 128,
+    "channelMode": "multi",
+    "confirmedBySuccessor": true
+   },
+   "vbrHeader": {
+    "status": "present",
+    "type": "Info",
+    "frames": 1150,
+    "bytes": 481070,
+    "declaredSeconds": 30
+   },
+   "classification": "consistent",
+   "signals": [],
+   "reasons": [],
+   "declaredShareOfAudioPayload": 1,
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "01b-valid-vbr-mono",
+   "bookId": "20000000-0000-0000-0000-000000000002",
+   "keyFingerprint": "44d7e2673ca5",
+   "mapMaxTimedEndSeconds": null,
+   "requests": 2,
+   "bytesRead": 65536,
+   "analysed": true,
+   "objectBytes": 80542,
+   "contentType": "audio/mpeg",
+   "secondWindow": false,
+   "format": "mp3",
+   "id3Tags": 1,
+   "audioStart": 44,
+   "firstFrame": {
+    "offset": 44,
+    "mpeg": "1",
+    "layer": "III",
+    "sampleRate": 44100,
+    "kbps": 56,
+    "channelMode": "mono",
+    "confirmedBySuccessor": true
+   },
+   "vbrHeader": {
+    "status": "present",
+    "type": "Xing",
+    "frames": 767,
+    "bytes": 80498,
+    "declaredSeconds": 20
+   },
+   "classification": "consistent",
+   "signals": [],
+   "reasons": [
+    "no_valid_sync_timestamps_for_duration_check"
+   ],
+   "declaredShareOfAudioPayload": 1,
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "02-concat-stale-header",
+   "bookId": "20000000-0000-0000-0000-000000000003",
+   "keyFingerprint": "963ecff50b0f",
+   "mapMaxTimedEndSeconds": 60,
+   "requests": 2,
+   "bytesRead": 65536,
+   "analysed": true,
+   "objectBytes": 482453,
+   "contentType": "audio/mpeg",
+   "secondWindow": false,
+   "format": "mp3",
+   "id3Tags": 1,
+   "audioStart": 44,
+   "firstFrame": {
+    "offset": 44,
+    "mpeg": "2",
+    "layer": "III",
+    "sampleRate": 22050,
+    "kbps": 64,
+    "channelMode": "mono",
+    "confirmedBySuccessor": true
+   },
+   "vbrHeader": {
+    "status": "present",
+    "type": "Info",
+    "frames": 768,
+    "bytes": 160704,
+    "declaredSeconds": 20.1
+   },
+   "classification": "suspect_packaging_anomaly",
+   "signals": [
+    "declared_bytes_below_95pct_of_audio_payload",
+    "declared_duration_shorter_than_max_sync_timestamp"
+   ],
+   "reasons": [],
+   "declaredShareOfAudioPayload": 0.333,
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "02b-existing-local-concat",
+   "bookId": "20000000-0000-0000-0000-000000000004",
+   "keyFingerprint": "a1b174c91c5c",
+   "mapMaxTimedEndSeconds": 976.2,
+   "requests": 2,
+   "bytesRead": 65536,
+   "analysed": true,
+   "objectBytes": 7955456,
+   "contentType": "audio/mpeg",
+   "secondWindow": false,
+   "format": "mp3",
+   "id3Tags": 1,
+   "audioStart": 1033,
+   "firstFrame": {
+    "offset": 1033,
+    "mpeg": "2",
+    "layer": "III",
+    "sampleRate": 22050,
+    "kbps": 64,
+    "channelMode": "mono",
+    "confirmedBySuccessor": true
+   },
+   "vbrHeader": {
+    "status": "present",
+    "type": "Info",
+    "frames": 10722,
+    "bytes": 2240887,
+    "declaredSeconds": 280.1
+   },
+   "classification": "suspect_packaging_anomaly",
+   "signals": [
+    "declared_bytes_below_95pct_of_audio_payload",
+    "declared_duration_shorter_than_max_sync_timestamp"
+   ],
+   "reasons": [],
+   "declaredShareOfAudioPayload": 0.282,
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "03-remux-control",
+   "bookId": "20000000-0000-0000-0000-000000000005",
+   "keyFingerprint": "64dfbcb58cb2",
+   "mapMaxTimedEndSeconds": 60,
+   "requests": 2,
+   "bytesRead": 65536,
+   "analysed": true,
+   "objectBytes": 482453,
+   "contentType": "audio/mpeg",
+   "secondWindow": false,
+   "format": "mp3",
+   "id3Tags": 1,
+   "audioStart": 44,
+   "firstFrame": {
+    "offset": 44,
+    "mpeg": "2",
+    "layer": "III",
+    "sampleRate": 22050,
+    "kbps": 64,
+    "channelMode": "mono",
+    "confirmedBySuccessor": true
+   },
+   "vbrHeader": {
+    "status": "present",
+    "type": "Info",
+    "frames": 2307,
+    "bytes": 482409,
+    "declaredSeconds": 60.3
+   },
+   "classification": "consistent",
+   "signals": [],
+   "reasons": [],
+   "declaredShareOfAudioPayload": 1,
+   "runtimeSeekability": "NOT_TESTED"
+  }
+ ]
+}

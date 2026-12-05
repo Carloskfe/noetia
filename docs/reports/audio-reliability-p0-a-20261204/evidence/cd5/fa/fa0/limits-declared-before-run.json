@@ -1,0 +1,3 @@
+{"declared_utc": "2026-12-05T02:34:18Z", "stage": "FA-0", "max_elapsed_s_total": 1800, "container_memory_mib": 2048, "swap": "disabled (memory-swap = memory)",
+ "workers": 2, "network": "none", "attempts_per_strategy": 1, "distinct_source_audio_s_max": 180,
+ "stop_if": ["any limit exceeded", "no usable output for a strategy", "phrase identity change", "recording identity contradiction"]}

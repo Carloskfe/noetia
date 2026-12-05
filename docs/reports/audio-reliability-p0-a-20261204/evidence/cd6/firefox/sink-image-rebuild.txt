@@ -1,0 +1,26 @@
+2026-12-05T04:23:50Z
+C/D-6 (D5-2): rebuild of the test-only PulseAudio sink image; authorized download <= 3 MB; same Dockerfile as C/D-4 (harness/cd4/engines/sink-image, unchanged)
+e470a758714351ea341132a9d5f88acf7adc44307d2e84e26d6dd2d75f0f9b21  harness/cd4/engines/sink-image/Dockerfile
+bc45d583bfae2f2d4b336b87e8c5465b88482b35574c7d8575fbf94f324fcda2  harness/cd4/engines/sink-image/start-sink.sh
+#1 DONE 0.0s
+#2 DONE 0.1s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 DONE 0.1s
+#6 CACHED
+#7 CACHED
+#8 naming to docker.io/library/nem027-cd6-pw-sink:test done
+#8 DONE 0.5s
+build rc=0
+image sha256:496d3c1af5b53329fffe2f23054970e9ba414cb57914065e9aaebfb01448358d size 3416160517
+libpulse0 1:16.1+dfsg1-2ubuntu10.1 923
+pulseaudio 1:16.1+dfsg1-2ubuntu10.1 4416
+pulseaudio-utils 1:16.1+dfsg1-2ubuntu10.1 332
+0 upgraded, 9 newly installed, 0 to remove and 155 not upgraded.
+Need to get 2186 kB of archives.
+After this operation, 8867 kB of additional disk space will be used.
+Fetched 2186 kB in 1s (1863 kB/s)
+20.5kB	COPY start-sink.sh /usr/local/bin/start-sink…
+10.4MB	RUN /bin/sh -c apt-get update -o Acquire::Re…
+2.05GB	RUN |8 DEBIAN_FRONTEND=noninteractive TZ=Ame…
+2.47MB	COPY ./playwright-core.tar.gz /tmp/playwrigh…

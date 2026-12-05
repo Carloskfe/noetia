@@ -1,0 +1,8 @@
+test_metrics_false_timings_and_recovery (__main__.FA1Evaluate.test_metrics_false_timings_and_recovery) ... ok
+test_reference_mean_and_measured_uncertainty (__main__.FA1Evaluate.test_reference_mean_and_measured_uncertainty) ... ok
+test_situation_disagreement_excluded (__main__.FA1Evaluate.test_situation_disagreement_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

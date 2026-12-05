@@ -1,0 +1,211 @@
+{
+ "A-concat": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   {
+    "startByte": 25559,
+    "audioFrames": 202,
+    "sampleRate": 22050,
+    "durationSeconds": 5.277,
+    "payloadSha256_16": "9e23582418899b13"
+   },
+   {
+    "startByte": 68045,
+    "audioFrames": 106,
+    "sampleRate": 22050,
+    "durationSeconds": 2.769,
+    "payloadSha256_16": "e10f1a83b0b2ec32"
+   },
+   {
+    "startByte": 90469,
+    "audioFrames": 171,
+    "sampleRate": 22050,
+    "durationSeconds": 4.467,
+    "payloadSha256_16": "9d141fa4566732ac"
+   }
+  ],
+  "payloadSha256_16": "38250d50b6dbb5bc"
+ },
+ "B-same-audio-other-tags": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   {
+    "startByte": 25559,
+    "audioFrames": 202,
+    "sampleRate": 22050,
+    "durationSeconds": 5.277,
+    "payloadSha256_16": "9e23582418899b13"
+   },
+   {
+    "startByte": 68085,
+    "audioFrames": 106,
+    "sampleRate": 22050,
+    "durationSeconds": 2.769,
+    "payloadSha256_16": "e10f1a83b0b2ec32"
+   },
+   {
+    "startByte": 90509,
+    "audioFrames": 171,
+    "sampleRate": 22050,
+    "durationSeconds": 4.467,
+    "payloadSha256_16": "9d141fa4566732ac"
+   }
+  ],
+  "payloadSha256_16": "38250d50b6dbb5bc"
+ },
+ "C-other-audio-same-durations": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "32cf29c1003d4dae"
+   },
+   {
+    "startByte": 25559,
+    "audioFrames": 202,
+    "sampleRate": 22050,
+    "durationSeconds": 5.277,
+    "payloadSha256_16": "a6dcab0b8f5e3478"
+   },
+   {
+    "startByte": 68045,
+    "audioFrames": 106,
+    "sampleRate": 22050,
+    "durationSeconds": 2.769,
+    "payloadSha256_16": "2d9ca3fa60fb1c10"
+   },
+   {
+    "startByte": 90469,
+    "audioFrames": 171,
+    "sampleRate": 22050,
+    "durationSeconds": 4.467,
+    "payloadSha256_16": "cd0170b856cd61fc"
+   }
+  ],
+  "payloadSha256_16": "74863b4aebdae040"
+ },
+ "D-id3v1-trailers": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   {
+    "startByte": 25687,
+    "audioFrames": 202,
+    "sampleRate": 22050,
+    "durationSeconds": 5.277,
+    "payloadSha256_16": "9e23582418899b13"
+   },
+   {
+    "startByte": 68301,
+    "audioFrames": 106,
+    "sampleRate": 22050,
+    "durationSeconds": 2.769,
+    "payloadSha256_16": "e10f1a83b0b2ec32"
+   },
+   {
+    "startByte": 90853,
+    "audioFrames": 171,
+    "sampleRate": 22050,
+    "durationSeconds": 4.467,
+    "payloadSha256_16": "9d141fa4566732ac"
+   }
+  ],
+  "payloadSha256_16": "38250d50b6dbb5bc"
+ },
+ "E-mixed-sample-rates": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   {
+    "startByte": 25559,
+    "audioFrames": 127,
+    "sampleRate": 24000,
+    "durationSeconds": 3.048,
+    "payloadSha256_16": "47e332af77db78b3"
+   },
+   {
+    "startByte": 50209,
+    "audioFrames": 106,
+    "sampleRate": 22050,
+    "durationSeconds": 2.769,
+    "payloadSha256_16": "e10f1a83b0b2ec32"
+   }
+  ],
+  "payloadSha256_16": "39e6a9f7d8537fa6"
+ },
+ "F-junk-between": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   {
+    "startByte": 26076,
+    "audioFrames": 202,
+    "sampleRate": 22050,
+    "durationSeconds": 5.277,
+    "payloadSha256_16": "9e23582418899b13"
+   }
+  ],
+  "payloadSha256_16": "7f5ed40232a81626"
+ },
+ "G-large-id3": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   },
+   {
+    "startByte": 325875,
+    "audioFrames": 202,
+    "sampleRate": 22050,
+    "durationSeconds": 5.277,
+    "payloadSha256_16": "9e23582418899b13"
+   }
+  ],
+  "payloadSha256_16": "7f5ed40232a81626"
+ },
+ "I-single-file": {
+  "chapters": [
+   {
+    "startByte": 0,
+    "audioFrames": 121,
+    "sampleRate": 22050,
+    "durationSeconds": 3.161,
+    "payloadSha256_16": "868b194ab4045975"
+   }
+  ],
+  "payloadSha256_16": "868b194ab4045975"
+ },
+ "_note": "computed by expected.py from the chapter files, independently of the tool"
+}

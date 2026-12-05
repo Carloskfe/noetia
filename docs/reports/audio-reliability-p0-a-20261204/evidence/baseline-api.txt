@@ -1,0 +1,15 @@
+PASS tests/unit/ingestion/phrase-splitter.service.spec.ts (9.906 s)
+PASS tests/unit/ingestion/phrase-aligner.spec.ts
+PASS tests/unit/books/books.service.spec.ts (11.026 s)
+PASS tests/unit/ingestion/whisper-sync.service.spec.ts
+PASS tests/unit/books/srt-parser.service.spec.ts
+PASS tests/unit/books/books.controller.spec.ts
+PASS tests/unit/ingestion/sync-diagnostics.spec.ts
+PASS tests/unit/ingestion/whisper-parser.spec.ts
+PASS tests/unit/ingestion/audio-source-resolver.spec.ts
+PASS tests/unit/storage/storage.service.spec.ts
+PASS tests/unit/books/sync-map.service.spec.ts
+PASS tests/unit/books/reading-progress.service.spec.ts
+Test Suites: 12 passed, 12 total
+Tests:       192 passed, 192 total
+Time:        14.46 s

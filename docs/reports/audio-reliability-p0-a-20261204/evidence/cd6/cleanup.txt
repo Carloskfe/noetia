@@ -1,0 +1,14 @@
+2026-12-05T04:48:30Z
+== Q-10P staging /home/carloskfe/nem027-cd/work/engine-staging-cd6 (enumerated by staged-files.json, which now lists every staged file)
+rc=0 deleted=52 removed dir:/home/carloskfe/nem027-cd/work/engine-staging-cd6
+exists after: no
+== test-only Firefox image (not retained: rebuild was 100 % cache, 0 bytes downloaded; BuildKit cache layer remains; incremental image footprint over the Playwright base: 10.4 MB apt layer + 20.5 kB script)
+image sha256:496d3c1af5b53329fffe2f23054970e9ba414cb57914065e9aaebfb01448358d
+Untagged: nem027-cd6-pw-sink:test
+Deleted: sha256:496d3c1af5b53329fffe2f23054970e9ba414cb57914065e9aaebfb01448358d
+rmi rc=0
+== remaining docker objects: containers=0 images=0 networks=0
+== operator packages kept:
+2.6M	/home/carloskfe/nem027-cd/work/listening-package-v2-cd5
+7.6M	/home/carloskfe/nem027-cd/work/fa1-package-cd5
+107M	/home/carloskfe/nem027-cd/work/device-bundle-cd5

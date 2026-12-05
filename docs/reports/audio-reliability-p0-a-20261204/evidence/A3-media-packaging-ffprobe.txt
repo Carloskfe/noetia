@@ -1,0 +1,17 @@
+# ARP0-A A3 media evidence (local dev MinIO object books/filipenses-audio.mp3; sha256 c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45)
+## ffprobe -v verbose (header-related lines)
+[mp3 @ 0x5b8bf5bd6000] invalid concatenated file detected - using bitrate for duration
+[mp3 @ 0x5b8bf5bd6000] Estimating duration from bitrate, this may be inaccurate
+  Duration: 00:16:34.28, start: 0.050113, bitrate: 64 kb/s
+## full decode duration
+out_time=00:16:33.909070
+## embedded headers (byte offsets)
+object bytes 7955456
+ID3v2 at [0, 2242048, 4390912, 6094848]
+Info@1046 frames=10722 bytes=2240887 declared=280.08s
+Info@2242697 frames=10278 bytes=2148100 declared=268.49s
+Info@4391551 frames=8149 bytes=1703182 declared=212.87s
+Info@6095633 frames=8898 bytes=1859708 declared=232.44s
+## controls (scratch only, never uploaded)
+ch1-only.mp3 ffprobe=280.032653
+remux-control.mp3 ffprobe=993.933061

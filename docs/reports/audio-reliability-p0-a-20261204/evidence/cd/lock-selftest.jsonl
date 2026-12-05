@@ -1,0 +1,3 @@
+{"label":"selftest","status":"rc=0","elapsedS":1.00,"userCpuS":0.00,"sysCpuS":0.00,"peakRssMiB_processTree":7,"peakContainerMiB":0,"workDirDeltaBytes":0,"memAvailableAtStart":4000989184,"freeDiskAtStart":35825758208}
+{"label":"locka","status":"rc=0","elapsedS":2.00,"userCpuS":0.00,"sysCpuS":0.00,"peakRssMiB_processTree":7,"peakContainerMiB":0,"workDirDeltaBytes":0,"memAvailableAtStart":4001259520,"freeDiskAtStart":35825758208}
+{"label":"lockb","status":"rc=0","elapsedS":0.00,"userCpuS":0.00,"sysCpuS":0.00,"peakRssMiB_processTree":1,"peakContainerMiB":0,"workDirDeltaBytes":0,"memAvailableAtStart":3995324416,"freeDiskAtStart":35825758208}

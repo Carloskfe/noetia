@@ -1,0 +1,5564 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "kind": "original",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 994.276875,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.344,
+     "delta": 0.621,
+     "continuityErrS": -1.4275,
+     "contentT": 1.9909
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.118,
+     "delta": -1.4775,
+     "continuityErrS": 2.7929,
+     "contentT": 247.3242
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.151,
+     "delta": 0.8248,
+     "continuityErrS": -0.8943,
+     "contentT": 281.7143
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.143,
+     "delta": -3.1231,
+     "continuityErrS": 0.4093,
+     "contentT": 494.1372
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.08,
+     "delta": 2.2901,
+     "continuityErrS": 0.3055,
+     "contentT": 551.6547
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.059,
+     "delta": 0.1644,
+     "continuityErrS": 3.5529,
+     "contentT": 745.8832
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.058,
+     "delta": 3.9113,
+     "continuityErrS": -2.6496,
+     "contentT": 766.1484
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.587,
+     "delta": -2.4529,
+     "continuityErrS": 3.8912,
+     "contentT": 988.755
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 280.6514,
+      "ncc": 0.124
+     },
+     "after": {
+      "contentT": 283.0652,
+      "ncc": 0.046
+     },
+     "shiftAcrossBoundaryS": -0.3862,
+     "deltaBefore": 2.7685,
+     "deltaAfter": 2.3867,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0013,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 542.6228,
+      "ncc": 0.058
+     },
+     "after": {
+      "contentT": 552.999,
+      "ncc": 0.03
+     },
+     "shiftAcrossBoundaryS": 7.5763,
+     "deltaBefore": -3.7765,
+     "deltaAfter": 3.7949,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.001,
+     "maxStepS": 0.11,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 761.891,
+      "ncc": 0.015
+     },
+     "after": {
+      "contentT": 763.2401,
+      "ncc": 0.331
+     },
+     "shiftAcrossBoundaryS": -1.4509,
+     "deltaBefore": 2.6524,
+     "deltaAfter": 1.2016,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0012,
+     "maxStepS": 0.105,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.032,
+    "nccB": 0.014,
+    "contentAdvanceS": 0.6129,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": -1.7871
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.922,
+    "delta": -0.0233,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 999.073757,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 51914
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "kind": "A1",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.933061,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.289,
+     "delta": 0.4785,
+     "continuityErrS": -0.8663,
+     "contentT": 2.0988
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0106,
+     "continuityErrS": 0,
+     "contentT": 248.8064
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0939,
+     "continuityErrS": 0,
+     "contentT": 280.8064
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.012,
+     "delta": -0.0154,
+     "continuityErrS": 1.4068,
+     "contentT": 497.2556
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1257,
+     "continuityErrS": 0,
+     "contentT": 549.2668
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0681,
+     "continuityErrS": 0,
+     "contentT": 745.6554
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1987,
+     "continuityErrS": 0,
+     "contentT": 762.0851
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.1257,
+     "continuityErrS": 0,
+     "contentT": 991.1019
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.1201,
+     "continuityErrS": 0,
+     "contentT": 991.1019
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.204,
+     "continuityErrS": 0,
+     "contentT": 762.0851
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 745.6554
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1258,
+     "continuityErrS": 0,
+     "contentT": 549.2668
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0213,
+     "continuityErrS": 0,
+     "contentT": 497.2556
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0996,
+     "continuityErrS": 0,
+     "contentT": 280.8064
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0048,
+     "continuityErrS": 0,
+     "contentT": 248.8064
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0678,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0679,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0106,
+     "continuityErrS": 0,
+     "contentT": 248.8064
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0938,
+     "continuityErrS": 0,
+     "contentT": 280.8064
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0155,
+     "continuityErrS": 0,
+     "contentT": 497.2556
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1258,
+     "continuityErrS": 0,
+     "contentT": 549.2668
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0678,
+     "continuityErrS": 0,
+     "contentT": 745.6554
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1982,
+     "continuityErrS": 0,
+     "contentT": 762.0851
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.1198,
+     "continuityErrS": 0,
+     "contentT": 991.1019
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.9316,
+      "ncc": 0.844
+     },
+     "after": {
+      "contentT": 280.7316,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": 0.031,
+     "deltaAfter": 0.0308,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0083,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.3933,
+      "ncc": 0.977
+     },
+     "after": {
+      "contentT": 549.1933,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0154,
+     "deltaAfter": -0.0153,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0059,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.1257,
+      "ncc": 0.988
+     },
+     "after": {
+      "contentT": 761.9257,
+      "ncc": 0.982
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0734,
+     "deltaAfter": -0.0734,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0814,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.763,
+    "nccB": 0.977,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.922,
+    "delta": -0.0234,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.933061,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.933061
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "stalled",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 993.933061
+    }
+   ],
+   "wallMs": 109496
+  },
+  {
+   "file": "filipenses-localdev.A2.mp3",
+   "kind": "A2",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.854694,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 248.7541
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0676,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0734,
+     "continuityErrS": 0,
+     "contentT": 497.2309
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0681,
+     "continuityErrS": 0,
+     "contentT": 549.344
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 745.6801
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0474,
+     "continuityErrS": 0,
+     "contentT": 762.217
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0417,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0414,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0421,
+     "continuityErrS": 0,
+     "contentT": 762.217
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0473,
+     "continuityErrS": 0,
+     "contentT": 745.6801
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0734,
+     "continuityErrS": 0,
+     "contentT": 549.344
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 497.2309
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.068,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0737,
+     "continuityErrS": 0,
+     "contentT": 248.6905
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 248.7541
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0678,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0739,
+     "continuityErrS": 0,
+     "contentT": 497.2309
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 549.344
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0473,
+     "continuityErrS": 0,
+     "contentT": 745.6801
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 762.217
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8271,
+      "ncc": 0.828
+     },
+     "after": {
+      "contentT": 280.6271,
+      "ncc": 0.998
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0735,
+     "deltaAfter": -0.0676,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0082,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.341,
+      "ncc": 0.982
+     },
+     "after": {
+      "contentT": 549.141,
+      "ncc": 0.995
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0681,
+     "deltaAfter": -0.068,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0079,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.2129,
+      "ncc": 0.986
+     },
+     "after": {
+      "contentT": 762.0129,
+      "ncc": 0.993
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0474,
+     "deltaAfter": -0.0416,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0067,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.836,
+    "nccB": 0.963,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.922,
+    "delta": -0.0234,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.854694,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.854694
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 993.854694
+    }
+   ],
+   "wallMs": 83084
+  },
+  {
+   "file": "filipenses-localdev.A2-id3only.mp3",
+   "kind": "A2-id3only",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.854694,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0676,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0474,
+     "continuityErrS": 0,
+     "contentT": 248.7803
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0734,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 497.2309
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 549.319
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 745.6801
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 762.1909
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0415,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0474,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0733,
+     "continuityErrS": 0,
+     "contentT": 762.1255
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 745.6801
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0735,
+     "continuityErrS": 0,
+     "contentT": 549.319
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0417,
+     "continuityErrS": 0,
+     "contentT": 497.2309
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0735,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0414,
+     "continuityErrS": 0,
+     "contentT": 248.7803
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0681,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0676,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0414,
+     "continuityErrS": 0,
+     "contentT": 248.7803
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0681,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0473,
+     "continuityErrS": 0,
+     "contentT": 497.2309
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0738,
+     "continuityErrS": 0,
+     "contentT": 549.319
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0473,
+     "continuityErrS": 0,
+     "contentT": 745.6801
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.068,
+     "continuityErrS": 0,
+     "contentT": 762.1909
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0473,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.8546,
+      "ncc": 0.844
+     },
+     "after": {
+      "contentT": 280.6284,
+      "ncc": 0.999
+     },
+     "shiftAcrossBoundaryS": -0.0261,
+     "deltaBefore": -0.0474,
+     "deltaAfter": -0.0735,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0073,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.3672,
+      "ncc": 0.981
+     },
+     "after": {
+      "contentT": 549.1411,
+      "ncc": 0.994
+     },
+     "shiftAcrossBoundaryS": -0.0261,
+     "deltaBefore": -0.0416,
+     "deltaAfter": -0.0735,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0288,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.1518,
+      "ncc": 0.987
+     },
+     "after": {
+      "contentT": 761.9257,
+      "ncc": 0.982
+     },
+     "shiftAcrossBoundaryS": -0.0261,
+     "deltaBefore": -0.0473,
+     "deltaAfter": -0.0677,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.08,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.826,
+    "nccB": 0.969,
+    "contentAdvanceS": 2.3739,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": -0.0261
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.922,
+    "delta": -0.0175,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.854694,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.854694
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 993.854694
+    }
+   ],
+   "wallMs": 83287
+  },
+  {
+   "file": "filipenses-localdev.A2-infoonly.mp3",
+   "kind": "A2-infoonly",
+   "refDuration": 993.830703,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 993.854694,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0683,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.005,
+     "continuityErrS": 0,
+     "contentT": 248.8064
+    },
+    {
+     "target": 280.535,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0685,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 496.915,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0107,
+     "continuityErrS": 0,
+     "contentT": 497.2831
+    },
+    {
+     "target": 549.021,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0737,
+     "continuityErrS": 0,
+     "contentT": 549.319
+    },
+    {
+     "target": 745.373,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0107,
+     "continuityErrS": 0,
+     "contentT": 745.7585
+    },
+    {
+     "target": 761.893,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1201,
+     "continuityErrS": 0,
+     "contentT": 762.1634
+    },
+    {
+     "target": 990.831,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0476,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    },
+    {
+     "target": 990.831,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0416,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    },
+    {
+     "target": 761.893,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.12,
+     "continuityErrS": 0,
+     "contentT": 762.1634
+    },
+    {
+     "target": 745.373,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0107,
+     "continuityErrS": 0,
+     "contentT": 745.7585
+    },
+    {
+     "target": 549.021,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0735,
+     "continuityErrS": 0,
+     "contentT": 549.319
+    },
+    {
+     "target": 496.915,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0106,
+     "continuityErrS": 0,
+     "contentT": 497.2831
+    },
+    {
+     "target": 280.535,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0734,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 248.458,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0107,
+     "continuityErrS": 0,
+     "contentT": 248.8064
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.074,
+     "continuityErrS": 0,
+     "contentT": 1.3049
+    },
+    {
+     "target": 248.458,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 248.458,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0049,
+     "continuityErrS": 0,
+     "contentT": 248.8064
+    },
+    {
+     "target": 280.535,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 280.535,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 280.8312
+    },
+    {
+     "target": 496.915,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 496.915,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0107,
+     "continuityErrS": 0,
+     "contentT": 497.2831
+    },
+    {
+     "target": 549.021,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 549.021,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0679,
+     "continuityErrS": 0,
+     "contentT": 549.319
+    },
+    {
+     "target": 745.373,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 745.373,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": 0.0108,
+     "continuityErrS": 0,
+     "contentT": 745.7585
+    },
+    {
+     "target": 761.893,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 761.893,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1257,
+     "continuityErrS": 0,
+     "contentT": 762.1634
+    },
+    {
+     "target": 990.831,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 990.831,
+     "content": "LOCATED",
+     "ncc": 0.965,
+     "delta": -0.0474,
+     "continuityErrS": 0,
+     "contentT": 991.1803
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 280.0348,
+     "seekOk": true,
+     "landing": 277.5348,
+     "before": {
+      "contentT": 277.9316,
+      "ncc": 0.844
+     },
+     "after": {
+      "contentT": 280.7577,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0261,
+     "deltaBefore": 0.0367,
+     "deltaAfter": 0.0572,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0083,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 548.5213,
+     "seekOk": true,
+     "landing": 546.0213,
+     "before": {
+      "contentT": 546.4181,
+      "ncc": 0.972
+     },
+     "after": {
+      "contentT": 549.25,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0319,
+     "deltaBefore": 0.031,
+     "deltaAfter": 0.057,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0059,
+     "maxStepS": 0.106,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 761.3932,
+     "seekOk": true,
+     "landing": 758.8932,
+     "before": {
+      "contentT": 759.2652,
+      "ncc": 0.986
+     },
+     "after": {
+      "contentT": 762.0913,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0261,
+     "deltaBefore": 0.0099,
+     "deltaAfter": 0.0369,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0068,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.765,
+    "nccB": 0.977,
+    "contentAdvanceS": 2.4261,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.0261
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 0.922,
+    "delta": -0.0176,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 993.854694,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 993.854694
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 993.854694
+    }
+   ],
+   "wallMs": 83149
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.774063,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.7495,
+     "continuityErrS": 0,
+     "contentT": 0.6022
+    },
+    {
+     "target": 3.422,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.4168,
+     "continuityErrS": 0,
+     "contentT": 1.3594
+    },
+    {
+     "target": 4.707,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -3.3044,
+     "continuityErrS": 0,
+     "contentT": 1.7509
+    },
+    {
+     "target": 6.845,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.031,
+     "delta": 3.593,
+     "continuityErrS": -5.7633,
+     "contentT": 10.7889
+    },
+    {
+     "target": 10.267,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.013,
+     "delta": -1.3526,
+     "continuityErrS": 0.325,
+     "contentT": 9.2625
+    },
+    {
+     "target": 10.689,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.031,
+     "delta": -1.5362,
+     "continuityErrS": 0.2312,
+     "contentT": 9.5009
+    },
+    {
+     "target": 10.846,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.028,
+     "delta": 0.6631,
+     "continuityErrS": -0.1516,
+     "contentT": 11.8578
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 0.8373,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 3.6373,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.2183,
+     "deltaAfter": -1.2212,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0005,
+     "maxStepS": 0.104,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 10.6101,
+      "ncc": 0.015
+     },
+     "after": {
+      "contentT": 9.7316,
+      "ncc": 0.793
+     },
+     "shiftAcrossBoundaryS": -3.6785,
+     "deltaBefore": 2.4099,
+     "deltaAfter": -1.2715,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0004,
+     "maxStepS": 0.102,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.993,
+    "nccB": 0.993,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0089,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 19.188503,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [],
+   "wallMs": 41781
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.753469,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0368,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 3.422,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0368,
+     "continuityErrS": 0,
+     "contentT": 3.7362
+    },
+    {
+     "target": 4.707,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 0.826,
+     "delta": -0.06,
+     "continuityErrS": 0,
+     "contentT": 4.9995
+    },
+    {
+     "target": 6.845,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0601,
+     "continuityErrS": 0,
+     "contentT": 7.1321
+    },
+    {
+     "target": 10.267,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0339,
+     "continuityErrS": 0,
+     "contentT": 10.5809
+    },
+    {
+     "target": 10.689,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0601,
+     "continuityErrS": 0,
+     "contentT": 10.9721
+    },
+    {
+     "target": 10.846,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0691,
+     "continuityErrS": 0,
+     "contentT": 11.1317
+    },
+    {
+     "target": 10.846,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0601,
+     "continuityErrS": 0,
+     "contentT": 11.1288
+    },
+    {
+     "target": 10.689,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0602,
+     "continuityErrS": 0,
+     "contentT": 10.9721
+    },
+    {
+     "target": 10.267,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.034,
+     "continuityErrS": 0,
+     "contentT": 10.5809
+    },
+    {
+     "target": 6.845,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0601,
+     "continuityErrS": 0,
+     "contentT": 7.1321
+    },
+    {
+     "target": 4.707,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0601,
+     "continuityErrS": 0,
+     "contentT": 4.9907
+    },
+    {
+     "target": 3.422,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0398,
+     "continuityErrS": 0,
+     "contentT": 3.7362
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0397,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.989,
+     "delta": -0.0399,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 3.422,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0397,
+     "continuityErrS": 0,
+     "contentT": 3.7362
+    },
+    {
+     "target": 4.707,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0661,
+     "continuityErrS": 0,
+     "contentT": 4.9907
+    },
+    {
+     "target": 6.845,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.066,
+     "continuityErrS": 0,
+     "contentT": 7.1321
+    },
+    {
+     "target": 10.267,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0339,
+     "continuityErrS": 0,
+     "contentT": 10.5809
+    },
+    {
+     "target": 10.689,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0601,
+     "continuityErrS": 0,
+     "contentT": 10.9721
+    },
+    {
+     "target": 10.846,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0605,
+     "continuityErrS": 0,
+     "contentT": 11.1288
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 2.0121,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.8121,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0402,
+     "deltaAfter": -0.0425,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0007,
+     "maxStepS": 0.102,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 8.1515,
+      "ncc": 0.922
+     },
+     "after": {
+      "contentT": 10.9544,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0.0029,
+     "deltaBefore": -0.0339,
+     "deltaAfter": -0.0339,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0004,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.939,
+    "nccB": 0.992,
+    "contentAdvanceS": 2.4058,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.0058
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0179,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 13.753469,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 13.753469
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 13.753469
+    }
+   ],
+   "wallMs": 74496
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A2.mp3",
+   "kind": "A2",
+   "refDuration": 13.689229,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 13.701224,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0396,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 3.422,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0338,
+     "continuityErrS": 0,
+     "contentT": 3.7362
+    },
+    {
+     "target": 4.707,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0376,
+     "continuityErrS": 0,
+     "contentT": 5.0169
+    },
+    {
+     "target": 6.845,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0339,
+     "continuityErrS": 0,
+     "contentT": 7.1589
+    },
+    {
+     "target": 10.267,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0369,
+     "continuityErrS": 0,
+     "contentT": 10.5809
+    },
+    {
+     "target": 10.689,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0397,
+     "continuityErrS": 0,
+     "contentT": 10.9982
+    },
+    {
+     "target": 10.846,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0368,
+     "continuityErrS": 0,
+     "contentT": 11.155
+    },
+    {
+     "target": 10.846,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 0.704,
+     "delta": -0.0367,
+     "continuityErrS": 0.0028,
+     "contentT": 11.155
+    },
+    {
+     "target": 10.689,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0339,
+     "continuityErrS": 0,
+     "contentT": 10.9982
+    },
+    {
+     "target": 10.267,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0356,
+     "continuityErrS": 0,
+     "contentT": 10.5809
+    },
+    {
+     "target": 6.845,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.034,
+     "continuityErrS": 0,
+     "contentT": 7.1589
+    },
+    {
+     "target": 4.707,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.034,
+     "continuityErrS": 0,
+     "contentT": 5.0169
+    },
+    {
+     "target": 3.422,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.034,
+     "continuityErrS": 0,
+     "contentT": 3.7362
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0339,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0397,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 3.422,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.422,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0397,
+     "continuityErrS": 0,
+     "contentT": 3.7362
+    },
+    {
+     "target": 4.707,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.707,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0369,
+     "continuityErrS": 0.0029,
+     "contentT": 5.0169
+    },
+    {
+     "target": 6.845,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.845,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0339,
+     "continuityErrS": 0,
+     "contentT": 7.1589
+    },
+    {
+     "target": 10.267,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.267,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.034,
+     "continuityErrS": 0,
+     "contentT": 10.5809
+    },
+    {
+     "target": 10.689,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.689,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0338,
+     "continuityErrS": 0,
+     "contentT": 10.9982
+    },
+    {
+     "target": 10.846,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 10.846,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0368,
+     "continuityErrS": 0,
+     "contentT": 11.155
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.2068,
+     "seekOk": true,
+     "landing": 1.7068,
+     "before": {
+      "contentT": 2.0121,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.8121,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0398,
+     "deltaAfter": -0.034,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0007,
+     "maxStepS": 0.102,
+     "stalledTicks": 0
+    },
+    {
+     "boundary": 10.3456,
+     "seekOk": true,
+     "landing": 7.845599,
+     "before": {
+      "contentT": 8.1515,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 10.9515,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0397,
+     "deltaAfter": -0.0408,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0004,
+     "maxStepS": 0.108,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.993,
+    "nccB": 0.992,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0176,
+    "continuityErrS": 0,
+    "contentT": 0.3029
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 13.701224,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 13.701224
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 13.701224
+    }
+   ],
+   "wallMs": 74312
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.639875,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.5353,
+     "continuityErrS": 0,
+     "contentT": 0.8312
+    },
+    {
+     "target": 1.89,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.9442,
+     "continuityErrS": 0,
+     "contentT": 1.3105
+    },
+    {
+     "target": 3.781,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.8271,
+     "continuityErrS": 0,
+     "contentT": 2.319
+    },
+    {
+     "target": 4.51,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.1726,
+     "continuityErrS": 0,
+     "contentT": 2.702
+    },
+    {
+     "target": 4.562,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.2056,
+     "continuityErrS": 0,
+     "contentT": 2.7273
+    },
+    {
+     "target": 5.671,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.7144,
+     "continuityErrS": 0,
+     "contentT": 3.3272
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 1.095,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 3.895,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.7801,
+     "deltaAfter": -0.7855,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0022,
+     "maxStepS": 0.103,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.988,
+    "nccB": 0.987,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0215,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 10.208959,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 10.208959
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 10.208959
+    }
+   ],
+   "wallMs": 30198
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.608,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0622,
+     "continuityErrS": 0,
+     "contentT": 1.286
+    },
+    {
+     "target": 1.89,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 0.952,
+     "delta": -0.0569,
+     "continuityErrS": 0,
+     "contentT": 2.2033
+    },
+    {
+     "target": 3.781,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0383,
+     "continuityErrS": 0,
+     "contentT": 4.0945
+    },
+    {
+     "target": 4.51,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0864,
+     "continuityErrS": 0,
+     "contentT": 4.766
+    },
+    {
+     "target": 4.562,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0868,
+     "continuityErrS": 0,
+     "contentT": 4.8632
+    },
+    {
+     "target": 5.671,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0686,
+     "continuityErrS": 0,
+     "contentT": 5.967
+    },
+    {
+     "target": 5.671,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0675,
+     "continuityErrS": 0,
+     "contentT": 5.967
+    },
+    {
+     "target": 4.562,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0863,
+     "continuityErrS": 0,
+     "contentT": 4.8632
+    },
+    {
+     "target": 4.51,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0861,
+     "continuityErrS": 0,
+     "contentT": 4.766
+    },
+    {
+     "target": 3.781,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 0.821,
+     "delta": -0.0382,
+     "continuityErrS": 0.0053,
+     "contentT": 4.0945
+    },
+    {
+     "target": 1.89,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0623,
+     "continuityErrS": 0,
+     "contentT": 2.198
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0675,
+     "continuityErrS": 0,
+     "contentT": 1.238
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0623,
+     "continuityErrS": 0,
+     "contentT": 1.286
+    },
+    {
+     "target": 1.89,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0623,
+     "continuityErrS": 0,
+     "contentT": 2.198
+    },
+    {
+     "target": 3.781,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0436,
+     "continuityErrS": 0,
+     "contentT": 4.0945
+    },
+    {
+     "target": 4.51,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0916,
+     "continuityErrS": 0,
+     "contentT": 4.766
+    },
+    {
+     "target": 4.562,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0862,
+     "continuityErrS": 0,
+     "contentT": 4.8632
+    },
+    {
+     "target": 5.671,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 5.967
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 1.8145,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.6145,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0623,
+     "deltaAfter": -0.0624,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0018,
+     "maxStepS": 0.103,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.988,
+    "nccB": 0.987,
+    "contentAdvanceS": 2.4107,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.0107
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0162,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 7.608,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 7.608
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 7.608
+    },
+    {
+     "ev": "ended",
+     "t": 7.608
+    },
+    {
+     "ev": "ended",
+     "t": 7.608
+    },
+    {
+     "ev": "ended",
+     "t": 7.608
+    }
+   ],
+   "wallMs": 59245
+  },
+  {
+   "file": "N-mpeg2-24k-mono-concat.A2.mp3",
+   "kind": "A2",
+   "refDuration": 7.561958,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 7.584,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0624,
+     "continuityErrS": 0,
+     "contentT": 1.286
+    },
+    {
+     "target": 1.89,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0675,
+     "continuityErrS": 0,
+     "contentT": 2.198
+    },
+    {
+     "target": 3.781,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0621,
+     "continuityErrS": 0,
+     "contentT": 4.0945
+    },
+    {
+     "target": 4.51,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0382,
+     "continuityErrS": 0,
+     "contentT": 4.838
+    },
+    {
+     "target": 4.562,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0436,
+     "continuityErrS": 0,
+     "contentT": 4.8871
+    },
+    {
+     "target": 5.671,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0385,
+     "continuityErrS": 0,
+     "contentT": 5.99
+    },
+    {
+     "target": 5.671,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 0.827,
+     "delta": -0.0435,
+     "continuityErrS": 0,
+     "contentT": 5.99
+    },
+    {
+     "target": 4.562,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0435,
+     "continuityErrS": 0,
+     "contentT": 4.8871
+    },
+    {
+     "target": 4.51,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0383,
+     "continuityErrS": 0,
+     "contentT": 4.838
+    },
+    {
+     "target": 3.781,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0675,
+     "continuityErrS": 0,
+     "contentT": 4.0945
+    },
+    {
+     "target": 1.89,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0624,
+     "continuityErrS": 0,
+     "contentT": 2.198
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0624,
+     "continuityErrS": 0,
+     "contentT": 1.286
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0623,
+     "continuityErrS": 0,
+     "contentT": 1.286
+    },
+    {
+     "target": 1.89,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.89,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0621,
+     "continuityErrS": 0,
+     "contentT": 2.198
+    },
+    {
+     "target": 3.781,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.781,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0621,
+     "continuityErrS": 0,
+     "contentT": 4.0945
+    },
+    {
+     "target": 4.51,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.51,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0382,
+     "continuityErrS": 0,
+     "contentT": 4.838
+    },
+    {
+     "target": 4.562,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.562,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0442,
+     "continuityErrS": 0.0053,
+     "contentT": 4.8871
+    },
+    {
+     "target": 5.671,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.671,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0383,
+     "continuityErrS": 0,
+     "contentT": 5.99
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 4.01,
+     "seekOk": true,
+     "landing": 1.509999,
+     "before": {
+      "contentT": 1.8145,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.6145,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.0675,
+     "deltaAfter": -0.0683,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.0018,
+     "maxStepS": 0.105,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.923,
+    "nccB": 0.987,
+    "contentAdvanceS": 2.4213,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": true,
+    "rateErrS": 0.0213
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0161,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 7.584,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 7.584
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    },
+    {
+     "ev": "ended",
+     "t": 7.584
+    }
+   ],
+   "wallMs": 59672
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.original.mp3",
+   "kind": "original",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.4995,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.6824,
+     "continuityErrS": 0,
+     "contentT": 0.7392
+    },
+    {
+     "target": 2.305,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.2677,
+     "continuityErrS": 0,
+     "contentT": 1.5309
+    },
+    {
+     "target": 4.611,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.2772,
+     "continuityErrS": 0,
+     "contentT": 2.6339
+    },
+    {
+     "target": 5.546,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.7089,
+     "continuityErrS": 0,
+     "contentT": 3.1379
+    },
+    {
+     "target": 6.222,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -2.9528,
+     "continuityErrS": 0,
+     "contentT": 3.762
+    },
+    {
+     "target": 6.916,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -3.2864,
+     "continuityErrS": 0,
+     "contentT": 3.9459
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 1.6747,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 4.4748,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -1.3643,
+     "deltaAfter": -1.3672,
+     "crossedByContent": false,
+     "zeroRunMaxS": 0.0071,
+     "maxStepS": 0.109,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.925,
+    "nccB": 0.926,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0506,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 12.19975,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 12.19975
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 12.19975
+    }
+   ],
+   "wallMs": 30672
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A1.mp3",
+   "kind": "A1",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.36,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.187,
+     "continuityErrS": 0,
+     "contentT": 1.314
+    },
+    {
+     "target": 2.305,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1147,
+     "continuityErrS": 0,
+     "contentT": 2.6138
+    },
+    {
+     "target": 4.611,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1145,
+     "continuityErrS": 0,
+     "contentT": 4.8129
+    },
+    {
+     "target": 5.546,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1863,
+     "continuityErrS": 0,
+     "contentT": 5.6759
+    },
+    {
+     "target": 6.222,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1872,
+     "continuityErrS": 0,
+     "contentT": 6.5006
+    },
+    {
+     "target": 6.916,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1873,
+     "continuityErrS": 0,
+     "contentT": 7.218
+    },
+    {
+     "target": 6.916,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1867,
+     "continuityErrS": 0,
+     "contentT": 7.218
+    },
+    {
+     "target": 6.222,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1863,
+     "continuityErrS": 0,
+     "contentT": 6.5006
+    },
+    {
+     "target": 5.546,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1865,
+     "continuityErrS": 0,
+     "contentT": 5.7791
+    },
+    {
+     "target": 4.611,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1145,
+     "continuityErrS": 0,
+     "contentT": 4.7969
+    },
+    {
+     "target": 2.305,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1153,
+     "continuityErrS": 0,
+     "contentT": 2.6138
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1862,
+     "continuityErrS": 0,
+     "contentT": 1.1139
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1878,
+     "continuityErrS": 0,
+     "contentT": 1.314
+    },
+    {
+     "target": 2.305,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1143,
+     "continuityErrS": 0,
+     "contentT": 2.4909
+    },
+    {
+     "target": 4.611,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1155,
+     "continuityErrS": 0,
+     "contentT": 4.986
+    },
+    {
+     "target": 5.546,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1866,
+     "continuityErrS": 0,
+     "contentT": 5.6599
+    },
+    {
+     "target": 6.222,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1869,
+     "continuityErrS": 0,
+     "contentT": 6.3359
+    },
+    {
+     "target": 6.916,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1868,
+     "continuityErrS": 0,
+     "contentT": 7.0299
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 2.9015,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.7015,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.1157,
+     "deltaAfter": -0.1144,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.007,
+     "maxStepS": 0.107,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.921,
+    "nccB": 0.925,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0485,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.36,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.36
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.36
+    },
+    {
+     "ev": "ended",
+     "t": 9.36
+    },
+    {
+     "ev": "ended",
+     "t": 9.36
+    },
+    {
+     "ev": "ended",
+     "t": 9.36
+    }
+   ],
+   "wallMs": 58694
+  },
+  {
+   "file": "L-mpeg25-8k-mono-concat.A2.mp3",
+   "kind": "A2",
+   "refDuration": 9.221875,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 9.288,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1872,
+     "continuityErrS": 0,
+     "contentT": 1.314
+    },
+    {
+     "target": 2.305,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1869,
+     "continuityErrS": 0,
+     "contentT": 2.6138
+    },
+    {
+     "target": 4.611,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.115,
+     "continuityErrS": 0,
+     "contentT": 4.986
+    },
+    {
+     "target": 5.546,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1146,
+     "continuityErrS": 0,
+     "contentT": 5.7319
+    },
+    {
+     "target": 6.222,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1143,
+     "continuityErrS": 0,
+     "contentT": 6.6457
+    },
+    {
+     "target": 6.916,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1142,
+     "continuityErrS": 0,
+     "contentT": 7.1019
+    },
+    {
+     "target": 6.916,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1143,
+     "continuityErrS": 0,
+     "contentT": 7.2909
+    },
+    {
+     "target": 6.222,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1152,
+     "continuityErrS": 0,
+     "contentT": 6.6457
+    },
+    {
+     "target": 5.546,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1151,
+     "continuityErrS": 0,
+     "contentT": 5.9257
+    },
+    {
+     "target": 4.611,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1146,
+     "continuityErrS": 0,
+     "contentT": 4.986
+    },
+    {
+     "target": 2.305,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.187,
+     "continuityErrS": 0,
+     "contentT": 2.6138
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.187,
+     "continuityErrS": 0,
+     "contentT": 1.314
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1869,
+     "continuityErrS": 0,
+     "contentT": 1.314
+    },
+    {
+     "target": 2.305,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.305,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1865,
+     "continuityErrS": 0,
+     "contentT": 2.6138
+    },
+    {
+     "target": 4.611,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.611,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1149,
+     "continuityErrS": 0,
+     "contentT": 4.986
+    },
+    {
+     "target": 5.546,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 5.546,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1143,
+     "continuityErrS": 0,
+     "contentT": 5.7319
+    },
+    {
+     "target": 6.222,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.222,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1145,
+     "continuityErrS": 0,
+     "contentT": 6.4399
+    },
+    {
+     "target": 6.916,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 6.916,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1144,
+     "continuityErrS": 0,
+     "contentT": 7.1019
+    }
+   ],
+   "boundaries": [
+    {
+     "boundary": 5.0459,
+     "seekOk": true,
+     "landing": 2.545899,
+     "before": {
+      "contentT": 2.9015,
+      "ncc": 1
+     },
+     "after": {
+      "contentT": 5.7015,
+      "ncc": 1
+     },
+     "shiftAcrossBoundaryS": 0,
+     "deltaBefore": -0.1866,
+     "deltaAfter": -0.1867,
+     "crossedByContent": true,
+     "zeroRunMaxS": 0.007,
+     "maxStepS": 0.112,
+     "stalledTicks": 0
+    }
+   ],
+   "rate2x": {
+    "seekOk": true,
+    "nccA": 0.923,
+    "nccB": 0.921,
+    "contentAdvanceS": 2.4,
+    "expectedAdvanceS": 2.4,
+    "crossedByContent": false,
+    "rateErrS": 0
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0483,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 9.288,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 9.288
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    },
+    {
+     "ev": "ended",
+     "t": 9.288
+    }
+   ],
+   "wallMs": 58814
+  },
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 0.1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 0.759,
+     "delta": -0.0746,
+     "continuityErrS": 0.0058,
+     "contentT": 0.3558
+    },
+    {
+     "target": 0.775,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0735,
+     "continuityErrS": 0,
+     "contentT": 1.0859
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0738,
+     "continuityErrS": 0,
+     "contentT": 1.3268
+    },
+    {
+     "target": 1.55,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0738,
+     "continuityErrS": 0,
+     "contentT": 1.8695
+    },
+    {
+     "target": 2.325,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": -1.1133,
+     "continuityErrS": -2.2089,
+     "contentT": 1.6089
+    },
+    {
+     "target": 2.325,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": -1.119,
+     "continuityErrS": -2.2089,
+     "contentT": 1.6089
+    },
+    {
+     "target": 1.55,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0679,
+     "continuityErrS": 0,
+     "contentT": 1.8695
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.068,
+     "continuityErrS": 0.0058,
+     "contentT": 1.321
+    },
+    {
+     "target": 0.775,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0685,
+     "continuityErrS": 0,
+     "contentT": 1.0859
+    },
+    {
+     "target": 0.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0735,
+     "continuityErrS": 0,
+     "contentT": 0.3558
+    },
+    {
+     "target": 0.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0734,
+     "continuityErrS": 0,
+     "contentT": 0.3616
+    },
+    {
+     "target": 0.775,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0676,
+     "continuityErrS": 0.0058,
+     "contentT": 1.0859
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 1.321
+    },
+    {
+     "target": 1.55,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0675,
+     "continuityErrS": 0,
+     "contentT": 1.8695
+    },
+    {
+     "target": 2.325,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": -1.1131,
+     "continuityErrS": -2.2101,
+     "contentT": 1.6101
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0187,
+    "continuityErrS": 0,
+    "contentT": 0.3058
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 44532
+  },
+  {
+   "file": "S22b-mpeg2-22k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 5.200499,
+   "sr": 22050,
+   "loaded": true,
+   "reportedDuration": 5.200499,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0734,
+     "continuityErrS": 0,
+     "contentT": 1.3223
+    },
+    {
+     "target": 1.3,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.3,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.074,
+     "continuityErrS": 0,
+     "contentT": 1.6097
+    },
+    {
+     "target": 2.2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0685,
+     "continuityErrS": 0,
+     "contentT": 2.5226
+    },
+    {
+     "target": 2.6,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.6,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0679,
+     "continuityErrS": 0,
+     "contentT": 2.9419
+    },
+    {
+     "target": 3.9,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.9,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.251,
+     "delta": -0.0477,
+     "continuityErrS": -4.0296,
+     "contentT": 4.2741
+    },
+    {
+     "target": 3.9,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.9,
+     "content": "LOCATED",
+     "ncc": 0.684,
+     "delta": -0.0477,
+     "continuityErrS": -4.0365,
+     "contentT": 4.2741
+    },
+    {
+     "target": 2.6,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.6,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0678,
+     "continuityErrS": 0,
+     "contentT": 2.9419
+    },
+    {
+     "target": 2.2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0742,
+     "continuityErrS": 0,
+     "contentT": 2.5226
+    },
+    {
+     "target": 1.3,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.3,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0676,
+     "continuityErrS": 0,
+     "contentT": 1.6097
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.863,
+     "delta": -0.0677,
+     "continuityErrS": 0.0058,
+     "contentT": 1.3223
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.357,
+     "delta": -0.0682,
+     "continuityErrS": 0.0063,
+     "contentT": 1.3223
+    },
+    {
+     "target": 1.3,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.559,
+     "delta": -0.068,
+     "continuityErrS": 0,
+     "contentT": 1.6097
+    },
+    {
+     "target": 2.2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0676,
+     "continuityErrS": 0,
+     "contentT": 2.5226
+    },
+    {
+     "target": 2.6,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.6,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0738,
+     "continuityErrS": 0,
+     "contentT": 2.9419
+    },
+    {
+     "target": 3.9,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.9,
+     "content": "LOCATED",
+     "ncc": 0.684,
+     "delta": -0.0477,
+     "continuityErrS": -4.0365,
+     "contentT": 4.2741
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0176,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 5.200499,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 5.200499
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 5.200499
+    },
+    {
+     "ev": "ended",
+     "t": 5.200499
+    },
+    {
+     "ev": "ended",
+     "t": 5.200499
+    },
+    {
+     "ev": "ended",
+     "t": 5.200499
+    }
+   ],
+   "wallMs": 44423
+  },
+  {
+   "file": "K-mpeg1-44k-stereo-single.control.mp3",
+   "kind": "control",
+   "refDuration": 6.1,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 6.1,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0372,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1.525,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0345,
+     "continuityErrS": 0,
+     "contentT": 1.8561
+    },
+    {
+     "target": 3.05,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0401,
+     "continuityErrS": 0,
+     "contentT": 3.3966
+    },
+    {
+     "target": 3.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0106,
+     "continuityErrS": 0,
+     "contentT": 3.4234
+    },
+    {
+     "target": 4.575,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "ncc": 0.91,
+     "delta": -0.0108,
+     "continuityErrS": 0,
+     "contentT": 4.9385
+    },
+    {
+     "target": 4.575,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "ncc": 0.973,
+     "delta": -0.0078,
+     "continuityErrS": 0.0029,
+     "contentT": 4.9385
+    },
+    {
+     "target": 3.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0079,
+     "continuityErrS": 0,
+     "contentT": 3.4234
+    },
+    {
+     "target": 3.05,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "ncc": 0.86,
+     "delta": -0.0345,
+     "continuityErrS": 0,
+     "contentT": 3.3995
+    },
+    {
+     "target": 1.525,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "ncc": 0.873,
+     "delta": -0.0376,
+     "continuityErrS": 0,
+     "contentT": 1.859
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0344,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0367,
+     "continuityErrS": 0.0029,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1.525,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.525,
+     "content": "LOCATED",
+     "ncc": 0.998,
+     "delta": -0.0341,
+     "continuityErrS": 0.0029,
+     "contentT": 1.8561
+    },
+    {
+     "target": 3.05,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.05,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0372,
+     "continuityErrS": 0,
+     "contentT": 3.3966
+    },
+    {
+     "target": 3.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0079,
+     "continuityErrS": 0,
+     "contentT": 3.4234
+    },
+    {
+     "target": 4.575,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 4.575,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0141,
+     "continuityErrS": 0,
+     "contentT": 4.9385
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.009,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 6.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 6.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 6.1
+    },
+    {
+     "ev": "ended",
+     "t": 6.1
+    },
+    {
+     "ev": "ended",
+     "t": 6.1
+    },
+    {
+     "ev": "ended",
+     "t": 6.1
+    }
+   ],
+   "wallMs": 47430
+  },
+  {
+   "file": "S44b-mpeg1-44k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 4.2,
+   "sr": 44100,
+   "loaded": true,
+   "reportedDuration": 4.2,
+   "ctxRate": 44100,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0368,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1.05,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.05,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0378,
+     "continuityErrS": 0,
+     "contentT": 1.3594
+    },
+    {
+     "target": 1.2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.2,
+     "content": "LOCATED",
+     "ncc": 0.944,
+     "delta": -0.0348,
+     "continuityErrS": 0,
+     "contentT": 1.5194
+    },
+    {
+     "target": 2.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0369,
+     "continuityErrS": 0,
+     "contentT": 2.4301
+    },
+    {
+     "target": 3.15,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.15,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.419,
+     "delta": -0.011,
+     "continuityErrS": -2.073,
+     "contentT": 3.5011
+    },
+    {
+     "target": 3.15,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.15,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.419,
+     "delta": -0.0082,
+     "continuityErrS": -2.073,
+     "contentT": 3.5011
+    },
+    {
+     "target": 2.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0371,
+     "continuityErrS": 0,
+     "contentT": 2.4301
+    },
+    {
+     "target": 1.2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0371,
+     "continuityErrS": 0,
+     "contentT": 1.5165
+    },
+    {
+     "target": 1.05,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.05,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0397,
+     "continuityErrS": 0,
+     "contentT": 1.3597
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 0.961,
+     "delta": -0.0397,
+     "continuityErrS": 0.0029,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0428,
+     "continuityErrS": 0,
+     "contentT": 1.3068
+    },
+    {
+     "target": 1.05,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.05,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0367,
+     "continuityErrS": 0,
+     "contentT": 1.3591
+    },
+    {
+     "target": 1.2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0427,
+     "continuityErrS": 0,
+     "contentT": 1.5165
+    },
+    {
+     "target": 2.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.034,
+     "continuityErrS": 0,
+     "contentT": 2.4301
+    },
+    {
+     "target": 3.15,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.15,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.419,
+     "delta": -0.0077,
+     "continuityErrS": -2.073,
+     "contentT": 3.5011
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0117,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 4.2,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 4.2
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 4.2
+    },
+    {
+     "ev": "ended",
+     "t": 4.2
+    },
+    {
+     "ev": "ended",
+     "t": 4.2
+    },
+    {
+     "ev": "ended",
+     "t": 4.2
+    },
+    {
+     "ev": "ended",
+     "t": 4.2
+    },
+    {
+     "ev": "ended",
+     "t": 4.2
+    },
+    {
+     "ev": "ended",
+     "t": 4.2
+    }
+   ],
+   "wallMs": 47084
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 4,
+   "sr": 24000,
+   "loaded": true,
+   "reportedDuration": 4,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0623,
+     "continuityErrS": 0,
+     "contentT": 1.3105
+    },
+    {
+     "target": 2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.068,
+     "continuityErrS": 0,
+     "contentT": 2.2433
+    },
+    {
+     "target": 3,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "delta": -0.0383,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35
+    },
+    {
+     "target": 3,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "delta": -0.0437,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35
+    },
+    {
+     "target": 2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.063,
+     "continuityErrS": 0.0053,
+     "contentT": 2.342
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0675,
+     "continuityErrS": 0,
+     "contentT": 1.3105
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0677,
+     "continuityErrS": 0,
+     "contentT": 1.3105
+    },
+    {
+     "target": 2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.0683,
+     "continuityErrS": 0,
+     "contentT": 2.342
+    },
+    {
+     "target": 3,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "delta": -0.0395,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0217,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 4
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    }
+   ],
+   "wallMs": 28788
+  },
+  {
+   "file": "S08-mpeg25-8k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 5,
+   "sr": 8000,
+   "loaded": true,
+   "reportedDuration": 5,
+   "ctxRate": 8000,
+   "ctxState": "running",
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1864,
+     "continuityErrS": 0,
+     "contentT": 1.314
+    },
+    {
+     "target": 1.25,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.25,
+     "content": "LOCATED",
+     "ncc": 0.987,
+     "delta": -0.1867,
+     "continuityErrS": 0,
+     "contentT": 1.3639
+    },
+    {
+     "target": 2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1149,
+     "continuityErrS": 0,
+     "contentT": 2.2019
+    },
+    {
+     "target": 2.5,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.5,
+     "content": "LOCATED",
+     "ncc": 0.999,
+     "delta": -0.115,
+     "continuityErrS": 0,
+     "contentT": 2.6859
+    },
+    {
+     "target": 3.75,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.75,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.485,
+     "delta": -0.1153,
+     "continuityErrS": -0.7478,
+     "contentT": 4.2695
+    },
+    {
+     "target": 3.75,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.75,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.485,
+     "delta": -0.1148,
+     "continuityErrS": -0.7478,
+     "contentT": 4.2695
+    },
+    {
+     "target": 2.5,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.5,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1148,
+     "continuityErrS": 0,
+     "contentT": 2.9015
+    },
+    {
+     "target": 2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1144,
+     "continuityErrS": 0,
+     "contentT": 2.394
+    },
+    {
+     "target": 1.25,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.25,
+     "content": "LOCATED",
+     "ncc": 0.987,
+     "delta": -0.1867,
+     "continuityErrS": 0,
+     "contentT": 1.3639
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1882,
+     "continuityErrS": 0,
+     "contentT": 1.1299
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1865,
+     "continuityErrS": 0,
+     "contentT": 1.1139
+    },
+    {
+     "target": 1.25,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.25,
+     "content": "LOCATED",
+     "ncc": 0.987,
+     "delta": -0.1864,
+     "continuityErrS": 0,
+     "contentT": 1.3639
+    },
+    {
+     "target": 2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1167,
+     "continuityErrS": 0,
+     "contentT": 2.1859
+    },
+    {
+     "target": 2.5,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.5,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -0.1148,
+     "continuityErrS": 0,
+     "contentT": 2.9015
+    },
+    {
+     "target": 3.75,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3.75,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.485,
+     "delta": -0.1145,
+     "continuityErrS": -0.7478,
+     "contentT": 4.2695
+    }
+   ],
+   "boundaries": [],
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "delta": -0.0483,
+    "continuityErrS": 0,
+    "contentT": 0.3
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 5
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "ended",
+     "t": 5
+    },
+    {
+     "ev": "ended",
+     "t": 5
+    },
+    {
+     "ev": "ended",
+     "t": 5
+    },
+    {
+     "ev": "ended",
+     "t": 5
+    }
+   ],
+   "wallMs": 43948
+  }
+ ],
+ "console": [
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+  "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)"
+ ]
+}

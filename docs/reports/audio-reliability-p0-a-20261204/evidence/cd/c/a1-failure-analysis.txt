@@ -1,0 +1,22 @@
+fixture | Naudio | Nphys | info frames (incl. leading) | Xframes | Xframes-Naudio | inner Info | Q1 | src first delay/last padding | cand delay/padding | Q5 | PCM equal (Q3)
+filipenses-localdev.mp3 | 38047 | 38051 | 4 | 38050 | 3 | 3 | FAIL | 576 / 795 | 576 / 0 | FAIL | PASS
+A-concat.mp3 | 600 | 604 | 4 | 603 | 3 | 3 | FAIL | 576 / 900 | 576 / 0 | FAIL | PASS
+B-same-audio-other-tags.mp3 | 600 | 604 | 4 | 603 | 3 | 3 | FAIL | 576 / 900 | 576 / 0 | FAIL | PASS
+C-other-audio-same-durations.mp3 | 600 | 604 | 4 | 603 | 3 | 3 | FAIL | 576 / 900 | 576 / 0 | FAIL | PASS
+D-id3v1-trailers.mp3 | 600 | 604 | 4 | 603 | 3 | 3 | FAIL | 576 / 900 | 576 / 0 | FAIL | PASS
+E-mixed-sample-rates.mp3 | REJECTED by pre-check (expected): mixed_mpeg_parameters
+F-junk-between.mp3 | REJECTED by pre-check (expected): junk_bytes
+G-large-id3.mp3 | 323 | 325 | 2 | 324 | 1 | 1 | PASS | 576 / 1105 | 576 / 0 | FAIL | PASS
+H-truncated-tail.mp3 | REJECTED by pre-check (expected): truncated_tail
+I-single-file.mp3 | 121 | 122 | 1 | 121 | 0 | 0 | PASS | 576 / 765 | 576 / 765 | PASS | PASS
+J-mpeg1-44k-stereo-concat.mp3 | 525 | 528 | 3 | 527 | 2 | 2 | FAIL | 576 / 1350 | 576 / 0 | FAIL | PASS
+K-mpeg1-44k-stereo-single.mp3 | 235 | 236 | 1 | 235 | 0 | 0 | PASS | 576 / 1134 | 576 / 1134 | PASS | PASS
+L-mpeg25-8k-mono-concat.mp3 | 130 | 132 | 2 | 131 | 1 | 1 | PASS | 576 / 832 | 576 / 0 | FAIL | PASS
+M-mpeg25-11k-mono-single.mp3 | 87 | 88 | 1 | 87 | 0 | 0 | PASS | 576 / 1026 | 576 / 1026 | PASS | PASS
+N-mpeg2-24k-mono-concat.mp3 | 317 | 319 | 2 | 318 | 1 | 1 | PASS | 576 / 672 | 576 / 0 | FAIL | PASS
+O-mixed-22k-24k-concat.mp3 | REJECTED by pre-check (expected): mixed_mpeg_parameters
+P-reservoir-dependency-at-boundary.mp3 | 309 | 310 | 1 | 309 | 0 | 0 | PASS | 576 / 666 | 576 / 0 | FAIL | PASS
+P2-reservoir-after-segment-start.mp3 | REJECTED by pre-check (expected): reservoir_dependency_at_segment_start
+Q-free-format-patched.mp3 | REJECTED by pre-check (expected): no_valid_layer3_frames,junk_bytes
+R-corrupt-region-filipenses.mp3 | REJECTED by pre-check (expected): junk_bytes
+relation Xframes - Naudio == inner Info frames on all accepted: True

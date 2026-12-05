@@ -1,0 +1,11 @@
+# Local dev maps (read-only export with export-local-map-timings.sql; timing fields only, no text). Export sha256:
+523a80624dc382819559c394560e71f7f221e44e8401b02bf5f29307a00d880c  map_Crimen_y_Castigo.json
+921310d0a989bff50963fbd046fa6feda53c2da37d09697d8570fb9e682941df  map_Filipenses.json
+3e5d0ddd3b50fa592d4e61264153fa4f82d8fd33433a654478c0de4c43300b69  map_Marianela.json
+85b3c808799898d5ae5ff16576bf42cac96c8d0160580efebfd6da98f7da7429  map_Santiago.json
+# seek_model.py sha256: 5f709e93c63fedd0bac13a5bfe56fd9984b475fa8532ebd9ecc82df1cfe4e00a; L_MIN=0.10 s
+{"map": "map_Filipenses.json", "elements": 223, "narratable": 112, "classes": {"REACHABLE": 112, "SUB_RESOLUTION": 0, "OBSCURED": 0}, "adjacent_overlaps_start_sorted": {"partial": 0, "contained": 1, "identical_start": 0}, "narratable_shorter_than_L_MIN": 0, "b_rule_false_confirmations": 0, "min_duration_s": 2.793}
+{"map": "map_Santiago.json", "elements": 236, "narratable": 118, "classes": {"REACHABLE": 118, "SUB_RESOLUTION": 0, "OBSCURED": 0}, "adjacent_overlaps_start_sorted": {"partial": 0, "contained": 0, "identical_start": 0}, "narratable_shorter_than_L_MIN": 0, "b_rule_false_confirmations": 0, "min_duration_s": 2.23}
+{"map": "map_Marianela.json", "elements": 3473, "narratable": 2208, "classes": {"REACHABLE": 2201, "SUB_RESOLUTION": 0, "OBSCURED": 7}, "adjacent_overlaps_start_sorted": {"partial": 274, "contained": 74, "identical_start": 32}, "narratable_shorter_than_L_MIN": 0, "b_rule_false_confirmations": 33, "min_duration_s": 0.22}
+{"map": "map_Crimen_y_Castigo.json", "elements": 7834, "narratable": 7779, "classes": {"REACHABLE": 7642, "SUB_RESOLUTION": 137, "OBSCURED": 0}, "adjacent_overlaps_start_sorted": {"partial": 0, "contained": 0, "identical_start": 0}, "narratable_shorter_than_L_MIN": 138, "b_rule_false_confirmations": 0, "min_duration_s": 0.022}
+rc=0

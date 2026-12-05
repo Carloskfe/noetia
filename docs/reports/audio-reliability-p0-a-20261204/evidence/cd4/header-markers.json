@@ -1,0 +1,470 @@
+[
+ {
+  "input": "filipenses-localdev",
+  "source_ffmpeg_samples": 21913967,
+  "variants": {
+   "lame-marker-blank": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 38047,
+     "bytes": 7951227,
+     "encoder": "LAME",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 38047,
+     "bytes": 7951227,
+     "encoder": "LAME\u0000\u0000\u0000\u0000\u0000",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 7951227,
+     "music_crc": 7466,
+     "tag_crc": 31834,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 993.854694,
+     "stream_start": "0.050113"
+    },
+    "ffmpeg_samples": 21913967,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 21913967,
+    "gst_duration_s": 993.854694
+   },
+   "lame-marker-a2": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 38047,
+     "bytes": 7951227,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 38047,
+     "bytes": 7951227,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 7951227,
+     "music_crc": 7466,
+     "tag_crc": 25452,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 993.854694,
+     "stream_start": "0.050113"
+    },
+    "ffmpeg_samples": 21913967,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 21913967,
+    "gst_duration_s": 993.854694
+   }
+  }
+ },
+ {
+  "input": "I-single-file",
+  "source_ffmpeg_samples": 68355,
+  "variants": {
+   "lame-marker-blank": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 121,
+     "bytes": 25468,
+     "encoder": "LAME",
+     "delay": 576,
+     "padding": 765
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 121,
+     "bytes": 25468,
+     "encoder": "LAME\u0000\u0000\u0000\u0000\u0000",
+     "delay": 576,
+     "padding": 765,
+     "music_length": 25468,
+     "music_crc": 24242,
+     "tag_crc": 29126,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 3.1,
+     "stream_start": "0.050113"
+    },
+    "ffmpeg_samples": 68355,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 68355,
+    "gst_duration_s": 3.1
+   },
+   "lame-marker-a2": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 121,
+     "bytes": 25468,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 765
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 121,
+     "bytes": 25468,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 765,
+     "music_length": 25468,
+     "music_crc": 24242,
+     "tag_crc": 28400,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 3.1,
+     "stream_start": "0.050113"
+    },
+    "ffmpeg_samples": 68355,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 68355,
+    "gst_duration_s": 3.1
+   }
+  }
+ },
+ {
+  "input": "J-mpeg1-44k-stereo-concat",
+  "source_ffmpeg_samples": 603695,
+  "variants": {
+   "lame-marker-blank": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 525,
+     "bytes": 219635,
+     "encoder": "LAME",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 525,
+     "bytes": 219635,
+     "encoder": "LAME\u0000\u0000\u0000\u0000\u0000",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 219635,
+     "music_crc": 16669,
+     "tag_crc": 55552,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 13.701224,
+     "stream_start": "0.025057"
+    },
+    "ffmpeg_samples": 603695,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 603695,
+    "gst_duration_s": 13.701224
+   },
+   "lame-marker-a2": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 525,
+     "bytes": 219635,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 525,
+     "bytes": 219635,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 219635,
+     "music_crc": 16669,
+     "tag_crc": 50742,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 13.701224,
+     "stream_start": "0.025057"
+    },
+    "ffmpeg_samples": 603695,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 603695,
+    "gst_duration_s": 13.701224
+   }
+  }
+ },
+ {
+  "input": "N-mpeg2-24k-mono-concat",
+  "source_ffmpeg_samples": 181487,
+  "variants": {
+   "lame-marker-blank": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 317,
+     "bytes": 61056,
+     "encoder": "LAME",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 317,
+     "bytes": 61056,
+     "encoder": "LAME\u0000\u0000\u0000\u0000\u0000",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 61056,
+     "music_crc": 27832,
+     "tag_crc": 57938,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 7.584,
+     "stream_start": "0.046042"
+    },
+    "ffmpeg_samples": 181487,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 181487,
+    "gst_duration_s": 7.584
+   },
+   "lame-marker-a2": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 317,
+     "bytes": 61056,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 317,
+     "bytes": 61056,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 61056,
+     "music_crc": 27832,
+     "tag_crc": 64868,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 7.584,
+     "stream_start": "0.046042"
+    },
+    "ffmpeg_samples": 181487,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 181487,
+    "gst_duration_s": 7.584
+   }
+  }
+ },
+ {
+  "input": "L-mpeg25-8k-mono-concat",
+  "source_ffmpeg_samples": 73775,
+  "variants": {
+   "lame-marker-blank": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 130,
+     "bytes": 18936,
+     "encoder": "LAME",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 130,
+     "bytes": 18936,
+     "encoder": "LAME\u0000\u0000\u0000\u0000\u0000",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 18936,
+     "music_crc": 18332,
+     "tag_crc": 29872,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 9.288,
+     "stream_start": "0.138125"
+    },
+    "ffmpeg_samples": 73775,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 73775,
+    "gst_duration_s": 9.288
+   },
+   "lame-marker-a2": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 130,
+     "bytes": 18936,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 130,
+     "bytes": 18936,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 0,
+     "music_length": 18936,
+     "music_crc": 18332,
+     "tag_crc": 27526,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 9.288,
+     "stream_start": "0.138125"
+    },
+    "ffmpeg_samples": 73775,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 73775,
+    "gst_duration_s": 9.288
+   }
+  }
+ },
+ {
+  "input": "S24c-mpeg2-24k-single",
+  "source_ffmpeg_samples": 84000,
+  "variants": {
+   "lame-marker-blank": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 148,
+     "bytes": 28608,
+     "encoder": "LAME",
+     "delay": 576,
+     "padding": 672
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 148,
+     "bytes": 28608,
+     "encoder": "LAME\u0000\u0000\u0000\u0000\u0000",
+     "delay": 576,
+     "padding": 672,
+     "music_length": 28608,
+     "music_crc": 47219,
+     "tag_crc": 50555,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 3.5,
+     "stream_start": "0.046042"
+    },
+    "ffmpeg_samples": 84000,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 84000,
+    "gst_duration_s": 3.5
+   },
+   "lame-marker-a2": {
+    "our_parser": {
+     "tag": "Info",
+     "frames": 148,
+     "bytes": 28608,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 672
+    },
+    "independent": {
+     "tag": "Info",
+     "flags": 15,
+     "frames": 148,
+     "bytes": 28608,
+     "encoder": "LAME-A2v2",
+     "delay": 576,
+     "padding": 672,
+     "music_length": 28608,
+     "music_crc": 47219,
+     "tag_crc": 55885,
+     "tag_crc_ok": true
+    },
+    "toc0": 0,
+    "ffprobe": {
+     "format_duration": 3.5,
+     "stream_start": "0.046042"
+    },
+    "ffmpeg_samples": 84000,
+    "ffmpeg_samples_minus_source": 0,
+    "ffmpeg_start_offset": {
+     "offset_samples": 0,
+     "exact": true
+    },
+    "gst_samples": 84000,
+    "gst_duration_s": 3.5
+   }
+  }
+ }
+]

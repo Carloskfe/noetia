@@ -1,0 +1,2283 @@
+[
+ {
+  "fixture": "inputs/L1/filipenses-localdev.mp3",
+  "source": {
+   "bytes": 7955456,
+   "sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 38051,
+    "audio": 38047,
+    "info": 4,
+    "id3v2": 3067,
+    "id3v1": 512,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 7954295,
+   "sha256": "15e5c33c482c57649c27eae9a858452757785f9c62e69dcd381ede92d0452fb9",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 38051,
+    "Naudio": 38047,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 3,
+    "Xframes": 38050,
+    "Xbytes": 7954295,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 993.959184,
+    "Dframes_audio_s": 993.880816,
+    "Dheader_minus_Dframes_s": 0.078367,
+    "ffprobe_duration_s": 993.933061,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 21913967,
+    "sha256": "77ddac4bbf6eddebbd1186d0c95181e3f7da7ff751d8fe40925912b17cd2d87f",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 21913967,
+    "sha256": "77ddac4bbf6eddebbd1186d0c95181e3f7da7ff751d8fe40925912b17cd2d87f",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 21913967,
+    "src_samples_gapless_off": 21915072,
+    "cand_samples_gapless_on": 21913967,
+    "cand_samples_gapless_off": 21915072,
+    "frame_samples": 21915072,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 795
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 4,
+   "cand_id3v2_bytes": 2034,
+   "cand_id3v1_bytes": 384
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "15e5c33c482c57649c27eae9a858452757785f9c62e69dcd381ede92d0452fb9",
+   "sha_run2": "15e5c33c482c57649c27eae9a858452757785f9c62e69dcd381ede92d0452fb9"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/A-concat.mp3",
+  "source": {
+   "bytes": 126477,
+   "sha256": "d93f79c5e8a03157ddaf83809ad4f871eab66c4b0794f2a41e37e50a66487b17",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 604,
+    "audio": 600,
+    "info": 4,
+    "id3v2": 260,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 126412,
+   "sha256": "499693c9092173d138318de6245e3657ab7917d34b770ea3f1cb8b2d4a7458bf",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 604,
+    "Naudio": 600,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 3,
+    "Xframes": 603,
+    "Xbytes": 126412,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 15.751837,
+    "Dframes_audio_s": 15.673469,
+    "Dheader_minus_Dframes_s": 0.078367,
+    "ffprobe_duration_s": 15.725714,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b987d3b8be8aaacd1d8b2239a8d039cf3205a581e7fe93d897c680fbd416eaf2",
+    "rc": 0,
+    "permitted_diagnostics": 6
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b987d3b8be8aaacd1d8b2239a8d039cf3205a581e7fe93d897c680fbd416eaf2",
+    "rc": 0,
+    "permitted_diagnostics": 6
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 344495,
+    "src_samples_gapless_off": 345600,
+    "cand_samples_gapless_on": 344495,
+    "cand_samples_gapless_off": 345600,
+    "frame_samples": 345600,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 900
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 4,
+   "cand_id3v2_bytes": 195,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "499693c9092173d138318de6245e3657ab7917d34b770ea3f1cb8b2d4a7458bf",
+   "sha_run2": "499693c9092173d138318de6245e3657ab7917d34b770ea3f1cb8b2d4a7458bf"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/B-same-audio-other-tags.mp3",
+  "source": {
+   "bytes": 126517,
+   "sha256": "a68ca9b6413927d26f65b5b58e07311176183c80b7b58212a93aaa706cbe36fc",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 604,
+    "audio": 600,
+    "info": 4,
+    "id3v2": 300,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 126452,
+   "sha256": "38eccd1d7ba78b2bc6ca8e160956f54339075923d019aebb56324376eb627a85",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 604,
+    "Naudio": 600,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 3,
+    "Xframes": 603,
+    "Xbytes": 126452,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 15.751837,
+    "Dframes_audio_s": 15.673469,
+    "Dheader_minus_Dframes_s": 0.078367,
+    "ffprobe_duration_s": 15.725714,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b987d3b8be8aaacd1d8b2239a8d039cf3205a581e7fe93d897c680fbd416eaf2",
+    "rc": 0,
+    "permitted_diagnostics": 6
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b987d3b8be8aaacd1d8b2239a8d039cf3205a581e7fe93d897c680fbd416eaf2",
+    "rc": 0,
+    "permitted_diagnostics": 6
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 344495,
+    "src_samples_gapless_off": 345600,
+    "cand_samples_gapless_on": 344495,
+    "cand_samples_gapless_off": 345600,
+    "frame_samples": 345600,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 900
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 4,
+   "cand_id3v2_bytes": 235,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "38eccd1d7ba78b2bc6ca8e160956f54339075923d019aebb56324376eb627a85",
+   "sha_run2": "38eccd1d7ba78b2bc6ca8e160956f54339075923d019aebb56324376eb627a85"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/C-other-audio-same-durations.mp3",
+  "source": {
+   "bytes": 126477,
+   "sha256": "bf8b6860588091e17689debf3f1bf49aed11482cf742a49d82d0a62a22fa768c",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 604,
+    "audio": 600,
+    "info": 4,
+    "id3v2": 260,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 126412,
+   "sha256": "4ec4c67a58c116ab73ec4404788f6fc9f29e54b7388071c05fe71d9c6510a129",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 604,
+    "Naudio": 600,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 3,
+    "Xframes": 603,
+    "Xbytes": 126412,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 15.751837,
+    "Dframes_audio_s": 15.673469,
+    "Dheader_minus_Dframes_s": 0.078367,
+    "ffprobe_duration_s": 15.725714,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b48d02e00a3857b9ca40d29db829c9782b14750fe8e12c38ff6612fac84a4bfd",
+    "rc": 0,
+    "permitted_diagnostics": 6
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b48d02e00a3857b9ca40d29db829c9782b14750fe8e12c38ff6612fac84a4bfd",
+    "rc": 0,
+    "permitted_diagnostics": 6
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 344495,
+    "src_samples_gapless_off": 345600,
+    "cand_samples_gapless_on": 344495,
+    "cand_samples_gapless_off": 345600,
+    "frame_samples": 345600,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 900
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 4,
+   "cand_id3v2_bytes": 195,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "4ec4c67a58c116ab73ec4404788f6fc9f29e54b7388071c05fe71d9c6510a129",
+   "sha_run2": "4ec4c67a58c116ab73ec4404788f6fc9f29e54b7388071c05fe71d9c6510a129"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/D-id3v1-trailers.mp3",
+  "source": {
+   "bytes": 126989,
+   "sha256": "fdcaebc92deb220359aeee8069f69f2a2b4fd3aef1658d3725c55a965f04ceed",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 604,
+    "audio": 600,
+    "info": 4,
+    "id3v2": 260,
+    "id3v1": 512,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 126796,
+   "sha256": "cb793004ac2ac580730beb4a40134cf0d227274e6b40c11c3a20dc76c527910a",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 604,
+    "Naudio": 600,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 3,
+    "Xframes": 603,
+    "Xbytes": 126796,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 15.751837,
+    "Dframes_audio_s": 15.673469,
+    "Dheader_minus_Dframes_s": 0.078367,
+    "ffprobe_duration_s": 15.725714,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b987d3b8be8aaacd1d8b2239a8d039cf3205a581e7fe93d897c680fbd416eaf2",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 344495,
+    "sha256": "b987d3b8be8aaacd1d8b2239a8d039cf3205a581e7fe93d897c680fbd416eaf2",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 344495,
+    "src_samples_gapless_off": 345600,
+    "cand_samples_gapless_on": 344495,
+    "cand_samples_gapless_off": 345600,
+    "frame_samples": 345600,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 900
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 4,
+   "cand_id3v2_bytes": 195,
+   "cand_id3v1_bytes": 384
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "cb793004ac2ac580730beb4a40134cf0d227274e6b40c11c3a20dc76c527910a",
+   "sha_run2": "cb793004ac2ac580730beb4a40134cf0d227274e6b40c11c3a20dc76c527910a"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/E-mixed-sample-rates.mp3",
+  "source": {
+   "bytes": 72633,
+   "sha256": "de0c6b198a08300f6037146dd0d828b07b00c12c982239b885606f22224ffbc6",
+   "params": [
+    "MPEG-2/22050/mono",
+    "MPEG-2/24000/mono"
+   ],
+   "totals": {
+    "physical": 357,
+    "audio": 354,
+    "info": 3,
+    "id3v2": 204,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "mixed_mpeg_parameters"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/F-junk-between.mp3",
+  "source": {
+   "bytes": 68562,
+   "sha256": "c6de19a45172c35488fcbcd20744b30c9a39ab2b8005bc752ffab0d2f73dab65",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 325,
+    "audio": 323,
+    "info": 2,
+    "id3v2": 130,
+    "id3v1": 0,
+    "junk": 517,
+    "junk_runs": 1,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "junk_bytes",
+     "at": 25559
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "junk_bytes"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/G-large-id3.mp3",
+  "source": {
+   "bytes": 368361,
+   "sha256": "9c239c54e1d9a58f6e8d4aa8a3958c733a4b5a34fbf67ac0e120da82a14d27ae",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 325,
+    "audio": 323,
+    "info": 2,
+    "id3v2": 300446,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 67980,
+   "sha256": "67594f653ab5e2c2811f96d4a8909b2623cd52ad1b39be83478739e2a8bccebf",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 325,
+    "Naudio": 323,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 1,
+    "Xframes": 324,
+    "Xbytes": 67980,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 8.463673,
+    "Dframes_audio_s": 8.437551,
+    "Dheader_minus_Dframes_s": 0.026122,
+    "ffprobe_duration_s": 8.437551,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 184943,
+    "sha256": "51b6cb47f6e7bb83811f90c5f38a6fb4b95d2f1e5f6b9db935403920aa965319",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 184943,
+    "sha256": "51b6cb47f6e7bb83811f90c5f38a6fb4b95d2f1e5f6b9db935403920aa965319",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 184943,
+    "src_samples_gapless_off": 186048,
+    "cand_samples_gapless_on": 184943,
+    "cand_samples_gapless_off": 186048,
+    "frame_samples": 186048,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 1105
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 2,
+   "cand_id3v2_bytes": 65,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "67594f653ab5e2c2811f96d4a8909b2623cd52ad1b39be83478739e2a8bccebf",
+   "sha_run2": "67594f653ab5e2c2811f96d4a8909b2623cd52ad1b39be83478739e2a8bccebf"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/H-truncated-tail.mp3",
+  "source": {
+   "bytes": 126377,
+   "sha256": "5de34fda0f0e9e36ea2298fb4b9721cf4e280ac3331ad91f4acd68bfe67696fa",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 603,
+    "audio": 599,
+    "info": 4,
+    "id3v2": 260,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 109
+   },
+   "errors": [
+    {
+     "code": "truncated_frame",
+     "at": 126268
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "truncated_frame"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L2/I-single-file.mp3",
+  "source": {
+   "bytes": 25559,
+   "sha256": "1c003e70459058cbf842d2140e286b9b6463e625095aaf814bb54ca02a2de73c",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 122,
+    "audio": 121,
+    "info": 1,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 25494,
+   "sha256": "1737ce0e1f6eab6690ac9e132a258dc2d0cd1fdc755d2cd15dd6a29042afd45f",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 122,
+    "Naudio": 121,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 0,
+    "Xframes": 121,
+    "Xbytes": 25494,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 3.160816,
+    "Dframes_audio_s": 3.160816,
+    "Dheader_minus_Dframes_s": 0.0,
+    "ffprobe_duration_s": 3.1,
+    "delay": 576,
+    "padding": 765
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 68355,
+    "sha256": "331540d21010df7952f9be0605ab4903373cf35cac3d898e3a0b616f8cf272d5",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 68355,
+    "sha256": "331540d21010df7952f9be0605ab4903373cf35cac3d898e3a0b616f8cf272d5",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 68355,
+    "src_samples_gapless_off": 69696,
+    "cand_samples_gapless_on": 68355,
+    "cand_samples_gapless_off": 69696,
+    "frame_samples": 69696,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 765
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 765
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 1,
+   "cand_id3v2_bytes": 0,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "1737ce0e1f6eab6690ac9e132a258dc2d0cd1fdc755d2cd15dd6a29042afd45f",
+   "sha_run2": "1737ce0e1f6eab6690ac9e132a258dc2d0cd1fdc755d2cd15dd6a29042afd45f"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 25494
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/J-mpeg1-44k-stereo-concat.mp3",
+  "source": {
+   "bytes": 220864,
+   "sha256": "aa9ded2f044a2b89947ccb599e756b803e1f5bc1760fa6a5ddb83af5e56e4074",
+   "params": [
+    "MPEG-1/44100/stereo"
+   ],
+   "totals": {
+    "physical": 528,
+    "audio": 525,
+    "info": 3,
+    "id3v2": 186,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 220802,
+   "sha256": "f2734d479c84158628e10e0f8865dfbd9d07afa04a33b277b439a550043bb8e1",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 1152,
+    "sr": 44100,
+    "Nphys": 528,
+    "Naudio": 525,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 2,
+    "Xframes": 527,
+    "Xbytes": 220802,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 13.766531,
+    "Dframes_audio_s": 13.714286,
+    "Dheader_minus_Dframes_s": 0.052245,
+    "ffprobe_duration_s": 13.753469,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 603695,
+    "sha256": "ce547becd8f6d5fa155f9e2475829de065c55fb9cc9967547fd9a3992cf047d5",
+    "rc": 0,
+    "permitted_diagnostics": 4
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 603695,
+    "sha256": "ce547becd8f6d5fa155f9e2475829de065c55fb9cc9967547fd9a3992cf047d5",
+    "rc": 0,
+    "permitted_diagnostics": 4
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 603695,
+    "src_samples_gapless_off": 604800,
+    "cand_samples_gapless_on": 603695,
+    "cand_samples_gapless_off": 604800,
+    "frame_samples": 604800,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 1350
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    },
+    "independent_chapter_timeline": {
+     "chapter_decoded_samples": [
+      185220,
+      269010,
+      145530
+     ],
+     "chapter_starts_independent": [
+      0,
+      185220,
+      454230
+     ],
+     "chapter_starts_source_as_served": [
+      0,
+      185519,
+      456239
+     ],
+     "boundary_offsets_samples": [
+      0,
+      299,
+      2009
+     ],
+     "total_independent": 599760,
+     "total_source_as_served": 603695
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 3,
+   "cand_id3v2_bytes": 124,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "f2734d479c84158628e10e0f8865dfbd9d07afa04a33b277b439a550043bb8e1",
+   "sha_run2": "f2734d479c84158628e10e0f8865dfbd9d07afa04a33b277b439a550043bb8e1"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/K-mpeg1-44k-stereo-single.mp3",
+  "source": {
+   "bytes": 98699,
+   "sha256": "999c2eeaa42c4b691215c760dd94c4a00bd809a5b057d8efe91c61fdf4bf55b0",
+   "params": [
+    "MPEG-1/44100/stereo"
+   ],
+   "totals": {
+    "physical": 236,
+    "audio": 235,
+    "info": 1,
+    "id3v2": 62,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 98637,
+   "sha256": "d83574ffac45a890187295275ba085ce3a97243407edbed00363c99ca98ddc73",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 1152,
+    "sr": 44100,
+    "Nphys": 236,
+    "Naudio": 235,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 0,
+    "Xframes": 235,
+    "Xbytes": 98637,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 6.138776,
+    "Dframes_audio_s": 6.138776,
+    "Dheader_minus_Dframes_s": 0.0,
+    "ffprobe_duration_s": 6.1,
+    "delay": 576,
+    "padding": 1134
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 269010,
+    "sha256": "14cdc995e5f233de4ae22c74a8ae5a70e27f3ab6a62e6a74460289ce6859eb05",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 269010,
+    "sha256": "14cdc995e5f233de4ae22c74a8ae5a70e27f3ab6a62e6a74460289ce6859eb05",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 269010,
+    "src_samples_gapless_off": 270720,
+    "cand_samples_gapless_on": 269010,
+    "cand_samples_gapless_off": 270720,
+    "frame_samples": 270720,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 1134
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 1134
+    },
+    "independent_chapter_timeline": {
+     "chapter_decoded_samples": [
+      269010
+     ],
+     "chapter_starts_independent": [
+      0
+     ],
+     "chapter_starts_source_as_served": [
+      0
+     ],
+     "boundary_offsets_samples": [
+      0
+     ],
+     "total_independent": 269010,
+     "total_source_as_served": 269010
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 1,
+   "cand_id3v2_bytes": 0,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "d83574ffac45a890187295275ba085ce3a97243407edbed00363c99ca98ddc73",
+   "sha_run2": "d83574ffac45a890187295275ba085ce3a97243407edbed00363c99ca98ddc73"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 65536
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/L-mpeg25-8k-mono-concat.mp3",
+  "source": {
+   "bytes": 19278,
+   "sha256": "523005876f3ad6f96ba72f91acf267e7899c82928d766b2d6ba85b6241e14125",
+   "params": [
+    "MPEG-2.5/8000/mono"
+   ],
+   "totals": {
+    "physical": 132,
+    "audio": 130,
+    "info": 2,
+    "id3v2": 126,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 19215,
+   "sha256": "ee277fd3155e42ade88f0d0418bc1b76f2809dcd536489f80add26b3ae5f8ddd",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 8000,
+    "Nphys": 132,
+    "Naudio": 130,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 1,
+    "Xframes": 131,
+    "Xbytes": 19215,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 9.432,
+    "Dframes_audio_s": 9.36,
+    "Dheader_minus_Dframes_s": 0.072,
+    "ffprobe_duration_s": 9.36,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 73775,
+    "sha256": "796f8c725cc89c403da6c1aac59e824ab5495421fcc8c74017881e9b5f52bb32",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 73775,
+    "sha256": "796f8c725cc89c403da6c1aac59e824ab5495421fcc8c74017881e9b5f52bb32",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 73775,
+    "src_samples_gapless_off": 74880,
+    "cand_samples_gapless_on": 73775,
+    "cand_samples_gapless_off": 74880,
+    "frame_samples": 74880,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 832
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    },
+    "independent_chapter_timeline": {
+     "chapter_decoded_samples": [
+      40000,
+      32000
+     ],
+     "chapter_starts_independent": [
+      0,
+      40000
+     ],
+     "chapter_starts_source_as_served": [
+      0,
+      40367
+     ],
+     "boundary_offsets_samples": [
+      0,
+      367
+     ],
+     "total_independent": 72000,
+     "total_source_as_served": 73775
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 2,
+   "cand_id3v2_bytes": 63,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "ee277fd3155e42ade88f0d0418bc1b76f2809dcd536489f80add26b3ae5f8ddd",
+   "sha_run2": "ee277fd3155e42ade88f0d0418bc1b76f2809dcd536489f80add26b3ae5f8ddd"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 19215
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/M-mpeg25-11k-mono-single.mp3",
+  "source": {
+   "bytes": 13907,
+   "sha256": "6818bff82d3559ee9a5ff7904b1093a3195808d35e5de3cdd7b09182d1ebfa00",
+   "params": [
+    "MPEG-2.5/11025/mono"
+   ],
+   "totals": {
+    "physical": 88,
+    "audio": 87,
+    "info": 1,
+    "id3v2": 63,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 13844,
+   "sha256": "45d62d2430d8e66e7845392e4d736134bf9e46672f59286cbb868f6bbe32cada",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 11025,
+    "Nphys": 88,
+    "Naudio": 87,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 0,
+    "Xframes": 87,
+    "Xbytes": 13844,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 4.545306,
+    "Dframes_audio_s": 4.545306,
+    "Dheader_minus_Dframes_s": 0.0,
+    "ffprobe_duration_s": 4.4,
+    "delay": 576,
+    "padding": 1026
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 48510,
+    "sha256": "86df0b719851c9427d48ad706bdbd76f703bd3b282e1eb4afa06e4cc73fd6297",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 48510,
+    "sha256": "86df0b719851c9427d48ad706bdbd76f703bd3b282e1eb4afa06e4cc73fd6297",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 48510,
+    "src_samples_gapless_off": 50112,
+    "cand_samples_gapless_on": 48510,
+    "cand_samples_gapless_off": 50112,
+    "frame_samples": 50112,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 1026
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 1026
+    },
+    "independent_chapter_timeline": {
+     "chapter_decoded_samples": [
+      48510
+     ],
+     "chapter_starts_independent": [
+      0
+     ],
+     "chapter_starts_source_as_served": [
+      0
+     ],
+     "boundary_offsets_samples": [
+      0
+     ],
+     "total_independent": 48510,
+     "total_source_as_served": 48510
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 1,
+   "cand_id3v2_bytes": 0,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "45d62d2430d8e66e7845392e4d736134bf9e46672f59286cbb868f6bbe32cada",
+   "sha_run2": "45d62d2430d8e66e7845392e4d736134bf9e46672f59286cbb868f6bbe32cada"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 13844
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/N-mpeg2-24k-mono-concat.mp3",
+  "source": {
+   "bytes": 61374,
+   "sha256": "5aa546a089d3b47b7b99b0c0d8852351b0b134e036a7151b265e5b308cd9ee3c",
+   "params": [
+    "MPEG-2/24000/mono"
+   ],
+   "totals": {
+    "physical": 319,
+    "audio": 317,
+    "info": 2,
+    "id3v2": 126,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 61311,
+   "sha256": "57ef9770f5fdf674cf732ce1b319a7fd3b0540e614030a6aa65263660989cd17",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 24000,
+    "Nphys": 319,
+    "Naudio": 317,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 1,
+    "Xframes": 318,
+    "Xbytes": 61311,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 7.632,
+    "Dframes_audio_s": 7.608,
+    "Dheader_minus_Dframes_s": 0.024,
+    "ffprobe_duration_s": 7.608,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 181487,
+    "sha256": "49dbe78f7ed9f131307c602f01e5e02d699e0dfe5d77f0992c8f3c38946db2eb",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 181487,
+    "sha256": "49dbe78f7ed9f131307c602f01e5e02d699e0dfe5d77f0992c8f3c38946db2eb",
+    "rc": 0,
+    "permitted_diagnostics": 2
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 181487,
+    "src_samples_gapless_off": 182592,
+    "cand_samples_gapless_on": 181487,
+    "cand_samples_gapless_off": 182592,
+    "frame_samples": 182592,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 672
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    },
+    "independent_chapter_timeline": {
+     "chapter_decoded_samples": [
+      96000,
+      84000
+     ],
+     "chapter_starts_independent": [
+      0,
+      96000
+     ],
+     "chapter_starts_source_as_served": [
+      0,
+      96239
+     ],
+     "boundary_offsets_samples": [
+      0,
+      239
+     ],
+     "total_independent": 180000,
+     "total_source_as_served": 181487
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 2,
+   "cand_id3v2_bytes": 63,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "57ef9770f5fdf674cf732ce1b319a7fd3b0540e614030a6aa65263660989cd17",
+   "sha_run2": "57ef9770f5fdf674cf732ce1b319a7fd3b0540e614030a6aa65263660989cd17"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 61311
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/O-mixed-22k-24k-concat.mp3",
+  "source": {
+   "bytes": 57424,
+   "sha256": "3104e6f9c2372180382315d1a8db8c715dd13e9f8664d8660f589d8261bf1682",
+   "params": [
+    "MPEG-2/22050/mono",
+    "MPEG-2/24000/mono"
+   ],
+   "totals": {
+    "physical": 288,
+    "audio": 286,
+    "info": 2,
+    "id3v2": 126,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "mixed_mpeg_parameters"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/P-reservoir-dependency-at-boundary.mp3",
+  "source": {
+   "bytes": 54814,
+   "sha256": "e3c70afd86939f395df7003f4645da7a3bf8c2ec0be0603be739dcfccfc66550",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 310,
+    "audio": 309,
+    "info": 1,
+    "id3v2": 63,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "ACCEPTED",
+  "candidate": {
+   "bytes": 54751,
+   "sha256": "62864829b29b07eed23d9d9636d932c763b1c3dc9d8f5e70fe99115bd8c60a2b",
+   "errors": []
+  },
+  "Q1": {
+   "state": "PASS",
+   "checks": {
+    "header_type_supported": true,
+    "xframes_convention": true,
+    "xbytes_equals_bytes_after_leading_id3": true,
+    "toc_bounds_monotone": true,
+    "audio_payload_frames_preserved": true,
+    "header_vs_audio_duration_explained": true
+   },
+   "values": {
+    "spf": 576,
+    "sr": 22050,
+    "Nphys": 310,
+    "Naudio": 309,
+    "leading_metadata_frames": 1,
+    "internal_metadata_frames": 0,
+    "Xframes": 309,
+    "Xbytes": 54751,
+    "header_type": "FFmpeg-Xing/Info",
+    "Dheader_s": 8.071837,
+    "Dframes_audio_s": 8.071837,
+    "Dheader_minus_Dframes_s": 0.0,
+    "ffprobe_duration_s": 8.045714,
+    "delay": 576,
+    "padding": 0
+   }
+  },
+  "Q2": {
+   "state": "PASS"
+  },
+  "Q3": {
+   "state": "PASS",
+   "reason": "identical_complete_pcm",
+   "first_differing_second": null,
+   "source": {
+    "ok": true,
+    "errors": [],
+    "samples": 176879,
+    "sha256": "3a554f4b84503d991f766c230f4c1c294c548900ea29e62be4cead85f8cb6b8e",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   },
+   "candidate": {
+    "ok": true,
+    "errors": [],
+    "samples": 176879,
+    "sha256": "3a554f4b84503d991f766c230f4c1c294c548900ea29e62be4cead85f8cb6b8e",
+    "rc": 0,
+    "permitted_diagnostics": 0
+   }
+  },
+  "Q5": {
+   "state": "MEASURED (disposition by PA)",
+   "ffmpeg": {
+    "decoder": "ffmpeg 8.0.1",
+    "rcs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "src_samples_gapless_on": 176879,
+    "src_samples_gapless_off": 177984,
+    "cand_samples_gapless_on": 176879,
+    "cand_samples_gapless_off": 177984,
+    "frame_samples": 177984,
+    "src_meta": {
+     "first_delay": 576,
+     "last_padding": 666
+    },
+    "cand_meta": {
+     "delay": 576,
+     "padding": 0
+    }
+   }
+  },
+  "Q6": {
+   "state": "PASS",
+   "scope": "no frame removed + segment starts main_data_begin = 0; does NOT prove invisible splices safe"
+  },
+  "Q8": {
+   "state": "INFO",
+   "cand_info_frames": 1,
+   "cand_id3v2_bytes": 0,
+   "cand_id3v1_bytes": 0
+  },
+  "Q9": {
+   "state": "PASS"
+  },
+  "Q14_determinism": {
+   "state": "PASS",
+   "sha_run1": "62864829b29b07eed23d9d9636d932c763b1c3dc9d8f5e70fe99115bd8c60a2b",
+   "sha_run2": "62864829b29b07eed23d9d9636d932c763b1c3dc9d8f5e70fe99115bd8c60a2b"
+  },
+  "P1": {
+   "state": "PASS",
+   "bytesRead": 54751
+  },
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/P2-reservoir-after-segment-start.mp3",
+  "source": {
+   "bytes": 54902,
+   "sha256": "96a114f98eb8331299b2effe1d7da4cca00d63579f30b47656b490a92ad60bb4",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 310,
+    "audio": 308,
+    "info": 2,
+    "id3v2": 126,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": []
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "reservoir_dependency_at_segment_start"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/Q-free-format-patched.mp3",
+  "source": {
+   "bytes": 24721,
+   "sha256": "b3a1a4424717c3c529fc332e051c103a097c554b76feae4886efc3070b1872c5",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 63,
+    "id3v1": 0,
+    "junk": 281,
+    "junk_runs": 1,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "junk_bytes",
+     "at": 63
+    },
+    {
+     "code": "unsupported_layer",
+     "at": 344
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "junk_bytes",
+   "no_valid_layer3_frames",
+   "unsupported_layer"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "inputs/L3/R-corrupt-region-filipenses.mp3",
+  "source": {
+   "bytes": 7955456,
+   "sha256": "5e1c6af4c5c9c8bb44c8728d7aa380a89a8ff510b2a7a36da021fc565724c51e",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 14347,
+    "audio": 14345,
+    "info": 2,
+    "id3v2": 1669,
+    "id3v1": 128,
+    "junk": 840,
+    "junk_runs": 1,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "junk_bytes",
+     "at": 3000025
+    },
+    {
+     "code": "unsupported_layer",
+     "at": 3000865
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "junk_bytes",
+   "unsupported_layer"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m01-id3-length-beyond-eof.mp3",
+  "source": {
+   "bytes": 25569,
+   "sha256": "1f12dc285205893acfd21605592fa53694b77745a6406148b551eab4a78a16b0",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 122,
+    "audio": 121,
+    "info": 1,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "id3v2_length_beyond_eof",
+     "at": 25559
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "id3v2_length_beyond_eof"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m02-id3-truncated-header.mp3",
+  "source": {
+   "bytes": 25564,
+   "sha256": "c7b4c0063b58cffb3e8bb56212f557782ea53e9e8ec177960519218b6cd03f4f",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 122,
+    "audio": 121,
+    "info": 1,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "id3v2_truncated_header",
+     "at": 25559
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "id3v2_truncated_header"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m03-id3-invalid-synchsafe.mp3",
+  "source": {
+   "bytes": 25559,
+   "sha256": "21df394db6e5742bf576ae4db01b0be84574079253806f31753b33e5206e537c",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 0,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "id3v2_invalid_synchsafe",
+     "at": 0
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "id3v2_invalid_synchsafe",
+   "no_valid_layer3_frames"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m04-id3-bad-version.mp3",
+  "source": {
+   "bytes": 25559,
+   "sha256": "d8bfe57dd36e143d883dbf10c14f794811185e9160c91410664c15e204edf951",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 0,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "id3v2_bad_version",
+     "at": 0
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "id3v2_bad_version",
+   "no_valid_layer3_frames"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m05-id3-footer-flag-without-footer.mp3",
+  "source": {
+   "bytes": 25559,
+   "sha256": "a01ea2afc851e18a8ef1d6913fc0455aead222c015d22da10e196c9ac52f431c",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 0,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "id3v2_footer_invalid",
+     "at": 0
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "id3v2_footer_invalid",
+   "no_valid_layer3_frames"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m06-xing-fields-truncated.mp3",
+  "source": {
+   "bytes": 25559,
+   "sha256": "6ca30c5b27b264d32aff6aad6f90bf39a49ea8211bdfa4483272f68b54a80950",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "xing_fields_truncated",
+     "at": 65
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "no_valid_layer3_frames",
+   "xing_fields_truncated"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m07-xing-toc-exceeds-frame.mp3",
+  "source": {
+   "bytes": 25559,
+   "sha256": "b7b8ee956c972f76b055120e996f1816b81f17186455ead446255db8231c6a8a",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "xing_toc_exceeds_frame",
+     "at": 65
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "no_valid_layer3_frames",
+   "xing_toc_exceeds_frame"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m08-truncated-final-frame.mp3",
+  "source": {
+   "bytes": 25459,
+   "sha256": "ef57440ac8e70a7e00350d1b13a00e60b823848994a7dcf852c4bc31dc1d92bd",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 121,
+    "audio": 120,
+    "info": 1,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 109
+   },
+   "errors": [
+    {
+     "code": "truncated_frame",
+     "at": 25350
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "truncated_frame"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m09-id3v1-truncated.mp3",
+  "source": {
+   "bytes": 25612,
+   "sha256": "5fae278f0e496911e9ce8fcc698c9985ee89a91a476765ae40d686fe3e3fd086",
+   "params": [
+    "MPEG-2/22050/mono"
+   ],
+   "totals": {
+    "physical": 122,
+    "audio": 121,
+    "info": 1,
+    "id3v2": 65,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "id3v1_truncated",
+     "at": 25559
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "id3v1_truncated"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ },
+ {
+  "fixture": "work/adversarial-metadata/m10-layer2.mp3",
+  "source": {
+   "bytes": 8359,
+   "sha256": "36328cbe54f4d842a83ad6364766ba6c79c037944458702694018ec4fee5b844",
+   "params": [],
+   "totals": {
+    "physical": 0,
+    "audio": 0,
+    "info": 0,
+    "id3v2": 0,
+    "id3v1": 0,
+    "junk": 0,
+    "junk_runs": 0,
+    "truncated": 0
+   },
+   "errors": [
+    {
+     "code": "unsupported_layer",
+     "at": 0
+    }
+   ]
+  },
+  "precheck": "REJECTED",
+  "reasons": [
+   "no_valid_layer3_frames",
+   "unsupported_layer"
+  ],
+  "a1": "NOT APPLIED (expected rejection of an invalid input)",
+  "input_unchanged": true
+ }
+]

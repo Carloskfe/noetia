@@ -1,0 +1,235 @@
+{
+ "files": [
+  {
+   "file": "filipenses-localdev.original.mp3",
+   "size": 7955456,
+   "checks": [
+    {
+     "case": "HEAD",
+     "pass": true,
+     "status": 200
+    },
+    {
+     "case": "begin",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 0-99/7955456"
+    },
+    {
+     "case": "middle",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 3977728-4043263/7955456"
+    },
+    {
+     "case": "end",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7954456-7955455/7955456"
+    },
+    {
+     "case": "last-byte",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7955455-7955455/7955456"
+    },
+    {
+     "case": "suffix-500",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7954956-7955455/7955456"
+    },
+    {
+     "case": "open-ended",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7955256-7955455/7955456"
+    },
+    {
+     "case": "unsatisfiable-start-at-size",
+     "pass": true,
+     "status": 416,
+     "cr": null
+    },
+    {
+     "case": "unsatisfiable-beyond-eof",
+     "pass": true,
+     "status": 416
+    },
+    {
+     "case": "end-clamped",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7955406-7955455/7955456"
+    },
+    {
+     "case": "sequential-20",
+     "pass": true
+    },
+    {
+     "case": "concurrent-8",
+     "pass": true
+    },
+    {
+     "case": "full-GET",
+     "pass": true
+    }
+   ],
+   "allPass": true
+  },
+  {
+   "file": "filipenses-localdev.A1.mp3",
+   "size": 7954295,
+   "checks": [
+    {
+     "case": "HEAD",
+     "pass": true,
+     "status": 200
+    },
+    {
+     "case": "begin",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 0-99/7954295"
+    },
+    {
+     "case": "middle",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 3977147-4042682/7954295"
+    },
+    {
+     "case": "end",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7953295-7954294/7954295"
+    },
+    {
+     "case": "last-byte",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7954294-7954294/7954295"
+    },
+    {
+     "case": "suffix-500",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7953795-7954294/7954295"
+    },
+    {
+     "case": "open-ended",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7954095-7954294/7954295"
+    },
+    {
+     "case": "unsatisfiable-start-at-size",
+     "pass": true,
+     "status": 416,
+     "cr": null
+    },
+    {
+     "case": "unsatisfiable-beyond-eof",
+     "pass": true,
+     "status": 416
+    },
+    {
+     "case": "end-clamped",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 7954245-7954294/7954295"
+    },
+    {
+     "case": "sequential-20",
+     "pass": true
+    },
+    {
+     "case": "concurrent-8",
+     "pass": true
+    },
+    {
+     "case": "full-GET",
+     "pass": true
+    }
+   ],
+   "allPass": true
+  },
+  {
+   "file": "J-mpeg1-44k-stereo-concat.A1.mp3",
+   "size": 220802,
+   "checks": [
+    {
+     "case": "HEAD",
+     "pass": true,
+     "status": 200
+    },
+    {
+     "case": "begin",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 0-99/220802"
+    },
+    {
+     "case": "middle",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 110401-175936/220802"
+    },
+    {
+     "case": "end",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 219802-220801/220802"
+    },
+    {
+     "case": "last-byte",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 220801-220801/220802"
+    },
+    {
+     "case": "suffix-500",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 220302-220801/220802"
+    },
+    {
+     "case": "open-ended",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 220602-220801/220802"
+    },
+    {
+     "case": "unsatisfiable-start-at-size",
+     "pass": true,
+     "status": 416,
+     "cr": null
+    },
+    {
+     "case": "unsatisfiable-beyond-eof",
+     "pass": true,
+     "status": 416
+    },
+    {
+     "case": "end-clamped",
+     "pass": true,
+     "status": 206,
+     "cr": "bytes 220752-220801/220802"
+    },
+    {
+     "case": "sequential-20",
+     "pass": true
+    },
+    {
+     "case": "concurrent-8",
+     "pass": true
+    },
+    {
+     "case": "full-GET",
+     "pass": true
+    }
+   ],
+   "allPass": true
+  }
+ ]
+}

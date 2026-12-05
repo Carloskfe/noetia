@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>NEM-027 C/D-4 — instrumented playback probe (operator)</title>
+<style>body{font:15px/1.45 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 12px}pre{background:#f4f4f4;padding:8px;max-height:300px;overflow:auto}</style></head>
+<body>
+<h1>Instrumented playback probe</h1>
+<p>Open this page from <code>http://localhost:8000/probe.html</code> (macOS: <code>python3 -m http.server 8000 --bind 127.0.0.1</code> inside this folder).
+Safari: <i>Settings → Websites → Auto-Play → localhost → Allow All Auto-Play</i>. Keep the tab in front; do not touch the volume.</p>
+<p>Engine: <span id="ua"></span> · secure context: <span id="sec"></span> · AudioWorklet: <span id="wk"></span></p>
+<button id="go">Start (about 15–25 min)</button> <button id="dl" disabled>Download results</button>
+<pre id="log"></pre>
+<script>
+const base = location.href.replace(/[^/]*$/, '');
+const $ = (i) => document.getElementById(i);
+$('ua').textContent = navigator.userAgent; $('sec').textContent = window.isSecureContext; $('wk').textContent = typeof AudioWorkletNode;
+const results = { engine: 'operator-probe', version: navigator.userAgent, instrumentation: 'v5b-clockfit-worklet (operator page)', env: { secure: isSecureContext, worklet: typeof AudioWorkletNode, ua: navigator.userAgent }, files: [] };
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  const m = await (await fetch(base + 'manifest.json')).json();
+  for (const f of m.files) {
+    const t0 = Date.now(); let r;
+    try { r = await Promise.race([runFile({ base, f }), new Promise((_, rej) => setTimeout(() => rej(new Error('per-file timeout')), 900000))]); }
+    catch (e) { r = { file: f.name, kind: f.kind, sr: f.sr, refDuration: f.refDuration, instrumentationError: String(e).slice(0, 300) }; }
+    r.wallMs = Date.now() - t0; results.files.push(r);
+    $('log').textContent += `${f.name} done in ${r.wallMs} ms${r.instrumentationError ? ' BLOCKED: ' + r.instrumentationError : ''}\n`;
+  }
+  $('dl').disabled = false;
+};
+$('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(results, null, 1)], { type: 'application/json' })); a.download = 'nem027-probe-results.json'; a.click(); };
+/*RUNFILE*/
+</script></body></html>

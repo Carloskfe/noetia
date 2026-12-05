@@ -1,0 +1,10 @@
+(node:154) Warning: NodeVersionSupportWarning: The AWS SDK for JavaScript (v3)
+versions published after the first week of January 2027
+will require node >=22. You are running node v20.20.2.
+
+To continue receiving updates to AWS services, bug fixes,
+and security updates please upgrade to node >=22.
+
+More information can be found at: https://a.co/c895JFp
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"tool":"NEM-027-B.1-identity","readOnly":true,"mode":"emit","title":"R-filipenses-localdev","bookId":"30000000-0000-0000-0000-000000000010","keyFingerprint":"c903ff856b4a","objectBytes":7955456,"startByte":2242048,"bytesEmitted":240000,"sha256_16":"f122c7e0c6650494","requests":2,"bytesRead":240000,"durationMs":386,"resource":{"maxRssMiB":65}}

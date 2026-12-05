@@ -1,0 +1,85 @@
+{
+ "summary": {
+  "tool": "NEM-027-A.1",
+  "readOnly": true,
+  "runtimeSeekability": "NOT_TESTED — classifications describe packaging metadata only",
+  "options": {
+   "bookIds": 3,
+   "maxObjects": 5,
+   "offset": 0,
+   "concurrency": 1,
+   "maxBytes": 131072,
+   "requestTimeoutMs": 5000,
+   "deadlineMs": 5000,
+   "attempts": 2
+  },
+  "eligible": {
+   "books": 27,
+   "with_stream_key": 26,
+   "http_keys": 1,
+   "object_keys": 25
+  },
+  "selected": 3,
+  "inspected": 0,
+  "consistent": 0,
+  "suspect": 0,
+  "indeterminate": 0,
+  "indeterminateAfterAnalysis": 0,
+  "indeterminateTransfer": 0,
+  "unsupported": 0,
+  "failed": 1,
+  "skipped": 2,
+  "requestsTotal": 2,
+  "bytesReadTotal": 0,
+  "durationMs": 5005,
+  "resource": {
+   "maxRssMiB": 65,
+   "userCpuMs": 181
+  }
+ },
+ "rows": [
+  {
+   "title": "09-timeout",
+   "bookId": "20000000-0000-0000-0000-000000000017",
+   "keyFingerprint": "2cce7f62325b",
+   "mapMaxTimedEndSeconds": null,
+   "requests": 2,
+   "bytesRead": 0,
+   "analysed": false,
+   "classification": "failed",
+   "reasons": [
+    "timeout"
+   ],
+   "signals": [],
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "10a-aac",
+   "bookId": "20000000-0000-0000-0000-000000000018",
+   "keyFingerprint": "e30ed09fba8f",
+   "requests": 0,
+   "bytesRead": 0,
+   "analysed": false,
+   "classification": "skipped",
+   "reasons": [
+    "deadline_reached"
+   ],
+   "signals": [],
+   "runtimeSeekability": "NOT_TESTED"
+  },
+  {
+   "title": "10b-opus",
+   "bookId": "20000000-0000-0000-0000-000000000019",
+   "keyFingerprint": "0a0138187c85",
+   "requests": 0,
+   "bytesRead": 0,
+   "analysed": false,
+   "classification": "skipped",
+   "reasons": [
+    "deadline_reached"
+   ],
+   "signals": [],
+   "runtimeSeekability": "NOT_TESTED"
+  }
+ ]
+}

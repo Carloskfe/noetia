@@ -1,0 +1,22 @@
+### R1-full: node - --max-objects 50 --concurrency 2 --request-timeout-ms 2000 --deadline-ms 120000 --attempts 2
+exit=0
+### R2-default-sample: node - 
+exit=0
+### R3-deadline: node - --book-id 20000000-0000-0000-0000-000000000017 --book-id 20000000-0000-0000-0000-000000000018 --book-id 20000000-0000-0000-0000-000000000019 --request-timeout-ms 5000 --deadline-ms 5000
+exit=0
+### R4a-usage: node - --max-objects 0
+exit=2
+### R4b-usage: node - --max-objects 501
+exit=2
+### R4c-usage: node - --bogus 1
+exit=2
+### R4d-usage: node - --book-id not-a-uuid
+exit=2
+### R5a-db-unreachable: node - --max-objects 1
+exit=3
+### R5b-db-bad-password: node - --max-objects 1
+exit=3
+### R6-storage-unreachable: node - --max-objects 2 --request-timeout-ms 2000
+exit=0
+### R7-original (timeout 45 s)
+exit=143

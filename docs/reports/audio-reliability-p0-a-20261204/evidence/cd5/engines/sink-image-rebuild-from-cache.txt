@@ -1,0 +1,27 @@
+2026-12-05T02:45:38Z
+C/D-5: rebuild of the C/D-4 test-only sink image from the local BuildKit cache, network disabled (no download possible)
+#1 DONE 0.0s
+#2 DONE 0.0s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 CACHED
+#6 [2/3] RUN apt-get update -o Acquire::Retries=2  && apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils 2>&1 | tee /pkg-install.log  && dpkg-query -W -f='${Package} ${Version} ${Installed-Size}\n' pulseaudio pulseaudio-utils libpulse0 > /pkg-versions.txt  && rm -rf /var/lib/apt/lists/*
+#6 ERROR: process "/bin/sh -c apt-get update -o Acquire::Retries=2  && apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils 2>&1 | tee /pkg-install.log  && dpkg-query -W -f='${Package} ${Version} ${Installed-Size}\\n' pulseaudio pulseaudio-utils libpulse0 > /pkg-versions.txt  && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 1
+ > [2/3] RUN apt-get update -o Acquire::Retries=2  && apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils 2>&1 | tee /pkg-install.log  && dpkg-query -W -f='${Package} ${Version} ${Installed-Size}\n' pulseaudio pulseaudio-utils libpulse0 > /pkg-versions.txt  && rm -rf /var/lib/apt/lists/*:
+   4 | >>> RUN apt-get update -o Acquire::Retries=2 \
+ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update -o Acquire::Retries=2  && apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils 2>&1 | tee /pkg-install.log  && dpkg-query -W -f='${Package} ${Version} ${Installed-Size}\\n' pulseaudio pulseaudio-utils libpulse0 > /pkg-versions.txt  && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 1
+build rc=1
+
+Error response from daemon: No such image: nem027-cd5-pw-sink:test
+Unable to find image 'nem027-cd5-pw-sink:test' locally
+docker: Error response from daemon: pull access denied for nem027-cd5-pw-sink, repository does not exist or may require 'docker login'
+
+Run 'docker run --help' for more information
+
+RESULT: cache NOT reused (BuildKit cache keys include the network mode; the cached layer was built with network).
+With --network none the apt step could not run, so the build failed BEFORE any download (guard worked: 0 bytes).
+Disclosure: the verification command that followed (`docker run ... nem027-cd5-pw-sink:test`) made Docker look up the
+missing local tag on Docker Hub ("pull access denied, repository does not exist"); no image or data was transferred
+and no credentials were used.
+Consequence: the C/D-4 package-download exception is not re-authorized in C/D-5, so the Firefox environment cannot be
+recreated: Firefox Q-10P = BLOCKED (authorization). Firefox Q-10E / Q-10U evidence from C/D-4 is unchanged.

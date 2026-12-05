@@ -1,0 +1,13 @@
+chromium 147.0.7727.15 calibration {22050: -0.0678, 44100: -0.0367}
+filipenses-localdev.original.mp3              FAIL       dur 0.4462 seeks 0/8 bnd [-0.3862, 7.5763, -1.4509] end FAIL maxErr None
+filipenses-localdev.A1.mp3                    FAIL       dur 0.1024 seeks 3/8 bnd [0, 0.0058, 0] end PASS maxErr 0.1308
+J-mpeg1-44k-stereo-concat.original.mp3        FAIL       dur 0.0848 seeks 0/7 bnd [0, -3.6785] end FAIL maxErr 3.2763
+J-mpeg1-44k-stereo-concat.A1.mp3              PASS       dur 0.0642 seeks 7/7 bnd [0, 0] end PASS maxErr 0.0319
+N-mpeg2-24k-mono-concat.original.mp3          UNVERIFIED dur 0.0779 seeks 0/6 bnd [0] end PASS maxErr None
+N-mpeg2-24k-mono-concat.A1.mp3                UNVERIFIED dur 0.046 seeks 0/6 bnd [0] end PASS maxErr None
+L-mpeg25-8k-mono-concat.original.mp3          FAIL       dur 0.2776 seeks 0/6 bnd [0] end PASS maxErr None
+L-mpeg25-8k-mono-concat.A1.mp3                UNVERIFIED dur 0.1381 seeks 0/6 bnd [0] end PASS maxErr None
+I-single-file.original.mp3                    PASS       dur 0.0 seeks 3/5 bnd [] end PASS maxErr 0.0007
+I-single-file.A1.mp3                          PASS       dur 0.0 seeks 3/5 bnd [] end PASS maxErr 0.0001
+K-mpeg1-44k-stereo-single.original.mp3        PASS       dur 0.0 seeks 4/5 bnd [] end PASS maxErr 0.026
+K-mpeg1-44k-stereo-single.A1.mp3              PASS       dur 0.0 seeks 4/5 bnd [] end PASS maxErr 0.0281
