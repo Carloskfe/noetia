@@ -1,0 +1,39 @@
+{
+ "note": "E-1A-N resolution of the upstream vectors that PR #99 left as UNDECIDED:* (v1) or PROPOSAL:* (v2). PO decisions U-1..U-4 and P-A..P-D (approved 2026-12-05) now define them. Hand-authored from the decision text, before phrase-navigation.ts existed. Every upstream vector whose expectation is NOT listed here is checked VERBATIM (target + rule string). expect = [outcome kind, target array position or null, rule].",
+ "source": {
+  "commit": "95e1c8d044daefcd1b9fdcfafb914e6a5dd01004",
+  "v1": "docs/reports/nem027-e1a-20261204/harness/navigation_vectors.json",
+  "v2": "docs/reports/nem027-e1a-20261204/r1/harness/navigation_vectors_v2.json"
+ },
+ "v1": {
+  "select": [
+   {"f": "N1", "i": 0, "was": "UNDECIDED:U-4", "expect": ["target", 1, "U-4"], "why": "U-4: heading -> next narrated phrase A"},
+   {"f": "N1", "i": 2, "was": "UNDECIDED:U-4", "expect": ["target", 3, "U-4"], "why": "U-4: separator -> next narrated phrase B"},
+   {"f": "N2", "i": 0, "was": "UNDECIDED:U-1", "expect": ["no-seek", null, "U-1:no-seek"], "why": "U-1: unmatched before the first narrated phrase -> no seek"}
+  ],
+  "step": [
+   {"f": "N1", "cur": 10, "dir": 1, "was": "UNDECIDED:U-2", "expect": ["target", 12, "D-2+U-2"], "why": "U-2: only F remains ahead of E -> last narrated F"},
+   {"f": "N1", "cur": 1, "dir": -1, "was": "UNDECIDED:U-2", "expect": ["no-movement", null, "P-B:no-movement"], "why": "P-B: A is already the first narrated phrase"},
+   {"f": "N1", "cur": 4, "dir": 1, "was": "UNDECIDED:U-3", "expect": ["target", 9, "U-3"], "why": "U-3: u1 -> preceding narrated B, then +2 -> (C) D"},
+   {"f": "N1", "cur": 7, "dir": -1, "was": "UNDECIDED:U-3", "expect": ["target", 3, "P-C"], "why": "P-C: heading Ch2 -> next narrated D (u3 skipped), then -2 -> (C) B"},
+   {"f": "N2", "cur": 2, "dir": 1, "was": "UNDECIDED:U-2", "expect": ["target", 4, "D-2+U-2"], "why": "U-2: only H remains ahead of G (malformed phrase 3 is unmatched) -> last narrated H"}
+  ]
+ },
+ "v2": {
+  "select": [
+   {"f": "M3_none", "i": 1, "was": "PROPOSAL:P-D", "expect": ["unavailable", null, "P-D:unavailable"], "why": "P-D: no narrated phrase in the map"}
+  ],
+  "step": [
+   {"f": "M1", "cur": 0, "dir": 1, "was": "PROPOSAL:P-A", "expect": ["no-movement", null, "P-A:no-movement"], "why": "P-A: unmatched u0 has no preceding narrated phrase -> no move, no seek"},
+   {"f": "M1", "cur": 10, "dir": 1, "was": "PROPOSAL:P-B", "expect": ["no-movement", null, "P-B:no-movement"], "why": "P-B: E is the last narrated phrase"},
+   {"f": "M1", "cur": 2, "dir": -1, "was": "PROPOSAL:P-B", "expect": ["no-movement", null, "P-B:no-movement"], "why": "P-B: A is the first narrated phrase"},
+   {"f": "M1", "cur": 8, "dir": 1, "was": "PROPOSAL:P-C", "expect": ["target", 10, "P-C+U-2"], "why": "P-C: heading Ch2 -> next narrated D; +2 needs two after D, only E remains -> U-2 last narrated E"},
+   {"f": "M2_single", "cur": 1, "dir": 1, "was": "PROPOSAL:P-B", "expect": ["no-movement", null, "P-B:no-movement"], "why": "P-B: the only narrated phrase is both first and last"}
+  ]
+ },
+ "kind_for_verbatim_rules": {
+  "note": "Outcome kind implied by each upstream rule string that is checked verbatim.",
+  "self": "target", "D-1": "target", "U-4": "target", "D-2": "target", "D-2+U-2": "target", "U-3": "target", "U-3+U-2": "target",
+  "U-1:no-seek": "no-seek", "U-4:none-available": "no-seek", "UX-8:time-skip-mode": "time-skip"
+ }
+}

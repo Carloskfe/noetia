@@ -1,0 +1,94 @@
+test_backward_movement (__main__.ConsistencyReview.test_backward_movement) ... ok
+test_candidate_non_reuse (__main__.ConsistencyReview.test_candidate_non_reuse) ... ok
+test_confirmed_only_seek_persistence (__main__.ConsistencyReview.test_confirmed_only_seek_persistence) ... ok
+test_independent_reading_and_audio_progress (__main__.ConsistencyReview.test_independent_reading_and_audio_progress) ... ok
+test_legacy_compatibility_without_ttl_drainage (__main__.ConsistencyReview.test_legacy_compatibility_without_ttl_drainage) ... ok
+test_payload_bound_idempotency (__main__.ConsistencyReview.test_payload_bound_idempotency) ... ok
+test_source_lifecycle_isolation (__main__.ConsistencyReview.test_source_lifecycle_isolation) ... ok
+test_unqualified_mapping_restrictions (__main__.ConsistencyReview.test_unqualified_mapping_restrictions) ... ok
+test_candidate_id_final_value_and_exhaustion (__main__.DEP1.test_candidate_id_final_value_and_exhaustion) ... ok
+test_candidate_revision_final_value_exhaustion_and_recovery (__main__.DEP1.test_candidate_revision_final_value_exhaustion_and_recovery) ... ok
+test_generation_final_increment_and_exhaustion (__main__.DEP1.test_generation_final_increment_and_exhaustion) ... ok
+test_invalid_numeric_types_for_every_counter (__main__.DEP1.test_invalid_numeric_types_for_every_counter) ... ok
+test_offline_ordinal_final_value_overflow_and_recovery (__main__.DEP1.test_offline_ordinal_final_value_overflow_and_recovery) ... ok
+test_randomized_near_the_boundary (__main__.DEP1.test_randomized_near_the_boundary) ... ok
+test_range_is_signed_32_bit_nonnegative (__main__.DEP1.test_range_is_signed_32_bit_nonnegative) ... ok
+test_reconcile_and_adopt_respect_revision_exhaustion (__main__.DEP1.test_reconcile_and_adopt_respect_revision_exhaustion) ... ok
+test_revision_final_increment_and_exhaustion (__main__.DEP1.test_revision_final_increment_and_exhaustion) ... ok
+test_sequence_exhaustion_with_generation_exhausted_stays_closed (__main__.DEP1.test_sequence_exhaustion_with_generation_exhausted_stays_closed) ... ok
+test_sequence_final_value_overflow_and_recovery (__main__.DEP1.test_sequence_final_value_overflow_and_recovery) ... ok
+test_structured_revision_comparison (__main__.DEP1.test_structured_revision_comparison) ... ok
+test_backward_movement_and_ux7 (__main__.NavigationV3.test_backward_movement_and_ux7) ... ok
+test_r1_vectors_with_po_resolution (__main__.NavigationV3.test_r1_vectors_with_po_resolution) ... /home/carloskfe/Noetia-e1a/docs/reports/nem027-e1a-20261204/r2/harness/test_r2.py:770: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/carloskfe/Noetia-e1a/docs/reports/nem027-e1a-20261204/r2/harness/../vectors/e1an-upstream-resolution.json' mode='r' encoding='UTF-8'>
+  res = json.load(open(RESOLUTION_PATH))['v2']
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_resolution_file_is_e1an_a891a61_verbatim (__main__.NavigationV3.test_resolution_file_is_e1an_a891a61_verbatim) ... /home/carloskfe/Noetia-e1a/docs/reports/nem027-e1a-20261204/r2/harness/test_r2.py:767: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/Noetia-e1a/docs/reports/nem027-e1a-20261204/r2/harness/../vectors/e1an-upstream-resolution.json'>
+  self.assertEqual(hashlib.sha256(open(RESOLUTION_PATH, 'rb').read()).hexdigest(), RESOLUTION_SHA256)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_changed_implementation_after_qualification (__main__.PAE1A10.test_changed_implementation_after_qualification) ... ok
+test_controller_applies_only_exact_binding (__main__.PAE1A10.test_controller_applies_only_exact_binding) ... ok
+test_controller_uses_identity_command_when_unqualified (__main__.PAE1A10.test_controller_uses_identity_command_when_unqualified) ... ok
+test_identity_tampering_after_approval (__main__.PAE1A10.test_identity_tampering_after_approval) ... ok
+test_invalid_mapping_output (__main__.PAE1A10.test_invalid_mapping_output) ... ok
+test_mismatched_engine_or_asset_context (__main__.PAE1A10.test_mismatched_engine_or_asset_context) ... ok
+test_no_compensation_model_is_active_by_default (__main__.PAE1A10.test_no_compensation_model_is_active_by_default) ... ok
+test_observation_unqualified_is_labelled_estimate (__main__.PAE1A10.test_observation_unqualified_is_labelled_estimate) ... ok
+test_positive_control_exact_binding_applies (__main__.PAE1A10.test_positive_control_exact_binding_applies) ... ok
+test_reused_evidence_digest_with_unrelated_mapping (__main__.PAE1A10.test_reused_evidence_digest_with_unrelated_mapping) ... ok
+test_unsupported_playback_rate (__main__.PAE1A10.test_unsupported_playback_rate) ... ok
+test_valid_evidence_with_altered_parameters (__main__.PAE1A10.test_valid_evidence_with_altered_parameters) ... ok
+test_valid_evidence_with_modified_implementation (__main__.PAE1A10.test_valid_evidence_with_modified_implementation) ... ok
+test_changed_mapping_with_unchanged_evidence (__main__.PAE1A11.test_changed_mapping_with_unchanged_evidence) ... ok
+test_controller_never_seeks_to_guessed_target (__main__.PAE1A11.test_controller_never_seeks_to_guessed_target) ... ok
+test_invalid_or_out_of_range_translation (__main__.PAE1A11.test_invalid_or_out_of_range_translation) ... ok
+test_mismatched_phrase_set_identities (__main__.PAE1A11.test_mismatched_phrase_set_identities) ... ok
+test_missing_compatibility_evidence (__main__.PAE1A11.test_missing_compatibility_evidence) ... ok
+test_positive_controls (__main__.PAE1A11.test_positive_controls) ... ok
+test_reconciliation_preserves_historical_reference (__main__.PAE1A11.test_reconciliation_preserves_historical_reference) ... ok
+test_reusing_legitimate_relation_for_different_destination (__main__.PAE1A11.test_reusing_legitimate_relation_for_different_destination) ... ok
+test_reversed_relation_direction (__main__.PAE1A11.test_reversed_relation_direction) ... ok
+test_same_numeric_timestamp_on_different_timelines (__main__.PAE1A11.test_same_numeric_timestamp_on_different_timelines) ... ok
+test_translation_implementation_and_scope_bound (__main__.PAE1A11.test_translation_implementation_and_scope_bound) ... ok
+test_before_first_narrated_phrase_and_natural_transitions (__main__.PAE1A12.test_before_first_narrated_phrase_and_natural_transitions) ... ok
+test_buffering_freezes_and_recovers (__main__.PAE1A12.test_buffering_freezes_and_recovers) ... ok
+test_continuous_observations_never_confirm_a_pending_seek (__main__.PAE1A12.test_continuous_observations_never_confirm_a_pending_seek) ... ok
+test_end_of_file (__main__.PAE1A12.test_end_of_file) ... ok
+test_external_seek_and_unexplained_jump_make_position_unverified (__main__.PAE1A12.test_external_seek_and_unexplained_jump_make_position_unverified) ... ok
+test_five_layers_are_distinct (__main__.PAE1A12.test_five_layers_are_distinct) ... ok
+test_fresh_source_ready_without_synthetic_seek (__main__.PAE1A12.test_fresh_source_ready_without_synthetic_seek) ... ok
+test_long_buffering_reports_stalled_then_resumes (__main__.PAE1A12.test_long_buffering_reports_stalled_then_resumes) ... ok
+test_paused_playback (__main__.PAE1A12.test_paused_playback) ... ok
+test_pd5_audio_only_listening_never_moves_reading (__main__.PAE1A12.test_pd5_audio_only_listening_never_moves_reading) ... ok
+test_playback_begins_naturally_at_zero_and_progresses (__main__.PAE1A12.test_playback_begins_naturally_at_zero_and_progresses) ... ok
+test_playback_rate_changes (__main__.PAE1A12.test_playback_rate_changes) ... ok
+test_records_are_accepted_by_position_contract_4 (__main__.PAE1A12.test_records_are_accepted_by_position_contract_4) ... ok
+test_sync_unavailable_audio_only_progress_without_phrase (__main__.PAE1A12.test_sync_unavailable_audio_only_progress_without_phrase) ... ok
+test_controller_destruction (__main__.PAE1A13.test_controller_destruction) ... ok
+test_delayed_events_from_previous_element (__main__.PAE1A13.test_delayed_events_from_previous_element) ... ok
+test_delayed_resume_callback_from_previous_epoch (__main__.PAE1A13.test_delayed_resume_callback_from_previous_epoch) ... ok
+test_failed_initialization_then_success (__main__.PAE1A13.test_failed_initialization_then_success) ... ok
+test_failed_source_initialization (__main__.PAE1A13.test_failed_source_initialization) ... ok
+test_randomized_single_authoritative_player (__main__.PAE1A13.test_randomized_single_authoritative_player) ... ok
+test_recovery_exhaustion (__main__.PAE1A13.test_recovery_exhaustion) ... ok
+test_repeated_source_replacement (__main__.PAE1A13.test_repeated_source_replacement) ... ok
+test_replacing_an_actively_playing_element (__main__.PAE1A13.test_replacing_an_actively_playing_element) ... ok
+test_replacing_an_element_during_buffering (__main__.PAE1A13.test_replacing_an_element_during_buffering) ... ok
+test_replacing_an_element_with_a_pending_play_request (__main__.PAE1A13.test_replacing_an_element_with_a_pending_play_request) ... ok
+test_incompatible_intent_cancelled (__main__.PE.test_incompatible_intent_cancelled) ... ok
+test_no_pending_and_source_change (__main__.PE.test_no_pending_and_source_change) ... ok
+test_only_the_latest_intent_is_retained (__main__.PE.test_only_the_latest_intent_is_retained) ... ok
+test_phrase_intent_retained_into_audio_only_and_persists_audio_only (__main__.PE.test_phrase_intent_retained_into_audio_only_and_persists_audio_only) ... ok
+test_time_intent_retained_into_hybrid (__main__.PE.test_time_intent_retained_into_hybrid) ... ok
+test_pd1_no_automatic_jump (__main__.PODecisions.test_pd1_no_automatic_jump) ... ok
+test_pd2_server_position_is_default_and_device_time_never_orders (__main__.PODecisions.test_pd2_server_position_is_default_and_device_time_never_orders) ... ok
+test_pd3_candidate_kept_until_resolved_latest_per_device_stream (__main__.PODecisions.test_pd3_candidate_kept_until_resolved_latest_per_device_stream) ... ok
+test_pd4_legacy_updates_preserved_as_candidates (__main__.PODecisions.test_pd4_legacy_updates_preserved_as_candidates) ... ok
+test_pd5_audio_write_does_not_move_reading (__main__.PODecisions.test_pd5_audio_write_does_not_move_reading) ... ok
+test_pd6_no_mandatory_upgrade_without_po_authorization (__main__.PODecisions.test_pd6_no_mandatory_upgrade_without_po_authorization) ... ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 0.195s
+
+OK

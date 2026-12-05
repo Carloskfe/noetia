@@ -1,0 +1,13 @@
+KILLED   PA-E1A-01 older event replaces newer candidate  (4 failing tests)
+KILLED   PA-E1A-01 reading write clears audio candidate  (1 failing tests)
+KILLED   PA-E1A-02 changed payload accepted as duplicate  (1 failing tests)
+KILLED   PA-E1A-02 offline applies without ownership  (1 failing tests)
+KILLED   PA-E1A-03 bool accepted as integer  (10 failing tests)
+KILLED   PA-E1A-04 candidate id reused  (1 failing tests)
+KILLED   PA-E1A-05 ttl drain treated as safe  (1 failing tests)
+KILLED   PA-E1A-06 element identity ignored  (3 failing tests)
+KILLED   PA-E1A-07 canonical reused without relation  (4 failing tests)
+KILLED   PA-E1A-08 estimate kept across source change  (4 failing tests)
+KILLED   PA-E1A-09 evidence binding ignored  (1 failing tests)
+KILLED   U-1 unmatched before first narrated seeks to 0  (3 failing tests)
+12/12 mutants killed
