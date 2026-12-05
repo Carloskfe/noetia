@@ -1,0 +1,14 @@
+listening package v2: excerpt files vs the full source-as-served decode at the labelled sample offsets
+  E01 listen-E01.wav excerpt [25.46, 29.46] file starts 24.710023 s identical=True
+  E02 listen-E02.wav excerpt [116.38, 120.38] file starts 115.630023 s identical=True
+  E03 listen-E03.wav excerpt [208.96, 212.96] file starts 208.209977 s identical=True
+  E04 listen-E04.wav excerpt [300.345, 304.345] file starts 299.595011 s identical=True
+  E05 listen-E05.wav excerpt [392.405, 396.405] file starts 391.655011 s identical=True
+  E06 listen-E06.wav excerpt [481.805, 485.805] file starts 481.055011 s identical=True
+  E07 listen-E07.wav excerpt [568.191, 572.191] file starts 567.440998 s identical=True
+  E08 listen-E08.wav excerpt [637.291, 641.291] file starts 636.540998 s identical=True
+  E09 listen-E09.wav excerpt [711.371, 715.371] file starts 710.620998 s identical=True
+  E10 listen-E10.wav excerpt [777.643, 781.643] file starts 776.893016 s identical=True
+  E11 listen-E11.wav excerpt [861.863, 865.863] file starts 861.113016 s identical=True
+  E12 listen-E12.wav excerpt [958.583, 962.583] file starts 957.833016 s identical=True
+sealed expected reference unchanged: 6a183a2fec46a2757511beced69f7b4a3975e826324f19983df371add95bd97f

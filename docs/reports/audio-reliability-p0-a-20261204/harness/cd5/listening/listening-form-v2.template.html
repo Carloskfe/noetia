@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>NEM-027 · sesión de escucha v2 (Filipenses, 12 extractos)</title>
+<style>body{font:15px/1.45 system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px}
+.x{border-bottom:1px solid #ddd;padding:10px 0} textarea{width:100%;height:46px} .ok{color:#176b2c} .bad{color:#a33} button{font:inherit;padding:4px 12px}</style></head>
+<body>
+<h1>Sesión de escucha v2 · Filipenses (12 extractos de 4 s)</h1>
+<p>1. Selecciona <b>todos</b> los archivos <code>listen-E*.wav</code> de la carpeta del paquete. La página comprueba su SHA-256.</p>
+<p>2. Para cada extracto: pulsa <b>Reproducir</b> (hay 0,75 s de entrada antes del extracto). Pulsa la <b>barra espaciadora</b> en el instante en que oigas la primera palabra del extracto.
+Escribe lo que oyes antes de ver ninguna referencia. Si no se entiende, marca «ininteligible».</p>
+<p>3. Descarga el JSON y entrégalo. <b>No abras la referencia sellada.</b></p>
+<p><input type="file" id="files" accept="audio/wav" multiple> <span id="hash"></span></p>
+<div id="list"></div>
+<p><label>Oyente <input id="who"></label> · <label>Dispositivo <input id="dev"></label> · <label>Fecha <input id="date" type="date"></label></p>
+<button id="dl" disabled>Descargar JSON</button>
+<audio id="a"></audio>
+<script>
+const PKG = /*PKG*/;
+const $ = (id) => document.getElementById(id); const audio = $('a'); const urls = {}; const resp = {}; let current = null;
+async function sha256(buf) { const h = await crypto.subtle.digest('SHA-256', buf); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
+$('files').onchange = async (e) => {
+  let ok = 0;
+  for (const f of e.target.files) {
+    const meta = PKG.excerpt_files.find((x) => x.file === f.name); if (!meta) continue;
+    if (await sha256(await f.arrayBuffer()) === meta.sha256) { urls[meta.id] = URL.createObjectURL(f); ok++; }
+  }
+  const all = ok === PKG.excerpt_files.length;
+  $('hash').innerHTML = all ? '<span class="ok">12/12 archivos verificados</span>' : `<span class="bad">${ok}/12 verificados: DETENTE si falta alguno o no coincide</span>`;
+  if (all) { render(); $('dl').disabled = false; }
+};
+function render() {
+  $('list').innerHTML = PKG.excerpt_files.map((x) => `<div class="x"><b>${x.id}</b> (segmento ${x.segment_index + 1}, tercio ${x.third})
+    <button data-play="${x.id}">Reproducir</button> <span id="m-${x.id}"></span>
+    <textarea id="t-${x.id}" placeholder="palabras oídas"></textarea><label><input type="checkbox" id="u-${x.id}"> ininteligible</label></div>`).join('');
+  document.querySelectorAll('[data-play]').forEach((b) => b.onclick = () => play(b.dataset.play));
+}
+function play(id) { current = PKG.excerpt_files.find((x) => x.id === id); audio.src = urls[id]; audio.currentTime = 0; audio.play(); }
+function mark(id) {
+  const x = PKG.excerpt_files.find((y) => y.id === id);
+  const t = x.file_starts_at_asset_s + audio.currentTime;                         // exact asset time of the mark
+  resp[id] = { first_word_mark_s: +t.toFixed(3), mark_in_file_s: +audio.currentTime.toFixed(3), marked_at: new Date().toISOString() };
+  $('m-' + id).textContent = 'marca: ' + resp[id].first_word_mark_s.toFixed(3) + ' s';
+}
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && current && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); mark(current.id); } });
+$('dl').onclick = () => {
+  const out = { form: 'NEM-027 listening v2', package_asset_sha256: PKG.asset.sha256, sealed_expected_reference_sha256: PKG.sealed_expected_reference_sha256,
+    listener: $('who').value, device: $('dev').value, date: $('date').value, user_agent: navigator.userAgent,
+    method: 'key press at first-word onset in a sample-exact WAV excerpt (reaction-time bias ~0.2 s, budgeted in the 0.35 s offset rule); words typed before seeing any reference',
+    responses: PKG.excerpt_files.map((x) => ({ id: x.id, segment_index: x.segment_index, start_s: x.excerpt_s[0], end_s: x.excerpt_s[1],
+      first_word_mark_s: (resp[x.id] || {}).first_word_mark_s ?? null, heard: $('t-' + x.id).value.trim(), unintelligible: $('u-' + x.id).checked })) };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
+  a.download = 'nem027-listening-responses.json'; a.click();
+};
+</script></body></html>
