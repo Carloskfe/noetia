@@ -70,4 +70,24 @@ The values are differences from the source as served. They are the same on all 6
 
 ## 5. Browser behaviour (instrumentation v5b)
 
-Filled from `../evidence/cd4/engines/<engine>.report.json`: reported duration and calibrated beginning error for `A2v2` (`LAME-A2v2`), `A2v2-lame-compat` (`LAME3.100`) and `A2v2-honest` (`NEM27A2v2`) on Filipenses and I. See the C/D-4 report, §5.
+**Source:** `../evidence/cd4/engines/<engine>.report.json`. WAV calibration was valid at every rate. Error = landed − requested.
+
+| File / variant | Chromium 147 duration Δ | Chromium beginning | Chromium seek error (median, range) | Firefox 148 duration Δ | Firefox beginning | Firefox seek error (median, range) |
+|---|---|---|---|---|---|---|
+| Filipenses `LAME-A2v2` | +0.024 s | PASS | −0.050 (−0.050…−0.024) | 0.000 | PASS | +0.026 (+0.022…+0.030) |
+| Filipenses `LAME3.100` | +0.024 s | PASS | −0.050 (−0.051…−0.023) | 0.000 | PASS | +0.026 (+0.024…+0.030) |
+| Filipenses `NEM27A2v2` (honest) | **+0.050 s** | UNVERIFIED (at threshold) | −0.050 (−0.051…−0.023) | +0.026 | PASS | **0.000** (−0.029…+0.005) |
+| I `LAME-A2v2` | 0.000 | PASS | −0.051 | 0.000 | PASS | +0.025 |
+| I `NEM27A2v2` (honest) | +0.061 | PASS | −0.050 | +0.037 | PASS | −0.001 |
+| I control (original LAME tag) | 0.000 | PASS | −0.051 | 0.000 | PASS | +0.026 |
+
+**Findings:**
+1. **`LAME-A2v2` is indistinguishable from `LAME3.100` in both browsers:** same duration, same beginning, and seek errors within u.
+2. **Chromium.** The honest header is not honoured: duration is one delay-equivalent longer, which matches FFmpeg (§2). Chromium's seek error (−1,105 samples) is the same for every header and for untouched controls: an engine behaviour (report C4-F1), not a header effect.
+3. **Firefox.**
+   - With LAME-style headers, its seeks land ≈ +25 ms late, the same as on the untouched LAME-tagged controls.
+   - With the honest header, they land at ≈ 0 and the duration is +26 ms.
+   - So Firefox reads the gapless fields and applies them differently at time 0 and at seeks. The mechanism is not established.
+4. **The recommendation in §3 is unchanged.** `LAME-A2v2` keeps the source-as-served timeline at the start and in duration on FFmpeg, GStreamer, Chromium and Firefox. The honest header would shift the start by +1,105 samples in FFmpeg, GStreamer and Chromium.
+
+**Not measured:** Safari, iOS and native players (`device-test-package/`). WebKit-GTK: path stopped (report §5.5).

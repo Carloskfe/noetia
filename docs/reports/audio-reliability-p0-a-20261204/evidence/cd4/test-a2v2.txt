@@ -1,8 +1,10 @@
 test_tag_crc_and_fields (__main__.Header.test_tag_crc_and_fields) ... ok
-test_destination_appearing_before_publication (__main__.Paths.test_destination_appearing_before_publication) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:122: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/race.mp3'>
+test_corrupted_temporary_never_published (__main__.Paths.test_corrupted_temporary_never_published)
+Verification before publication: one byte flipped in the complete, fsynced temporary file (inside the main ... ok
+test_destination_appearing_before_publication (__main__.Paths.test_destination_appearing_before_publication) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:146: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/race.mp3'>
   open(dst, 'wb').write(b'appeared concurrently'); CREATED.append(dst)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:125: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/race.mp3'>
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:149: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/race.mp3'>
   self.assertEqual(open(dst, 'rb').read(), b'appeared concurrently')
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -37,10 +39,10 @@ test_relative_and_unnormalised (__main__.Paths.test_relative_and_unnormalised) .
 test_source_change_between_passes (__main__.Paths.test_source_change_between_passes) ... ok
 test_symlink_source_and_destination_dir (__main__.Paths.test_symlink_source_and_destination_dir) ... ok
 test_valid_publication (__main__.Paths.test_valid_publication) ... ok
-test_crc_protected_frames_rejected (__main__.Reservoir.test_crc_protected_frames_rejected) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:156: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/crc.mp3'>
+test_crc_protected_frames_rejected (__main__.Reservoir.test_crc_protected_frames_rejected) ... /home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:180: ResourceWarning: unclosed file <_io.BufferedReader name='/home/carloskfe/nem027-cd/work/a2v2-tests/crc.mp3'>
   b = bytearray(open(src, 'rb').read())
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:159: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/crc.mp3'>
+/home/carloskfe/Noetia-arp0/docs/reports/audio-reliability-p0-a-20261204/harness/cd4/test_a2v2.py:183: ResourceWarning: unclosed file <_io.BufferedWriter name='/home/carloskfe/nem027-cd/work/a2v2-tests/crc.mp3'>
   open(src, 'wb').write(bytes(b))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -64,6 +66,6 @@ test_valid_independent_segment_starts (__main__.Reservoir.test_valid_independent
 [cleanup rc=0] removed dir:/home/carloskfe/nem027-cd/work/a2v2-tests
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.208s
+Ran 18 tests in 0.711s
 
 OK

@@ -115,6 +115,30 @@ class Paths(unittest.TestCase):
             self.expect_reject(src, dst, 'source changed', _hook=hook)
             self.assertFalse(os.path.lexists(dst))
 
+    def test_corrupted_temporary_never_published(self):
+        """Verification before publication: one byte flipped in the complete, fsynced temporary file (inside the main
+        data of the first audio frame), injected just before A2's verification parse, must be caught; nothing is
+        published and the tmp is removed. (A mid-write hook cannot be used: the write buffer exceeds the fixture.)"""
+        dst = os.path.join(T, 'corrupt-out.mp3'); CREATED.append(dst)
+        first = [x for x in frames(self.src) if x[0] == 'audio'][0][2]
+        real_parse = a2.ms.parse
+        def corrupting_parse(path, *a, **kw):
+            if path == dst + '.tmp':
+                with open(path, 'r+b') as f:
+                    data = f.read()
+                    o = data.index(first) + len(first) - 3      # main-data bytes, not header or side info
+                    f.seek(o); f.write(bytes([data[o] ^ 0xFF]))
+            return real_parse(path, *a, **kw)
+        a2.ms.parse = corrupting_parse
+        try:
+            with self.assertRaises(a2.Reject) as cm:
+                a2.repack(self.src, dst)
+        finally:
+            a2.ms.parse = real_parse
+        self.assertIn('candidate verification failed', str(cm.exception))
+        self.assertIn('audio payload digest', str(cm.exception))
+        self.assertFalse(os.path.lexists(dst)); self.assertFalse(os.path.lexists(dst + '.tmp'))
+
     def test_destination_appearing_before_publication(self):
         dst = os.path.join(T, 'race.mp3')
         def hook(s):

@@ -1,0 +1,7 @@
+2026-12-05T00:55:56Z
+image sha256:284d4fbb6a030aae6767b5e389a4b4efdbfa41bb9e9166affc4cacc6fafa4739 size 3416160517
+Untagged: nem027-cd4-pw-sink:test
+Deleted: sha256:284d4fbb6a030aae6767b5e389a4b4efdbfa41bb9e9166affc4cacc6fafa4739
+rmi rc=0
+0
+0

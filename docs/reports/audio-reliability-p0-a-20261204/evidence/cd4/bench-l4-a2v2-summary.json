@@ -1,0 +1,76 @@
+{
+ "input_bytes": 636436480,
+ "a2v2": {
+  "bytes": 636083782,
+  "sha256": "4dd7c210dcf164c45af8521ae83da1c4ff5b4e4776ac9ed63d4dc580eae02014",
+  "deterministic": true,
+  "totals": {
+   "physical": 3043761,
+   "audio": 3043760,
+   "info": 1,
+   "id3v2": 0,
+   "id3v1": 0,
+   "junk": 0,
+   "junk_runs": 0,
+   "truncated": 0
+  },
+  "errors": 0,
+  "repack": {
+   "source": "L4-filipenses-x80.mp3",
+   "candidate": "a2v2.mp3",
+   "header": "lame-marker-a2",
+   "delay": 576,
+   "padding": 0,
+   "cbr": true,
+   "audio_frames": 3043760,
+   "output_bytes": 636083782,
+   "info_frame_bytes": 182,
+   "payload_sha256": "2ae7cff4062857f2fc55d356df04a34fba3cce20b4643985274bfa3728e34c0d",
+   "output_sha256": "4dd7c210dcf164c45af8521ae83da1c4ff5b4e4776ac9ed63d4dc580eae02014",
+   "source_sha256": "1bcbc8e82cfd2e9350e308245daa5b1659c0566067d4453629e2e0da2412bdb9",
+   "lame": {
+    "tag": "Info",
+    "flags": 15,
+    "frames": 3043760,
+    "bytes": 636083782,
+    "encoder": "LAME-A2v2",
+    "delay": 576,
+    "padding": 0,
+    "music_length": 636083782,
+    "music_crc": 21535,
+    "tag_crc": 6973,
+    "tag_crc_ok": true
+   },
+   "verified_before_publication": true
+  }
+ },
+ "pcm": {
+  "state": "PASS",
+  "reason": "identical_complete_pcm",
+  "first_differing_second": null,
+  "samples": [
+   1753204655,
+   1753204655
+  ]
+ },
+ "noclobber": {
+  "source": "L4-filipenses-x80.mp3",
+  "status": "REJECTED",
+  "reason": "destination exists (no implicit overwrite)"
+ },
+ "kill_write_phase": {
+  "tmp_bytes_at_kill": 50577622,
+  "exit_code": 143,
+  "tmp_survived": false,
+  "output_survived": false
+ },
+ "listing_after": [
+  "a2v2.json",
+  "a2v2.mp3",
+  "a2v2.parse.json",
+  "a2v2.run2.mp3",
+  "noclobber.json",
+  "pcm.json",
+  "sha.txt"
+ ]
+}
