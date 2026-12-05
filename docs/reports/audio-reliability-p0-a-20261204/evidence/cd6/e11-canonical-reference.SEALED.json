@@ -1,0 +1,137 @@
+{
+ "label": "CANONICAL-TEXT reference for E11 (D5-7); separate from the C/D-4 transcript reference",
+ "excerpt": "E11",
+ "excerpt_s": [
+  861.863,
+  865.863
+ ],
+ "phrase_set_sha256": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+ "window_s": 30.0,
+ "method": "chapter-anchored interpolation (coarse locator; not an aligner result)",
+ "candidates": [
+  {
+   "phrase": 190,
+   "text": "8 Por lo demás, hermanos, todo lo que es verdadero, todo lo honesto, todo lo justo, todo lo puro, todo lo amable, todo lo que es de buen nombre; si hay virtud alguna, si alguna alabanza, en esto pensad.",
+   "expected_basis": "interpolated_within_chapter_segment"
+  },
+  {
+   "phrase": 192,
+   "text": "9 Lo que aprendisteis y recibisteis y oísteis y visteis en mí, esto haced; y el Dios de paz será con vosotros.",
+   "expected_basis": "interpolated_within_chapter_segment"
+  },
+  {
+   "phrase": 194,
+   "text": "10 Mas en gran manera me gocé en el Señor de que ya al fin ha reflorecido vuestro cuidado de mí; de lo cual aun estabais solícitos, pero os faltaba la oportunidad.",
+   "expected_basis": "interpolated_within_chapter_segment"
+  },
+  {
+   "phrase": 196,
+   "text": "11 No lo digo en razón de indigencia, pues he aprendido á contentarme con lo que tengo.",
+   "expected_basis": "interpolated_within_chapter_segment"
+  },
+  {
+   "phrase": 198,
+   "text": "12 Sé estar humillado, y sé tener abundancia: en todo y por todo estoy enseñado, así para hartura como para hambre, así para tener abundancia como para padecer necesidad.",
+   "expected_basis": "interpolated_within_chapter_segment"
+  },
+  {
+   "phrase": 200,
+   "text": "13 Todo lo puedo en Cristo que me fortalece.",
+   "expected_basis": "interpolated_within_chapter_segment"
+  }
+ ],
+ "chapter4_fallback": [
+  {
+   "phrase": 176,
+   "text": "1 Así que, hermanos míos amados y deseados, gozo y corona mía, estad así firmes en el Señor, amados."
+  },
+  {
+   "phrase": 178,
+   "text": "2 A Euodias ruego, y á Syntychê exhorto, que sientan lo mismo en el Señor."
+  },
+  {
+   "phrase": 180,
+   "text": "3 Asimismo te ruego también á ti, hermano compañero, ayuda á las que trabajaron juntamente conmigo en el evangelio, con Clemente también, y los demás mis colaboradores, cuyos nombres están en el libro de la vida."
+  },
+  {
+   "phrase": 182,
+   "text": "4 Gozaos en el Señor siempre: otra vez digo: Que os gocéis."
+  },
+  {
+   "phrase": 184,
+   "text": "5 Vuestra modestia sea conocida de todos los hombres. El Señor está cerca."
+  },
+  {
+   "phrase": 186,
+   "text": "6 Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias."
+  },
+  {
+   "phrase": 188,
+   "text": "7 Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús."
+  },
+  {
+   "phrase": 190,
+   "text": "8 Por lo demás, hermanos, todo lo que es verdadero, todo lo honesto, todo lo justo, todo lo puro, todo lo amable, todo lo que es de buen nombre; si hay virtud alguna, si alguna alabanza, en esto pensad."
+  },
+  {
+   "phrase": 192,
+   "text": "9 Lo que aprendisteis y recibisteis y oísteis y visteis en mí, esto haced; y el Dios de paz será con vosotros."
+  },
+  {
+   "phrase": 194,
+   "text": "10 Mas en gran manera me gocé en el Señor de que ya al fin ha reflorecido vuestro cuidado de mí; de lo cual aun estabais solícitos, pero os faltaba la oportunidad."
+  },
+  {
+   "phrase": 196,
+   "text": "11 No lo digo en razón de indigencia, pues he aprendido á contentarme con lo que tengo."
+  },
+  {
+   "phrase": 198,
+   "text": "12 Sé estar humillado, y sé tener abundancia: en todo y por todo estoy enseñado, así para hartura como para hambre, así para tener abundancia como para padecer necesidad."
+  },
+  {
+   "phrase": 200,
+   "text": "13 Todo lo puedo en Cristo que me fortalece."
+  },
+  {
+   "phrase": 202,
+   "text": "14 Sin embargo, bien hicisteis que comunicasteis juntamente á mi tribulación."
+  },
+  {
+   "phrase": 204,
+   "text": "15 Y sabéis también vosotros, oh Filipenses, que al principio del evangelio, cuando partí de Macedonia, ninguna iglesia me comunicó en razón de dar y recibir, sino vosotros solos."
+  },
+  {
+   "phrase": 206,
+   "text": "16 Porque aun á Tesalónica me enviasteis lo necesario una y dos veces."
+  },
+  {
+   "phrase": 208,
+   "text": "17 No porque busque dádivas; mas busco fruto que abunde en vuestra cuenta."
+  },
+  {
+   "phrase": 210,
+   "text": "18 Empero todo lo he recibido, y tengo abundancia: estoy lleno, habiendo recibido de Epafrodito lo que enviasteis, olor de suavidad, sacrificio acepto, agradable á Dios."
+  },
+  {
+   "phrase": 212,
+   "text": "19 Mi Dios, pues, suplirá todo lo que os falta conforme á sus riquezas en gloria en Cristo Jesús."
+  },
+  {
+   "phrase": 214,
+   "text": "20 Al Dios pues y Padre nuestro sea gloria por los siglos de los siglos. Amén."
+  },
+  {
+   "phrase": 216,
+   "text": "21 Saludad á todos los santos en Cristo Jesús. Los hermanos que están conmigo os saludan."
+  },
+  {
+   "phrase": 218,
+   "text": "22 Todos los santos os saludan, y mayormente los que son de casa de César."
+  },
+  {
+   "phrase": 220,
+   "text": "23 La gracia de nuestro Señor Jesucristo sea con todos vosotros. Amén. Escrita de Roma con Epafrodito."
+  }
+ ]
+}

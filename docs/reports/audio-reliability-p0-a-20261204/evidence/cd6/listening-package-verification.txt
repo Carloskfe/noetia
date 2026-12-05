@@ -1,0 +1,23 @@
+C/D-6 verification of listening package v2 at /home/carloskfe/nem027-cd/work/listening-package-v2-cd5
+asset sha256 matches manifest: True
+files present: True 13 True
+  E01 sha=True samples=110250==110250 identical_to_decode=True
+  E02 sha=True samples=110250==110250 identical_to_decode=True
+  E03 sha=True samples=110250==110250 identical_to_decode=True
+  E04 sha=True samples=110250==110250 identical_to_decode=True
+  E05 sha=True samples=110250==110250 identical_to_decode=True
+  E06 sha=True samples=110250==110250 identical_to_decode=True
+  E07 sha=True samples=110250==110250 identical_to_decode=True
+  E08 sha=True samples=110250==110250 identical_to_decode=True
+  E09 sha=True samples=110250==110250 identical_to_decode=True
+  E10 sha=True samples=110250==110250 identical_to_decode=True
+  E11 sha=True samples=110250==110250 identical_to_decode=True
+  E12 sha=True samples=110250==110250 identical_to_decode=True
+excerpts verified: 12 / 12
+form sha256 matches manifest: True
+expected transcript words found in the form (concealment): [('E02', 'todos'), ('E12', 'todos'), ('E12', 'todos'), ('E12', 'todos')]
+sealed reference sha256 = manifest commitment: True
+
+Concealment follow-up: occurrences of 'todos' in the form:
+<p>1. Selecciona <b>todos</b> los archivos <code>listen
+=> the only match is the UI instruction word 'todos' ('select ALL the files'); no expected cue text or canonical text appears in the form.

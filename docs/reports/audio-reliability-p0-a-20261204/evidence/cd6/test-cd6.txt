@@ -1,0 +1,12 @@
+test_refusals (__main__.FA1v2.test_refusals) ... ok
+test_structure_identical_set_and_quality_assessment (__main__.FA1v2.test_structure_identical_set_and_quality_assessment) ... ok
+test_e11_canonical_match_is_transcript_defect_not_recording_fault (__main__.Listening.test_e11_canonical_match_is_transcript_defect_not_recording_fault) ... ok
+test_e11_neither_reference_is_unresolved (__main__.Listening.test_e11_neither_reference_is_unresolved) ... ok
+test_e11_transcript_match_is_flagged_unexpected (__main__.Listening.test_e11_transcript_match_is_flagged_unexpected) ... ok
+test_refuses_wrong_asset_or_incomplete (__main__.Listening.test_refuses_wrong_asset_or_incomplete) ... ok
+test_transcript_binding_reports_merged_and_derived (__main__.Listening.test_transcript_binding_reports_merged_and_derived) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.120s
+
+OK

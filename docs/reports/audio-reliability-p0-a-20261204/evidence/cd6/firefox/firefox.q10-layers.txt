@@ -1,0 +1,30 @@
+firefox 148.0.2
+Q-10E filipenses-localdev          sr=22050 u=0.0038 {'median_error_s': 0.0248, 'spread_between_controls_s': 0.0015, 'classification': 'reproducible engine offset'}
+Q-10E J-mpeg1-44k-stereo-concat    sr=44100 u=0.0033 {'median_error_s': 0.0255, 'spread_between_controls_s': 0.0009, 'classification': 'reproducible engine offset'}
+Q-10E N-mpeg2-24k-mono-concat      sr=24000 u=0.0057 {'median_error_s': 0.0239, 'spread_between_controls_s': 0.0, 'classification': 'reproducible engine offset'}
+Q-10E L-mpeg25-8k-mono-concat      sr=8000 u=0.0066 {'median_error_s': 0.0178, 'spread_between_controls_s': 0.0383, 'classification': 'inconsistent across controls'}
+Q-10P filipenses-loc seg0 T=     2.0 P=-0.0019 (-43 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg0 T= 140.042 P=-0.0017 (-37 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg0 T= 224.068 P=0.0003 (6 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg1 T= 282.035 P=0.0259 (570 smp) uP=0.0054 neutral=False PASS
+Q-10P filipenses-loc seg1 T= 414.278 P=-0.0005 (-10 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg1 T= 494.824 P=-0.0006 (-13 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg2 T= 550.521 P=0.0269 (594 smp) uP=0.0054 neutral=False PASS
+Q-10P filipenses-loc seg2 T= 654.957 P=0.0005 (11 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg2 T= 718.819 P=-0.0025 (-56 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg3 T= 763.393 P=0.028 (617 smp) uP=0.0054 neutral=False PASS
+Q-10P filipenses-loc seg3 T= 877.612 P=-0.0002 (-3 smp) uP=0.0054 neutral=True PASS
+Q-10P filipenses-loc seg3 T= 947.343 P=-0.0013 (-30 smp) uP=0.0054 neutral=True PASS
+Q-10P J-mpeg1-44k-st seg0 T=   1.058 P=-0.0012 (-51 smp) uP=0.0047 neutral=True PASS
+Q-10P J-mpeg1-44k-st seg0 T=   2.116 P=0.0004 (18 smp) uP=0.0047 neutral=True PASS
+Q-10P J-mpeg1-44k-st seg1 T=   5.741 P=-0.0016 (-71 smp) uP=0.0047 neutral=True PASS
+Q-10P J-mpeg1-44k-st seg1 T=   7.276 P=0.0011 (46 smp) uP=0.0047 neutral=True PASS
+Q-10P N-mpeg2-24k-mo seg0 T=   1.014 P=-0.0006 (-14 smp) uP=0.0081 neutral=True PASS
+Q-10P N-mpeg2-24k-mo seg0 T=   2.028 P=0.0014 (34 smp) uP=0.0081 neutral=True PASS
+Q-10P L-mpeg25-8k-mo seg0 T=   1.296 P=-0.0001 (-1 smp) uP=0.0093 neutral=True PASS
+Q-10P L-mpeg25-8k-mo seg0 T=   2.592 P=-0.0732 (-586 smp) uP=0.0093 neutral=False FAIL
+Q-10P L-mpeg25-8k-mo seg1 T=    6.09 P=0.075 (600 smp) uP=0.0093 neutral=False FAIL
+Q-10U filipenses-localdev          PASS max|err|=0.0292
+Q-10U J-mpeg1-44k-stereo-concat    PASS max|err|=0.0273
+Q-10U N-mpeg2-24k-mono-concat      PASS max|err|=0.0269
+Q-10U L-mpeg25-8k-mono-concat      FAIL max|err|=0.0747
