@@ -1,0 +1,17 @@
+{
+ "asset": {
+  "expected": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+  "observed": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+  "match": true
+ },
+ "vtt": {
+  "expected": "b315f842200d3d18b34880b4c8f7490ffa9fe3dcbcfdbf93fa023de50cc3b8bf",
+  "observed": "b315f842200d3d18b34880b4c8f7490ffa9fe3dcbcfdbf93fa023de50cc3b8bf",
+  "match": true
+ },
+ "phrase_set": {
+  "expected": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+  "observed": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+  "match": true
+ }
+}

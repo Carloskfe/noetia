@@ -1,0 +1,1203 @@
+{
+ "strategies": {
+  "B1": {
+   "utterances": [
+    {
+     "id": "E1-p60",
+     "status": "OUTPUT",
+     "words": 15,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -45.95,
+     "phone_dur_dev": 4.087,
+     "snr": 9.39
+    },
+    {
+     "id": "E1-p64",
+     "status": "OUTPUT",
+     "words": 6,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -66.42,
+     "phone_dur_dev": 4.244,
+     "snr": 11.71
+    },
+    {
+     "id": "E3-p128",
+     "status": "OUTPUT",
+     "words": 6,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -60.67,
+     "phone_dur_dev": 3.304,
+     "snr": 11.91
+    },
+    {
+     "id": "E3-p130",
+     "status": "OUTPUT",
+     "words": 26,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -44.23,
+     "phone_dur_dev": 2.607,
+     "snr": 17.88
+    },
+    {
+     "id": "E4-p156",
+     "status": "OUTPUT",
+     "words": 14,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -45.4,
+     "phone_dur_dev": 1.995,
+     "snr": 21.09
+    },
+    {
+     "id": "E4-p158",
+     "status": "OUTPUT",
+     "words": 20,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -44.6,
+     "phone_dur_dev": 2.607,
+     "snr": 23.39
+    },
+    {
+     "id": "E4-p160",
+     "status": "OUTPUT",
+     "words": 16,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -47.02,
+     "phone_dur_dev": 3.304,
+     "snr": 20.79
+    },
+    {
+     "id": "E4-p162",
+     "status": "OUTPUT",
+     "words": 16,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -45.09,
+     "phone_dur_dev": 3.304,
+     "snr": 12.34
+    },
+    {
+     "id": "E4-p164",
+     "status": "OUTPUT",
+     "words": 24,
+     "unk_intervals": [],
+     "mismatch_candidates": [],
+     "speech_ll": -44.36,
+     "phone_dur_dev": 1.805,
+     "snr": 15.43
+    }
+   ],
+   "phrases": {
+    "60": {
+     "status": "ALIGNED",
+     "start": 266.509,
+     "end": 275.049,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 266.509,
+       "end": 275.049,
+       "tokens": 15,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.07,
+       "utterance": "E1-p60",
+       "window": [
+        266.439,
+        275.36
+       ],
+       "speech_ll": -45.95,
+       "phone_dur_dev": 4.087,
+       "snr": 9.39
+      }
+     ]
+    },
+    "64": {
+     "status": "ALIGNED",
+     "start": 284.665,
+     "end": 286.185,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 284.665,
+       "end": 286.185,
+       "tokens": 6,
+       "compressed_share": 0.333,
+       "edge_distance_s": 0.0,
+       "utterance": "E1-p64",
+       "window": [
+        284.665,
+        286.242
+       ],
+       "speech_ll": -66.42,
+       "phone_dur_dev": 4.244,
+       "snr": 11.71
+      }
+     ]
+    },
+    "128": {
+     "status": "ALIGNED",
+     "start": 553.147,
+     "end": 554.657,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 553.147,
+       "end": 554.657,
+       "tokens": 6,
+       "compressed_share": 0.333,
+       "edge_distance_s": 0.0,
+       "utterance": "E3-p128",
+       "window": [
+        553.147,
+        554.715
+       ],
+       "speech_ll": -60.67,
+       "phone_dur_dev": 3.304,
+       "snr": 11.91
+      }
+     ]
+    },
+    "130": {
+     "status": "ALIGNED",
+     "start": 568.941,
+     "end": 578.661,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 568.941,
+       "end": 578.661,
+       "tokens": 26,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.05,
+       "utterance": "E3-p130",
+       "window": [
+        568.191,
+        578.711
+       ],
+       "speech_ll": -44.23,
+       "phone_dur_dev": 2.607,
+       "snr": 17.88
+      }
+     ]
+    },
+    "156": {
+     "status": "ALIGNED",
+     "start": 688.271,
+     "end": 693.681,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 688.271,
+       "end": 693.681,
+       "tokens": 14,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.0,
+       "utterance": "E4-p156",
+       "window": [
+        688.271,
+        693.731
+       ],
+       "speech_ll": -45.4,
+       "phone_dur_dev": 1.995,
+       "snr": 21.09
+      }
+     ]
+    },
+    "158": {
+     "status": "ALIGNED",
+     "start": 694.531,
+     "end": 702.801,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 694.531,
+       "end": 702.801,
+       "tokens": 20,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.05,
+       "utterance": "E4-p158",
+       "window": [
+        693.731,
+        702.851
+       ],
+       "speech_ll": -44.6,
+       "phone_dur_dev": 2.607,
+       "snr": 23.39
+      }
+     ]
+    },
+    "160": {
+     "status": "ALIGNED",
+     "start": 704.24,
+     "end": 710.02,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 704.24,
+       "end": 710.02,
+       "tokens": 16,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.0,
+       "utterance": "E4-p160",
+       "window": [
+        704.24,
+        710.071
+       ],
+       "speech_ll": -47.02,
+       "phone_dur_dev": 3.304,
+       "snr": 20.79
+      }
+     ]
+    },
+    "162": {
+     "status": "ALIGNED",
+     "start": 711.371,
+     "end": 717.681,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 711.371,
+       "end": 717.681,
+       "tokens": 16,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.0,
+       "utterance": "E4-p162",
+       "window": [
+        711.371,
+        717.731
+       ],
+       "speech_ll": -45.09,
+       "phone_dur_dev": 3.304,
+       "snr": 12.34
+      }
+     ]
+    },
+    "164": {
+     "status": "ALIGNED",
+     "start": 718.251,
+     "end": 726.261,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 718.251,
+       "end": 726.261,
+       "tokens": 24,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.09,
+       "utterance": "E4-p164",
+       "window": [
+        717.731,
+        726.351
+       ],
+       "speech_ll": -44.36,
+       "phone_dur_dev": 1.805,
+       "snr": 15.43
+      }
+     ]
+    }
+   }
+  },
+  "B2": {
+   "utterances": [
+    {
+     "id": "E1-w0-257.5",
+     "status": "OUTPUT",
+     "words": 17,
+     "unk_intervals": [
+      [
+       258.085,
+       265.595
+      ],
+      [
+       273.825,
+       275.265
+      ]
+     ],
+     "mismatch_candidates": [],
+     "speech_ll": -58.68,
+     "phone_dur_dev": 3.225,
+     "snr": 3.11
+    },
+    {
+     "id": "E2-w0-891.7",
+     "status": "OUTPUT",
+     "words": 60,
+     "unk_intervals": [
+      [
+       892.68,
+       898.93
+      ],
+      [
+       926.52,
+       926.72
+      ]
+     ],
+     "mismatch_candidates": [],
+     "speech_ll": -44.63,
+     "phone_dur_dev": 2.804,
+     "snr": 3.12
+    },
+    {
+     "id": "E2-w1-901.7",
+     "status": "OUTPUT",
+     "words": 54,
+     "unk_intervals": [
+      [
+       902.89,
+       907.97
+      ],
+      [
+       931.74,
+       936.12
+      ]
+     ],
+     "mismatch_candidates": [],
+     "speech_ll": -44.57,
+     "phone_dur_dev": 2.67,
+     "snr": 2.2
+    },
+    {
+     "id": "E3-w1-548.5",
+     "status": "OUTPUT",
+     "words": 28,
+     "unk_intervals": [
+      [
+       549.531,
+       551.271
+      ],
+      [
+       579.531,
+       580.521
+      ]
+     ],
+     "mismatch_candidates": [
+      128
+     ],
+     "speech_ll": -52.59,
+     "phone_dur_dev": 5.871,
+     "snr": 3.84
+    },
+    {
+     "id": "E4-w0-685.3",
+     "status": "OUTPUT",
+     "words": 68,
+     "unk_intervals": [
+      [
+       685.871,
+       687.881
+      ],
+      [
+       718.271,
+       720.271
+      ]
+     ],
+     "mismatch_candidates": [],
+     "speech_ll": -44.14,
+     "phone_dur_dev": 2.434,
+     "snr": 3.49
+    },
+    {
+     "id": "E4-w1-695.3",
+     "status": "OUTPUT",
+     "words": 58,
+     "unk_intervals": [
+      [
+       695.271,
+       702.921
+      ],
+      [
+       726.841,
+       730.271
+      ]
+     ],
+     "mismatch_candidates": [],
+     "speech_ll": -44.01,
+     "phone_dur_dev": 2.519,
+     "snr": 2.56
+    }
+   ],
+   "phrases": {
+    "60": {
+     "status": "ALIGNED",
+     "start": 266.515,
+     "end": 272.155,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 266.515,
+       "end": 272.155,
+       "tokens": 15,
+       "compressed_share": 0.0,
+       "edge_distance_s": 7.88,
+       "utterance": "E1-w0-257.5",
+       "window": [
+        257.535,
+        280.035
+       ],
+       "speech_ll": -58.68,
+       "phone_dur_dev": 3.225,
+       "snr": 3.11
+      }
+     ]
+    },
+    "130": {
+     "status": "ALIGNED",
+     "start": 551.741,
+     "end": 578.721,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 551.741,
+       "end": 578.721,
+       "tokens": 26,
+       "compressed_share": 0.115,
+       "edge_distance_s": 1.8,
+       "utterance": "E3-w1-548.5",
+       "window": [
+        548.521,
+        580.521
+       ],
+       "speech_ll": -52.59,
+       "phone_dur_dev": 5.871,
+       "snr": 3.84
+      }
+     ]
+    },
+    "156": {
+     "status": "ALIGNED",
+     "start": 688.121,
+     "end": 693.721,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 688.121,
+       "end": 693.721,
+       "tokens": 14,
+       "compressed_share": 0.0,
+       "edge_distance_s": 2.85,
+       "utterance": "E4-w0-685.3",
+       "window": [
+        685.271,
+        720.271
+       ],
+       "speech_ll": -44.14,
+       "phone_dur_dev": 2.434,
+       "snr": 3.49
+      }
+     ]
+    },
+    "158": {
+     "status": "ALIGNED",
+     "start": 694.531,
+     "end": 702.941,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 694.531,
+       "end": 702.941,
+       "tokens": 20,
+       "compressed_share": 0.0,
+       "edge_distance_s": 9.26,
+       "utterance": "E4-w0-685.3",
+       "window": [
+        685.271,
+        720.271
+       ],
+       "speech_ll": -44.14,
+       "phone_dur_dev": 2.434,
+       "snr": 3.49
+      }
+     ]
+    },
+    "160": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 703.731,
+     "end": 710.071,
+     "competing_delta": [
+      0.0,
+      0.0
+     ],
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 703.731,
+       "end": 710.071,
+       "tokens": 16,
+       "compressed_share": 0.0,
+       "edge_distance_s": 10.2,
+       "utterance": "E4-w0-685.3",
+       "window": [
+        685.271,
+        720.271
+       ],
+       "speech_ll": -44.14,
+       "phone_dur_dev": 2.434,
+       "snr": 3.49
+      },
+      {
+       "status": "ALIGNED",
+       "start": 703.731,
+       "end": 710.071,
+       "tokens": 16,
+       "compressed_share": 0.0,
+       "edge_distance_s": 8.46,
+       "utterance": "E4-w1-695.3",
+       "window": [
+        695.271,
+        730.271
+       ],
+       "speech_ll": -44.01,
+       "phone_dur_dev": 2.519,
+       "snr": 2.56
+      }
+     ]
+    },
+    "162": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 710.941,
+     "end": 717.721,
+     "competing_delta": [
+      0.01,
+      0.0
+     ],
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 710.951,
+       "end": 717.721,
+       "tokens": 16,
+       "compressed_share": 0.0,
+       "edge_distance_s": 2.55,
+       "utterance": "E4-w0-685.3",
+       "window": [
+        685.271,
+        720.271
+       ],
+       "speech_ll": -44.14,
+       "phone_dur_dev": 2.434,
+       "snr": 3.49
+      },
+      {
+       "status": "ALIGNED",
+       "start": 710.941,
+       "end": 717.721,
+       "tokens": 16,
+       "compressed_share": 0.0,
+       "edge_distance_s": 12.55,
+       "utterance": "E4-w1-695.3",
+       "window": [
+        695.271,
+        730.271
+       ],
+       "speech_ll": -44.01,
+       "phone_dur_dev": 2.519,
+       "snr": 2.56
+      }
+     ]
+    },
+    "164": {
+     "status": "ALIGNED",
+     "start": 718.251,
+     "end": 726.261,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 718.251,
+       "end": 726.261,
+       "tokens": 24,
+       "compressed_share": 0.0,
+       "edge_distance_s": 4.01,
+       "utterance": "E4-w1-695.3",
+       "window": [
+        695.271,
+        730.271
+       ],
+       "speech_ll": -44.01,
+       "phone_dur_dev": 2.519,
+       "snr": 2.56
+      }
+     ]
+    },
+    "200": {
+     "status": "ALIGNED",
+     "start": 899.49,
+     "end": 902.03,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 899.49,
+       "end": 902.03,
+       "tokens": 8,
+       "compressed_share": 0.0,
+       "edge_distance_s": 7.77,
+       "utterance": "E2-w0-891.7",
+       "window": [
+        891.72,
+        926.72
+       ],
+       "speech_ll": -44.63,
+       "phone_dur_dev": 2.804,
+       "snr": 3.12
+      }
+     ]
+    },
+    "202": {
+     "status": "ALIGNED",
+     "start": 902.87,
+     "end": 908.0,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 902.87,
+       "end": 908.0,
+       "tokens": 10,
+       "compressed_share": 0.1,
+       "edge_distance_s": 11.15,
+       "utterance": "E2-w0-891.7",
+       "window": [
+        891.72,
+        926.72
+       ],
+       "speech_ll": -44.63,
+       "phone_dur_dev": 2.804,
+       "snr": 3.12
+      }
+     ]
+    },
+    "204": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 908.59,
+     "end": 921.2,
+     "competing_delta": [
+      0.0,
+      0.02
+     ],
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 908.59,
+       "end": 921.22,
+       "tokens": 28,
+       "compressed_share": 0.0,
+       "edge_distance_s": 5.5,
+       "utterance": "E2-w0-891.7",
+       "window": [
+        891.72,
+        926.72
+       ],
+       "speech_ll": -44.63,
+       "phone_dur_dev": 2.804,
+       "snr": 3.12
+      },
+      {
+       "status": "ALIGNED",
+       "start": 908.59,
+       "end": 921.2,
+       "tokens": 28,
+       "compressed_share": 0.0,
+       "edge_distance_s": 6.87,
+       "utterance": "E2-w1-901.7",
+       "window": [
+        901.72,
+        936.72
+       ],
+       "speech_ll": -44.57,
+       "phone_dur_dev": 2.67,
+       "snr": 2.2
+      }
+     ]
+    },
+    "206": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 921.77,
+     "end": 926.06,
+     "competing_delta": [
+      0.01,
+      0.01
+     ],
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 921.78,
+       "end": 926.05,
+       "tokens": 12,
+       "compressed_share": 0.0,
+       "edge_distance_s": 0.67,
+       "utterance": "E2-w0-891.7",
+       "window": [
+        891.72,
+        926.72
+       ],
+       "speech_ll": -44.63,
+       "phone_dur_dev": 2.804,
+       "snr": 3.12
+      },
+      {
+       "status": "ALIGNED",
+       "start": 921.77,
+       "end": 926.06,
+       "tokens": 12,
+       "compressed_share": 0.0,
+       "edge_distance_s": 10.66,
+       "utterance": "E2-w1-901.7",
+       "window": [
+        901.72,
+        936.72
+       ],
+       "speech_ll": -44.57,
+       "phone_dur_dev": 2.67,
+       "snr": 2.2
+      }
+     ]
+    },
+    "208": {
+     "status": "ALIGNED",
+     "start": 926.5,
+     "end": 930.95,
+     "estimates": [
+      {
+       "status": "ALIGNED",
+       "start": 926.5,
+       "end": 930.95,
+       "tokens": 12,
+       "compressed_share": 0.0,
+       "edge_distance_s": 5.77,
+       "utterance": "E2-w1-901.7",
+       "window": [
+        901.72,
+        936.72
+       ],
+       "speech_ll": -44.57,
+       "phone_dur_dev": 2.67,
+       "snr": 2.2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "comparison": {
+  "per_phrase": [
+   {
+    "phrase": 60,
+    "excerpt": "E1",
+    "A": [
+     266.439,
+     275.36
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 1,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 266.509,
+     "end": 275.049,
+     "compressed": 0.0,
+     "speech_ll": -45.95
+    },
+    "B1_minus_A": [
+     0.07,
+     -0.311
+    ],
+    "B2": {
+     "status": "ALIGNED",
+     "start": 266.515,
+     "end": 272.155,
+     "compressed": 0.0,
+     "speech_ll": -58.68
+    },
+    "B2_minus_A": [
+     0.076,
+     -3.205
+    ],
+    "B2_minus_B1": [
+     0.006,
+     -2.894
+    ]
+   },
+   {
+    "phrase": 62,
+    "excerpt": "E1",
+    "A": null,
+    "A_class": "alignment_gap",
+    "mismatch_candidate": true,
+    "chapter": 2,
+    "B1": null,
+    "B2": null
+   },
+   {
+    "phrase": 64,
+    "excerpt": "E1",
+    "A": [
+     284.665,
+     286.242
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": true,
+    "chapter": 2,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 284.665,
+     "end": 286.185,
+     "compressed": 0.333,
+     "speech_ll": -66.42
+    },
+    "B1_minus_A": [
+     0.0,
+     -0.057
+    ],
+    "B2": null
+   },
+   {
+    "phrase": 200,
+    "excerpt": "E2",
+    "A": null,
+    "A_class": "alignment_gap",
+    "mismatch_candidate": false,
+    "chapter": 4,
+    "B1": null,
+    "B2": {
+     "status": "ALIGNED",
+     "start": 899.49,
+     "end": 902.03,
+     "compressed": 0.0,
+     "speech_ll": -44.63
+    }
+   },
+   {
+    "phrase": 202,
+    "excerpt": "E2",
+    "A": null,
+    "A_class": "alignment_gap",
+    "mismatch_candidate": false,
+    "chapter": 4,
+    "B1": null,
+    "B2": {
+     "status": "ALIGNED",
+     "start": 902.87,
+     "end": 908.0,
+     "compressed": 0.1,
+     "speech_ll": -44.63
+    }
+   },
+   {
+    "phrase": 204,
+    "excerpt": "E2",
+    "A": null,
+    "A_class": "alignment_gap",
+    "mismatch_candidate": false,
+    "chapter": 4,
+    "B1": null,
+    "B2": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 908.59,
+     "end": 921.2,
+     "compressed": 0.0,
+     "speech_ll": -44.63
+    }
+   },
+   {
+    "phrase": 206,
+    "excerpt": "E2",
+    "A": null,
+    "A_class": "alignment_gap",
+    "mismatch_candidate": false,
+    "chapter": 4,
+    "B1": null,
+    "B2": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 921.77,
+     "end": 926.06,
+     "compressed": 0.0,
+     "speech_ll": -44.63
+    }
+   },
+   {
+    "phrase": 208,
+    "excerpt": "E2",
+    "A": null,
+    "A_class": "alignment_gap",
+    "mismatch_candidate": false,
+    "chapter": 4,
+    "B1": null,
+    "B2": {
+     "status": "ALIGNED",
+     "start": 926.5,
+     "end": 930.95,
+     "compressed": 0.0,
+     "speech_ll": -44.57
+    }
+   },
+   {
+    "phrase": 126,
+    "excerpt": "E3",
+    "A": null,
+    "A_class": "ambiguous_repeat",
+    "mismatch_candidate": true,
+    "chapter": 3,
+    "B1": null,
+    "B2": null
+   },
+   {
+    "phrase": 128,
+    "excerpt": "E3",
+    "A": [
+     553.147,
+     554.715
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": true,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 553.147,
+     "end": 554.657,
+     "compressed": 0.333,
+     "speech_ll": -60.67
+    },
+    "B1_minus_A": [
+     0.0,
+     -0.058
+    ],
+    "B2": null
+   },
+   {
+    "phrase": 130,
+    "excerpt": "E3",
+    "A": [
+     568.191,
+     578.711
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 568.941,
+     "end": 578.661,
+     "compressed": 0.0,
+     "speech_ll": -44.23
+    },
+    "B1_minus_A": [
+     0.75,
+     -0.05
+    ],
+    "B2": {
+     "status": "ALIGNED",
+     "start": 551.741,
+     "end": 578.721,
+     "compressed": 0.115,
+     "speech_ll": -52.59
+    },
+    "B2_minus_A": [
+     -16.45,
+     0.01
+    ],
+    "B2_minus_B1": [
+     -17.2,
+     0.06
+    ]
+   },
+   {
+    "phrase": 156,
+    "excerpt": "E4",
+    "A": [
+     688.271,
+     693.731
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 688.271,
+     "end": 693.681,
+     "compressed": 0.0,
+     "speech_ll": -45.4
+    },
+    "B1_minus_A": [
+     0.0,
+     -0.05
+    ],
+    "B2": {
+     "status": "ALIGNED",
+     "start": 688.121,
+     "end": 693.721,
+     "compressed": 0.0,
+     "speech_ll": -44.14
+    },
+    "B2_minus_A": [
+     -0.15,
+     -0.01
+    ],
+    "B2_minus_B1": [
+     -0.15,
+     0.04
+    ]
+   },
+   {
+    "phrase": 158,
+    "excerpt": "E4",
+    "A": [
+     693.731,
+     702.851
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 694.531,
+     "end": 702.801,
+     "compressed": 0.0,
+     "speech_ll": -44.6
+    },
+    "B1_minus_A": [
+     0.8,
+     -0.05
+    ],
+    "B2": {
+     "status": "ALIGNED",
+     "start": 694.531,
+     "end": 702.941,
+     "compressed": 0.0,
+     "speech_ll": -44.14
+    },
+    "B2_minus_A": [
+     0.8,
+     0.09
+    ],
+    "B2_minus_B1": [
+     0.0,
+     0.14
+    ]
+   },
+   {
+    "phrase": 160,
+    "excerpt": "E4",
+    "A": [
+     704.24,
+     710.071
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 704.24,
+     "end": 710.02,
+     "compressed": 0.0,
+     "speech_ll": -47.02
+    },
+    "B1_minus_A": [
+     0.0,
+     -0.051
+    ],
+    "B2": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 703.731,
+     "end": 710.071,
+     "compressed": 0.0,
+     "speech_ll": -44.14
+    },
+    "B2_minus_A": [
+     -0.509,
+     0.0
+    ],
+    "B2_minus_B1": [
+     -0.509,
+     0.051
+    ]
+   },
+   {
+    "phrase": 162,
+    "excerpt": "E4",
+    "A": [
+     711.371,
+     717.731
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 711.371,
+     "end": 717.681,
+     "compressed": 0.0,
+     "speech_ll": -45.09
+    },
+    "B1_minus_A": [
+     0.0,
+     -0.05
+    ],
+    "B2": {
+     "status": "ALIGNED (two windows agree)",
+     "start": 710.941,
+     "end": 717.721,
+     "compressed": 0.0,
+     "speech_ll": -44.14
+    },
+    "B2_minus_A": [
+     -0.43,
+     -0.01
+    ],
+    "B2_minus_B1": [
+     -0.43,
+     0.04
+    ]
+   },
+   {
+    "phrase": 164,
+    "excerpt": "E4",
+    "A": [
+     717.731,
+     726.351
+    ],
+    "A_class": "timed",
+    "mismatch_candidate": false,
+    "chapter": 3,
+    "B1": {
+     "status": "ALIGNED",
+     "start": 718.251,
+     "end": 726.261,
+     "compressed": 0.0,
+     "speech_ll": -44.36
+    },
+    "B1_minus_A": [
+     0.52,
+     -0.09
+    ],
+    "B2": {
+     "status": "ALIGNED",
+     "start": 718.251,
+     "end": 726.261,
+     "compressed": 0.0,
+     "speech_ll": -44.01
+    },
+    "B2_minus_A": [
+     0.52,
+     -0.09
+    ],
+    "B2_minus_B1": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "B2_chronological_regressions": 0,
+  "B2_overlapping_neighbours": 0
+ },
+ "identity": {
+  "validator_v4_identity": true,
+  "failure": null,
+  "phrase_set_sha256_before": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+  "phrase_set_sha256_after": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+  "unchanged": true
+ }
+}

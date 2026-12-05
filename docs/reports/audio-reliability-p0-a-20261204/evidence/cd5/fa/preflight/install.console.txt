@@ -1,0 +1,6 @@
+1743204955	/home/carloskfe/nem027-cd/work/fa-cd5/mamba/envs/mfa
+699124396	/home/carloskfe/nem027-cd/work/fa-cd5/mamba/pkgs
+102163622	/home/carloskfe/nem027-cd/work/fa-cd5/models
+32320550	/home/carloskfe/nem027-cd/work/fa-cd5
+3.4.5
+Python 3.14.10

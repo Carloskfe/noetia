@@ -1,0 +1,26 @@
+[
+ {
+  "kind": "acoustic",
+  "url": "https://github.com/MontrealCorpusTools/mfa-models/releases/download/acoustic-spanish_mfa-v2.0.0a/spanish_mfa.zip",
+  "bytes": 91852979,
+  "expected_bytes": 91852979,
+  "sha256": "e081a65fbb7982eff4257dbeb801d66f677a4250ea99966761060ab42afe8677",
+  "file": "spanish_mfa_acoustic_v2.0.0a.zip"
+ },
+ {
+  "kind": "dictionary",
+  "url": "https://github.com/MontrealCorpusTools/mfa-models/releases/download/dictionary-spanish_mfa-v2.0.0a/spanish_mfa.dict",
+  "bytes": 4643544,
+  "expected_bytes": 4643544,
+  "sha256": "b0d63e1a12dc3e6bb7bc35399d4d6c7617d37e27817ebe33af7e78986c69236c",
+  "file": "spanish_mfa_v2.0.0a.dict"
+ },
+ {
+  "kind": "g2p",
+  "url": "https://github.com/MontrealCorpusTools/mfa-models/releases/download/g2p-spanish_latin_america_mfa-v2.0.0a/spanish_latin_america_mfa.zip",
+  "bytes": 5667099,
+  "expected_bytes": 5667099,
+  "sha256": "bd73f51155dc58fe7ec693e9c7d647836cb3e0a2541aa40b2002762ff0ac96c9",
+  "file": "spanish_latin_america_mfa_g2p_v2.0.0a.zip"
+ }
+]

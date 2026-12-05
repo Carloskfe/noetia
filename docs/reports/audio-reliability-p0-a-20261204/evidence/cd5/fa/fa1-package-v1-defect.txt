@@ -1,0 +1,11 @@
+FA-1 package v1 (built with ffmpeg output seeking: -i asset -ss <region start> -t <len>) — DEFECT found by the agent's
+own sample-exact verification before any use; package removed and rebuilt (v2) by sample-index slicing of one full decode.
+Exact sample offset of each v1 excerpt relative to the full source-as-served decode at the labelled region start:
+  fa1-E1.wav  region 257.535 s (segment 0, 0 inner Info frames before)  offset     0 samples (exact)
+  fa1-E3.wav  region 535.521 s (segment 1, 1 inner Info frame before)   offset  -576 samples (-26.1 ms)
+  fa1-E4.wav  region 685.271 s (segment 2, 2 inner Info frames before)  offset -1152 samples (-52.2 ms)
+  fa1-E2.wav  region 891.720 s (segment 3, 3 inner Info frames before)  offset -1728 samples (-78.4 ms)
+After the offset, every sample is identical (0 differing samples over each whole excerpt).
+Finding C5-F3: ffmpeg output-seek timestamps on the concatenated source advance one frame (576 samples) per retained
+inner Info frame, while full decoding skips those frames (same mechanism as C3-F2). FA-0 corpora were sliced by sample
+index from a full decode and are NOT affected.

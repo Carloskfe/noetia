@@ -1,0 +1,174 @@
+{
+ "note": "FA-1 blind timing-reference package. Audio is local only (never in GitHub). Verify every hash before use.",
+ "asset_sha256": "c0ddf0285e06e1759c929828aee52d20d777adfba5c42576f0d02f9075f5fc45",
+ "phrase_set_sha256": "6619f4c893acfecdd90b153b21b19ed39591cb1e51339e41d362c161249896ac",
+ "timeline": "source-as-served (gapless trim honoured)",
+ "files": [
+  {
+   "file": "fa1-E1.wav",
+   "excerpt": "E1",
+   "asset_region_s": [
+    257.535,
+    302.535
+   ],
+   "asset_region_samples": [
+    5678647,
+    6670897
+   ],
+   "sample_rate": 22050,
+   "bytes": 1984544,
+   "sha256": "06c598ce9b4c180887695f5384da949a762718954197dca107a2b960cb647b9f"
+  },
+  {
+   "file": "fa1-E2.wav",
+   "excerpt": "E2",
+   "asset_region_s": [
+    891.72,
+    936.72
+   ],
+   "asset_region_samples": [
+    19662426,
+    20654676
+   ],
+   "sample_rate": 22050,
+   "bytes": 1984544,
+   "sha256": "469040216f190cbc256bed6280c0b721a0488e7f7acf55ab6316702269bf34bd"
+  },
+  {
+   "file": "fa1-E3.wav",
+   "excerpt": "E3",
+   "asset_region_s": [
+    535.521,
+    580.521
+   ],
+   "asset_region_samples": [
+    11808238,
+    12800488
+   ],
+   "sample_rate": 22050,
+   "bytes": 1984544,
+   "sha256": "b90237fb95c421f88323dc779b072e799efbf75ef2d7e4a29dcc48fb4313c6bd"
+  },
+  {
+   "file": "fa1-E4.wav",
+   "excerpt": "E4",
+   "asset_region_s": [
+    685.271,
+    730.271
+   ],
+   "asset_region_samples": [
+    15110226,
+    16102476
+   ],
+   "sample_rate": 22050,
+   "bytes": 1984544,
+   "sha256": "4476a32a532733e614383d60c16cafec3a474d0557b21b4ef3de5ad97e4e3566"
+  }
+ ],
+ "generated": [
+  {
+   "file": "fa1-form.html",
+   "sha256": "71211298a8987cdb01da953348243d4a2688b908218ef2cb6c10056ad1ee454d"
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": 60,
+   "excerpt": "E1",
+   "file": "fa1-E1.wav",
+   "text": "30 Teniendo el mismo conflicto que habéis visto en mí, y ahora oís estar en mí."
+  },
+  {
+   "phrase": 62,
+   "excerpt": "E1",
+   "file": "fa1-E1.wav",
+   "text": "Biblia Reina-Valera, Revisión 1909 : Filipenses\n1 -\n2 -\n3 -\n4"
+  },
+  {
+   "phrase": 64,
+   "excerpt": "E1",
+   "file": "fa1-E1.wav",
+   "text": "La Biblia\nEpístola á los Filipenses"
+  },
+  {
+   "phrase": 200,
+   "excerpt": "E2",
+   "file": "fa1-E2.wav",
+   "text": "13 Todo lo puedo en Cristo que me fortalece."
+  },
+  {
+   "phrase": 202,
+   "excerpt": "E2",
+   "file": "fa1-E2.wav",
+   "text": "14 Sin embargo, bien hicisteis que comunicasteis juntamente á mi tribulación."
+  },
+  {
+   "phrase": 204,
+   "excerpt": "E2",
+   "file": "fa1-E2.wav",
+   "text": "15 Y sabéis también vosotros, oh Filipenses, que al principio del evangelio, cuando partí de Macedonia, ninguna iglesia me comunicó en razón de dar y recibir, sino vosotros solos."
+  },
+  {
+   "phrase": 206,
+   "excerpt": "E2",
+   "file": "fa1-E2.wav",
+   "text": "16 Porque aun á Tesalónica me enviasteis lo necesario una y dos veces."
+  },
+  {
+   "phrase": 208,
+   "excerpt": "E2",
+   "file": "fa1-E2.wav",
+   "text": "17 No porque busque dádivas; mas busco fruto que abunde en vuestra cuenta."
+  },
+  {
+   "phrase": 126,
+   "excerpt": "E3",
+   "file": "fa1-E3.wav",
+   "text": "Biblia Reina-Valera, Revisión 1909 : Filipenses\n1 -\n2 -\n3 -\n4"
+  },
+  {
+   "phrase": 128,
+   "excerpt": "E3",
+   "file": "fa1-E3.wav",
+   "text": "La Biblia\nEpístola á los Filipenses"
+  },
+  {
+   "phrase": 130,
+   "excerpt": "E3",
+   "file": "fa1-E3.wav",
+   "text": "1 Resta, hermanos, que os gocéis en el Señor. A mí, á la verdad, no es molesto el escribiros las mismas cosas, y para vosotros es seguro."
+  },
+  {
+   "phrase": 156,
+   "excerpt": "E4",
+   "file": "fa1-E4.wav",
+   "text": "14 Prosigo al blanco, al premio de la soberana vocación de Dios en Cristo Jesús."
+  },
+  {
+   "phrase": 158,
+   "excerpt": "E4",
+   "file": "fa1-E4.wav",
+   "text": "15 Así que, todos los que somos perfectos, esto mismo sintamos: y si otra cosa sentís, esto también os revelará Dios."
+  },
+  {
+   "phrase": 160,
+   "excerpt": "E4",
+   "file": "fa1-E4.wav",
+   "text": "16 Empero en aquello á que hemos llegado, vamos por la misma regla, sintamos una misma cosa."
+  },
+  {
+   "phrase": 162,
+   "excerpt": "E4",
+   "file": "fa1-E4.wav",
+   "text": "17 Hermanos, sed imitadores de mí, y mirad los que así anduvieren como nos tenéis por ejemplo."
+  },
+  {
+   "phrase": 164,
+   "excerpt": "E4",
+   "file": "fa1-E4.wav",
+   "text": "18 Porque muchos andan, de los cuales os dije muchas veces, y aun ahora lo digo llorando, que son enemigos de la cruz de Cristo:"
+  }
+ ],
+ "sealed_fa0_results_sha256": "0210ec4aa4e7e2434ef0d2dc8bd7463e90ad0d19d001abd1c5547056280fed9f",
+ "sealed_note": "Do not open evidence/cd5/fa/fa0/fa0-results.SEALED-until-FA1.json before submitting the form."
+}
