@@ -1,0 +1,510 @@
+{
+ "note": "E-1B-P0 concurrent execution vectors. Under the per-record row lock every concurrent pair (A, B) is equivalent to one of the serial orders AB or BA. For each order the acceptable outcomes of A and B are listed. Positions: R(i) = reading, A(i,s) = audio. Executed in-memory only (run_vectors.py) against the R1 reference model. Expected outcomes are always written as [[outcome of A], [outcome of B]] for each serial order.",
+ "vectors": [
+  {
+   "id": "CV-1 two claims with the same observed generation",
+   "setup": [],
+   "A": {
+    "op": "claim",
+    "device": "d1",
+    "instance": "t1",
+    "observed": 0
+   },
+   "B": {
+    "op": "claim",
+    "device": "d2",
+    "instance": "t2",
+    "observed": 0
+   },
+   "AB": [
+    [
+     "CLAIMED"
+    ],
+    [
+     "CONTENDED"
+    ]
+   ],
+   "BA": [
+    [
+     "CONTENDED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-2 claim by d2 vs owner write by d1",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    }
+   ],
+   "A": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "reading",
+    "pos": {
+     "reading": [
+      "R",
+      5
+     ]
+    },
+    "seq": {
+     "reading": 1
+    },
+    "opid": "a"
+   },
+   "B": {
+    "op": "claim",
+    "device": "d2",
+    "instance": "t2",
+    "observed": 1
+   },
+   "AB": [
+    [
+     "APPLIED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ],
+   "BA": [
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_CREATED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-3 reading vs audio from the same session (independent streams)",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    }
+   ],
+   "A": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "reading",
+    "pos": {
+     "reading": [
+      "R",
+      7
+     ]
+    },
+    "seq": {
+     "reading": 2
+    },
+    "opid": "r2"
+   },
+   "B": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "audio",
+    "pos": {
+     "audio": [
+      "A",
+      6,
+      30.0
+     ]
+    },
+    "seq": {
+     "audio": 1
+    },
+    "opid": "a1"
+   },
+   "AB": [
+    [
+     "APPLIED"
+    ],
+    [
+     "APPLIED"
+    ]
+   ],
+   "BA": [
+    [
+     "APPLIED"
+    ],
+    [
+     "APPLIED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-4 hybrid vs newer reading of the same session",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    }
+   ],
+   "A": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "hybrid",
+    "pos": {
+     "reading": [
+      "R",
+      4
+     ],
+     "audio": [
+      "A",
+      4,
+      20.0
+     ]
+    },
+    "seq": {
+     "reading": 1,
+     "audio": 1
+    },
+    "opid": "h1"
+   },
+   "B": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "reading",
+    "pos": {
+     "reading": [
+      "R",
+      9
+     ]
+    },
+    "seq": {
+     "reading": 2
+    },
+    "opid": "r2"
+   },
+   "AB": [
+    [
+     "APPLIED"
+    ],
+    [
+     "APPLIED"
+    ]
+   ],
+   "BA": [
+    [
+     "PARTIAL:audio=APPLIED,reading=STALE_SEQUENCE"
+    ],
+    [
+     "APPLIED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-5 two reconciles with the same offline session and different payloads",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    }
+   ],
+   "A": {
+    "op": "reconcile",
+    "device": "d1",
+    "instance": "t1",
+    "session": "s1",
+    "ordinal": 1,
+    "base_gen": 1,
+    "base": {
+     "audio": 0
+    },
+    "final": {
+     "audio": [
+      "A",
+      3,
+      9.0
+     ]
+    }
+   },
+   "B": {
+    "op": "reconcile",
+    "device": "d1",
+    "instance": "t1",
+    "session": "s1",
+    "ordinal": 1,
+    "base_gen": 1,
+    "base": {
+     "audio": 0
+    },
+    "final": {
+     "audio": [
+      "A",
+      8,
+      40.0
+     ]
+    }
+   },
+   "AB": [
+    [
+     "DONE:audio=APPLIED"
+    ],
+    [
+     "REJECTED_PAYLOAD_MISMATCH"
+    ]
+   ],
+   "BA": [
+    [
+     "REJECTED_PAYLOAD_MISMATCH"
+    ],
+    [
+     "DONE:audio=APPLIED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-6 reconcile vs claim by another device",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    }
+   ],
+   "A": {
+    "op": "reconcile",
+    "device": "d1",
+    "instance": "t1",
+    "session": "s2",
+    "ordinal": 1,
+    "base_gen": 1,
+    "base": {
+     "reading": 0
+    },
+    "final": {
+     "reading": [
+      "R",
+      12
+     ]
+    }
+   },
+   "B": {
+    "op": "claim",
+    "device": "d2",
+    "instance": "t2",
+    "observed": 1
+   },
+   "AB": [
+    [
+     "DONE:reading=APPLIED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ],
+   "BA": [
+    [
+     "DONE:reading=CONFLICT:CANDIDATE_CREATED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-7 delayed superseded write vs newer candidate (same device, same stream)",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    },
+    {
+     "op": "claim",
+     "device": "d2",
+     "instance": "t2",
+     "observed": 1
+    }
+   ],
+   "A": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "audio",
+    "pos": {
+     "audio": [
+      "A",
+      50,
+      300.0
+     ]
+    },
+    "seq": {
+     "audio": 5
+    },
+    "opid": "o5"
+   },
+   "B": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "audio",
+    "pos": {
+     "audio": [
+      "A",
+      30,
+      200.0
+     ]
+    },
+    "seq": {
+     "audio": 3
+    },
+    "opid": "o3"
+   },
+   "AB": [
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_CREATED"
+    ],
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_NOT_REPLACED_OLDER"
+    ]
+   ],
+   "BA": [
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_REPLACED"
+    ],
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_CREATED"
+    ]
+   ],
+   "final_candidate_phrase": {
+    "d1/audio": 50
+   }
+  },
+  {
+   "id": "CV-8 resolve vs candidate replacement (view captured before both)",
+   "setup": [
+    {
+     "op": "claim",
+     "device": "d1",
+     "instance": "t1",
+     "observed": 0
+    },
+    {
+     "op": "claim",
+     "device": "d2",
+     "instance": "t2",
+     "observed": 1
+    },
+    {
+     "op": "write",
+     "device": "d1",
+     "instance": "t1",
+     "gen": 1,
+     "kind": "reading",
+     "pos": {
+      "reading": [
+       "R",
+       11
+      ]
+     },
+     "seq": {
+      "reading": 1
+     },
+     "opid": "c1"
+    },
+    {
+     "op": "view",
+     "device": "d1",
+     "stream": "reading"
+    }
+   ],
+   "A": {
+    "op": "resolve",
+    "device": "d1",
+    "stream": "reading",
+    "choice": "adopt",
+    "use_view": true
+   },
+   "B": {
+    "op": "write",
+    "device": "d1",
+    "instance": "t1",
+    "gen": 1,
+    "kind": "reading",
+    "pos": {
+     "reading": [
+      "R",
+      12
+     ]
+    },
+    "seq": {
+     "reading": 2
+    },
+    "opid": "c2"
+   },
+   "AB": [
+    [
+     "RESOLVED"
+    ],
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_CREATED"
+    ]
+   ],
+   "BA": [
+    [
+     "STALE_CANDIDATE"
+    ],
+    [
+     "SESSION_SUPERSEDED:CANDIDATE_REPLACED"
+    ]
+   ]
+  },
+  {
+   "id": "CV-9 legacy write vs first protocol-2 claim",
+   "setup": [],
+   "A": {
+    "op": "legacy",
+    "index": 9
+   },
+   "B": {
+    "op": "claim",
+    "device": "d1",
+    "instance": "t1",
+    "observed": 0
+   },
+   "AB": [
+    [
+     "APPLIED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ],
+   "BA": [
+    [
+     "CANDIDATE:CANDIDATE_CREATED"
+    ],
+    [
+     "CLAIMED"
+    ]
+   ]
+  }
+ ]
+}
