@@ -1,0 +1,5 @@
+POST-HOC DIAGNOSTIC (not part of the pre-registered E11 rule; the official classification stays as evaluated)
+E11 heard words: 9
+single canonical candidates (phrase, LCS): [(190, 0.222), (192, 0.556), (194, 0.222), (196, 0.111), (198, 0.222), (200, 0.111)]
+best adjacent chapter-4 pair (phrases, LCS): ((190, 192), 0.556)
+transcript (hallucinated cue) LCS: 0.0

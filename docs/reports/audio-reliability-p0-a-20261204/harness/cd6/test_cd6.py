@@ -6,6 +6,7 @@ import copy, json, os, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import listening_evaluate as le   # noqa: E402
 import fa1_evaluate_v2 as fe      # noqa: E402
+import listening_evaluate_v2 as le2  # noqa: E402
 
 R = os.path.join(HERE, '..', '..')
 TREF = {x['id']: x for x in json.load(open(le.TREF))['excerpts']}
@@ -52,6 +53,17 @@ class Listening(unittest.TestCase):
         out = le.evaluate(synthetic_listening('x y z w'))
         self.assertEqual(out['transcript_binding']['merged_source_sha256'][:8], 'b315f842')
         self.assertEqual(len(out['transcript_binding']['derived_per_segment_sha256']), 4)
+
+
+class ListeningV2Marks(unittest.TestCase):
+    def test_marks_at_file_end_or_missing_are_excluded(self):
+        r = synthetic_listening(CREF['candidates'][0]['text'])
+        r['responses'][0]['first_word_mark_s'] = r['responses'][0]['end_s'] + 0.25      # pressed after playback ended
+        r['responses'][1]['first_word_mark_s'] = None
+        out = le2.evaluate(r)
+        self.assertEqual(out['marks'], dict(valid=10, missing=1, invalid=1))
+        rows = {x['id']: x for x in out['layer2_transcript_accuracy']}
+        self.assertFalse(rows['E01']['mark_valid']); self.assertTrue(rows['E01']['transcript_match'])   # words still evaluated
 
 
 def synthetic_fa1():
