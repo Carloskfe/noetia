@@ -1,0 +1,4 @@
+{"step":"test_p1","exit":0,"wall_s":0.25,"max_rss_kib":24428}
+{"step":"mutation_p1","exit":0,"wall_s":5.67,"max_rss_kib":25200}
+{"step":"p0_vectors_preserved","exit":0,"wall_s":0.05,"max_rss_kib":19744}
+{"step":"vectors_r1_and_r2","exit":0,"wall_s":0.05,"max_rss_kib":20032}
