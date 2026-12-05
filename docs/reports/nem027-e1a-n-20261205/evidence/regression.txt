@@ -1,0 +1,18 @@
+NEM-027 E-1A-N: local regression, type-check, lint and build (2026-12-05, worktree at 30598793 + docs)
+All runs local; jest --maxWorkers=2; one heavy job at a time. No network targets, no E2E.
+
+web    jest full suite --coverage           Test Suites 29/29 passed; Tests 620/620 passed
+web    baseline (new file+spec excluded)   Test Suites 28/28 passed; Tests 411/411 passed
+web    global coverage  with / baseline     stmts 78.82/73.43  branches 78.59/72.76  funcs 57.36/53.17  lines 77.63/72.09
+       -> threshold 80% NOT met both ways; pre-existing red on main (CI coverage baseline), moved up, not down
+mobile jest full suite --coverage           Test Suites 25/25 passed; Tests 388/388 passed
+mobile baseline (new file+spec excluded)   Test Suites 24/24 passed; Tests 179/179 passed
+mobile global coverage with / baseline      stmts 34.51/29.61  branches 22.45/14.17  funcs 23.96/20.86  lines 35.89/31.28
+       -> threshold 80% NOT met both ways; pre-existing red on main, moved up, not down
+phrase-navigation.ts (each copy)            100 / 100 / 100 / 100
+web    tsc --noEmit                         exit 0
+web    tsc --noEmit -p tsconfig.test.json   0 errors
+mobile tsc --noEmit (includes tests)        exit 0
+web    next lint (new files)                No ESLint warnings or errors
+web    next build (NEXT_TELEMETRY_DISABLED, no Sentry DSN)  exit 0, 90.5 s
+mobile build                                not applicable locally (EAS cloud build; not run). tsc is the compile check.
