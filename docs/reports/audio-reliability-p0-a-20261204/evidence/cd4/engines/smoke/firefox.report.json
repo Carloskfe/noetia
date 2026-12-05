@@ -1,0 +1,321 @@
+{
+ "engine": "firefox",
+ "version": "148.0.2",
+ "instrumentation": "v5b-clockfit-worklet",
+ "env": {
+  "secure": true,
+  "worklet": "function",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"
+ },
+ "calibration": {
+  "22050": {
+   "latencyS": 0.0481,
+   "uncertaintyS": 0.0024,
+   "seeksPerControl": {
+    "I-single-file": 12
+   },
+   "leaveOneOut": {
+    "I-single-file": null
+   },
+   "validation": "INSUFFICIENT"
+  },
+  "44100": {
+   "validation": "NO_DATA"
+  },
+  "24000": {
+   "latencyS": 0.0461,
+   "uncertaintyS": 0.0025,
+   "seeksPerControl": {
+    "S24-mpeg2-24k-single": 8
+   },
+   "leaveOneOut": {
+    "S24-mpeg2-24k-single": null
+   },
+   "validation": "INSUFFICIENT"
+  },
+  "8000": {
+   "validation": "NO_DATA"
+  }
+ },
+ "files": [
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 3.1,
+   "refDuration": 3.1,
+   "durationDiffS": 0.0,
+   "targets": [
+    {
+     "target": 0.1,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0005,
+      0.0016,
+      0.0004,
+      -0.0018
+     ],
+     "maxAbsErrS": 0.0018,
+     "dispersionS": 0.0034,
+     "cold": [
+      -0.0005
+     ],
+     "warm": [
+      0.0016,
+      0.0004,
+      -0.0018
+     ],
+     "directions": {
+      "cold": [
+       -0.0005
+      ],
+      "forward": [
+       0.0016
+      ],
+      "backward": [
+       0.0004
+      ],
+      "forward2": [
+       -0.0018
+      ]
+     },
+     "fitRmsMaxS": 0.01566
+    },
+    {
+     "target": 0.775,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0004,
+      -0.0005,
+      0.0024,
+      0.0002
+     ],
+     "maxAbsErrS": 0.0024,
+     "dispersionS": 0.0029,
+     "cold": [
+      0.0004
+     ],
+     "warm": [
+      -0.0005,
+      0.0024,
+      0.0002
+     ],
+     "directions": {
+      "cold": [
+       0.0004
+      ],
+      "forward": [
+       -0.0005
+      ],
+      "backward": [
+       0.0024
+      ],
+      "forward2": [
+       0.0002
+      ]
+     },
+     "fitRmsMaxS": 0.01546
+    },
+    {
+     "target": 1,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      -0.0019,
+      -0.0005,
+      -0.0001,
+      0.002
+     ],
+     "maxAbsErrS": 0.002,
+     "dispersionS": 0.0039,
+     "cold": [
+      -0.0019
+     ],
+     "warm": [
+      -0.0005,
+      -0.0001,
+      0.002
+     ],
+     "directions": {
+      "cold": [
+       -0.0019
+      ],
+      "forward": [
+       -0.0005
+      ],
+      "backward": [
+       -0.0001
+      ],
+      "forward2": [
+       0.002
+      ]
+     },
+     "fitRmsMaxS": 0.01525
+    },
+    {
+     "target": 1.55,
+     "state": "NOT APPLICABLE"
+    },
+    {
+     "target": 2.325,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.4084,
+    "contentB": 0,
+    "contentAdvanceS": -1.4084,
+    "rateErrS": -3.8084,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0269,
+    "state": "UNVERIFIED (no validated same-rate calibration)"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 4,
+   "refDuration": 4,
+   "durationDiffS": 0,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0016,
+      -0.0005,
+      -0.0001,
+      0.0024
+     ],
+     "maxAbsErrS": 0.0024,
+     "dispersionS": 0.0029,
+     "cold": [
+      0.0016
+     ],
+     "warm": [
+      -0.0005,
+      -0.0001,
+      0.0024
+     ],
+     "directions": {
+      "cold": [
+       0.0016
+      ],
+      "forward": [
+       -0.0005
+      ],
+      "backward": [
+       -0.0001
+      ],
+      "forward2": [
+       0.0024
+      ]
+     },
+     "fitRmsMaxS": 0.01548
+    },
+    {
+     "target": 2,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 4,
+     "errorsS": [
+      0.0012,
+      0.0,
+      -0.0011,
+      -0.0023
+     ],
+     "maxAbsErrS": 0.0023,
+     "dispersionS": 0.0035,
+     "cold": [
+      0.0012
+     ],
+     "warm": [
+      0.0,
+      -0.0011,
+      -0.0023
+     ],
+     "directions": {
+      "cold": [
+       0.0012
+      ],
+      "forward": [
+       0.0
+      ],
+      "backward": [
+       -0.0011
+      ],
+      "forward2": [
+       -0.0023
+      ]
+     },
+     "fitRmsMaxS": 0.01536
+    },
+    {
+     "target": 3,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located with confidence)",
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.6302,
+    "contentB": 0,
+    "contentAdvanceS": -1.6302,
+    "rateErrS": -4.0302,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "errS": -0.0238,
+    "state": "UNVERIFIED (no validated same-rate calibration)"
+   },
+   "end": {
+    "state": "PASS",
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "UNVERIFIED",
+   "state": "UNVERIFIED",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  }
+ ]
+}

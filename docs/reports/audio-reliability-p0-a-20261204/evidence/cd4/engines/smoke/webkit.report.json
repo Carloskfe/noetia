@@ -1,0 +1,238 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "instrumentation": "v5b-clockfit-worklet",
+ "env": {
+  "secure": true,
+  "worklet": "function",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15"
+ },
+ "calibration": {
+  "22050": {
+   "latencyS": -1.0905,
+   "uncertaintyS": 0.0,
+   "seeksPerControl": {
+    "I-single-file": 1
+   },
+   "leaveOneOut": {
+    "I-single-file": null
+   },
+   "validation": "INSUFFICIENT"
+  },
+  "44100": {
+   "validation": "NO_DATA"
+  },
+  "24000": {
+   "latencyS": -1.0803,
+   "uncertaintyS": 0.0,
+   "seeksPerControl": {
+    "S24-mpeg2-24k-single": 1
+   },
+   "leaveOneOut": {
+    "S24-mpeg2-24k-single": null
+   },
+   "validation": "INSUFFICIENT"
+  },
+  "8000": {
+   "validation": "NO_DATA"
+  }
+ },
+ "files": [
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "captureMode": "audioworklet",
+   "ctxRate": 22050,
+   "reportedDuration": 3.160816326,
+   "refDuration": 3.1,
+   "durationDiffS": 0.0608,
+   "targets": [
+    {
+     "target": 0.1,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 0,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "warm": [],
+     "directions": {
+      "cold": [],
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     },
+     "fitRmsMaxS": 0.00749
+    },
+    {
+     "target": 0.775,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 1,
+     "errorsS": [
+      0.0
+     ],
+     "maxAbsErrS": 0.0,
+     "dispersionS": null,
+     "cold": [
+      0.0
+     ],
+     "warm": [],
+     "directions": {
+      "cold": [
+       0.0
+      ],
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     },
+     "fitRmsMaxS": 0.00749
+    },
+    {
+     "target": 1,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 0,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "warm": [],
+     "directions": {
+      "cold": [],
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     },
+     "fitRmsMaxS": 0
+    },
+    {
+     "target": 1.55,
+     "state": "NOT APPLICABLE"
+    },
+    {
+     "target": 2.325,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located)",
+    "nccA": null,
+    "nccB": null,
+    "contentA": null,
+    "contentB": null,
+    "contentAdvanceS": null,
+    "rateErrS": null,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "state": "UNVERIFIED (content not located)",
+    "content": "LOW_CONFIDENCE"
+   },
+   "end": {
+    "state": "FAIL",
+    "ended": false,
+    "endedAt": 0.6,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "FAIL",
+   "state": "FAIL",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "captureMode": "audioworklet",
+   "ctxRate": 24000,
+   "reportedDuration": 4.056,
+   "refDuration": 4,
+   "durationDiffS": 0.056,
+   "targets": [
+    {
+     "target": 1,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 0,
+     "errorsS": [],
+     "maxAbsErrS": null,
+     "dispersionS": null,
+     "cold": [],
+     "warm": [],
+     "directions": {
+      "cold": [],
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     },
+     "fitRmsMaxS": 0.03307
+    },
+    {
+     "target": 2,
+     "state": "UNVERIFIED (no validated same-rate calibration)",
+     "repeats": 4,
+     "usable": 1,
+     "errorsS": [
+      0.0
+     ],
+     "maxAbsErrS": 0.0,
+     "dispersionS": null,
+     "cold": [
+      0.0
+     ],
+     "warm": [],
+     "directions": {
+      "cold": [
+       0.0
+      ],
+      "forward": [],
+      "backward": [],
+      "forward2": []
+     },
+     "fitRmsMaxS": 0.0071
+    },
+    {
+     "target": 3,
+     "state": "NOT APPLICABLE"
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "state": "UNVERIFIED (2x content not located)",
+    "nccA": null,
+    "nccB": null,
+    "contentA": null,
+    "contentB": null,
+    "contentAdvanceS": null,
+    "rateErrS": null,
+    "crossedByContent": null,
+    "boundary": null
+   },
+   "beginning": {
+    "state": "UNVERIFIED (content not located)",
+    "content": "LOW_CONFIDENCE"
+   },
+   "end": {
+    "state": "FAIL",
+    "ended": false,
+    "endedAt": 1.5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "endedFromEventLog": false
+   },
+   "stallEventsDuringCaptures": 0,
+   "captureGaps": 0,
+   "Q10": "UNVERIFIED",
+   "Q11": "FAIL",
+   "state": "FAIL",
+   "cumulativeAbsoluteErrAfterBoundariesS": []
+  }
+ ]
+}

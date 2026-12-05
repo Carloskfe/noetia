@@ -1,0 +1,901 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "instrumentation": "v5-onset-worklet",
+ "env": {
+  "secure": true,
+  "worklet": "function",
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36"
+ },
+ "files": [
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "captureMode": "audioworklet",
+   "loaded": true,
+   "reportedDuration": 3.1,
+   "seeks": [
+    {
+     "target": 0.1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": -0.0442,
+     "continuityErrS": 0,
+     "contentT": 0.3558,
+     "onsetDelayS": 0.0059,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4967,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0109,
+     "continuityErrS": 0,
+     "contentT": 1.0859,
+     "onsetDelayS": 0.061,
+     "captureGaps": 1,
+     "zeroRunMaxS": 1.1717,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.021,
+     "continuityErrS": 0,
+     "contentT": 1.321,
+     "onsetDelayS": 0.0711,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3793,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0195,
+     "continuityErrS": 0,
+     "contentT": 1.8695,
+     "onsetDelayS": 0.0696,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.9584,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2.325,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "onsetErrS": -1.0161,
+     "continuityErrS": -2.2089,
+     "contentT": 1.6089,
+     "onsetDelayS": 0.0796,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.7198,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": -0.0442,
+     "continuityErrS": 0,
+     "contentT": 0.3558,
+     "onsetDelayS": 0.0059,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4851,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0109,
+     "continuityErrS": 0,
+     "contentT": 1.0859,
+     "onsetDelayS": 0.061,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.1543,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.021,
+     "continuityErrS": 0,
+     "contentT": 1.321,
+     "onsetDelayS": 0.0711,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3793,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0195,
+     "continuityErrS": 0,
+     "contentT": 1.8695,
+     "onsetDelayS": 0.0696,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.9468,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2.325,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "onsetErrS": -1.0161,
+     "continuityErrS": -2.2089,
+     "contentT": 1.6089,
+     "onsetDelayS": 0.0796,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.7488,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2.325,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "onsetErrS": -1.0161,
+     "continuityErrS": -2.2089,
+     "contentT": 1.6089,
+     "onsetDelayS": 0.0796,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.7372,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0195,
+     "continuityErrS": 0,
+     "contentT": 1.8695,
+     "onsetDelayS": 0.0696,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.9351,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.021,
+     "continuityErrS": 0,
+     "contentT": 1.321,
+     "onsetDelayS": 0.0711,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3909,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0109,
+     "continuityErrS": 0,
+     "contentT": 1.0859,
+     "onsetDelayS": 0.061,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.1659,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": -0.0442,
+     "continuityErrS": 0,
+     "contentT": 0.3558,
+     "onsetDelayS": 0.0059,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4851,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": -0.0442,
+     "continuityErrS": 0,
+     "contentT": 0.3558,
+     "onsetDelayS": 0.0059,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4793,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0109,
+     "continuityErrS": 0,
+     "contentT": 1.0859,
+     "onsetDelayS": 0.061,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.1834,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.021,
+     "continuityErrS": 0,
+     "contentT": 1.321,
+     "onsetDelayS": 0.0711,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3967,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1.55,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0195,
+     "continuityErrS": 0,
+     "contentT": 1.8695,
+     "onsetDelayS": 0.0696,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.9584,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2.325,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "onsetErrS": -1.0161,
+     "continuityErrS": -2.2089,
+     "contentT": 1.6089,
+     "onsetDelayS": 0.0796,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.7314,
+     "eventsDuring": [
+      "ended"
+     ]
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "seekOk": true,
+    "landing": 0.775,
+    "boundary": null,
+    "nccA": 0.987,
+    "nccB": 0,
+    "contentA": 1.3856,
+    "contentB": 0,
+    "onsetErrS": 0.0106,
+    "contentAdvanceS": -1.3856,
+    "expectedAdvanceS": 2.4,
+    "rateErrS": -3.7856,
+    "crossedByContent": null,
+    "zeroRunMaxS": 1.7879,
+    "eventsDuring": [
+     "ended"
+    ]
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "onsetErrS": 0,
+    "continuityErrS": 0,
+    "contentT": 0.3,
+    "onsetDelayS": 0,
+    "captureGaps": 0,
+    "zeroRunMaxS": 0.4643,
+    "eventsDuring": [
+     "ended"
+    ]
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 3.1,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 3.1
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    },
+    {
+     "ev": "ended",
+     "t": 3.1
+    }
+   ],
+   "wallMs": 82972
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 4,
+   "sr": 24000,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "captureMode": "audioworklet",
+   "loaded": true,
+   "reportedDuration": 4,
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0105,
+     "continuityErrS": 0,
+     "contentT": 1.3105,
+     "onsetDelayS": 0.0565,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.394,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.042,
+     "continuityErrS": 0,
+     "contentT": 2.342,
+     "onsetDelayS": 0.088,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.378,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 3,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "onsetErrS": 0.05,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35,
+     "onsetDelayS": 0.072,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.392,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0105,
+     "continuityErrS": 0,
+     "contentT": 1.3105,
+     "onsetDelayS": 0.0565,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.378,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.042,
+     "continuityErrS": 0,
+     "contentT": 2.342,
+     "onsetDelayS": 0.088,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3886,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 3,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "onsetErrS": 0.05,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35,
+     "onsetDelayS": 0.072,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.4133,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 3,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "onsetErrS": 0.05,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35,
+     "onsetDelayS": 0.072,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.392,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.042,
+     "continuityErrS": 0,
+     "contentT": 2.342,
+     "onsetDelayS": 0.088,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.394,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0105,
+     "continuityErrS": 0,
+     "contentT": 1.3105,
+     "onsetDelayS": 0.0565,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.3993,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.0105,
+     "continuityErrS": 0,
+     "contentT": 1.3105,
+     "onsetDelayS": 0.0565,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.3886,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "onsetErrS": 0.042,
+     "continuityErrS": 0,
+     "contentT": 2.342,
+     "onsetDelayS": 0.088,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3886,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 3,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.293,
+     "onsetErrS": 0.05,
+     "continuityErrS": -1.0349,
+     "contentT": 3.35,
+     "onsetDelayS": 0.072,
+     "captureGaps": 0,
+     "zeroRunMaxS": 2.3813,
+     "eventsDuring": [
+      "ended"
+     ]
+    }
+   ],
+   "boundaries": [],
+   "rate2x": {
+    "seekOk": true,
+    "landing": 1,
+    "boundary": null,
+    "nccA": 0.988,
+    "nccB": 0,
+    "contentA": 1.6104,
+    "contentB": 0,
+    "onsetErrS": 0.0104,
+    "contentAdvanceS": -1.6104,
+    "expectedAdvanceS": 2.4,
+    "rateErrS": -4.0104,
+    "crossedByContent": null,
+    "zeroRunMaxS": 1.3757,
+    "eventsDuring": [
+     "ended"
+    ]
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOCATED",
+    "ncc": 1,
+    "onsetErrS": 0,
+    "continuityErrS": 0,
+    "contentT": 0.3,
+    "onsetDelayS": 0,
+    "captureGaps": 0,
+    "zeroRunMaxS": 0,
+    "eventsDuring": []
+   },
+   "end": {
+    "seekOk": true,
+    "ended": true,
+    "endedAt": 4,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": [
+     {
+      "ev": "ended",
+      "t": 4
+     }
+    ]
+   },
+   "events": [
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    },
+    {
+     "ev": "ended",
+     "t": 4
+    }
+   ],
+   "wallMs": 52037
+  }
+ ],
+ "console": []
+}

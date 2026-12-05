@@ -1,0 +1,679 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "instrumentation": "v5b-clockfit-worklet",
+ "env": {
+  "secure": true,
+  "worklet": "function",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15"
+ },
+ "files": [
+  {
+   "file": "I-single-file.control.mp3",
+   "kind": "control",
+   "refDuration": 3.1,
+   "sr": 22050,
+   "ctxRate": 22050,
+   "ctxState": "running",
+   "captureMode": "audioworklet",
+   "loaded": true,
+   "reportedDuration": 3.160816326,
+   "seeks": [
+    {
+     "target": 0.1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": 0.8633,
+     "deltaB": -0.6701,
+     "clockFit": {
+      "b": 0.99999,
+      "n": 85,
+      "rmsS": 0.00749,
+      "maxResS": 0.0139,
+      "rateOk": true
+     },
+     "continuityErrS": -1.5335,
+     "contentT": 0.9335,
+     "onsetErrS_diagnostic": 0.5335,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.341,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 0.775,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 0.775,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0905,
+     "deltaB": -1.0888,
+     "clockFit": {
+      "b": 0.9973,
+      "n": 65,
+      "rmsS": 0.00749,
+      "maxResS": 0.0139,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 1.022,
+     "onsetErrS_diagnostic": -0.053,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.1494,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5352,
+     "eventsDuring": []
+    },
+    {
+     "target": 1.55,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.85,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5352,
+     "eventsDuring": []
+    },
+    {
+     "target": 2.325,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -2.625,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5236,
+     "eventsDuring": []
+    },
+    {
+     "target": 0.1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "SILENT_CAPTURE",
+     "captured": 78080
+    },
+    {
+     "target": 0.775,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "SILENT_CAPTURE",
+     "captured": 78208
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5236,
+     "eventsDuring": []
+    },
+    {
+     "target": 1.55,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.85,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.541,
+     "eventsDuring": []
+    },
+    {
+     "target": 2.325,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -2.625,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5178,
+     "eventsDuring": []
+    },
+    {
+     "target": 2.325,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "SILENT_CAPTURE",
+     "captured": 78080
+    },
+    {
+     "target": 1.55,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "SILENT_CAPTURE",
+     "captured": 77952
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5352,
+     "eventsDuring": []
+    },
+    {
+     "target": 0.775,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "SILENT_CAPTURE",
+     "captured": 77952
+    },
+    {
+     "target": 0.1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "SILENT_CAPTURE",
+     "captured": 78208
+    },
+    {
+     "target": 0.1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.1,
+     "content": "SILENT_CAPTURE",
+     "captured": 78080
+    },
+    {
+     "target": 0.775,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 0.775,
+     "content": "SILENT_CAPTURE",
+     "captured": 78080
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5236,
+     "eventsDuring": []
+    },
+    {
+     "target": 1.55,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1.55,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -1.85,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.541,
+     "eventsDuring": []
+    },
+    {
+     "target": 2.325,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2.325,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -2.625,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.5294,
+     "eventsDuring": []
+    }
+   ],
+   "playRejections": 21,
+   "boundaries": [],
+   "rate2x": {
+    "seekOk": true,
+    "landing": 0.775,
+    "boundary": null,
+    "content": "SILENT_CAPTURE"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOW_CONFIDENCE",
+    "ncc": 0,
+    "delta": null,
+    "deltaB": null,
+    "clockFit": null,
+    "continuityErrS": -0.6,
+    "contentT": 0,
+    "onsetErrS_diagnostic": -0.3,
+    "onsetDelayS": 0.0032,
+    "captureGaps": 0,
+    "zeroRunMaxS": 3.5178,
+    "eventsDuring": []
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 0.6,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 3.160816326
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    }
+   ],
+   "wallMs": 88953
+  },
+  {
+   "file": "S24-mpeg2-24k-single.control.mp3",
+   "kind": "control",
+   "refDuration": 4,
+   "sr": 24000,
+   "ctxRate": 24000,
+   "ctxState": "running",
+   "captureMode": "audioworklet",
+   "loaded": true,
+   "reportedDuration": 4.056,
+   "seeks": [
+    {
+     "target": 1,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 1,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0.596,
+     "delta": 0.4845,
+     "deltaB": 1.4845,
+     "clockFit": {
+      "b": 0.98475,
+      "n": 102,
+      "rmsS": 0.03307,
+      "maxResS": 0.3148,
+      "rateOk": false
+     },
+     "continuityErrS": 0.9909,
+     "contentT": 1.2566,
+     "onsetErrS_diagnostic": -0.0434,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 0.4107,
+     "eventsDuring": []
+    },
+    {
+     "target": 2,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 2,
+     "content": "LOCATED",
+     "ncc": 1,
+     "delta": -1.0803,
+     "deltaB": -1.0825,
+     "clockFit": {
+      "b": 1.00361,
+      "n": 48,
+      "rmsS": 0.0071,
+      "maxResS": 0.0149,
+      "rateOk": true
+     },
+     "continuityErrS": 0,
+     "contentT": 2.2433,
+     "onsetErrS_diagnostic": -0.0567,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 1.3707,
+     "eventsDuring": [
+      "ended"
+     ]
+    },
+    {
+     "target": 3,
+     "direction": "cold",
+     "state": "cold",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -3.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.4293,
+     "eventsDuring": []
+    },
+    {
+     "target": 1,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "SILENT_CAPTURE",
+     "captured": 82048
+    },
+    {
+     "target": 2,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -2.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.4133,
+     "eventsDuring": []
+    },
+    {
+     "target": 3,
+     "direction": "forward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -3.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.4133,
+     "eventsDuring": []
+    },
+    {
+     "target": 3,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "SILENT_CAPTURE",
+     "captured": 82176
+    },
+    {
+     "target": 2,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -2.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.424,
+     "eventsDuring": []
+    },
+    {
+     "target": 1,
+     "direction": "backward",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "SILENT_CAPTURE",
+     "captured": 82560
+    },
+    {
+     "target": 1,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 1,
+     "content": "SILENT_CAPTURE",
+     "captured": 82176
+    },
+    {
+     "target": 2,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 2,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -2.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.4187,
+     "eventsDuring": []
+    },
+    {
+     "target": 3,
+     "direction": "forward2",
+     "state": "warm",
+     "ok": true,
+     "landing": 3,
+     "content": "LOW_CONFIDENCE",
+     "ncc": 0,
+     "delta": null,
+     "deltaB": null,
+     "clockFit": null,
+     "continuityErrS": -0.6,
+     "contentT": 0,
+     "onsetErrS_diagnostic": -3.3,
+     "onsetDelayS": 0,
+     "captureGaps": 0,
+     "zeroRunMaxS": 3.4133,
+     "eventsDuring": []
+    }
+   ],
+   "playRejections": 13,
+   "boundaries": [],
+   "rate2x": {
+    "seekOk": true,
+    "landing": 1,
+    "boundary": null,
+    "content": "SILENT_CAPTURE"
+   },
+   "beginning": {
+    "ok": true,
+    "landing": 0,
+    "content": "LOW_CONFIDENCE",
+    "ncc": 0,
+    "delta": null,
+    "deltaB": null,
+    "clockFit": null,
+    "continuityErrS": -0.6,
+    "contentT": 0,
+    "onsetErrS_diagnostic": -0.3,
+    "onsetDelayS": 0,
+    "captureGaps": 0,
+    "zeroRunMaxS": 3.4187,
+    "eventsDuring": []
+   },
+   "end": {
+    "seekOk": true,
+    "ended": false,
+    "endedAt": 1.5,
+    "prematureEnded": false,
+    "restartDetected": false,
+    "eventsSince": []
+   },
+   "events": [
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "ended",
+     "t": 4.056
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    },
+    {
+     "ev": "emptied",
+     "t": 0
+    }
+   ],
+   "wallMs": 58277
+  }
+ ],
+ "console": []
+}
