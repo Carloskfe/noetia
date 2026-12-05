@@ -1,0 +1,48 @@
+{
+ "note": "Hand-authored known-answer vectors for D-1 / D-2 (E-1A). Written from the approved rule text, independently of navigation.py. 'expect' = [target index or null, rule].",
+ "fixtures": {
+  "N1": [
+   {"index": 0, "type": "heading", "text": "Capítulo 1", "startTime": 0, "endTime": 0},
+   {"index": 1, "type": "text", "text": "A", "startTime": 2.0, "endTime": 5.0},
+   {"index": 2, "type": "paragraph-break", "text": "", "startTime": 0, "endTime": 0},
+   {"index": 3, "type": "text", "text": "B", "startTime": 5.2, "endTime": 9.0},
+   {"index": 4, "type": "text", "text": "u1", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 5, "type": "text", "text": "u2", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 6, "type": "text", "text": "C", "startTime": 12.0, "endTime": 15.0},
+   {"index": 7, "type": "heading", "text": "Capítulo 2", "startTime": 0, "endTime": 0},
+   {"index": 8, "type": "text", "text": "u3", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 9, "type": "text", "text": "D", "startTime": 20.0, "endTime": 24.0},
+   {"index": 10, "type": "text", "text": "E", "startTime": 24.0, "endTime": 28.0},
+   {"index": 11, "type": "paragraph-break", "text": "", "startTime": 0, "endTime": 0},
+   {"index": 12, "type": "text", "text": "F", "startTime": 28.5, "endTime": 31.0}
+  ],
+  "N2": [
+   {"index": 0, "type": "text", "text": "u-start", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 1, "type": "heading", "text": "Capítulo 1", "startTime": 0, "endTime": 0},
+   {"index": 2, "type": "text", "text": "G", "startTime": 3.0, "endTime": 6.0},
+   {"index": 3, "type": "text", "text": "malformed: end before start", "startTime": 9.0, "endTime": 8.0},
+   {"index": 4, "type": "text", "text": "H", "startTime": 10.0, "endTime": 12.0}
+  ]
+ },
+ "select": [
+  {"f": "N1", "i": 1, "expect": [1, "self"], "why": "narrated phrase selects itself"},
+  {"f": "N1", "i": 4, "expect": [3, "D-1"], "why": "unmatched -> nearest preceding narrated"},
+  {"f": "N1", "i": 5, "expect": [3, "D-1"], "why": "second of two consecutive unmatched -> same preceding narrated (skips u1)"},
+  {"f": "N1", "i": 8, "expect": [6, "D-1"], "why": "unmatched right after a chapter heading -> narrated phrase of the PREVIOUS chapter (cross-chapter)"},
+  {"f": "N1", "i": 0, "expect": [null, "UNDECIDED:U-4"], "why": "structural phrase selection is not approved"},
+  {"f": "N1", "i": 2, "expect": [null, "UNDECIDED:U-4"], "why": "separator"},
+  {"f": "N2", "i": 0, "expect": [null, "UNDECIDED:U-1"], "why": "unmatched before the first narrated phrase: no preceding target, never seek to 0"},
+  {"f": "N2", "i": 3, "expect": [2, "D-1"], "why": "untimed (end < start) text counts as unmatched"}
+ ],
+ "step": [
+  {"f": "N1", "cur": 1, "dir": 1, "expect": [6, "D-2"], "why": "A -> +2 narrated skips separator, B, and the two unmatched -> C"},
+  {"f": "N1", "cur": 3, "dir": 1, "expect": [9, "D-2"], "why": "B -> C -> (heading, u3 skipped) D: crosses the chapter boundary"},
+  {"f": "N1", "cur": 9, "dir": -1, "expect": [3, "D-2"], "why": "backward across the chapter boundary: D -> C -> B"},
+  {"f": "N1", "cur": 12, "dir": -1, "expect": [9, "D-2"], "why": "F -> E -> D (separator skipped)"},
+  {"f": "N1", "cur": 10, "dir": 1, "expect": [null, "UNDECIDED:U-2"], "why": "only one narrated phrase after E: endpoint behaviour undecided"},
+  {"f": "N1", "cur": 1, "dir": -1, "expect": [null, "UNDECIDED:U-2"], "why": "first narrated phrase backward"},
+  {"f": "N1", "cur": 4, "dir": 1, "expect": [null, "UNDECIDED:U-3"], "why": "starting from an unmatched phrase"},
+  {"f": "N1", "cur": 7, "dir": -1, "expect": [null, "UNDECIDED:U-3"], "why": "starting from a heading"},
+  {"f": "N2", "cur": 2, "dir": 1, "expect": [null, "UNDECIDED:U-2"], "why": "G -> H is one narrated phrase; two needed"}
+ ]
+}
