@@ -1,0 +1,205 @@
+[
+ {
+  "source": "filipenses-localdev",
+  "segment": 0,
+  "control": "filipenses-localdev.seg0.ctrlA2v2.mp3",
+  "content_offset_samples": 0,
+  "content_offset_s": 0.0,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 2.0,
+    "control_target": 2.0
+   },
+   {
+    "candidate_target": 140.042,
+    "control_target": 140.042
+   },
+   {
+    "candidate_target": 224.068,
+    "control_target": 224.068
+   }
+  ],
+  "segment_payload_sha256": "9b90e62c2dd9f1e1b519ff6ab8ead8a89cd54235d3da1c34c3b4823068c66815"
+ },
+ {
+  "source": "filipenses-localdev",
+  "segment": 1,
+  "control": "filipenses-localdev.seg1.ctrlA2v2.mp3",
+  "content_offset_samples": 6175872,
+  "content_offset_s": 280.084898,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 282.035,
+    "control_target": 1.9501
+   },
+   {
+    "candidate_target": 414.278,
+    "control_target": 134.1931
+   },
+   {
+    "candidate_target": 494.824,
+    "control_target": 214.7391
+   }
+  ],
+  "segment_payload_sha256": "0262064c123103dafa3f84cd1988f3868aca577260fba4fd6afe955a4f348ddf"
+ },
+ {
+  "source": "filipenses-localdev",
+  "segment": 2,
+  "control": "filipenses-localdev.seg2.ctrlA2v2.mp3",
+  "content_offset_samples": 12096000,
+  "content_offset_s": 548.571429,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 550.521,
+    "control_target": 1.9496
+   },
+   {
+    "candidate_target": 654.957,
+    "control_target": 106.3856
+   },
+   {
+    "candidate_target": 718.819,
+    "control_target": 170.2476
+   }
+  ],
+  "segment_payload_sha256": "3c642faf45d06be324884950f27bc9f5d4ff7d55268a8167eb4dca3bd8a29995"
+ },
+ {
+  "source": "filipenses-localdev",
+  "segment": 3,
+  "control": "filipenses-localdev.seg3.ctrlA2v2.mp3",
+  "content_offset_samples": 16789824,
+  "content_offset_s": 761.443265,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 763.393,
+    "control_target": 1.9497
+   },
+   {
+    "candidate_target": 877.612,
+    "control_target": 116.1687
+   },
+   {
+    "candidate_target": 947.343,
+    "control_target": 185.8997
+   }
+  ],
+  "segment_payload_sha256": "5a55974a4f944d47460db4724d386c8498435701ef2a4e0c30fd56898ad5a99e"
+ },
+ {
+  "source": "J-mpeg1-44k-stereo-concat",
+  "segment": 0,
+  "control": "J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3",
+  "content_offset_samples": 0,
+  "content_offset_s": 0.0,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 1.058,
+    "control_target": 1.058
+   },
+   {
+    "candidate_target": 2.116,
+    "control_target": 2.116
+   }
+  ],
+  "segment_payload_sha256": "9dc612d9cb1ca84532e23454af876b7b4b55076a424fd8f5c0ebd0001f48226f"
+ },
+ {
+  "source": "J-mpeg1-44k-stereo-concat",
+  "segment": 1,
+  "control": "J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3",
+  "content_offset_samples": 186624,
+  "content_offset_s": 4.231837,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 5.741,
+    "control_target": 1.5092
+   },
+   {
+    "candidate_target": 7.276,
+    "control_target": 3.0442
+   }
+  ],
+  "segment_payload_sha256": "86cc16cb71986b4681b2201dcc812417bbb57af1f1198539f4ebc33c8fe44240"
+ },
+ {
+  "source": "J-mpeg1-44k-stereo-concat",
+  "segment": 2,
+  "control": "J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3",
+  "content_offset_samples": 457344,
+  "content_offset_s": 10.370612,
+  "exact_sample_agreement": 1.0,
+  "pairs": [],
+  "segment_payload_sha256": "2a3fc5860d4bc8904c80d4b188dc47014c366ffbcbea1f89743a92f7cafdb995"
+ },
+ {
+  "source": "N-mpeg2-24k-mono-concat",
+  "segment": 0,
+  "control": "N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3",
+  "content_offset_samples": 0,
+  "content_offset_s": 0.0,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 1.014,
+    "control_target": 1.014
+   },
+   {
+    "candidate_target": 2.028,
+    "control_target": 2.028
+   }
+  ],
+  "segment_payload_sha256": "e578487014c0753f79ade03f1261f805d15f0f92f0156c32b90da4095762bfa8"
+ },
+ {
+  "source": "N-mpeg2-24k-mono-concat",
+  "segment": 1,
+  "control": "N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3",
+  "content_offset_samples": 97344,
+  "content_offset_s": 4.056,
+  "exact_sample_agreement": 1.0,
+  "pairs": [],
+  "segment_payload_sha256": "7d0244bc9f7fda6085ba65df1f78a7e31ece1e925941434b3cb242041a95c4c4"
+ },
+ {
+  "source": "L-mpeg25-8k-mono-concat",
+  "segment": 0,
+  "control": "L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3",
+  "content_offset_samples": 0,
+  "content_offset_s": 0.0,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 1.296,
+    "control_target": 1.296
+   },
+   {
+    "candidate_target": 2.592,
+    "control_target": 2.592
+   }
+  ],
+  "segment_payload_sha256": "d894f026a0a883103476932f848b880e630cf15f39bb1523dcbea59596f99d0f"
+ },
+ {
+  "source": "L-mpeg25-8k-mono-concat",
+  "segment": 1,
+  "control": "L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3",
+  "content_offset_samples": 41472,
+  "content_offset_s": 5.184,
+  "exact_sample_agreement": 1.0,
+  "pairs": [
+   {
+    "candidate_target": 6.09,
+    "control_target": 0.906
+   }
+  ],
+  "segment_payload_sha256": "f483775cca03674a5574030275809a35e1cecd483c5c68d6bc0e374741794806"
+ }
+]

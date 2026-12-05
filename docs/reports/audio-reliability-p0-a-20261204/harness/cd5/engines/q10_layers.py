@@ -30,7 +30,7 @@ def tgt(fname, t):
 
 out = dict(engine=rep['engine'], version=rep.get('version'), calibration=rep['calibration'], Q10E={}, Q10P=[], Q10U={})
 for m in match:
-    cand = f"{m['source']}.A2v2.mp3"; sr = files[cand]['sr'] if cand in files else None
+    cand = f"{m['source']}.A2v2.mp3"; sr = (files[cand].get('sr') or files[cand].get('ctxRate')) if cand in files else None
     c = cal.get(sr, {}); u = c.get('uncertaintyS')
     ctl = files.get(m['control'], {})
     errs = [e for x in ctl.get('targets', []) for e in x.get('errorsS', [])]

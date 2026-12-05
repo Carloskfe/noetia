@@ -1,0 +1,24 @@
+Bucket created successfully `q/qual`.
+chromium filipenses-localdev.seg0.ctrlA2v2.mp3 done in 55054 ms
+chromium filipenses-localdev.seg1.ctrlA2v2.mp3 done in 58024 ms
+chromium filipenses-localdev.seg2.ctrlA2v2.mp3 done in 53641 ms
+chromium filipenses-localdev.seg3.ctrlA2v2.mp3 done in 54202 ms
+chromium filipenses-localdev.A2v2.mp3 done in 209516 ms
+chromium J-mpeg1-44k-stereo-concat.seg0.ctrlA2v2.mp3 done in 40197 ms
+chromium J-mpeg1-44k-stereo-concat.seg1.ctrlA2v2.mp3 done in 40038 ms
+chromium J-mpeg1-44k-stereo-concat.seg2.ctrlA2v2.mp3 done in 10182 ms
+chromium J-mpeg1-44k-stereo-concat.A2v2.mp3 done in 81814 ms
+chromium N-mpeg2-24k-mono-concat.seg0.ctrlA2v2.mp3 done in 38863 ms
+chromium N-mpeg2-24k-mono-concat.seg1.ctrlA2v2.mp3 done in 9521 ms
+chromium N-mpeg2-24k-mono-concat.A2v2.mp3 done in 43113 ms
+chromium L-mpeg25-8k-mono-concat.seg0.ctrlA2v2.mp3 done in 41710 ms
+chromium L-mpeg25-8k-mono-concat.seg1.ctrlA2v2.mp3 done in 24433 ms
+chromium L-mpeg25-8k-mono-concat.A2v2.mp3 done in 59315 ms
+chromium W08a-pcm-control.wav done in 69336 ms
+chromium W08b-pcm-control.wav done in 38787 ms
+chromium W22a-pcm-control.wav done in 67891 ms
+chromium W22b-pcm-control.wav done in 69176 ms
+chromium W24a-pcm-control.wav done in 37600 ms
+chromium W24b-pcm-control.wav done in 65982 ms
+chromium W44a-pcm-control.wav done in 71792 ms
+chromium W44b-pcm-control.wav done in 69699 ms
