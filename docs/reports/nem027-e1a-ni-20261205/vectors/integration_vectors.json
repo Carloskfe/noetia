@@ -1,0 +1,662 @@
+{
+ "note": "NEM-027 E-1A-NI. Hand-authored from decisions.md and identity-spec.md before the implementation existed. Expected tuples: [kind, position|null, rule, fault].",
+ "fixtures": {
+  "Good": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "Offset": [{"index": 100, "type": "text", "startTime": 0, "endTime": 1}, {"index": 101, "type": "text", "startTime": 1, "endTime": 2}, {"index": 102, "type": "text", "startTime": 2, "endTime": 3}, {"index": 103, "type": "text", "startTime": 3, "endTime": 4}, {"index": 104, "type": "text", "startTime": 4, "endTime": 5}],
+  "Missing": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "String": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": "2", "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "Empty": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": "", "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "Null": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": null, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "True": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": true, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "False": [{"index": false, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "Fraction": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2.5, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "NaN": [
+   {"index": 0, "type": "text", "startTime": 0, "endTime": 1},
+   {"index": 1, "type": "text", "startTime": 1, "endTime": 2},
+   {
+    "index": {"$num": "NaN"},
+    "type": "text",
+    "startTime": 2,
+    "endTime": 3
+   },
+   {"index": 3, "type": "text", "startTime": 3, "endTime": 4},
+   {"index": 4, "type": "text", "startTime": 4, "endTime": 5}
+  ],
+  "Inf": [
+   {"index": 0, "type": "text", "startTime": 0, "endTime": 1},
+   {"index": 1, "type": "text", "startTime": 1, "endTime": 2},
+   {
+    "index": {"$num": "Infinity"},
+    "type": "text",
+    "startTime": 2,
+    "endTime": 3
+   },
+   {"index": 3, "type": "text", "startTime": 3, "endTime": 4},
+   {"index": 4, "type": "text", "startTime": 4, "endTime": 5}
+  ],
+  "Negative": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": -1, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "TooBig": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2147483648, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "MaxOk": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2147483647, "type": "text", "startTime": 2, "endTime": 3}],
+  "Dup": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2, "type": "text", "startTime": 2, "endTime": 3}, {"index": 2, "type": "text", "startTime": 3, "endTime": 4}, {"index": 4, "type": "text", "startTime": 4, "endTime": 5}],
+  "DupFar": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "text", "startTime": 1, "endTime": 2}, {"index": 2, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}, {"index": 0, "type": "text", "startTime": 4, "endTime": 5}],
+  "Swap": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 2, "type": "text", "startTime": 1, "endTime": 2}, {"index": 1, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}],
+  "HeadDup": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "heading", "startTime": 0, "endTime": 0}, {"index": 1, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}],
+  "D1Unsafe": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"type": "text", "startTime": 1, "endTime": 2}, {"index": 2, "type": "text", "startTime": 0, "endTime": 0, "exception": true}],
+  "U4Unsafe": [{"index": 0, "type": "text", "startTime": 0, "endTime": 1}, {"index": 1, "type": "heading", "startTime": 0, "endTime": 0}, {"type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 3, "endTime": 4}],
+  "Mixed": [{"index": 0, "type": "text", "startTime": 0, "endTime": 0, "exception": true}, {"index": 1, "type": "heading", "startTime": 0, "endTime": 0}, {"index": 2, "type": "text", "startTime": 2, "endTime": 3}, {"index": 3, "type": "text", "startTime": 0, "endTime": 0, "exception": true}, {"index": 4, "type": "paragraph-break", "startTime": 0, "endTime": 0}, {"index": 5, "type": "text", "startTime": 5, "endTime": 6}],
+  "None": [{"index": 0, "type": "heading", "startTime": 0, "endTime": 0}, {"index": 1, "type": "text", "startTime": 0, "endTime": 0, "exception": true}]
+ },
+ "select": [
+  [
+   "Good",
+   2,
+   ["target", 2, "self"]
+  ],
+  [
+   "Offset",
+   2,
+   ["target", 2, "self"]
+  ],
+  [
+   "MaxOk",
+   2,
+   ["target", 2, "self"]
+  ],
+  [
+   "Missing",
+   2,
+   ["invalid", 2, "invalid-identity", "missing"]
+  ],
+  [
+   "Missing",
+   3,
+   ["target", 3, "self"]
+  ],
+  [
+   "String",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "Empty",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "Null",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "True",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "False",
+   0,
+   ["invalid", 0, "invalid-identity", "malformed"]
+  ],
+  [
+   "Fraction",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "NaN",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "Inf",
+   2,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "Negative",
+   2,
+   ["invalid", 2, "invalid-identity", "out-of-range"]
+  ],
+  [
+   "TooBig",
+   2,
+   ["invalid", 2, "invalid-identity", "out-of-range"]
+  ],
+  [
+   "Dup",
+   2,
+   ["invalid", 2, "invalid-identity", "duplicate"]
+  ],
+  [
+   "Dup",
+   3,
+   ["invalid", 3, "invalid-identity", "duplicate"]
+  ],
+  [
+   "Dup",
+   1,
+   ["target", 1, "self"]
+  ],
+  [
+   "Dup",
+   4,
+   ["target", 4, "self"]
+  ],
+  [
+   "DupFar",
+   0,
+   ["invalid", 0, "invalid-identity", "duplicate"]
+  ],
+  [
+   "DupFar",
+   4,
+   ["invalid", 4, "invalid-identity", "duplicate"]
+  ],
+  [
+   "DupFar",
+   2,
+   ["target", 2, "self"]
+  ],
+  [
+   "Swap",
+   0,
+   ["target", 0, "self"]
+  ],
+  [
+   "Swap",
+   1,
+   ["invalid", 1, "invalid-identity", "out-of-order"]
+  ],
+  [
+   "Swap",
+   2,
+   ["invalid", 2, "invalid-identity", "out-of-order"]
+  ],
+  [
+   "Swap",
+   3,
+   ["target", 3, "self"]
+  ],
+  [
+   "HeadDup",
+   2,
+   ["invalid", 2, "invalid-identity", "duplicate"]
+  ],
+  [
+   "HeadDup",
+   1,
+   ["invalid", 2, "invalid-identity", "duplicate"]
+  ],
+  [
+   "D1Unsafe",
+   2,
+   ["invalid", 1, "invalid-identity", "missing"]
+  ],
+  [
+   "U4Unsafe",
+   1,
+   ["invalid", 2, "invalid-identity", "missing"]
+  ]
+ ],
+ "step": [
+  [
+   "Good",
+   0,
+   1,
+   ["target", 2, "D-2"]
+  ],
+  [
+   "Missing",
+   0,
+   1,
+   ["invalid", 2, "invalid-identity", "missing"]
+  ],
+  [
+   "Missing",
+   4,
+   -1,
+   ["invalid", 2, "invalid-identity", "missing"]
+  ],
+  [
+   "Missing",
+   1,
+   1,
+   ["target", 3, "D-2"]
+  ],
+  [
+   "Missing",
+   3,
+   -1,
+   ["target", 1, "D-2"]
+  ],
+  [
+   "Missing",
+   2,
+   1,
+   ["target", 4, "D-2"]
+  ],
+  [
+   "Missing",
+   2,
+   -1,
+   ["target", 0, "D-2"]
+  ],
+  [
+   "String",
+   0,
+   1,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "Fraction",
+   0,
+   1,
+   ["invalid", 2, "invalid-identity", "malformed"]
+  ],
+  [
+   "Negative",
+   4,
+   -1,
+   ["invalid", 2, "invalid-identity", "out-of-range"]
+  ],
+  [
+   "Dup",
+   0,
+   1,
+   ["invalid", 2, "invalid-identity", "duplicate"]
+  ],
+  [
+   "Dup",
+   1,
+   1,
+   ["invalid", 3, "invalid-identity", "duplicate"]
+  ],
+  [
+   "Dup",
+   2,
+   1,
+   ["target", 4, "D-2"]
+  ],
+  [
+   "Dup",
+   3,
+   1,
+   ["target", 4, "D-2+U-2"]
+  ],
+  [
+   "Dup",
+   4,
+   -1,
+   ["invalid", 2, "invalid-identity", "duplicate"]
+  ],
+  [
+   "Swap",
+   0,
+   1,
+   ["invalid", 2, "invalid-identity", "out-of-order"]
+  ],
+  [
+   "Swap",
+   1,
+   1,
+   ["target", 3, "D-2"]
+  ],
+  [
+   "False",
+   1,
+   -1,
+   ["invalid", 0, "invalid-identity", "malformed"]
+  ],
+  [
+   "D1Unsafe",
+   2,
+   -1,
+   ["target", 0, "U-3+U-2"]
+  ],
+  [
+   "U4Unsafe",
+   1,
+   1,
+   ["target", 3, "P-C+U-2"]
+  ],
+  [
+   "U4Unsafe",
+   1,
+   -1,
+   ["target", 0, "P-C+U-2"]
+  ]
+ ],
+ "availability": [
+  [
+   "Good",
+   2,
+   ["phrase", true, true]
+  ],
+  [
+   "Missing",
+   0,
+   ["phrase", false, false]
+  ],
+  [
+   "Missing",
+   4,
+   ["phrase", false, false]
+  ],
+  [
+   "Missing",
+   1,
+   ["phrase", true, true]
+  ],
+  [
+   "Dup",
+   4,
+   ["phrase", false, false]
+  ],
+  [
+   "False",
+   1,
+   ["phrase", false, true]
+  ]
+ ],
+ "saved": [
+  [
+   "Good",
+   2,
+   ["target", 2, "self"]
+  ],
+  [
+   "Good",
+   0,
+   ["target", 0, "self"]
+  ],
+  [
+   "Good",
+   99,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Good",
+   "2",
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Good",
+   -1,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Good",
+   1.5,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Good",
+   null,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Offset",
+   1,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Offset",
+   101,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Dup",
+   2,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Swap",
+   3,
+   ["target", 3, "self"]
+  ],
+  [
+   "Missing",
+   2,
+   ["invalid", null, "unresolved-saved-index", null]
+  ],
+  [
+   "Mixed",
+   0,
+   ["no-seek", null, "U-1:no-seek"]
+  ],
+  [
+   "Mixed",
+   1,
+   ["target", 2, "U-4"]
+  ],
+  [
+   "Mixed",
+   3,
+   ["target", 2, "D-1"]
+  ],
+  [
+   "Mixed",
+   4,
+   ["target", 5, "U-4"]
+  ],
+  [
+   "None",
+   1,
+   ["unavailable", null, "P-D:unavailable"]
+  ]
+ ],
+ "transport": [
+  [
+   "Good",
+   "hybrid",
+   0,
+   1,
+   ["seek-phrase", 2]
+  ],
+  [
+   "Good",
+   "hybrid",
+   4,
+   -1,
+   ["seek-phrase", 2]
+  ],
+  [
+   "Good",
+   "hybrid",
+   0,
+   -1,
+   ["none", null]
+  ],
+  [
+   "Good",
+   "hybrid",
+   4,
+   1,
+   ["none", null]
+  ],
+  [
+   "Good",
+   "hybrid",
+   1,
+   -1,
+   ["seek-phrase", 0]
+  ],
+  [
+   "Good",
+   "hybrid",
+   -1,
+   1,
+   ["none", null]
+  ],
+  [
+   "Good",
+   "hybrid",
+   -1,
+   -1,
+   ["none", null]
+  ],
+  [
+   "Good",
+   "audio-only",
+   2,
+   1,
+   ["skip-time", null]
+  ],
+  [
+   "Good",
+   "audio-only",
+   -1,
+   -1,
+   ["skip-time", null]
+  ],
+  [
+   "Good",
+   "text-only",
+   2,
+   1,
+   ["none", null]
+  ],
+  [
+   "Good",
+   "text-only",
+   2,
+   -1,
+   ["none", null]
+  ],
+  [
+   "Missing",
+   "hybrid",
+   0,
+   1,
+   ["none", null]
+  ],
+  [
+   "Dup",
+   "hybrid",
+   0,
+   1,
+   ["none", null]
+  ],
+  [
+   "Missing",
+   "audio-only",
+   0,
+   1,
+   ["skip-time", null]
+  ],
+  [
+   "None",
+   "hybrid",
+   -1,
+   1,
+   ["skip-time", null]
+  ],
+  [
+   "None",
+   "hybrid",
+   1,
+   -1,
+   ["skip-time", null]
+  ],
+  [
+   "None",
+   "text-only",
+   0,
+   1,
+   ["none", null]
+  ],
+  [
+   "Mixed",
+   "hybrid",
+   0,
+   1,
+   ["none", null]
+  ],
+  [
+   "Mixed",
+   "hybrid",
+   1,
+   -1,
+   ["none", null]
+  ],
+  [
+   "Mixed",
+   "hybrid",
+   1,
+   1,
+   ["seek-phrase", 5]
+  ]
+ ],
+ "controls": [
+  [
+   "Good",
+   "hybrid",
+   2,
+   ["phrase", true, true]
+  ],
+  [
+   "Good",
+   "hybrid",
+   0,
+   ["phrase", false, true]
+  ],
+  [
+   "Good",
+   "hybrid",
+   4,
+   ["phrase", true, false]
+  ],
+  [
+   "Good",
+   "hybrid",
+   -1,
+   ["phrase", false, false]
+  ],
+  [
+   "Good",
+   "audio-only",
+   -1,
+   ["time", true, true]
+  ],
+  [
+   "Good",
+   "text-only",
+   2,
+   ["none", false, false]
+  ],
+  [
+   "None",
+   "hybrid",
+   -1,
+   ["time", true, true]
+  ],
+  [
+   "None",
+   "text-only",
+   -1,
+   ["none", false, false]
+  ],
+  [
+   "Missing",
+   "hybrid",
+   0,
+   ["phrase", false, false]
+  ]
+ ],
+ "timeSkip": [
+  [100, -1, 10, 500, 90],
+  [100, 1, 10, 500, 110],
+  [100, -1, 15, 500, 85],
+  [100, 1, 15, 500, 115],
+  [4, -1, 10, 500, 0],
+  [0, -1, 10, 500, null],
+  [495, 1, 10, 500, 500],
+  [500, 1, 10, 500, null],
+  [100, 1, 10, 0, 110],
+  [100, 1, 15, {"$num": "NaN"}, 115],
+  [900, 1, 10, 600, null],
+  [{"$num": "NaN"}, 1, 10, 500, null],
+  [-1, 1, 10, 500, null],
+  [0, 1, 10, 0, 10]
+ ]
+}

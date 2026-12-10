@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator, FlatList, Modal, SafeAreaView,
   StyleSheet, Text, TextInput, TouchableOpacity, View,
@@ -13,6 +13,9 @@ import { useAudioPlayer } from '../../hooks/useAudioPlayer';
 import { useTranslation } from '../../i18n';
 import { saveFragment } from '../../offline/fragment-storage';
 import { toggleSelection, buildFragmentFromSelection } from '../../lib/fragment-selection';
+import { createPhraseNavigator, NavigationDirection } from '../../lib/phrase-navigation';
+import { decideTransport, transportControls } from '../../lib/reader-navigation';
+import { readingModeFor } from '../../lib/reader-mode';
 import { saveProgress } from '../../offline/progress-storage';
 import { loadChapter } from '../../offline/book-storage';
 import type { LibraryStackParamList } from '../../navigation/types';
@@ -68,13 +71,19 @@ export function ReaderScreen() {
   const savedPhraseIds = useRef<Set<number>>(new Set());
   const lastScrolledIndex = useRef(-1);
 
-  const audio = useAudioPlayer(audioMode ? audioUrl : null, phrases);
+  // Set by a phrase step so the list follows it even while paused.
+  const followStep = useRef(false);
 
-  // Auto-scroll to active phrase when audio is playing
+  const audio = useAudioPlayer(audioMode ? audioUrl : null, phrases);
+  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
+  const readingMode = readingModeFor(audioMode);
+
+  // Auto-scroll to active phrase when audio is playing, or once after a phrase step
   useEffect(() => {
-    if (!audioMode || !audio.isPlaying) return;
+    if (!audioMode || !(audio.isPlaying || followStep.current)) return;
     if (audio.activePhraseIndex === lastScrolledIndex.current) return;
     if (audio.activePhraseIndex < 0 || audio.activePhraseIndex >= phrases.length) return;
+    followStep.current = false;
     lastScrolledIndex.current = audio.activePhraseIndex;
     listRef.current?.scrollToIndex({ index: audio.activePhraseIndex, animated: true, viewPosition: 0.4 });
   }, [audioMode, audio.isPlaying, audio.activePhraseIndex, phrases.length]);
@@ -152,18 +161,17 @@ export function ReaderScreen() {
   useEffect(() => {
     if (!audio.isLoaded || audioSeekOnLoadDone.current) return;
     if (savedIndex > 0 && phrases.length > 0) {
-      const idx = Math.min(savedIndex, phrases.length - 1);
-      const phrase = phrases[idx];
-      if (phrase?.startTime) {
-        audioSeekOnLoadDone.current = true;
-        audio.seekToPhrase(phrase);
-      }
+      audioSeekOnLoadDone.current = true;
+      const outcome = navigator.resolveSavedIndex(savedIndex);
+      if (outcome.kind === 'target') audio.seekToTarget(outcome.target);
     }
-  }, [audio.isLoaded, savedIndex, phrases]);
+  }, [audio.isLoaded, savedIndex, phrases, navigator]);
 
-  // Reset the one-shot guard when audio mode is closed so the next session seeks correctly.
+  // Reset the one-shot guards when audio mode is closed so the next session seeks correctly.
   useEffect(() => {
-    if (!audioMode) audioSeekOnLoadDone.current = false;
+    if (audioMode) return;
+    audioSeekOnLoadDone.current = false;
+    followStep.current = false;
   }, [audioMode]);
 
   const trackProgress = useCallback((phraseIndex: number) => {
@@ -240,20 +248,36 @@ export function ReaderScreen() {
     }
   }, [bookId, phrases, rawParagraphs, selectedIndices]);
 
-  const handlePhrasePress = useCallback((item: SyncPhrase) => {
+  const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
     if (audioMode && audio.isLoaded) {
-      audio.seekToPhrase(item);
-      trackProgress(item.index);
-    } else {
-      trackProgress(item.index);
+      const outcome = navigator.resolveSelection(position);
+      if (outcome.kind === 'target') audio.seekToTarget(outcome.target);
     }
-  }, [audioMode, audio, trackProgress]);
+    // The tapped phrase is the text-reading position, wherever the audio landed.
+    trackProgress(item.index);
+  }, [audioMode, audio, navigator, trackProgress]);
 
-  const renderPhrase = useCallback(({ item }: { item: SyncPhrase }) => {
+  // No progress write here: the target is a request, not an observed position.
+  const handleTransport = useCallback((direction: NavigationDirection) => {
+    const decision = decideTransport(navigator, readingMode, audio.activePhraseIndex, direction);
+    switch (decision.action) {
+      case 'seek-phrase':
+        followStep.current = true;
+        audio.seekToTarget(decision.target);
+        return;
+      case 'skip-time':
+        audio.skipTime(direction);
+        return;
+      case 'none':
+        return;
+    }
+  }, [navigator, readingMode, audio]);
+
+  const renderPhrase = useCallback(({ item, index }: { item: SyncPhrase; index: number }) => {
     if (item.type === 'paragraph-break') return <View style={styles.gap} />;
     const isHeading = item.type === 'heading';
     const isSaved = savedPhraseIds.current.has(item.index);
-    const isActive = audioMode && audio.activePhraseIndex === item.index;
+    const isActive = audioMode && audio.activePhraseIndex === index; // array position, not item.index
     const textStyle = [
       styles.phrase,
       isHeading && styles.heading,
@@ -275,7 +299,7 @@ export function ReaderScreen() {
     return (
       <TouchableOpacity
         activeOpacity={0.7}
-        onPress={() => handlePhrasePress(item)}
+        onPress={() => handlePhrasePress(item, index)}
         onLongPress={() => { if (!isHeading) setSelectedPhrase(item); }}
         delayLongPress={400}
       >
@@ -369,8 +393,9 @@ export function ReaderScreen() {
           error={audio.error}
           onPlay={audio.play}
           onPause={audio.pause}
-          onSkipBack={audio.skipBack}
-          onSkipForward={audio.skipForward}
+          transport={transportControls(navigator, readingMode, audio.activePhraseIndex)}
+          onSkipBack={() => handleTransport(-1)}
+          onSkipForward={() => handleTransport(1)}
           onSeek={audio.seekTo}
           onSetSpeed={audio.setSpeed}
           onClose={() => {

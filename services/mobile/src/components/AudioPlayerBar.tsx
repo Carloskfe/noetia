@@ -3,6 +3,9 @@ import {
   ActivityIndicator, StyleSheet, Text,
   TouchableOpacity, View,
 } from 'react-native';
+import { useTranslation } from '../i18n';
+import type { TransportControls } from '../lib/reader-navigation';
+import { TIME_SKIP_SECONDS } from '../lib/reader-mode';
 
 const SPEEDS = [0.75, 1.0, 1.25, 1.5, 2.0];
 
@@ -20,6 +23,8 @@ interface Props {
   duration: number;
   speed: number;
   error: string | null;
+  /** What the two skip buttons do, and which are enabled. */
+  transport: TransportControls;
   onPlay: () => void;
   onPause: () => void;
   onSkipBack: () => void;
@@ -31,7 +36,7 @@ interface Props {
 
 export function AudioPlayerBar({
   isLoaded, isLoading, isPlaying,
-  position, duration, speed, error,
+  position, duration, speed, error, transport,
   onPlay, onPause, onSkipBack, onSkipForward,
   onSeek, onSetSpeed, onClose,
 }: Props) {
@@ -39,13 +44,22 @@ export function AudioPlayerBar({
   const progress = duration > 0 ? Math.min(position / duration, 1) : 0;
   const speedIndex = SPEEDS.indexOf(speed);
   const nextSpeed = SPEEDS[(speedIndex + 1) % SPEEDS.length];
+  const { t } = useTranslation();
+  const byPhrase = transport.kind === 'phrase';
+  const canBack = isLoaded && transport.backward;
+  const canForward = isLoaded && transport.forward;
 
   return (
     <View style={styles.container}>
       {/* Controls row */}
       <View style={styles.controls}>
-        <TouchableOpacity onPress={onSkipBack} style={styles.skipBtn} disabled={!isLoaded}>
-          <Text style={[styles.skipText, !isLoaded && styles.disabled]}>◀15</Text>
+        <TouchableOpacity
+          onPress={onSkipBack}
+          style={styles.skipBtn}
+          disabled={!canBack}
+          accessibilityLabel={byPhrase ? t.reader.backTwoPhrases : undefined}
+        >
+          <Text style={[styles.skipText, !canBack && styles.disabled]}>{byPhrase ? '◀◀' : `◀${TIME_SKIP_SECONDS}`}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -58,8 +72,13 @@ export function AudioPlayerBar({
             : <Text style={styles.playBtnText}>{isPlaying ? '⏸' : '▶'}</Text>}
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={onSkipForward} style={styles.skipBtn} disabled={!isLoaded}>
-          <Text style={[styles.skipText, !isLoaded && styles.disabled]}>15▶</Text>
+        <TouchableOpacity
+          onPress={onSkipForward}
+          style={styles.skipBtn}
+          disabled={!canForward}
+          accessibilityLabel={byPhrase ? t.reader.forwardTwoPhrases : undefined}
+        >
+          <Text style={[styles.skipText, !canForward && styles.disabled]}>{byPhrase ? '▶▶' : `${TIME_SKIP_SECONDS}▶`}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity

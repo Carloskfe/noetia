@@ -1,5 +1,8 @@
 import { Audio, AVPlaybackStatus } from 'expo-av';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { NavigationDirection, NavigationTarget } from '../lib/phrase-navigation';
+import { timeSkipTarget } from '../lib/reader-navigation';
+import { TIME_SKIP_SECONDS } from '../lib/reader-mode';
 
 export interface SyncPhrase {
   index: number;
@@ -20,7 +23,8 @@ export interface AudioPlayerState {
 }
 
 /**
- * Array index of the phrase being narrated at `positionSecs`.
+ * Array index of the phrase being narrated at `positionSecs`, or -1 before the
+ * first narrated phrase begins (UX-7: nothing is highlighted then).
  *
  * 'heading' / 'paragraph-break' phrases carry startTime === endTime === 0 and
  * are interleaved with the timed text phrases. Because their startTime is 0 they
@@ -38,7 +42,7 @@ export function findActivePhraseIndex(phrases: SyncPhrase[], positionSecs: numbe
     if ((p.startTime ?? 0) > positionSecs) break;         // timed phrases are sorted
     idx = i;                                              // last timed phrase started
   }
-  return idx < 0 ? 0 : idx;
+  return idx;
 }
 
 /**
@@ -47,7 +51,7 @@ export function findActivePhraseIndex(phrases: SyncPhrase[], positionSecs: numbe
  * Multi-chapter audio is byte-concatenated from per-chapter MP3s, so the merged
  * file keeps the FIRST chapter's VBR/Xing duration header — expo-av then reports
  * durationMillis as ~one chapter. That both shrinks the scrubber AND (via the
- * seekTo/skipForward clamps) blocks seeking past chapter 1. The sync map's last
+ * seekTo/skipTime clamps) blocks seeking past chapter 1. The sync map's last
  * phrase end is the real length, so use whichever is larger.
  */
 export function effectiveDuration(rawDuration: number, phrases: SyncPhrase[]): number {
@@ -63,7 +67,7 @@ export function useAudioPlayer(audioUrl: string | null, phrases: SyncPhrase[]) {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speed, setSpeedState] = useState(1.0);
-  const [activePhraseIndex, setActivePhraseIndex] = useState(0);
+  const [activePhraseIndex, setActivePhraseIndex] = useState(-1);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -135,12 +139,9 @@ export function useAudioPlayer(audioUrl: string | null, phrases: SyncPhrase[]) {
     await soundRef.current?.setPositionAsync(clamped * 1000);
   }, [effDuration]);
 
-  const skipBack = useCallback(async () => {
-    await soundRef.current?.setPositionAsync(Math.max(0, (position - 15)) * 1000);
-  }, [position]);
-
-  const skipForward = useCallback(async () => {
-    await soundRef.current?.setPositionAsync(Math.min(position + 15, effDuration) * 1000);
+  const skipTime = useCallback(async (direction: NavigationDirection) => {
+    const landing = timeSkipTarget(position, direction, TIME_SKIP_SECONDS, effDuration);
+    if (landing !== null) await soundRef.current?.setPositionAsync(landing * 1000);
   }, [position, effDuration]);
 
   const setSpeed = useCallback(async (rate: number) => {
@@ -148,13 +149,15 @@ export function useAudioPlayer(audioUrl: string | null, phrases: SyncPhrase[]) {
     await soundRef.current?.setRateAsync(rate, true);
   }, []);
 
-  const seekToPhrase = useCallback(async (phrase: SyncPhrase) => {
-    await soundRef.current?.setPositionAsync((phrase.startTime ?? 0) * 1000);
+  // Takes a resolved target, not a phrase: an unmatched phrase's startTime is 0,
+  // which would restart the book.
+  const seekToTarget = useCallback(async (target: NavigationTarget) => {
+    await soundRef.current?.setPositionAsync(target.startTime * 1000);
   }, []);
 
   return {
     isLoaded, isLoading, isPlaying, position, duration: effDuration, speed,
     activePhraseIndex, error,
-    play, pause, seekTo, skipBack, skipForward, setSpeed, seekToPhrase,
+    play, pause, seekTo, skipTime, setSpeed, seekToTarget,
   };
 }

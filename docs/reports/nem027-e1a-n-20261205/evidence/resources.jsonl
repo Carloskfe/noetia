@@ -1,0 +1,9 @@
+{"step":"pnpm install --frozen-lockfile --offline (web+mobile)","wall_s":6.2,"max_rss_kib":399248}
+{"step":"web jest phrase-navigation --coverage","wall_s":9.4,"max_rss_kib":671620}
+{"step":"mobile jest phrase-navigation --coverage","wall_s":5.5,"max_rss_kib":389796}
+{"step":"web tsc --noEmit","wall_s":10.4,"max_rss_kib":525436}
+{"step":"mobile tsc --noEmit","wall_s":4.6,"max_rss_kib":389956}
+{"step":"web jest full --coverage","wall_s":23.5,"max_rss_kib":823008}
+{"step":"mobile jest full --coverage","wall_s":14.0,"max_rss_kib":529512}
+{"step":"web next build","wall_s":90.5,"max_rss_kib":725712,"note":"parent process RSS; build workers not included"}
+{"step":"mutation check (7 mutants x web spec)","wall_s_approx":70}
