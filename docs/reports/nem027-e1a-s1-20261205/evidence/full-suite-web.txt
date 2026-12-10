@@ -1,0 +1,42 @@
+# web: full suite with coverage on the committed code. Non-zero exit comes only from the global coverage thresholds, already unmet on main.
+PASS tests/unit/lib/playback/web-media-adapter.spec.ts
+PASS tests/unit/components/ShareModal.spec.ts
+PASS tests/unit/reader/reader-utils.spec.ts
+PASS tests/unit/lib/api.spec.ts
+PASS tests/unit/app/billing/pricing.spec.tsx (6.042 s)
+PASS tests/unit/components/CauseSelector.spec.tsx
+PASS tests/unit/components/SharePicker.spec.ts
+PASS tests/unit/lib/i18n.spec.ts
+PASS tests/unit/lib/reader-preferences.spec.ts
+PASS tests/unit/app/LandingContent.spec.tsx
+PASS tests/unit/components/onboarding/OnboardingTour.spec.tsx
+PASS tests/unit/app/causas.spec.tsx
+PASS tests/unit/lib/onboarding.spec.ts
+PASS tests/unit/components/StatsTab.spec.tsx
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/app/billing/gift.spec.tsx
+PASS tests/unit/app/corporate-causas-copy.spec.tsx
+PASS tests/unit/lib/consent-utils.spec.ts
+PASS tests/unit/components/PlanCard.spec.ts
+PASS tests/unit/lib/tutorial-flags.spec.ts
+PASS tests/unit/app/billing/success.spec.ts
+PASS tests/unit/components/ReaderTopBar.spec.tsx
+PASS tests/unit/lib/share-utils.spec.ts
+PASS tests/unit/app/causas-terms-absent.spec.ts
+PASS tests/unit/lib/reader-utils.spec.ts
+PASS tests/unit/lib/reader-tutorial.spec.ts
+PASS tests/unit/lib/onboarding-stepper.spec.ts
+PASS tests/unit/components/Footer.spec.tsx
+PASS tests/unit/lib/purchase-availability.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+All files                  |   87.59 |    85.77 |      70 |   87.52 |                             
+ lib/playback              |   98.02 |    93.39 |   97.19 |   99.03 |                             
+  compatibility.ts         |     100 |      100 |     100 |     100 |                             
+  contracts.ts             |     100 |      100 |     100 |     100 |                             
+  seek-controller.ts       |   97.64 |    92.85 |   95.58 |   98.86 | 90-92,580-581               
+  web-media-adapter.ts     |     100 |    86.36 |     100 |     100 | 70,77-78                    
+Jest: "global" coverage threshold for functions (80%) not met: 70%
+Test Suites: 31 passed, 31 total
+Tests:       528 passed, 528 total
+wall 15.73 s maxrss 931824 KiB
