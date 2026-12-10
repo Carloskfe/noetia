@@ -334,7 +334,6 @@ export function ReaderScreen() {
     // Only a position that could also be saved counts as heard.
     if (snapshot.state === 'ENDED') heard.current = null;
     else if (snapshot.eligibility.eligible) heard.current = snapshot.estimate;
-    start.current = null;
     followStep.current = false;
     setMode('text-only');
     // Back to the phrase being narrated. Audio alone has not moved the text.

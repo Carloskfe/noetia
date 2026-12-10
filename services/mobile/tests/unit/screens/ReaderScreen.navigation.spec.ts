@@ -439,8 +439,10 @@ describe('reading modes (E-1A-M1)', () => {
     await open(null);
     expect(shownMode()).toBe('text-only');
     expect(tabs()!.hybrid).toMatchObject({ disabled: true, accessibilityState: { disabled: true }, accessibilityHint: es.reader.modes.unavailable });
-    select('hybrid');
+    tabs()!.hybrid.onPress(); // even if a press got through
+    host.flush();
     expect(shownMode()).toBe('text-only');
+    expect(sheet().visible).toBe(false);
     select('audio-only'); // one possible start: no question
     expect(sheet().visible).toBe(false);
     await wait(400);
