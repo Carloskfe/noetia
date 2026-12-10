@@ -1,0 +1,4 @@
+P1 suite: Ran 16 tests in 0.128s OK 
+P1 mutation check: 17/17 mutants killed
+[R1 v3 @ 95e1c8d] 18/18 vector orders as specified
+[R2 v4 @ 38191ec] 18/18 vector orders as specified

@@ -1,0 +1,30 @@
+test_every_candidate_the_contract_creates_is_storable (__main__.ContractAndSchemaAgree.test_every_candidate_the_contract_creates_is_storable) ... ok
+test_same_limits (__main__.ContractAndSchemaAgree.test_same_limits) ... ok
+test_all_53_vectors_keep_their_meaning (__main__.P1VectorsOnP2.test_all_53_vectors_keep_their_meaning) ... ok
+test_bundle_needs_a_real_object_version (__main__.Schema.test_bundle_needs_a_real_object_version) ... ok
+test_diverted_legacy_write_keeps_everything_protected (__main__.Schema.test_diverted_legacy_write_keeps_everything_protected) ... ok
+test_identity_and_audio_change_only_with_their_revision (__main__.Schema.test_identity_and_audio_change_only_with_their_revision) ... ok
+test_interrupted_book_deletion_restores_every_pointer (__main__.Schema.test_interrupted_book_deletion_restores_every_pointer) ... ok
+test_invalid_legacy_values_are_refused_whole (__main__.Schema.test_invalid_legacy_values_are_refused_whole) ... ok
+test_map_and_phrase_set_pointers_agree (__main__.Schema.test_map_and_phrase_set_pointers_agree) ... ok
+test_phrase_sets_are_immutable_and_not_empty (__main__.Schema.test_phrase_sets_are_immutable_and_not_empty) ... ok
+test_protected_record_cannot_be_demoted (__main__.Schema.test_protected_record_cannot_be_demoted) ... ok
+test_replacing_or_deleting_the_unversioned_map_withdraws_identity_only_without_a_version (__main__.Schema.test_replacing_or_deleting_the_unversioned_map_withdraws_identity_only_without_a_version) ... ok
+test_reserved_legacy_device (__main__.Schema.test_reserved_legacy_device) ... ok
+test_session_identity_is_the_key (__main__.Schema.test_session_identity_is_the_key) ... ok
+test_text_only_book_has_reading_authority_without_audio (__main__.Schema.test_text_only_book_has_reading_authority_without_audio) ... ok
+test_unverified_reference_needs_no_phrase_set_row_and_is_not_verified (__main__.Schema.test_unverified_reference_needs_no_phrase_set_row_and_is_not_verified) ... ok
+test_a_content_addressed_key_alone_does_not_prevent_it (__main__.Storage.test_a_content_addressed_key_alone_does_not_prevent_it) ... ok
+test_a_missing_version_fails_visibly_instead_of_substituting (__main__.Storage.test_a_missing_version_fails_visibly_instead_of_substituting) ... ok
+test_a_pinned_version_never_returns_other_bytes (__main__.Storage.test_a_pinned_version_never_returns_other_bytes) ... ok
+test_lock_modes_and_the_root_boundary (__main__.Storage.test_lock_modes_and_the_root_boundary) ... ok
+test_no_application_identity_can_write_delete_or_reconfigure (__main__.Storage.test_no_application_identity_can_write_delete_or_reconfigure) ... ok
+test_publication_refuses_an_unversioned_bucket (__main__.Storage.test_publication_refuses_an_unversioned_bucket) ... ok
+test_publishing_the_same_key_twice_is_refused (__main__.Storage.test_publishing_the_same_key_twice_is_refused) ... ok
+test_today_one_overwrite_changes_a_url_already_handed_out (__main__.Storage.test_today_one_overwrite_changes_a_url_already_handed_out) ... ok
+test_version_null_is_never_acceptable (__main__.Storage.test_version_null_is_never_acceptable) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.229s
+
+OK
