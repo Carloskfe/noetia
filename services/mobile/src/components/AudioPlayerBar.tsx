@@ -22,7 +22,8 @@ interface Props {
   position: number;
   duration: number;
   speed: number;
-  error: string | null;
+  /** A notice or an error for the user, already translated. */
+  message: string | null;
   /** What the two skip buttons do, and which are enabled. */
   transport: TransportControls;
   onPlay: () => void;
@@ -36,7 +37,7 @@ interface Props {
 
 export function AudioPlayerBar({
   isLoaded, isLoading, isPlaying,
-  position, duration, speed, error, transport,
+  position, duration, speed, message, transport,
   onPlay, onPause, onSkipBack, onSkipForward,
   onSeek, onSetSpeed, onClose,
 }: Props) {
@@ -114,13 +115,10 @@ export function AudioPlayerBar({
       {/* Time row */}
       <View style={styles.timeRow}>
         <Text style={styles.timeText}>{formatTime(position)}</Text>
-        {error
-          ? <Text style={styles.errorText}>{error}</Text>
-          : isLoading
-          ? <Text style={styles.timeText}>Cargando…</Text>
-          : null}
+        {!message && isLoading && <Text style={styles.timeText}>{t.reader.audioLoading}</Text>}
         <Text style={styles.timeText}>{formatTime(duration)}</Text>
       </View>
+      {message && <Text style={styles.message} accessibilityRole="alert">{message}</Text>}
     </View>
   );
 }
@@ -142,5 +140,5 @@ const styles = StyleSheet.create({
   progressThumb:  { width: 12, height: 12, borderRadius: 6, backgroundColor: '#fff', position: 'absolute', marginLeft: -6, top: -4 },
   timeRow:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   timeText:       { color: '#64748B', fontSize: 11 },
-  errorText:      { color: '#EF4444', fontSize: 11 },
+  message:        { color: '#FBBF24', fontSize: 12, textAlign: 'center', marginTop: 6 },
 });

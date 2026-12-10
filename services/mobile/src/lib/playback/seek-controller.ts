@@ -14,6 +14,7 @@
  *  - Command and observation mappings are the identity: no offset, no compensation.
  *  - The controller writes nothing. It reports positions that a caller MAY persist.
  */
+import { timeSkipTarget } from '../reader-navigation';
 import { NO_RELATIONS, RelationRegistry, resolveRestore } from './compatibility';
 import {
   ControllerMode,
@@ -58,11 +59,16 @@ const STUCK_S = 1;
 const SEEK_TICK_MS = 50;
 const PLAYING_TICK_MS = 250;
 
+/** `saved` must prove it belongs to this bundle; `session` is our own position in the source being reopened. */
+type Restore = { kind: 'saved'; reference: SavedReference } | { kind: 'session'; seconds: number; earned: boolean };
+
 interface PendingSeek {
   id: number;
   target: number;
   reason: SeekReason;
   phrase: NarratedPhrase | null;
+  /** False when returning to a start nobody had listened from: arriving there must not look like progress. */
+  earned: boolean;
   issuedAt: number;
   ownSeekingSeen: boolean;
   reissues: number;
@@ -98,7 +104,7 @@ function usableTimeline(bundle: PlaybackBundle): readonly NarratedPhrase[] | nul
   const ok = list.every(
     (p) =>
       Number.isInteger(p.position) && p.position >= 0 &&
-      Number.isInteger(p.phraseIndex) && p.phraseIndex >= 0 &&
+      (p.phraseIndex === null || (Number.isInteger(p.phraseIndex) && p.phraseIndex >= 0)) &&
       Number.isFinite(p.startTime) && p.startTime >= 0,
   );
   return ok ? list.map((p) => ({ ...p })) : null;
@@ -135,7 +141,8 @@ export class SeekController {
   /** The phrase a confirmed request aimed at; it owns the highlight if the landing fell just short. */
   private landingPhrase: NarratedPhrase | null = null;
   private lastOffered: { seconds: number; phraseIndex: number | null } | null = null;
-  private restoring: SavedReference | null = null;
+  private restoring: Restore | null = null;
+  private positionLost = false;
 
   // survives source replacement
   private state: PlaybackState = 'IDLE';
@@ -145,7 +152,10 @@ export class SeekController {
   private playBlocked = false;
   private requests = 0;
   private recoveryAttempts = 0;
-  private lastLegitimate: SavedReference | null = null;
+  /** Seconds in the current bundle. It never outlives that bundle except as `historicalReference`. */
+  private lastLegitimate: number | null = null;
+  private lastEarned = false;
+  private failedAt: Restore | null = null;
   private historicalReference: SavedReference | null = null;
 
   constructor(options: SeekControllerOptions) {
@@ -161,10 +171,24 @@ export class SeekController {
     if (this.state === 'DESTROYED') return this.refuse('destroyed');
     this.wantsPlay = false;
     this.recoveryAttempts = 0;
-    this.historicalReference = restore === null ? this.lastLegitimate : null;
+    this.historicalReference = restore === null ? this.reference(this.lastLegitimate) : null;
     this.lastLegitimate = null;
-    this.open(url, bundle, restore);
+    this.failedAt = null;
+    this.open(url, bundle, restore && { kind: 'saved', reference: restore });
     return true;
+  }
+
+  /** Try again after PLAYBACK_FAILED, from where playback was lost. Only on an explicit user action. */
+  retry(): boolean {
+    if (this.state !== 'PLAYBACK_FAILED') return this.refuse('not_failed');
+    this.recoveryAttempts = 0;
+    this.wantsPlay = true;
+    this.reopen(this.failedAt);
+    return true;
+  }
+
+  private reference(seconds: number | null): SavedReference | null {
+    return seconds === null || !this.bundle ? null : { descriptor: this.bundle.descriptor, stream: 'audio', seconds };
   }
 
   destroy(): void {
@@ -177,7 +201,7 @@ export class SeekController {
     this.changed();
   }
 
-  private open(url: string, bundle: PlaybackBundle, restore: SavedReference | null): void {
+  private open(url: string, bundle: PlaybackBundle, restore: Restore | null): void {
     const released = this.closeMedia();
     this.resetPosition();
     this.url = url;
@@ -230,6 +254,7 @@ export class SeekController {
     this.landingPhrase = null;
     this.lastOffered = null;
     this.restoring = null;
+    this.positionLost = false;
     this.playBlocked = false;
   }
 
@@ -245,13 +270,17 @@ export class SeekController {
     return this.request(target.startTime, 'phrase', { ...target });
   }
 
-  /** Relative skip from where the user is or has just asked to be, so quick presses add up. */
+  /**
+   * Relative skip from where the user is or has just asked to be, so quick presses add up. Refused
+   * when there is nowhere to go, so that pressing back at the start is not taken for listening there.
+   */
   skipTime(deltaSeconds: number, reason: 'time' | 'external' = 'time'): SeekResult {
     const from = this.pending?.target ?? this.media?.position() ?? NaN;
-    return this.request(from + deltaSeconds, reason, null);
+    const landing = timeSkipTarget(from, deltaSeconds < 0 ? -1 : 1, Math.abs(deltaSeconds), this.knownDuration() ?? 0);
+    return this.request(landing ?? NaN, reason, null);
   }
 
-  private request(seconds: number, reason: SeekReason, phrase: NarratedPhrase | null): SeekResult {
+  private request(seconds: number, reason: SeekReason, phrase: NarratedPhrase | null, earned = true): SeekResult {
     const media = this.media;
     if (!media || !this.bundle || !this.sourceReady) {
       const reasons = { DESTROYED: 'destroyed', PLAYBACK_FAILED: 'playback_failed' } as const;
@@ -270,13 +299,14 @@ export class SeekController {
     }
     // Clamp to the qualified duration, not the engine's: a stale MP3 header may report one chapter,
     // and clamping to it would confirm a position nobody asked for.
-    const target = Math.min(Math.max(0, seconds), this.bundle.descriptor.qualifiedDurationSeconds);
+    const target = Math.min(Math.max(0, seconds), this.knownDuration() ?? Infinity);
     this.requests += 1;
     this.pending = {
       id: this.requests,
       target,
       reason,
       phrase,
+      earned,
       issuedAt: this.clock.now(),
       ownSeekingSeen: false,
       reissues: 0,
@@ -311,8 +341,18 @@ export class SeekController {
 
   /** Judged on the qualified duration: the engine's own may be one chapter of a longer book. */
   private atEnd(): boolean {
-    const end = this.bundle?.descriptor.qualifiedDurationSeconds ?? Infinity;
-    return this.state === 'ENDED' || (this.media?.position() ?? 0) >= end - END_S;
+    const end = this.knownDuration() ?? Infinity;
+    // Not `>=`: past an unqualified length the header was wrong, and play must not restart the book.
+    return this.state === 'ENDED' || Math.abs((this.media?.position() ?? 0) - end) <= END_S;
+  }
+
+  /** Qualified if possible. Otherwise the longest credible value: a short one would cut the book. */
+  private knownDuration(): number | null {
+    if (!this.bundle) return null;
+    if (this.bundle.descriptor) return this.bundle.descriptor.qualifiedDurationSeconds;
+    const engine = this.sourceReady ? this.media?.duration() ?? 0 : 0;
+    const longest = Math.max(Number.isFinite(engine) ? engine : 0, this.bundle.unqualifiedDurationSeconds ?? 0);
+    return longest > 0 ? longest : null;
   }
 
   pause(): void {
@@ -369,13 +409,23 @@ export class SeekController {
     this.pending = null;
     this.seekLayer = 'cancelled';
     this.distrustPosition();
-    const back = this.lastLegitimate;
-    if (back?.seconds != null && this.bundle) {
-      const outcome = resolveRestore(NO_RELATIONS, back, this.bundle.descriptor);
-      if (outcome.kind === 'restore') this.request(outcome.seconds, 'recovery', null);
-    }
+    this.returnToLegitimate();
     this.changed();
     return 'cancelled';
+  }
+
+  /** Once, through the ordinary seek rules. Without anywhere to return to, the position is lost. */
+  private returnToLegitimate(): void {
+    if (this.lastLegitimate === null) this.losePosition();
+    else this.request(this.lastLegitimate, 'recovery', null, this.lastEarned);
+  }
+
+  /** UX-2 and Q-S1-3: audio may go on, without highlight or persistence, until a seek is confirmed. */
+  private losePosition(): void {
+    this.trace('position_lost');
+    this.distrustPosition();
+    this.positionLost = true;
+    this.setState('SEEK_UNCONFIRMED');
   }
 
   private compatibleWithMode(p: PendingSeek, mode: ControllerMode): boolean {
@@ -444,20 +494,27 @@ export class SeekController {
     const restore = this.restoring;
     this.restoring = null;
     if (restore) {
-      const outcome = resolveRestore(
-        this.options.relations ?? NO_RELATIONS, restore, (this.bundle as PlaybackBundle).descriptor,
-      );
-      if (outcome.kind !== 'restore') {
-        this.trace('reconciliation_required', outcome.reason);
-        this.historicalReference = outcome.historicalReference;
-        this.wantsPlay = false;
-        this.setState('RECONCILIATION_REQUIRED');
-        this.changed();
-        return;
+      let seconds: number;
+      const earned = restore.kind === 'saved' || restore.earned;
+      if (restore.kind === 'session') seconds = restore.seconds;
+      else {
+        const outcome = resolveRestore(
+          this.options.relations ?? NO_RELATIONS, restore.reference, (this.bundle as PlaybackBundle).descriptor,
+        );
+        if (outcome.kind !== 'restore') {
+          this.trace('reconciliation_required', outcome.reason);
+          this.historicalReference = outcome.historicalReference;
+          this.wantsPlay = false;
+          this.setState('RECONCILIATION_REQUIRED');
+          this.changed();
+          return;
+        }
+        seconds = outcome.seconds;
       }
-      // Until the engine confirms it, the saved position itself is the last legitimate one.
-      this.lastLegitimate = { ...restore, descriptor: (this.bundle as PlaybackBundle).descriptor, seconds: outcome.seconds };
-      this.request(outcome.seconds, 'restore', null);
+      // Until the engine confirms it, the position being restored is the last legitimate one.
+      this.lastLegitimate = seconds;
+      this.lastEarned = earned;
+      this.request(seconds, 'restore', null, earned);
     } else {
       this.trust('natural_start', media.position());
     }
@@ -603,7 +660,7 @@ export class SeekController {
     this.landingPhrase = p.phrase;
     if (p.reason !== 'recovery' && p.reason !== 'restore') this.recoveryAttempts = 0;
     this.enginePosition = media.position();
-    this.trust('confirmed_seek', media.position());
+    this.trust(p.earned ? 'confirmed_seek' : 'natural_start', media.position());
     if (media.ended()) this.setState('ENDED');
     else this.setState(media.paused() ? 'PAUSED' : 'PLAYING');
     this.offer('confirmed');
@@ -616,9 +673,13 @@ export class SeekController {
     this.pending = null;
     this.seekLayer = 'unconfirmed';
     this.origin = null;
-    this.setState('SEEK_UNCONFIRMED');
-    // UX-1: whatever highlight was legitimate stays. After a cancellation there is none, so a failed
-    // recovery cannot freeze the reader on an old phrase.
+    if (p.reason === 'recovery' || p.reason === 'restore') {
+      if (p.reason === 'restore') this.wantsPlay = false; // nothing is heard from an unknown place unasked
+      this.losePosition();
+    } else {
+      // Q-S1-3: go back by ourselves. UX-1 keeps the legitimate highlight meanwhile.
+      this.returnToLegitimate();
+    }
     this.changed();
   }
 
@@ -640,29 +701,30 @@ export class SeekController {
   // ── recovery ───────────────────────────────────────────────────────────────
 
   private recover(): void {
-    const bundle = this.bundle as PlaybackBundle;
-    const resume = this.wantsPlay;
     // The latest intent wins; then where the user legitimately was; then a restore that never ran.
-    const target = this.pending && this.pending.reason !== 'recovery'
-      ? { descriptor: bundle.descriptor, stream: 'audio' as const, seconds: this.pending.target }
-      : this.lastLegitimate ?? this.restoring;
+    const intent = this.pending && this.pending.reason !== 'recovery' ? this.pending : null;
+    const seconds = intent ? intent.target : this.lastLegitimate;
+    const target: Restore | null =
+      seconds === null ? this.restoring : { kind: 'session', seconds, earned: intent ? intent.earned : this.lastEarned };
     this.recoveryAttempts += 1;
-    this.trace('recover', { attempt: this.recoveryAttempts, seconds: target?.seconds ?? null });
+    this.trace('recover', { attempt: this.recoveryAttempts, seconds });
     if (this.recoveryAttempts > MAX_RECOVERIES) {
       void this.closeMedia();
       this.resetPosition();
-      this.historicalReference = target;
+      this.failedAt = target;
+      this.historicalReference = target?.kind === 'saved' ? target.reference : this.reference(seconds);
       this.wantsPlay = false;
       this.setState('PLAYBACK_FAILED');
       this.changed();
       return;
     }
-    const reopen = (url: string) => {
-      this.open(url, bundle, target);
-      this.wantsPlay = resume;
-      this.changed();
-    };
-    if (!this.options.refreshUrl) return reopen(this.url);
+    this.reopen(target);
+  }
+
+  /** Reopen the same bundle, with a fresh URL if one can be had. The wish to play is kept. */
+  private reopen(target: Restore | null): void {
+    const bundle = this.bundle as PlaybackBundle;
+    if (!this.options.refreshUrl) return this.open(this.url, bundle, target);
     // Silence the failed engine now; the new one waits for its URL.
     void this.closeMedia();
     this.resetPosition();
@@ -671,12 +733,8 @@ export class SeekController {
     this.changed();
     const epoch = this.epoch;
     const previous = this.url;
-    this.options.refreshUrl().catch(() => previous).then((url) => this.whenOwned(epoch, 'stale_url', () => {
-      const wanted = this.wantsPlay;
-      this.open(url, bundle, target);
-      this.wantsPlay = wanted;
-      this.changed();
-    }));
+    this.options.refreshUrl().catch(() => previous).then((url) =>
+      this.whenOwned(epoch, 'stale_url', () => this.open(url, bundle, target)));
   }
 
   // ── position, highlight, eligibility ───────────────────────────────────────
@@ -687,6 +745,7 @@ export class SeekController {
     this.estimate = position;
     this.progressed = false;
     this.highlightHeld = false;
+    this.positionLost = false;
     this.rebase();
     this.updateHighlight();
     this.rememberLegitimate();
@@ -707,8 +766,9 @@ export class SeekController {
   }
 
   private rememberLegitimate(): void {
-    if (!this.bundle || this.estimate === null) return;
-    this.lastLegitimate = { descriptor: this.bundle.descriptor, stream: 'audio', seconds: this.estimate };
+    if (this.estimate === null) return;
+    this.lastLegitimate = this.estimate;
+    this.lastEarned = this.origin === 'confirmed_seek' || this.progressed;
   }
 
   /** UX-7: the last narrated phrase that has begun, in map order; none before the first. */
@@ -724,12 +784,16 @@ export class SeekController {
       return;
     }
     this.landingPhrase = null;
+    this.highlight = this.phraseAt(this.estimate);
+  }
+
+  private phraseAt(seconds: number): NarratedPhrase | null {
     let current: NarratedPhrase | null = null;
-    for (const p of this.timeline) {
-      if (p.startTime > this.estimate) break;
+    for (const p of this.timeline ?? []) {
+      if (p.startTime > seconds) break;
       current = p;
     }
-    this.highlight = current;
+    return current;
   }
 
   private eligibilityBlocks(): EligibilityBlock[] {
@@ -747,14 +811,14 @@ export class SeekController {
   /** The current position in persistable form, or null when it is not eligible. */
   eligiblePosition(): EligiblePosition | null {
     if (this.eligibilityBlocks().length > 0) return null;
-    const bundle = this.bundle as PlaybackBundle;
-    const phrase = this.highlight;
+    const descriptor = (this.bundle as PlaybackBundle).descriptor;
+    const phrase = this.highlight?.phraseIndex == null ? null : this.highlight;
     return {
       streams: this.mode === 'hybrid' && phrase ? ['reading', 'audio'] : ['audio'],
       seconds: this.estimate as number,
-      bundleId: bundle.descriptor.bundleId,
+      bundleId: descriptor?.bundleId ?? null,
       phraseIndex: phrase ? phrase.phraseIndex : null,
-      phraseSet: phrase ? bundle.descriptor.phraseSet : null,
+      phraseSet: phrase ? descriptor?.phraseSet ?? null : null,
       origin: this.origin as Exclude<PositionOrigin, null>,
       accuracy: 'unqualified',
       mode: this.mode,
@@ -790,7 +854,10 @@ export class SeekController {
       origin: this.origin,
       estimate: this.estimate,
       highlight: this.highlight,
-      synchronization: !this.timeline
+      logicalPhrase: this.pending ? this.pending.phrase ?? this.phraseAt(this.pending.target) : this.highlight,
+      durationSeconds: this.knownDuration() ?? 0,
+      positionLost: this.positionLost,
+      synchronization: !this.timeline || this.positionLost
         ? 'unavailable'
         : this.origin === null || this.pending || this.bufferingSince !== null
           ? 'uncertain'

@@ -71,6 +71,12 @@ export const en = {
     selectionModeHint: 'Tap phrases to build a quote, then save it',
     backTwoPhrases: 'Back two phrases',
     forwardTwoPhrases: 'Forward two phrases',
+    audioLoading: 'Loading…',
+    noSyncWarning: "This book doesn't have text-audio sync yet. The audio plays but phrases won't be highlighted.",
+    positionLost: 'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
+    playbackFailed: 'Playback stopped. Press play to try again.',
+    placeNeedsReview: 'This book changed since your last visit. Tap the phrase where you want to continue.',
+    playBlocked: "Another app is using the audio. Press play when you're ready.",
   },
   fragments: {
     title: 'Fragments',

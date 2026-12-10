@@ -73,6 +73,12 @@ export const es: MobileTranslations = {
     selectionModeHint: 'Toca frases para crear una cita y guárdala',
     backTwoPhrases: 'Retroceder dos frases',
     forwardTwoPhrases: 'Avanzar dos frases',
+    audioLoading: 'Cargando…',
+    noSyncWarning: 'Este libro aún no tiene sincronización texto-audio. El audio se reproduce pero las frases no se resaltarán.',
+    positionLost: 'El audio perdió su lugar en el texto. Puedes seguir escuchando o tocar una frase para sincronizar de nuevo.',
+    playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
+    placeNeedsReview: 'Este libro cambió desde tu última visita. Toca la frase donde quieres continuar.',
+    playBlocked: 'Otra aplicación está usando el audio. Presiona reproducir cuando quieras seguir.',
   },
   fragments: {
     title: 'Fragmentos',

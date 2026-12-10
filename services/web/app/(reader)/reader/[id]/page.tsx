@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
-import { activePhraseForPlayback, resumePhraseIndex, effectiveDuration, formatTimecode, Phrase, Fragment, extractChapters } from '@/lib/reader-utils';
-import { createPhraseNavigator, NavigationDirection, SavedIndexOutcome } from '@/lib/phrase-navigation';
-import { decideTransport, timeSkipTarget, transportControls } from '@/lib/reader-navigation';
-import { readingModeFor, seekTimeFor, TIME_SKIP_SECONDS, ReaderView } from '@/lib/reader-mode';
+import { resumePhraseIndex, formatTimecode, Phrase, Fragment, extractChapters } from '@/lib/reader-utils';
+import { createPhraseNavigator, SavedIndexOutcome } from '@/lib/phrase-navigation';
+import { readingModeFor, TIME_SKIP_SECONDS, ReaderView } from '@/lib/reader-mode';
+import { EligiblePosition } from '@/lib/playback/contracts';
+import { assessSavedPlace, controlsFor, noticeFor, playbackBundle } from '@/lib/playback/reader-playback';
+import { useReaderPlayback } from '@/lib/playback/use-reader-playback';
+import { bindMediaSession, createWebMedia } from '@/lib/playback/web-media-adapter';
 import {
   applyTextSelection,
   addFragment,
@@ -54,6 +57,8 @@ type AudioBookmark = {
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
+const createMedia = createWebMedia();
+
 
 export default function ReaderPage() {
   const { id: bookId } = useParams<{ id: string }>();
@@ -64,16 +69,13 @@ export default function ReaderPage() {
   const [book, setBook] = useState<Book | null>(null);
   const [phrases, setPhrases] = useState<Phrase[]>([]);
   const [rawText, setRawText] = useState('');
-  const [activePhraseIndex, setActivePhraseIndex] = useState(-1);
-
-  useReadingHeartbeat(bookId ?? null, activePhraseIndex);
   const [savedPhraseIndex, setSavedPhraseIndex] = useState(0);
   const [mode, setMode] = useState<ReaderView>('reading');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  /** Where to resume listening: the saved place, then whatever is saved during this visit. */
+  const [place, setPlace] = useState<{ index: number; savedAt: string | null }>({ index: 0, savedAt: null });
+  const [mapUpdatedAt, setMapUpdatedAt] = useState<string | null>(null);
   const [speed, setSpeed] = useState(1);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -108,12 +110,9 @@ export default function ReaderPage() {
   // accidental tap doesn't yank them away from their place (null = no pending).
   const [pendingJumpIndex, setPendingJumpIndex] = useState<number | null>(null);
 
-  const audioRef = useRef<HTMLAudioElement>(null);
-  // When an expired presigned URL forces a src refresh, carry the play position
-  // across the reload so it resumes instead of restarting from 0.
-  const resumeAfterReloadRef = useRef<{ time: number; play: boolean } | null>(null);
-  const lastReloadResumeRef = useRef(0);
-  const progressDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const listenedRef = useRef<{ phraseIndex: number; timer: ReturnType<typeof setTimeout> } | null>(null);
+  /** Opening a book scrolls and paginates by itself. That is not reading, and must not be saved. */
+  const readerActedRef = useRef(false);
   const pagedProgressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const phraseRefs = useRef<(HTMLElement | null)[]>([]);
 
@@ -125,33 +124,11 @@ export default function ReaderPage() {
     setDarkMode(prefs.darkMode);
     setSpeed(prefs.speed);
     setReadingLayout(prefs.readingLayout);
-    if (audioRef.current) audioRef.current.playbackRate = prefs.speed;
   }, []);
 
   useEffect(() => {
     savePreferences({ fontSize, darkMode, speed, readingLayout });
   }, [fontSize, darkMode, speed, readingLayout]);
-
-  // Re-apply the restored speed whenever the audio element (re)loads its source,
-  // since a fresh HTMLAudioElement resets playbackRate to 1. Also resume the
-  // pre-reload position when the source was refreshed after an error (expired
-  // presigned URL) — otherwise the reload would restart from 0.
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const apply = () => {
-      audio.playbackRate = speed;
-      const resume = resumeAfterReloadRef.current;
-      if (resume) {
-        resumeAfterReloadRef.current = null;
-        lastReloadResumeRef.current = Date.now();
-        if (resume.time > 0) audio.currentTime = resume.time;
-        if (resume.play) void audio.play();
-      }
-    };
-    audio.addEventListener('loadedmetadata', apply);
-    return () => audio.removeEventListener('loadedmetadata', apply);
-  }, [speed]);
 
   // ── Data fetching ─────────────────────────────────────────────────────────
 
@@ -180,8 +157,10 @@ export default function ReaderPage() {
           apiFetch(`/library/${bookId}`, { method: 'POST' }).catch(() => {});
         }
         if (syncMapData?.phrases) setPhrases(syncMapData.phrases);
+        setMapUpdatedAt(syncMapData?.updatedAt ?? null);
         const saved = progressData?.phraseIndex ?? 0;
         setSavedPhraseIndex(saved);
+        setPlace({ index: saved, savedAt: progressData?.updatedAt ?? null });
         setFragments(fragmentsData ?? []);
 
         if (bookData.textFileUrl && !syncMapData?.phrases?.length) {
@@ -206,51 +185,75 @@ export default function ReaderPage() {
     }
   }, [savedPhraseIndex, phrases]);
 
-  // ── Audio event listeners ─────────────────────────────────────────────────
+  // ── Progress writes ───────────────────────────────────────────────────────
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    const acted = () => { readerActedRef.current = true; };
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
+    events.forEach((e) => window.addEventListener(e, acted, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, acted));
+  }, []);
 
-    const onTimeUpdate = () => {
-      // Use audio.currentTime directly — no stale closure on activePhraseIndex.
-      // React 18 bails out if setActivePhraseIndex receives the same value.
-      // The scrubber tracks the true position; the highlight uses the offset
-      // resolver so it stays locked to the phrase being heard (not one ahead).
-      setCurrentTime(audio.currentTime);
-      setActivePhraseIndex(activePhraseForPlayback(phrases, audio.currentTime));
-    };
+  /** The one place that saves the reading position. */
+  const saveReadingPlace = useCallback((phraseIndex: number) => {
+    if (!localStorage.getItem('access_token')) return;
+    setPlace({ index: phraseIndex, savedAt: 'this-visit' });
+    apiFetch(`/books/${bookId}/progress`, {
+      method: 'POST',
+      body: JSON.stringify({ phraseIndex }),
+    }).catch(() => {});
+  }, [bookId]);
 
-    const onDurationChange = () => setDuration(audio.duration);
-    const onPlay = () => setPlaying(true);
-    const onPause = () => setPlaying(false);
-    const onError = () => {
-      // Likely an expired presigned URL (or a transient stream hiccup). Refresh
-      // the book to get a fresh URL, and remember where we were so the reload
-      // resumes there. The 5s guard prevents a resume that immediately re-errors
-      // from looping (e.g. a genuinely unseekable position).
-      if (Date.now() - lastReloadResumeRef.current > 5000) {
-        resumeAfterReloadRef.current = { time: audio.currentTime || 0, play: !audio.paused };
-      }
-      apiFetch(`/books/${bookId}`)
-        .then((data) => setBook(data))
-        .catch(() => {});
-    };
+  const flushListened = useCallback(() => {
+    const waiting = listenedRef.current;
+    if (!waiting) return;
+    clearTimeout(waiting.timer);
+    listenedRef.current = null;
+    saveReadingPlace(waiting.phraseIndex);
+  }, [saveReadingPlace]);
 
-    audio.addEventListener('timeupdate', onTimeUpdate);
-    audio.addEventListener('durationchange', onDurationChange);
-    audio.addEventListener('play', onPlay);
-    audio.addEventListener('pause', onPause);
-    audio.addEventListener('error', onError);
+  // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
+  // so a position that may move only the audio (text hidden, or no phrase) has nowhere to go.
+  const handleEligiblePosition = useCallback((position: EligiblePosition) => {
+    if (position.phraseIndex === null || !position.streams.includes('reading')) return;
+    // Keep a running timer: short phrases must not postpone the save for ever.
+    const timer = listenedRef.current?.timer ?? setTimeout(flushListened, 2000);
+    listenedRef.current = { phraseIndex: position.phraseIndex, timer };
+  }, [flushListened]);
 
-    return () => {
-      audio.removeEventListener('timeupdate', onTimeUpdate);
-      audio.removeEventListener('durationchange', onDurationChange);
-      audio.removeEventListener('play', onPlay);
-      audio.removeEventListener('pause', onPause);
-      audio.removeEventListener('error', onError);
-    };
-  }, [phrases, bookId]); // activePhraseIndex removed — avoids re-registering listener on every frame
+  // Leaving Escucha Activa or the page: save now, so it cannot land after a newer reading position.
+  useEffect(() => {
+    if (mode !== 'escucha-activa') flushListened();
+  }, [mode, flushListened]);
+  useEffect(() => flushListened, [flushListened]);
+
+  // ── Playback ──────────────────────────────────────────────────────────────
+
+  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
+  const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
+  const audioUrl = book ? book.audioStreamUrl ?? book.audioFileUrl : null;
+  const refreshUrl = useCallback(async () => {
+    const fresh: Book = await apiFetch(`/books/${bookId}`); // presigned URLs expire
+    return (fresh.audioStreamUrl ?? fresh.audioFileUrl) as string;
+  }, [bookId]);
+  const playback = useReaderPlayback({
+    url: audioUrl,
+    bundle,
+    navigator,
+    mode: readingModeFor(mode),
+    rate: speed,
+    skipSeconds: TIME_SKIP_SECONDS,
+    createMedia,
+    refreshUrl,
+    onEligiblePosition: handleEligiblePosition,
+    attach: useCallback((c: Parameters<typeof bindMediaSession>[0]) => bindMediaSession(c, TIME_SKIP_SECONDS), []),
+  });
+  const { snapshot } = playback;
+  const playing = snapshot.wantsPlay;
+  const activePhraseIndex = snapshot.highlight?.position ?? -1;
+  const currentTime = snapshot.pendingTarget ?? snapshot.enginePosition ?? 0;
+
+  useReadingHeartbeat(bookId ?? null, activePhraseIndex);
 
   // ── Auto-scroll in Escucha Activa mode ────────────────────────────────────
 
@@ -283,49 +286,21 @@ export default function ReaderPage() {
     };
   }, [phrases, mode, fontSize]);
 
-  // ── Progress persistence ──────────────────────────────────────────────────
-
-  useEffect(() => {
-    if (activePhraseIndex < 0) return;
-    const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null;
-    if (!token) return;
-
-    if (progressDebounceRef.current) clearTimeout(progressDebounceRef.current);
-    progressDebounceRef.current = setTimeout(() => {
-      apiFetch(`/books/${bookId}/progress`, {
-        method: 'POST',
-        body: JSON.stringify({ phraseIndex: activePhraseIndex }),
-      }).catch(() => {});
-    }, 2000);
-
-    return () => {
-      if (progressDebounceRef.current) clearTimeout(progressDebounceRef.current);
-    };
-  }, [activePhraseIndex, bookId]);
-
-  // Persist reading position from scroll (silent reading). Audio playback saves
-  // via activePhraseIndex above; without this, reading a book without ever
-  // pressing play never recorded a resume point. Debounced and server-only — it
-  // never touches savedPhraseIndex (which drives the on-load jump), so saving
-  // can't yank the user's scroll.
+  // Persist reading position from scroll (silent reading). Debounced, and it never
+  // touches savedPhraseIndex (which drives the on-load jump), so saving can't yank
+  // the user's scroll.
   useEffect(() => {
     if (mode !== 'reading' || phrases.length === 0) return;
-    if (typeof window === 'undefined' || !localStorage.getItem('access_token')) return;
-
     let timer: ReturnType<typeof setTimeout> | null = null;
     const save = () => {
       const idx = resumePhraseIndex(
         phrases,
         (i) => phraseRefs.current[i]?.getBoundingClientRect().bottom ?? null,
       );
-      if (idx >= 0) {
-        apiFetch(`/books/${bookId}/progress`, {
-          method: 'POST',
-          body: JSON.stringify({ phraseIndex: idx }),
-        }).catch(() => {});
-      }
+      if (idx >= 0) saveReadingPlace(idx);
     };
     const onScroll = () => {
+      if (!readerActedRef.current) return;
       if (timer) clearTimeout(timer);
       timer = setTimeout(save, 1500);
     };
@@ -334,78 +309,22 @@ export default function ReaderPage() {
       window.removeEventListener('scroll', onScroll);
       if (timer) clearTimeout(timer);
     };
-  }, [mode, phrases, bookId]);
+  }, [mode, phrases, saveReadingPlace]);
 
   // ── Controls ──────────────────────────────────────────────────────────────
 
-  // Seek to `target` seconds, then optionally play. Defers the seek until the
-  // audio has metadata: setting currentTime on an element that hasn't loaded is
-  // silently discarded by the browser, so playback would start at 0 — the
-  // "resume jumps back to the beginning" bug, especially on a freshly-loaded
-  // MinIO MP3 whose metadata is still in flight when the user taps resume.
-  const seekAndMaybePlay = useCallback((target: number, play: boolean) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const apply = () => {
-      audio.currentTime = target;
-      if (play) void audio.play();
-    };
-    if (audio.readyState >= 1 /* HAVE_METADATA */) apply();
-    else audio.addEventListener('loadedmetadata', apply, { once: true });
-  }, []);
-
-  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
-
-  // The only path from a navigation outcome to the media element. Outcomes without
-  // a target issue no command and return false: there is no fallback time.
-  const seekToOutcome = useCallback((outcome: SavedIndexOutcome, play: boolean): boolean => {
+  /** Returns false, and does nothing, when the outcome names no target. There is no fallback time. */
+  const goTo = useCallback((outcome: SavedIndexOutcome, play: boolean): boolean => {
     if (outcome.kind !== 'target') return false;
-    seekAndMaybePlay(seekTimeFor(phrases, outcome.target), play);
+    playback.goTo(outcome.target, play);
     return true;
-  }, [phrases, seekAndMaybePlay]);
-
-  const seekToIndex = useCallback((idx: number) => {
-    seekToOutcome(navigator.resolveSelection(idx), false);
-  }, [navigator, seekToOutcome]);
-
-  // The two transport skip buttons. Reads the element's own clock rather than
-  // activePhraseIndex, which lags until the next timeupdate.
-  const handleTransport = useCallback((direction: NavigationDirection) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const now = audio.currentTime;
-    const decision = decideTransport(
-      navigator, readingModeFor(mode), activePhraseForPlayback(phrases, now), direction,
-    );
-    switch (decision.action) {
-      case 'seek-phrase':
-        seekAndMaybePlay(seekTimeFor(phrases, decision.target), false);
-        return;
-      case 'skip-time': {
-        const landing = timeSkipTarget(now, direction, TIME_SKIP_SECONDS, effectiveDuration(audio.duration, phrases));
-        if (landing !== null) audio.currentTime = landing;
-        return;
-      }
-      case 'none':
-        return;
-    }
-  }, [navigator, phrases, mode, seekAndMaybePlay]);
-
-  const togglePlay = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) audio.play();
-    else audio.pause();
-  }, []);
+  }, [playback]);
 
   // FAB: dedicated to Modo Escucha Activa (text visible + audio highlighted).
   // In audio mode it brings the text back. In escucha-activa it toggles play/pause.
   const handleFabClick = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
     if (mode === 'escucha-activa') {
-      if (audio.paused) audio.play();
-      else audio.pause();
+      playback.toggle();
       return;
     }
     if (mode === 'audio') {
@@ -414,7 +333,7 @@ export default function ReaderPage() {
       return;
     }
     // Reading mode → open Escucha Activa + ask where to start
-    if (!audio.paused) audio.pause();
+    playback.pause();
     setPlayConfirmTargetMode('escucha-activa');
     setMode('escucha-activa');
     if (!hasSeenAudioTutorial()) {
@@ -422,20 +341,17 @@ export default function ReaderPage() {
     } else {
       setShowPlayConfirm(true);
     }
-  }, [mode]);
+  }, [mode, playback]);
 
   const handlePlayFromProgress = useCallback(() => {
     setShowPlayConfirm(false);
-    seekToOutcome(navigator.resolveSavedIndex(savedPhraseIndex), true);
-  }, [savedPhraseIndex, navigator, seekToOutcome]);
+    goTo(navigator.resolveSavedIndex(place.index), true);
+  }, [place.index, navigator, goTo]);
 
   const handlePlayFromStart = useCallback(() => {
     setShowPlayConfirm(false);
-    if (audioRef.current) {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play();
-    }
-  }, []);
+    playback.playFromStart();
+  }, [playback]);
 
   // User chose to tap the phrase where they are reading
   const handlePlayFromTap = useCallback(() => {
@@ -447,16 +363,14 @@ export default function ReaderPage() {
   // Called when user taps a phrase in tap-to-sync mode
   const handleTapToSync = useCallback((idx: number) => {
     // Nothing narrated to start from here: keep waiting for another tap (or Cancel).
-    if (!seekToOutcome(navigator.resolveSelection(idx), true)) return;
+    if (!goTo(navigator.resolveSelection(idx), true)) return;
     setTapToSyncActive(false);
     setMode('escucha-activa');
-  }, [navigator, seekToOutcome]);
+  }, [navigator, goTo]);
 
   const handleScrub = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = Number(e.target.value);
-  }, []);
+    playback.scrub(Number(e.target.value));
+  }, [playback]);
 
   // Nav bar button: opens the audio experience. Defaults to Escucha Activa
   // (full text + moving highlight) — readers reported the old text-hidden
@@ -465,7 +379,7 @@ export default function ReaderPage() {
   // toggle inside the Escucha Activa panel. From any audio mode → back to reading.
   const handleNavAudioButton = useCallback(() => {
     if (mode === 'reading') {
-      if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
+      playback.pause();
       setPlayConfirmTargetMode('escucha-activa');
       setMode('escucha-activa');
       if (!hasSeenAudioTutorial()) {
@@ -476,15 +390,15 @@ export default function ReaderPage() {
     } else {
       setMode('reading');
     }
-  }, [mode]);
+  }, [mode, playback]);
 
   // ── Quote from audio ──────────────────────────────────────────────────────
 
   const handleQuoteFromAudio = useCallback(() => {
-    audioRef.current?.pause();
+    playback.pause();
     setAudioBookmark({ phraseIndex: Math.max(0, activePhraseIndex), narrated: activePhraseIndex >= 0 });
     setShowQuoteChoice(true);
-  }, [activePhraseIndex]);
+  }, [activePhraseIndex, playback]);
 
   const handleOpenInReading = useCallback(() => {
     setShowQuoteChoice(false);
@@ -497,17 +411,17 @@ export default function ReaderPage() {
 
   const handleBookmarkAndContinue = useCallback(() => {
     setShowQuoteChoice(false);
-    audioRef.current?.play();
-  }, []);
+    playback.play();
+  }, [playback]);
 
   const handleResumeAudio = useCallback(() => {
     if (!audioBookmark || !phrases.length) return;
     setMode('escucha-activa');
     setAudioBookmark(null);
     const moved = audioBookmark.narrated
-      && seekToOutcome(navigator.resolveSelection(audioBookmark.phraseIndex), true);
-    if (!moved) void audioRef.current?.play(); // resume where the audio was paused
-  }, [audioBookmark, phrases, navigator, seekToOutcome]);
+      && goTo(navigator.resolveSelection(audioBookmark.phraseIndex), true);
+    if (!moved) playback.play(); // resume where the audio was paused
+  }, [audioBookmark, phrases, navigator, goTo, playback]);
 
   // ── Text selection handler ────────────────────────────────────────────────
 
@@ -545,28 +459,28 @@ export default function ReaderPage() {
     }
     // Once narration is playing, confirm before jumping — an accidental tap
     // shouldn't move the listener away from where they are.
-    if (audioRef.current && !audioRef.current.paused) {
+    if (playing) {
       // Confirm the phrase the audio would really move to; with no target, don't ask.
       const outcome = navigator.resolveSelection(idx);
       if (outcome.kind === 'target') setPendingJumpIndex(outcome.target.position);
       return;
     }
-    seekToIndex(idx);
-  }, [tapToSyncActive, handleTapToSync, navigator, seekToIndex]);
+    goTo(navigator.resolveSelection(idx), false);
+  }, [tapToSyncActive, handleTapToSync, navigator, playing, goTo]);
 
   const handleConfirmJump = useCallback(() => {
     if (pendingJumpIndex !== null) {
-      seekToOutcome(navigator.resolveSelection(pendingJumpIndex), true);
+      goTo(navigator.resolveSelection(pendingJumpIndex), true);
     }
     setPendingJumpIndex(null);
-  }, [pendingJumpIndex, navigator, seekToOutcome]);
+  }, [pendingJumpIndex, navigator, goTo]);
 
   const handleCancelJump = useCallback(() => setPendingJumpIndex(null), []);
 
   const handleStartSelection = useCallback((idx: number, e: React.MouseEvent) => {
     e.preventDefault();
-    seekToIndex(idx);
-  }, [seekToIndex]);
+    goTo(navigator.resolveSelection(idx), false);
+  }, [navigator, goTo]);
 
   // ── Fragment CRUD callbacks ───────────────────────────────────────────────
 
@@ -630,17 +544,11 @@ export default function ReaderPage() {
   // scroll and audio paths use.
   const handlePagePhraseChange = useCallback((idx: number) => {
     setPagedPhraseIndex(idx);
-    // While listening, the audio path (activePhraseIndex effect) owns persistence.
-    if (mode !== 'reading') return;
-    if (!bookId || typeof window === 'undefined' || !localStorage.getItem('access_token')) return;
+    // While listening, handleEligiblePosition owns persistence.
+    if (mode !== 'reading' || !readerActedRef.current) return;
     if (pagedProgressTimerRef.current) clearTimeout(pagedProgressTimerRef.current);
-    pagedProgressTimerRef.current = setTimeout(() => {
-      apiFetch(`/books/${bookId}/progress`, {
-        method: 'POST',
-        body: JSON.stringify({ phraseIndex: idx }),
-      }).catch(() => {});
-    }, 1500);
-  }, [bookId, mode]);
+    pagedProgressTimerRef.current = setTimeout(() => saveReadingPlace(idx), 1500);
+  }, [mode, saveReadingPlace]);
 
   // ── Span CSS helper ───────────────────────────────────────────────────────
 
@@ -659,12 +567,9 @@ export default function ReaderPage() {
   if (loading) return <LoadingScreen />;
   if (error || !book) return <ErrorScreen message={error || t.reader.bookNotFound} />;
 
-  const audioUrl = book.audioStreamUrl ?? book.audioFileUrl;
   const hasAudio = Boolean(audioUrl);
   const hasSync = phrases.length > 0;
-  // audio.duration under-reports on byte-concatenated multi-chapter MP3s (stale
-  // header) — drive the progress bar off the true full-book length instead.
-  const effDuration = effectiveDuration(duration, phrases);
+  const effDuration = snapshot.durationSeconds;
   // Multi-hour audiobooks → HH:MM:SS; keep both labels on the same format.
   const showHours = effDuration >= 3600;
   const fontSizeClass = FONT_SIZE_CLASSES[fontSize];
@@ -675,8 +580,12 @@ export default function ReaderPage() {
   const pagedActive =
     readingLayout === 'paged' && hasSync && (mode === 'reading' || mode === 'escucha-activa');
 
-  const transport = transportControls(navigator, readingModeFor(mode), activePhraseIndex);
-  const canResumeSaved = navigator.resolveSavedIndex(savedPhraseIndex).kind === 'target';
+  const transport = controlsFor(navigator, readingModeFor(mode), snapshot);
+  const savedPlace = assessSavedPlace(navigator, place.index, place.savedAt, mapUpdatedAt);
+  const notice = noticeFor(snapshot);
+  const noticeText = notice && {
+    'no-sync': ta.noSyncWarning, 'position-lost': ta.positionLost, failed: ta.playbackFailed,
+  }[notice];
 
   // Reading progress for the top-bar indicator: while listening it tracks the
   // narrated phrase; while reading it's the page position (paged) or scroll.
@@ -727,11 +636,6 @@ export default function ReaderPage() {
         onLayoutToggle={hasSync && mode === 'reading' ? () => setReadingLayout((l) => (l === 'paged' ? 'scroll' : 'paged')) : undefined}
       />
 
-      {/* Hidden audio element — uses M4B stream URL for browser-native playback */}
-      {audioUrl && (
-        <audio ref={audioRef} src={audioUrl} preload="metadata" />
-      )}
-
       {/* ── Tap-to-sync overlay instruction ─────────────────────────────── */}
       {tapToSyncActive && (
         <div className="fixed top-14 left-0 right-0 z-40 bg-blue-600 text-white px-4 py-2.5 flex items-center justify-between shadow-md">
@@ -761,23 +665,24 @@ export default function ReaderPage() {
           <h1 className={['text-xl font-bold text-center mb-1', darkMode ? 'text-white' : 'text-gray-900'].join(' ')}>{book.title}</h1>
           <p className="text-sm text-gray-500 mb-8 text-center">{book.author}</p>
           <div className="w-full max-w-xs">
+            {noticeText && <PlaybackNoticeBox text={noticeText} />}
             <div className="flex items-center gap-1 mb-5 bg-gray-100 rounded-xl p-1">
               {SPEEDS.map((s) => (
-                <button key={s} onClick={() => { setSpeed(s); if (audioRef.current) audioRef.current.playbackRate = s; }}
+                <button key={s} onClick={() => setSpeed(s)}
                   className={['flex-1 text-xs font-medium py-1.5 rounded-lg transition', speed === s ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-800'].join(' ')}>
                   {s}×
                 </button>
               ))}
             </div>
             <div className="flex items-center justify-center gap-5 mb-5">
-              <button onClick={() => handleTransport(-1)}
+              <button onClick={() => playback.step(-1)}
                 aria-label={ta.rewind10} className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition">
                 <ReplayIcon /><span className="text-[10px]">10s</span>
               </button>
-              <button onClick={togglePlay} className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition" aria-label={playing ? ta.pause : ta.play}>
+              <button onClick={playback.toggle} className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition" aria-label={playing ? ta.pause : ta.play}>
                 {playing ? <PauseIcon /> : <PlayIcon />}
               </button>
-              <button onClick={() => handleTransport(1)}
+              <button onClick={() => playback.step(1)}
                 aria-label={ta.forward10} className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition">
                 <ForwardIcon /><span className="text-[10px]">10s</span>
               </button>
@@ -907,12 +812,17 @@ export default function ReaderPage() {
                     {ta.tapWhereReading}
                   </button>
                 )}
-                {savedPhraseIndex > 0 && canResumeSaved && (
+                {savedPlace === 'review' && (
+                  <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    {ta.placeNeedsReview}
+                  </p>
+                )}
+                {(savedPlace === 'ready' || savedPlace === 'review') && (
                   <button
                     onClick={handlePlayFromProgress}
                     className="w-full border border-blue-200 hover:border-blue-400 text-blue-700 py-2.5 rounded-xl text-sm font-medium transition"
                   >
-                    {ta.continueFromPhrase(savedPhraseIndex + 1)}
+                    {ta.continueFromPhrase(place.index + 1)}
                   </button>
                 )}
                 <button
@@ -989,24 +899,14 @@ export default function ReaderPage() {
                 </button>
               </div>
 
-              {/* No sync map warning */}
-              {!hasSync && (
-                <div className="mb-4 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg">
-                  <p className="text-xs text-amber-700">
-                    {ta.noSyncWarning}
-                  </p>
-                </div>
-              )}
+              {noticeText && <PlaybackNoticeBox text={noticeText} />}
 
               {/* Speed selector — top of panel for easy access */}
               <div className="flex items-center gap-1 mb-4 bg-gray-100 rounded-xl p-1">
                 {SPEEDS.map((s) => (
                   <button
                     key={s}
-                    onClick={() => {
-                      setSpeed(s);
-                      if (audioRef.current) audioRef.current.playbackRate = s;
-                    }}
+                    onClick={() => setSpeed(s)}
                     className={[
                       'flex-1 text-xs font-medium py-1.5 rounded-lg transition',
                       speed === s
@@ -1022,7 +922,7 @@ export default function ReaderPage() {
               {/* Transport: ±2 narrated phrases, or ±10s when the book has none */}
               <div className="flex items-center justify-center gap-4 mb-4">
                 <button
-                  onClick={() => handleTransport(-1)}
+                  onClick={() => playback.step(-1)}
                   disabled={!transport.backward}
                   aria-label={transport.kind === 'phrase' ? ta.backTwoPhrases : ta.rewind10}
                   className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition disabled:opacity-30 disabled:pointer-events-none"
@@ -1032,7 +932,7 @@ export default function ReaderPage() {
                 </button>
 
                 <button
-                  onClick={togglePlay}
+                  onClick={playback.toggle}
                   className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition"
                   aria-label={playing ? ta.pause : ta.play}
                 >
@@ -1040,7 +940,7 @@ export default function ReaderPage() {
                 </button>
 
                 <button
-                  onClick={() => handleTransport(1)}
+                  onClick={() => playback.step(1)}
                   disabled={!transport.forward}
                   aria-label={transport.kind === 'phrase' ? ta.forwardTwoPhrases : ta.forward10}
                   className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition disabled:opacity-30 disabled:pointer-events-none"
@@ -1135,7 +1035,7 @@ export default function ReaderPage() {
               <button
                 onClick={() => {
                   setShowQuoteChoice(false);
-                  audioRef.current?.play();
+                  playback.play();
                 }}
                 className="w-full text-gray-400 hover:text-gray-600 py-2 text-sm transition"
               >
@@ -1226,6 +1126,13 @@ function QuoteIcon() {
 }
 
 // Rotate-CCW (Lucide style) — replay / rewind
+function PlaybackNoticeBox({ text }: { text: string }) {
+  return (
+    <div role="status" className="mb-4 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg">
+      <p className="text-xs text-amber-700">{text}</p>
+    </div>
+  );
+}
 function ReplayIcon() {
   return (
     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>

@@ -28,19 +28,27 @@ export interface BundleDescriptor {
  */
 export interface NarratedPhrase {
   position: number;
-  phraseIndex: number;
+  /** null: narrated, but without a safe canonical identity. It can be highlighted, never persisted or sought. */
+  phraseIndex: number | null;
   startTime: number;
 }
 
 export interface PlaybackBundle {
-  descriptor: BundleDescriptor;
+  /**
+   * null: the legacy, unqualified path. The production API supplies no descriptor, and none may be
+   * invented. Playback works, but no position saved earlier can be restored automatically.
+   */
+  descriptor: BundleDescriptor | null;
+  /** Best known length when there is no descriptor (the engine may report one chapter of a book). */
+  unqualifiedDurationSeconds?: number;
   /** In map order. `null` = synchronization unavailable (no map, or an incompatible one). */
   narrated: readonly NarratedPhrase[] | null;
 }
 
 /** A position saved against an exact bundle. */
 export interface SavedReference {
-  descriptor: BundleDescriptor;
+  /** null: saved during legacy playback. Kept for reference; it can never be restored automatically. */
+  descriptor: BundleDescriptor | null;
   stream: 'audio' | 'reading';
   seconds: number | null;
 }
@@ -139,7 +147,7 @@ export type Synchronization =
   | 'available'
   /** Temporary (UX-1): the last legitimate highlight is kept. */
   | 'uncertain'
-  /** Persistent (UX-2): audio only, no highlight, show the notice. */
+  /** Persistent (UX-2): no usable map, or the position could not be reestablished. Audio only, no highlight, notice. */
   | 'unavailable';
 
 /** Reasons a position may not be persisted. Empty = eligible. */
@@ -159,9 +167,11 @@ export type EligibilityBlock =
 export interface EligiblePosition {
   streams: readonly ('reading' | 'audio')[];
   seconds: number;
-  bundleId: string;
-  /** Both null, or both set. Null means no phrase association exists; nothing is fabricated. */
+  /** null on the legacy path. */
+  bundleId: string | null;
+  /** null: no phrase association exists; nothing is fabricated. */
   phraseIndex: number | null;
+  /** The identity `phraseIndex` refers to. null with an index: legacy, identity unknown. */
   phraseSet: string | null;
   origin: Exclude<PositionOrigin, null>;
   accuracy: Accuracy;
@@ -192,7 +202,16 @@ export interface PlaybackSnapshot {
   estimate: number | null;
   /** Phrase to highlight, or null. */
   highlight: NarratedPhrase | null;
+  /**
+   * Where the user is, counting a request that is still in flight: the phrase to step from. Rapid
+   * steps therefore add up, and a cancelled or failed request stops counting at once.
+   */
+  logicalPhrase: NarratedPhrase | null;
+  /** Length of the book for the scrubber; 0 while unknown. */
+  durationSeconds: number;
   synchronization: Synchronization;
+  /** The map is usable but the position was lost and recovery failed. Cleared by the next confirmed seek. */
+  positionLost: boolean;
   wantsPlay: boolean;
   /** The engine refused play() (autoplay policy). A user gesture is needed. */
   playBlocked: boolean;

@@ -327,11 +327,15 @@ describe('seek confirmation', () => {
     expect(t.traced('observation_during_seek').length).toBeGreaterThan(0);
     expect(t.snap().seek).toBe('pending');
     await t.clock.advance(2 * C.CONFIRM_TIMEOUT_S);
-    expect(t.snap()).toMatchObject({ seek: 'unconfirmed', state: 'SEEK_UNCONFIRMED', origin: null });
-    expect(t.engine().commands).toEqual([1.3, 1.3]); // one bounded retry
+    // Q-S1-3: one bounded retry, then one return to where the user was, itself retried once.
+    expect(t.snap()).toMatchObject({ seek: 'pending', origin: null });
+    const [, , back] = t.engine().commands;
+    expect(back).toBeLessThan(1.1);
     expect(t.offers.some((o) => o.trigger === 'confirmed')).toBe(false);
     const n = t.offers.length;
-    await t.clock.advance(10);
+    await t.clock.advance(20);
+    expect(t.snap()).toMatchObject({ seek: 'unconfirmed', state: 'SEEK_UNCONFIRMED', synchronization: 'unavailable', positionLost: true, highlight: null });
+    expect(t.engine().commands).toEqual([1.3, 1.3, back, back]);
     expect(t.offers).toHaveLength(n);
   });
 
@@ -340,7 +344,8 @@ describe('seek confirmation', () => {
     t.controller.requestTime(30);
     await t.clock.advance(10);
     expect(t.traced('landing_mismatch').length).toBeGreaterThan(0);
-    expect(t.snap()).toMatchObject({ seek: 'unconfirmed', estimate: 0 });
+    await t.clock.advance(10);
+    expect(t.snap()).toMatchObject({ seek: 'unconfirmed', estimate: 0, positionLost: true });
     expect(t.offers).toEqual([]);
   });
 
@@ -391,7 +396,10 @@ describe('seek confirmation', () => {
     t.controller.requestTime(9999);
     expect(t.engine().commands).toEqual([600]);
     await t.clock.advance(10);
-    expect(t.snap().seek).toBe('unconfirmed'); // the engine stopped at 60; that is not where the user went
+    // The engine stopped at 60, which is not where the user went, so it returned to the start. Nobody
+    // had listened there, so it must not count as progress and overwrite a saved position.
+    expect(t.engine().commands).toEqual([600, 600, 0]);
+    expect(t.snap()).toMatchObject({ seek: 'confirmed', estimate: 0, origin: 'natural_start', eligibility: { eligible: false } });
     expect(t.offers).toEqual([]);
   });
 
@@ -795,6 +803,123 @@ describe('restoring a saved position', () => {
     t.controller.play();
     expect(t.engine().audible).toBe(false);
     expect(t.offers).toEqual([]);
+  });
+});
+
+describe('bounded return after a failed seek (Q-S1-3)', () => {
+  it('goes back by itself, keeps playing, and offers nothing from the failed target', async () => {
+    const t = await ready({}, [{ landing: (x) => (x > 100 ? x + 1 : x) }]);
+    t.controller.play();
+    await t.clock.advance(5);
+    t.controller.requestTime(300);
+    expect(t.snap().highlight?.position).toBe(4); // UX-1
+    await t.clock.advance(8);
+    expect(t.snap()).toMatchObject({ seek: 'confirmed', origin: 'confirmed_seek', state: 'PLAYING', positionLost: false });
+    expect(t.offers.every((o) => o.seconds < 20)).toBe(true);
+  });
+
+  it('recovers from a lost position with the next confirmed seek', async () => {
+    const plan: EngineFaults = { dropSeeked: true };
+    const t = await ready({}, [plan]);
+    t.controller.requestTime(50);
+    await t.clock.advance(20);
+    expect(t.snap().positionLost).toBe(true);
+    plan.dropSeeked = false;
+    t.controller.requestPhrase(N[1]);
+    await t.clock.advance(1);
+    expect(t.snap()).toMatchObject({ positionLost: false, synchronization: 'available', highlight: { position: 4 } });
+  });
+
+  it('a source error on an unheard start does not turn the start into progress', async () => {
+    const t = await ready();
+    t.engine().emit('error');
+    await t.clock.advance(1);
+    expect(t.snap()).toMatchObject({ origin: 'natural_start', eligibility: { blocks: ['no_progress_yet'] } });
+    expect(t.offers).toEqual([]);
+  });
+});
+
+describe('logical position for stepping', () => {
+  it('counts the request in flight, whatever kind it is', async () => {
+    const t = await ready({}, [{ latency: 0.5 }]);
+    expect(t.snap().logicalPhrase).toBeNull();
+    t.controller.requestPhrase(N[1]);
+    expect(t.snap().logicalPhrase).toEqual(N[1]);
+    t.controller.requestTime(8);
+    expect(t.snap().logicalPhrase?.position).toBe(5);
+    t.controller.requestTime(1);
+    expect(t.snap().logicalPhrase).toBeNull(); // before narration
+  });
+
+  it('stops counting a cancelled request at once', async () => {
+    const t = await ready({ mode: 'audio-only' }, [{ latency: 0.5 }]);
+    t.controller.play();
+    await t.clock.advance(5);
+    t.controller.requestPhrase({ position: 99, phraseIndex: 99, startTime: 300 });
+    t.controller.setMode('hybrid');
+    expect(t.snap().logicalPhrase?.position).toBe(4);
+  });
+});
+
+describe('legacy playback without a descriptor', () => {
+  const legacy: PlaybackBundle = { descriptor: null, narrated: N, unqualifiedDurationSeconds: 500 };
+
+  it('plays and seeks, and labels what it offers as unbound', async () => {
+    const t = await ready({}, [{ duration: 60 }], legacy);
+    expect(t.snap().durationSeconds).toBe(500); // not the one-chapter header
+    t.controller.requestPhrase(N[2]);
+    await t.clock.advance(0.5);
+    expect(t.offers[0]).toMatchObject({ phraseIndex: 105, phraseSet: null, bundleId: null, accuracy: 'unqualified' });
+  });
+
+  it('recovers within the session, but restores nothing saved earlier', async () => {
+    const t = await ready({}, [], legacy);
+    t.controller.requestTime(40);
+    await t.clock.advance(0.5);
+    t.engine().emit('error');
+    await t.clock.advance(1);
+    expect(t.snap()).toMatchObject({ estimate: 40, origin: 'confirmed_seek' });
+    t.controller.load('b', legacy, { descriptor: null, stream: 'audio', seconds: 40 });
+    await t.clock.advance(1);
+    expect(t.snap()).toMatchObject({ state: 'RECONCILIATION_REQUIRED', historicalReference: { seconds: 40 } });
+    expect(t.engine().commands).toEqual([]);
+  });
+
+  it('does not clamp when no length is known', async () => {
+    const t = await ready({}, [{ duration: NaN }], { descriptor: null, narrated: null });
+    expect(t.snap().durationSeconds).toBe(0);
+    t.controller.requestTime(70);
+    expect(t.engine().commands).toEqual([70]);
+  });
+});
+
+describe('a narrated phrase without a safe identity', () => {
+  it('is highlighted but never associated with a position', async () => {
+    const t = await ready({}, [], bundle({}, [N[0], { position: 4, phraseIndex: null, startTime: 4 }]));
+    t.controller.requestTime(5);
+    await t.clock.advance(0.5);
+    expect(t.snap().highlight?.position).toBe(4);
+    expect(t.offers[0]).toMatchObject({ streams: ['audio'], phraseIndex: null, phraseSet: null });
+  });
+});
+
+describe('retry after giving up', () => {
+  it('starts again from where playback was lost, only when asked', async () => {
+    const plan: EngineFaults = {};
+    const t = await ready({}, [plan]);
+    t.controller.play();
+    await t.clock.advance(6);
+    expect(t.controller.retry()).toBe(false);
+    const was = t.snap().estimate as number;
+    plan.failOnLoad = true;
+    t.engine().emit('error');
+    await t.clock.advance(2);
+    expect(t.snap().state).toBe('PLAYBACK_FAILED');
+    plan.failOnLoad = false;
+    expect(t.controller.retry()).toBe(true);
+    await t.clock.advance(1);
+    expect(t.snap()).toMatchObject({ state: 'PLAYING', wantsPlay: true });
+    expect(t.engine().commands).toEqual([was]);
   });
 });
 

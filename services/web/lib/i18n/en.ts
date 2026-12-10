@@ -201,6 +201,11 @@ export const en = {
       backTwoPhrases: 'Back two phrases',
       forwardTwoPhrases: 'Forward two phrases',
       twoPhrases: '2 phrases',
+      positionLost:
+        'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
+      playbackFailed: 'Playback stopped. Press play to try again.',
+      placeNeedsReview:
+        'This book changed since your last visit. Check that this is still your place.',
       play: 'Play',
       pause: 'Pause',
       closePanel: 'Close audio panel',

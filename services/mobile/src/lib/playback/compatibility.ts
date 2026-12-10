@@ -70,7 +70,7 @@ const within = (seconds: unknown, duration: number): seconds is number =>
 export function resolveRestore(
   registry: RelationRegistry,
   saved: SavedReference,
-  current: BundleDescriptor,
+  current: BundleDescriptor | null,
 ): RestoreOutcome {
   const refuse = (reason: string): RestoreOutcome => ({
     kind: 'reconciliation_required',
@@ -80,15 +80,16 @@ export function resolveRestore(
   if (!isValidDescriptor(saved?.descriptor) || !isValidDescriptor(current)) {
     return refuse('missing_or_malformed_descriptor');
   }
+  const from = saved.descriptor;
   const limit = current.qualifiedDurationSeconds;
-  if (sameDescriptor(saved.descriptor, current)) {
+  if (sameDescriptor(from, current)) {
     return within(saved.seconds, limit)
       ? { kind: 'restore', relation: 'same', seconds: saved.seconds }
       : refuse('invalid_saved_seconds');
   }
 
   const matches = registry.relations.filter(
-    (r) => sameDescriptor(r.from, saved.descriptor) && sameDescriptor(r.to, current),
+    (r) => sameDescriptor(r.from, from) && sameDescriptor(r.to, current),
   );
   if (matches.length === 0) return refuse('missing_compatibility_evidence');
   if (matches.length > 1) return refuse('ambiguous_relations');
@@ -100,9 +101,9 @@ export function resolveRestore(
   // Crossing phrase sets or timelines (K2/K3) is not activated.
   if (relation.kind !== 'same_timeline') return refuse('relation_kind_not_activated');
   if (
-    saved.descriptor.timelineId === null ||
-    saved.descriptor.timelineId !== current.timelineId ||
-    saved.descriptor.phraseSet !== current.phraseSet
+    from.timelineId === null ||
+    from.timelineId !== current.timelineId ||
+    from.phraseSet !== current.phraseSet
   ) {
     return refuse('timeline_mismatch');
   }

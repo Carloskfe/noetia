@@ -203,6 +203,11 @@ export const es: Translations = {
       backTwoPhrases: 'Retroceder dos frases',
       forwardTwoPhrases: 'Avanzar dos frases',
       twoPhrases: '2 frases',
+      positionLost:
+        'El audio perdió su lugar en el texto. Puedes seguir escuchando o tocar una frase para sincronizar de nuevo.',
+      playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
+      placeNeedsReview:
+        'Este libro cambió desde tu última visita. Revisa que este siga siendo tu lugar.',
       play: 'Reproducir',
       pause: 'Pausar',
       closePanel: 'Cerrar panel de audio',
