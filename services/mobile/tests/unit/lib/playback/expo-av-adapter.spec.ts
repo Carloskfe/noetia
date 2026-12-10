@@ -189,6 +189,7 @@ describe.each(['ios', 'android'] as const)('on %s', (platform) => {
     await playFor(native, 1, 500);
     native.players.get(1).buffering = true;
     native.push(1);
+    await run(800);
     expect(t.snap()).toMatchObject({ state: 'PLAYING', wantsPlay: true, eligibility: { blocks: ['buffering'] } });
     await run(11000);
     expect(t.snap().state).toBe('STALLED');

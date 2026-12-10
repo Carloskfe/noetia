@@ -54,8 +54,13 @@ const ATTRIBUTION_S = 0.01;
 const END_S = 0.05;
 /** Uninterrupted progress that proves a recovered source works, so the attempt count may reset. */
 const STABLE_PROGRESS_S = 5;
-/** Playing, yet the position has not moved for this long: out of data, whatever the engine claims. */
+/**
+ * Playing, yet the position has not moved for this long: out of data. Only movement decides, because
+ * engines misreport both ways: Firefox can claim enough data while stuck, and WebKit can claim none
+ * while it plays normally. A claim of no data only shortens the wait.
+ */
 const STUCK_S = 1;
+const STUCK_WITHOUT_DATA_S = 0.35;
 const SEEK_TICK_MS = 50;
 const PLAYING_TICK_MS = 250;
 
@@ -365,7 +370,9 @@ export class SeekController {
     const media = this.media;
     if (!media) return;
     const epoch = this.epoch;
-    media.play().then(
+    const started = media.play();
+    this.schedule(); // data may be missing from the very start
+    started.then(
       () => this.whenOwned(epoch, 'stale_play_resolution', () => {
         this.playBlocked = false;
         this.changed();
@@ -589,7 +596,7 @@ export class SeekController {
   }
 
   private updateBuffering(media: MediaAdapter): void {
-    const stalled = media.stalled() || this.stuck(media);
+    const stalled = this.stuck(media);
     if (stalled && this.bufferingSince === null) {
       this.bufferingSince = this.clock.now();
     } else if (!stalled && this.bufferingSince !== null) {
@@ -601,13 +608,13 @@ export class SeekController {
   }
 
   private stuck(media: MediaAdapter): boolean {
-    if (!this.enginePlaying || this.pending || media.paused() || media.seeking()) {
+    if (this.pending || media.paused() || media.ended() || media.seeking()) {
       this.lastMoved = null;
       return false;
     }
     const position = media.position();
     if (this.lastMoved?.position !== position) this.lastMoved = { position, at: this.clock.now() };
-    return this.clock.now() - this.lastMoved.at >= STUCK_S;
+    return this.clock.now() - this.lastMoved.at >= (media.stalled() ? STUCK_WITHOUT_DATA_S : STUCK_S);
   }
 
   // ── time-driven transitions ────────────────────────────────────────────────
@@ -663,7 +670,8 @@ export class SeekController {
     this.trust(p.earned ? 'confirmed_seek' : 'natural_start', media.position());
     if (media.ended()) this.setState('ENDED');
     else this.setState(media.paused() ? 'PAUSED' : 'PLAYING');
-    this.offer('confirmed');
+    // An engine may report a landing where it has no data yet. Then the first movement vouches for it.
+    if (!media.stalled()) this.offer('confirmed');
     if (p.reason === 'restore' && this.wantsPlay) this.playMedia();
     this.changed();
   }
@@ -685,7 +693,7 @@ export class SeekController {
 
   private schedule(): void {
     this.stopTimer();
-    if (!this.pending && !this.enginePlaying && this.bufferingSince === null) return;
+    if (!this.pending && (this.media?.paused() ?? true)) return;
     this.timer = this.clock.setTimeout(() => {
       this.timer = null;
       this.tick();

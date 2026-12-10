@@ -80,7 +80,7 @@ export interface MediaAdapter {
   paused(): boolean;
   ended(): boolean;
   seeking(): boolean;
-  /** True when playback is wanted but the engine has no data to play. */
+  /** The engine claims to have no data although playback is wanted. A hint only: engines misreport it. */
   stalled(): boolean;
   play(): Promise<void>;
   pause(): void;

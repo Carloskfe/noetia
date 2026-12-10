@@ -588,6 +588,23 @@ describe('progress writes (23)', () => {
     expect(writes()).toEqual([8]);
   });
 
+  it('the last confirmed place is saved when the page is closed', async () => {
+    await open(BOOK);
+    await listenFrom(8);
+    act(() => { window.dispatchEvent(new Event('pagehide')); });
+    expect(writes()).toEqual([8]);
+    expect(mockApi.mock.calls.find(([, i]) => i?.method === 'POST' && i.body)?.[1].keepalive).toBe(true);
+  });
+
+  it('plays, highlights and saves normally on an engine that always claims to have no data', async () => {
+    await open(BOOK);
+    Object.defineProperty(SimAudio.now.el, 'readyState', { get: () => 2 });
+    await listenFrom(3);
+    await wait(5500);
+    expect(highlighted()).toEqual([5]);
+    expect(writes()).toEqual([3, 5]);
+  });
+
   it('short phrases do not postpone saving for ever', async () => {
     const quick = Array.from({ length: 25 }, (_, i) => n(i, i, i + 1));
     await open(quick);

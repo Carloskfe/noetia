@@ -113,7 +113,7 @@ describe('continuous playback without a seek', () => {
     t.controller.play();
     await t.clock.advance(2.8);
     t.engine().starved = true;
-    await t.clock.advance(0.2);
+    await t.clock.advance(0.7);
     const before = t.snap();
     expect(before).toMatchObject({ synchronization: 'uncertain', eligibility: { blocks: ['buffering'] }, highlight: { position: 2 } });
     const count = t.offers.length;
@@ -156,6 +156,33 @@ describe('continuous playback without a seek', () => {
     await t.clock.advance(1);
     expect(t.engine().commands).toEqual([0]);
     expect(t.snap()).toMatchObject({ state: 'PLAYING', origin: 'confirmed_seek' });
+  });
+
+  it('an engine that claims to have no data while it plays is not believed (found in WebKit)', async () => {
+    const t = await ready();
+    t.engine().stalled = () => !t.engine().isPaused;
+    t.controller.play();
+    await t.clock.advance(5);
+    expect(t.snap()).toMatchObject({ state: 'PLAYING', highlight: { position: 4 }, eligibility: { eligible: true } });
+    expect(t.offers.map((o) => o.phraseIndex)).toContain(104);
+  });
+
+  it('a landing without data is not offered until the audio moves', async () => {
+    const t = await ready();
+    t.controller.play();
+    await t.clock.advance(1);
+    const e = t.engine();
+    const n = t.offers.length;
+    t.controller.requestTime(50);
+    await t.clock.advance(0.05);
+    e.isSeeking = false; // claims to have landed
+    e.emit('seeked');
+    e.starved = true;
+    await t.clock.advance(3);
+    expect(t.offers).toHaveLength(n);
+    e.starved = false;
+    await t.clock.advance(1);
+    expect(t.offers[t.offers.length - 1].seconds).toBeGreaterThan(49.9);
   });
 
   it('notices an engine that runs out of data without any event (found in Firefox)', async () => {

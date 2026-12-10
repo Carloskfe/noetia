@@ -201,6 +201,7 @@ export default function ReaderPage() {
     apiFetch(`/books/${bookId}/progress`, {
       method: 'POST',
       body: JSON.stringify({ phraseIndex }),
+      keepalive: true, // may be the last thing this page does
     }).catch(() => {});
   }, [bookId]);
 
@@ -225,7 +226,13 @@ export default function ReaderPage() {
   useEffect(() => {
     if (mode !== 'escucha-activa') flushListened();
   }, [mode, flushListened]);
-  useEffect(() => flushListened, [flushListened]);
+  useEffect(() => {
+    window.addEventListener('pagehide', flushListened);
+    return () => {
+      window.removeEventListener('pagehide', flushListened);
+      flushListened();
+    };
+  }, [flushListened]);
 
   // ── Playback ──────────────────────────────────────────────────────────────
 
