@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
-import { activePhraseForPlayback, seekToPhrase, resumePhraseIndex, effectiveDuration, formatTimecode, Phrase, Fragment, extractChapters } from '@/lib/reader-utils';
+import { activePhraseForPlayback, resumePhraseIndex, effectiveDuration, formatTimecode, Phrase, Fragment, extractChapters } from '@/lib/reader-utils';
+import { createPhraseNavigator, NavigationDirection, SavedIndexOutcome } from '@/lib/phrase-navigation';
+import { decideTransport, timeSkipTarget, transportControls } from '@/lib/reader-navigation';
+import { readingModeFor, seekTimeFor, TIME_SKIP_SECONDS, ReaderView } from '@/lib/reader-mode';
 import {
   applyTextSelection,
   addFragment,
@@ -43,9 +46,11 @@ type Book = {
   isFree: boolean;
 };
 
-type Mode = 'reading' | 'audio' | 'escucha-activa';
-
-type AudioBookmark = { phraseIndex: number };
+type AudioBookmark = {
+  phraseIndex: number;
+  /** False when narration had not begun, so there is no phrase to seek back to. */
+  narrated: boolean;
+};
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
@@ -63,7 +68,7 @@ export default function ReaderPage() {
 
   useReadingHeartbeat(bookId ?? null, activePhraseIndex);
   const [savedPhraseIndex, setSavedPhraseIndex] = useState(0);
-  const [mode, setMode] = useState<Mode>('reading');
+  const [mode, setMode] = useState<ReaderView>('reading');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [playing, setPlaying] = useState(false);
@@ -349,10 +354,42 @@ export default function ReaderPage() {
     else audio.addEventListener('loadedmetadata', apply, { once: true });
   }, []);
 
-  const seekToIndex = useCallback((idx: number) => {
-    if (!phrases.length) return;
-    seekAndMaybePlay(seekToPhrase(phrases, idx), false);
+  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
+
+  // The only path from a navigation outcome to the media element. Outcomes without
+  // a target issue no command and return false: there is no fallback time.
+  const seekToOutcome = useCallback((outcome: SavedIndexOutcome, play: boolean): boolean => {
+    if (outcome.kind !== 'target') return false;
+    seekAndMaybePlay(seekTimeFor(phrases, outcome.target), play);
+    return true;
   }, [phrases, seekAndMaybePlay]);
+
+  const seekToIndex = useCallback((idx: number) => {
+    seekToOutcome(navigator.resolveSelection(idx), false);
+  }, [navigator, seekToOutcome]);
+
+  // The two transport skip buttons. Reads the element's own clock rather than
+  // activePhraseIndex, which lags until the next timeupdate.
+  const handleTransport = useCallback((direction: NavigationDirection) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const now = audio.currentTime;
+    const decision = decideTransport(
+      navigator, readingModeFor(mode), activePhraseForPlayback(phrases, now), direction,
+    );
+    switch (decision.action) {
+      case 'seek-phrase':
+        seekAndMaybePlay(seekTimeFor(phrases, decision.target), false);
+        return;
+      case 'skip-time': {
+        const landing = timeSkipTarget(now, direction, TIME_SKIP_SECONDS, effectiveDuration(audio.duration, phrases));
+        if (landing !== null) audio.currentTime = landing;
+        return;
+      }
+      case 'none':
+        return;
+    }
+  }, [navigator, phrases, mode, seekAndMaybePlay]);
 
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
@@ -389,9 +426,8 @@ export default function ReaderPage() {
 
   const handlePlayFromProgress = useCallback(() => {
     setShowPlayConfirm(false);
-    if (!phrases.length) return;
-    seekAndMaybePlay(seekToPhrase(phrases, savedPhraseIndex), true);
-  }, [savedPhraseIndex, phrases, seekAndMaybePlay]);
+    seekToOutcome(navigator.resolveSavedIndex(savedPhraseIndex), true);
+  }, [savedPhraseIndex, navigator, seekToOutcome]);
 
   const handlePlayFromStart = useCallback(() => {
     setShowPlayConfirm(false);
@@ -410,11 +446,11 @@ export default function ReaderPage() {
 
   // Called when user taps a phrase in tap-to-sync mode
   const handleTapToSync = useCallback((idx: number) => {
+    // Nothing narrated to start from here: keep waiting for another tap (or Cancel).
+    if (!seekToOutcome(navigator.resolveSelection(idx), true)) return;
     setTapToSyncActive(false);
     setMode('escucha-activa');
-    if (!phrases.length) return;
-    seekAndMaybePlay(seekToPhrase(phrases, idx), true);
-  }, [phrases, seekAndMaybePlay]);
+  }, [navigator, seekToOutcome]);
 
   const handleScrub = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const audio = audioRef.current;
@@ -446,7 +482,7 @@ export default function ReaderPage() {
 
   const handleQuoteFromAudio = useCallback(() => {
     audioRef.current?.pause();
-    setAudioBookmark({ phraseIndex: activePhraseIndex >= 0 ? activePhraseIndex : 0 });
+    setAudioBookmark({ phraseIndex: Math.max(0, activePhraseIndex), narrated: activePhraseIndex >= 0 });
     setShowQuoteChoice(true);
   }, [activePhraseIndex]);
 
@@ -467,10 +503,11 @@ export default function ReaderPage() {
   const handleResumeAudio = useCallback(() => {
     if (!audioBookmark || !phrases.length) return;
     setMode('escucha-activa');
-    const target = seekToPhrase(phrases, audioBookmark.phraseIndex);
     setAudioBookmark(null);
-    seekAndMaybePlay(target, true);
-  }, [audioBookmark, phrases, seekAndMaybePlay]);
+    const moved = audioBookmark.narrated
+      && seekToOutcome(navigator.resolveSelection(audioBookmark.phraseIndex), true);
+    if (!moved) void audioRef.current?.play(); // resume where the audio was paused
+  }, [audioBookmark, phrases, navigator, seekToOutcome]);
 
   // ── Text selection handler ────────────────────────────────────────────────
 
@@ -509,18 +546,20 @@ export default function ReaderPage() {
     // Once narration is playing, confirm before jumping — an accidental tap
     // shouldn't move the listener away from where they are.
     if (audioRef.current && !audioRef.current.paused) {
-      setPendingJumpIndex(idx);
+      // Confirm the phrase the audio would really move to; with no target, don't ask.
+      const outcome = navigator.resolveSelection(idx);
+      if (outcome.kind === 'target') setPendingJumpIndex(outcome.target.position);
       return;
     }
     seekToIndex(idx);
-  }, [tapToSyncActive, handleTapToSync, seekToIndex]);
+  }, [tapToSyncActive, handleTapToSync, navigator, seekToIndex]);
 
   const handleConfirmJump = useCallback(() => {
     if (pendingJumpIndex !== null) {
-      seekAndMaybePlay(seekToPhrase(phrases, pendingJumpIndex), true);
+      seekToOutcome(navigator.resolveSelection(pendingJumpIndex), true);
     }
     setPendingJumpIndex(null);
-  }, [pendingJumpIndex, phrases, seekAndMaybePlay]);
+  }, [pendingJumpIndex, navigator, seekToOutcome]);
 
   const handleCancelJump = useCallback(() => setPendingJumpIndex(null), []);
 
@@ -581,8 +620,10 @@ export default function ReaderPage() {
   const chapters = useMemo(() => extractChapters(phrases), [phrases]);
 
   const handleChapterSelect = useCallback((phraseIndex: number) => {
-    phraseRefs.current[phraseIndex]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
+    // Chapters carry the canonical index; phraseRefs is keyed by array position.
+    const position = phrases.findIndex((p) => p.type === 'heading' && p.index === phraseIndex);
+    phraseRefs.current[position]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [phrases]);
 
   // Paged mode reports the current page's first phrase — drives the progress
   // indicator and persists the resume position (debounced), same endpoint the
@@ -633,6 +674,9 @@ export default function ReaderPage() {
   // phrase; the sync map itself is untouched.
   const pagedActive =
     readingLayout === 'paged' && hasSync && (mode === 'reading' || mode === 'escucha-activa');
+
+  const transport = transportControls(navigator, readingModeFor(mode), activePhraseIndex);
+  const canResumeSaved = navigator.resolveSavedIndex(savedPhraseIndex).kind === 'target';
 
   // Reading progress for the top-bar indicator: while listening it tracks the
   // narrated phrase; while reading it's the page position (paged) or scroll.
@@ -726,14 +770,14 @@ export default function ReaderPage() {
               ))}
             </div>
             <div className="flex items-center justify-center gap-5 mb-5">
-              <button onClick={() => { if (audioRef.current) audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - 10); }}
+              <button onClick={() => handleTransport(-1)}
                 aria-label={ta.rewind10} className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition">
                 <ReplayIcon /><span className="text-[10px]">10s</span>
               </button>
               <button onClick={togglePlay} className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition" aria-label={playing ? ta.pause : ta.play}>
                 {playing ? <PauseIcon /> : <PlayIcon />}
               </button>
-              <button onClick={() => { if (audioRef.current) audioRef.current.currentTime = Math.min(effDuration, audioRef.current.currentTime + 10); }}
+              <button onClick={() => handleTransport(1)}
                 aria-label={ta.forward10} className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition">
                 <ForwardIcon /><span className="text-[10px]">10s</span>
               </button>
@@ -854,7 +898,7 @@ export default function ReaderPage() {
                 {ta.whereToStartSub}
               </p>
               <div className="flex flex-col gap-2">
-                {hasSync && playConfirmTargetMode === 'escucha-activa' && (
+                {navigator.narratedPositions.length > 0 && playConfirmTargetMode === 'escucha-activa' && (
                   <button
                     onClick={handlePlayFromTap}
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl text-sm font-medium transition flex items-center justify-center gap-2"
@@ -863,7 +907,7 @@ export default function ReaderPage() {
                     {ta.tapWhereReading}
                   </button>
                 )}
-                {savedPhraseIndex > 0 && (
+                {savedPhraseIndex > 0 && canResumeSaved && (
                   <button
                     onClick={handlePlayFromProgress}
                     className="w-full border border-blue-200 hover:border-blue-400 text-blue-700 py-2.5 rounded-xl text-sm font-medium transition"
@@ -975,17 +1019,16 @@ export default function ReaderPage() {
                 ))}
               </div>
 
-              {/* Transport controls: −10s / play-pause / +10s */}
+              {/* Transport: ±2 narrated phrases, or ±10s when the book has none */}
               <div className="flex items-center justify-center gap-4 mb-4">
                 <button
-                  onClick={() => {
-                    if (audioRef.current) audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - 10);
-                  }}
-                  aria-label={ta.rewind10}
-                  className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition"
+                  onClick={() => handleTransport(-1)}
+                  disabled={!transport.backward}
+                  aria-label={transport.kind === 'phrase' ? ta.backTwoPhrases : ta.rewind10}
+                  className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition disabled:opacity-30 disabled:pointer-events-none"
                 >
                   <ReplayIcon />
-                  <span className="text-[10px]">10s</span>
+                  <span className="text-[10px]">{transport.kind === 'phrase' ? ta.twoPhrases : '10s'}</span>
                 </button>
 
                 <button
@@ -997,14 +1040,13 @@ export default function ReaderPage() {
                 </button>
 
                 <button
-                  onClick={() => {
-                    if (audioRef.current) audioRef.current.currentTime = Math.min(effDuration, audioRef.current.currentTime + 10);
-                  }}
-                  aria-label={ta.forward10}
-                  className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition"
+                  onClick={() => handleTransport(1)}
+                  disabled={!transport.forward}
+                  aria-label={transport.kind === 'phrase' ? ta.forwardTwoPhrases : ta.forward10}
+                  className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition disabled:opacity-30 disabled:pointer-events-none"
                 >
                   <ForwardIcon />
-                  <span className="text-[10px]">10s</span>
+                  <span className="text-[10px]">{transport.kind === 'phrase' ? ta.twoPhrases : '10s'}</span>
                 </button>
               </div>
 

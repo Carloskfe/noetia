@@ -369,16 +369,17 @@ describe('robustness', () => {
   });
 
   it('non-object entries are structural and are never targets', () => {
-    const ph = [null, { index: 'a', startTime: 1, endTime: 2 }, 7, { index: 'b', startTime: 2, endTime: 3 }];
+    // E-1A-NI: these ids were the strings 'a' and 'b'; PA-NI-01 rejects non-numeric identities.
+    const ph = [null, { index: 1, startTime: 1, endTime: 2 }, 7, { index: 3, startTime: 2, endTime: 3 }];
     const nav = createPhraseNavigator(ph);
     expect(nav.kindAt(0)).toBe('structural');
     expect(nav.kindAt(2)).toBe('structural');
     expect(nav.kindAt(9)).toBeUndefined();
     expect(nav.resolveSelection(0)).toEqual({
-      kind: 'target', rule: 'U-4', target: { position: 1, phraseIndex: 'a', startTime: 1 },
+      kind: 'target', rule: 'U-4', target: { position: 1, phraseIndex: 1, startTime: 1 },
     });
     expect(nav.stepNarrated(2, -1)).toEqual({
-      kind: 'target', rule: 'P-C+U-2', target: { position: 1, phraseIndex: 'a', startTime: 1 },
+      kind: 'target', rule: 'P-C+U-2', target: { position: 1, phraseIndex: 1, startTime: 1 },
     });
   });
 

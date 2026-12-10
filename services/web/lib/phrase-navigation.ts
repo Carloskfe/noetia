@@ -14,6 +14,10 @@
  * pending intents across mode changes (P-E), and time-skip intervals belong to
  * the callers and are unchanged by this module.
  *
+ * Every target has a validated canonical identity (PA-NI-01; rules in
+ * docs/reports/nem027-e1a-ni-20261205/identity-spec.md). A landing phrase whose
+ * identity is unsafe yields 'invalid-identity': it is neither skipped nor repaired.
+ *
  * Product rules (PO-approved; register in
  * docs/reports/nem027-e1a-n-20261205/requirements.md):
  *   D-1  unmatched selected -> nearest PRECEDING narrated phrase (across chapters)
@@ -45,11 +49,25 @@ export type NavigationDirection = 1 | -1;
 export interface NavigationTarget {
   /** Array position in the phrase list. */
   position: number;
-  /** The phrase's own canonical `index` field, verbatim. */
-  phraseIndex: unknown;
+  /** The phrase's own canonical `index` field: validated, and not the array position. */
+  phraseIndex: number;
   /** The phrase's own startTime, verbatim (may legitimately be 0). */
   startTime: number;
 }
+
+/** Why a phrase's canonical `index` cannot be trusted (PA-NI-01). */
+export type IdentityFault = 'missing' | 'malformed' | 'out-of-range' | 'duplicate' | 'out-of-order';
+
+/** The landing phrase exists but has no safe identity. `position` is diagnostic, never a seek target. */
+export interface InvalidIdentity {
+  kind: 'invalid';
+  rule: 'invalid-identity';
+  fault: IdentityFault;
+  position: number;
+}
+
+/** Largest canonical index the backend can store (PostgreSQL int). */
+export const MAX_PHRASE_INDEX = 2147483647;
 
 export type SelectionRule = 'self' | 'D-1' | 'U-4';
 export type StepRule = 'D-2' | 'D-2+U-2' | 'U-3' | 'U-3+U-2' | 'P-C' | 'P-C+U-2';
@@ -58,14 +76,18 @@ export type SelectionOutcome =
   | { kind: 'target'; rule: SelectionRule; target: NavigationTarget }
   | { kind: 'no-seek'; rule: 'U-1:no-seek' | 'U-4:none-available' }
   | { kind: 'unavailable'; rule: 'P-D:unavailable' }
-  | { kind: 'invalid'; rule: 'invalid-position' };
+  | { kind: 'invalid'; rule: 'invalid-position' }
+  | InvalidIdentity;
+
+export type SavedIndexOutcome = SelectionOutcome | { kind: 'invalid'; rule: 'unresolved-saved-index' };
 
 export type StepOutcome =
   | { kind: 'target'; rule: StepRule; target: NavigationTarget }
   | { kind: 'no-movement'; rule: 'P-A:no-movement' | 'P-B:no-movement' | 'P-C:none-available' }
   | { kind: 'unavailable'; rule: 'P-D:unavailable' }
   | { kind: 'time-skip'; rule: 'UX-8:time-skip-mode'; direction: NavigationDirection }
-  | { kind: 'invalid'; rule: 'invalid-position' | 'invalid-direction' | 'invalid-mode' };
+  | { kind: 'invalid'; rule: 'invalid-position' | 'invalid-direction' | 'invalid-mode' }
+  | InvalidIdentity;
 
 export interface NavigationAvailability {
   /** 'phrase' = ±2 narrated controls; 'time' = existing time skip; 'none' = no controls. */
@@ -81,6 +103,8 @@ export interface PhraseNavigator {
   readonly narratedPositions: readonly number[];
   kindAt(position: number): PhraseKind | undefined;
   resolveSelection(position: unknown): SelectionOutcome;
+  /** Resolve a persisted `phraseIndex`, only when position and canonical index agree on it. */
+  resolveSavedIndex(saved: unknown): SavedIndexOutcome;
   stepNarrated(position: unknown, direction: unknown, mode?: unknown): StepOutcome;
   availability(position: unknown, mode?: unknown): NavigationAvailability;
 }
@@ -111,6 +135,41 @@ function isDirection(d: unknown): d is NavigationDirection {
 }
 
 /**
+ * The identity fault of every entry (undefined = safe), in one O(n) pass each way.
+ * Nothing is coerced or renumbered.
+ */
+function identityFaults(ids: readonly unknown[]): Array<IdentityFault | undefined> {
+  const faults: Array<IdentityFault | undefined> = new Array(ids.length);
+  const counts = new Map<number, number>();
+  ids.forEach((id, i) => {
+    if (id === undefined) faults[i] = 'missing';
+    else if (typeof id !== 'number' || !Number.isInteger(id)) faults[i] = 'malformed';
+    else if (id < 0 || id > MAX_PHRASE_INDEX) faults[i] = 'out-of-range';
+    else counts.set(id, (counts.get(id) ?? 0) + 1);
+  });
+  const unique: number[] = []; // positions still fault-free
+  ids.forEach((id, i) => {
+    if (faults[i]) return;
+    if (counts.get(id as number) !== 1) faults[i] = 'duplicate';
+    else unique.push(i);
+  });
+  // Both sides of an inversion are unsafe: nothing says which one is right.
+  let highest = -1;
+  for (const i of unique) {
+    const id = ids[i] as number;
+    if (id < highest) faults[i] = 'out-of-order';
+    else highest = id;
+  }
+  let lowest = Infinity;
+  for (let k = unique.length - 1; k >= 0; k--) {
+    const id = ids[unique[k]] as number;
+    if (id > lowest) faults[unique[k]] = 'out-of-order';
+    else lowest = id;
+  }
+  return faults;
+}
+
+/**
  * Build a navigator over a snapshot of `phrases`. Kinds, canonical indexes and
  * start times are copied at build time, so later mutation of the input cannot
  * change its answers. O(n) to build; each query is O(log n).
@@ -133,15 +192,24 @@ export function createPhraseNavigator(phrases: readonly unknown[]): PhraseNaviga
     }
   }
   Object.freeze(order);
+  const faults = identityFaults(ids);
 
   const isPosition = (pos: unknown): pos is number =>
     typeof pos === 'number' && Number.isInteger(pos) && pos >= 0 && pos < n;
 
-  const target = (position: number): NavigationTarget => ({
-    position,
-    phraseIndex: ids[position],
-    startTime: starts[position],
-  });
+  /** Land on a narrated position, or refuse when its canonical identity is unsafe. */
+  const land = <R extends SelectionRule | StepRule>(
+    rule: R,
+    position: number,
+  ): { kind: 'target'; rule: R; target: NavigationTarget } | InvalidIdentity => {
+    const fault = faults[position];
+    if (fault) return { kind: 'invalid', rule: 'invalid-identity', fault, position };
+    return {
+      kind: 'target',
+      rule,
+      target: { position, phraseIndex: ids[position] as number, startTime: starts[position] },
+    };
+  };
 
   /** Ordinal (index into `order`) of the last narrated position < pos, or -1. */
   const precedingOrdinal = (pos: number): number => {
@@ -174,17 +242,27 @@ export function createPhraseNavigator(phrases: readonly unknown[]): PhraseNaviga
     if (order.length === 0) return { kind: 'unavailable', rule: 'P-D:unavailable' };
     if (!isPosition(position)) return { kind: 'invalid', rule: 'invalid-position' };
     const k = kinds[position];
-    if (k === 'narrated') return { kind: 'target', rule: 'self', target: target(position) };
+    if (k === 'narrated') return land('self', position);
     if (k === 'unmatched') {
       const o = precedingOrdinal(position);
       return o < 0
         ? { kind: 'no-seek', rule: 'U-1:no-seek' }
-        : { kind: 'target', rule: 'D-1', target: target(order[o]) };
+        : land('D-1', order[o]);
     }
     const o = followingOrdinal(position);
     return o < 0
       ? { kind: 'no-seek', rule: 'U-4:none-available' }
-      : { kind: 'target', rule: 'U-4', target: target(order[o]) };
+      : land('U-4', order[o]);
+  };
+
+  const resolveSavedIndex = (saved: unknown): SavedIndexOutcome => {
+    if (order.length === 0) return { kind: 'unavailable', rule: 'P-D:unavailable' };
+    // Writers disagree (web stores the position, mobile the canonical index), so a
+    // saved value is trusted only where both readings name the same phrase.
+    if (!isPosition(saved) || faults[saved] || ids[saved] !== saved) {
+      return { kind: 'invalid', rule: 'unresolved-saved-index' };
+    }
+    return resolveSelection(saved);
   };
 
   const stepNarrated = (position: unknown, direction: unknown, mode: unknown = 'hybrid'): StepOutcome => {
@@ -211,12 +289,10 @@ export function createPhraseNavigator(phrases: readonly unknown[]): PhraseNaviga
     }
 
     const wanted = base + direction * NARRATED_STEP;
-    if (wanted >= 0 && wanted < order.length) {
-      return { kind: 'target', rule, target: target(order[wanted]) };
-    }
+    if (wanted >= 0 && wanted < order.length) return land(rule, order[wanted]);
     const edge = direction < 0 ? 0 : order.length - 1;
     if (edge === base) return { kind: 'no-movement', rule: 'P-B:no-movement' };
-    return { kind: 'target', rule: `${rule}+U-2` as StepRule, target: target(order[edge]) };
+    return land(`${rule}+U-2` as StepRule, order[edge]);
   };
 
   const availability = (position: unknown, mode: unknown = 'hybrid'): NavigationAvailability => {
@@ -241,6 +317,7 @@ export function createPhraseNavigator(phrases: readonly unknown[]): PhraseNaviga
     narratedPositions: order,
     kindAt: (position: number): PhraseKind | undefined => (isPosition(position) ? kinds[position] : undefined),
     resolveSelection,
+    resolveSavedIndex,
     stepNarrated,
     availability,
   });
