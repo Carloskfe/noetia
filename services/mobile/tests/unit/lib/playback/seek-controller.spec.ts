@@ -912,6 +912,16 @@ describe('legacy playback without a descriptor', () => {
     expect(t.engine().commands).toEqual([]);
   });
 
+  it('playing on past a wrong length does not restart the book', async () => {
+    const t = await ready({}, [{ duration: 600 }], { descriptor: null, narrated: null });
+    t.controller.requestTime(590);
+    await t.clock.advance(0.5);
+    t.engine().duration = () => 60; // the header turns out to describe one chapter
+    t.controller.play();
+    await t.clock.advance(1);
+    expect(t.engine().commands).toEqual([590]);
+  });
+
   it('does not clamp when no length is known', async () => {
     const t = await ready({}, [{ duration: NaN }], { descriptor: null, narrated: null });
     expect(t.snap().durationSeconds).toBe(0);
