@@ -71,6 +71,8 @@ export const es: MobileTranslations = {
     audioMode: 'Modo escucha activa',
     selectionMode: 'Seleccionar texto',
     selectionModeHint: 'Toca frases para crear una cita y guárdala',
+    backTwoPhrases: 'Retroceder dos frases',
+    forwardTwoPhrases: 'Avanzar dos frases',
   },
   fragments: {
     title: 'Fragmentos',

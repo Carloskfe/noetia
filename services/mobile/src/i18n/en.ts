@@ -69,6 +69,8 @@ export const en = {
     audioMode: 'Active listening mode',
     selectionMode: 'Select text',
     selectionModeHint: 'Tap phrases to build a quote, then save it',
+    backTwoPhrases: 'Back two phrases',
+    forwardTwoPhrases: 'Forward two phrases',
   },
   fragments: {
     title: 'Fragments',

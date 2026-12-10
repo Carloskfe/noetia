@@ -1,0 +1,7 @@
+All local, worktree /home/carloskfe/Noetia-e1an, jest --maxWorkers=2, one heavy job at a time. No network target, no E2E.
+baseline web jest            10.5 s   788,576 KiB max RSS
+baseline mobile jest          5.3 s   460,080 KiB
+mutation check (25 mutants) 292.6 s   (43 platform runs)
+web full suite + coverage    14.0 s   839,744 KiB
+mobile full suite + coverage 10.1 s   555,104 KiB (repeated once after the final fix)
+web next build               32.6 s   616,852 KiB (parent process only)

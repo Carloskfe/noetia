@@ -62,6 +62,9 @@ export default function PhraseRenderer({
             key={bi}
             ref={(el) => { phraseRefs.current[block.i] = el; }}
             data-phrase-index={block.i}
+            onClick={() => onPhraseClick(block.i)}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onPhraseClick(block.i)}
+            tabIndex={tapToSyncActive ? 0 : undefined}
             className={headingClass}
           >
             {block.phrase.text}
