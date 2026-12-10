@@ -1,0 +1,5 @@
+r2/harness/test_r2.py: Ran 83 tests in 0.171s OK
+r1/harness/test_r1.py: Ran 54 tests in 0.355s OK
+harness/test_e1a.py: Ran 53 tests in 0.105s OK
+33/33 mutants killed
+12/12 mutants killed
