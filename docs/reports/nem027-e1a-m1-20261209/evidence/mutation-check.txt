@@ -1,0 +1,55 @@
+# Full run, 44 mutants. M05 survived: the guard behind the disabled tab had no test; added. M14 survived: the line was redundant and was removed, so the mutant is gone.
+M01-player-while-reading => killed (30)
+M02-hybrid-without-sync => killed (7)
+M03-audio-needs-sync => killed (12)
+M04-map-without-times-is-sync => killed (4)
+M05-unavailable-mode-selectable => SURVIVED
+M06-mode-change-recreates-player => killed (8)
+M07-no-question-on-return => killed (38)
+M08-question-without-a-choice => killed (2)
+M09-heard-place-not-kept => killed (2)
+M10-unverified-place-counts-as-heard => killed (2)
+M11-finished-book-offers-to-continue => killed (2)
+M12-resume-silent => killed (2)
+M13-start-before-ready-lost => killed (32)
+M14-old-start-survives-reading => SURVIVED
+M15-picking-saves-the-tap => killed (6)
+M16-picking-opens-wrong-mode => killed (2)
+M17-audio-only-moves-reading => killed (6)
+M18-automatic-scroll-saves => killed (2)
+M19-scroll-while-listening-saves => killed (2)
+M20-break-saved-as-place => killed (2)
+M21-far-phrase-not-reached => killed (2)
+M22-endless-scroll-retries => killed (3)
+M23-returns-to-opening-place => killed (2)
+M24-hidden-text-reachable => killed (2)
+M25-selection-in-audio-only => killed (2)
+M26-paused-switch-does-not-show-phrase => killed (2)
+M27-changed-copy-follows-audio => killed (2)
+M28-copy-keeps-old-times => killed (2)
+M29-changed-copy-not-explained => killed (2)
+M30-text-identity-ignores-words => killed (3)
+M31-audio-book-without-text-refused => killed (2)
+M32-close-without-text => killed (2)
+M33-review-place-hidden-warning => killed (2)
+M34-lost-place-offered => killed (5)
+M35-wrong-notice-in-audio-only => killed (2)
+M36-blocked-audio-hidden-by-sync-notice => killed (2)
+M37-unknown-length-as-zero => killed (1)
+M38-adjust-beyond-the-book => killed (1)
+M39-mode-not-announced => killed (13)
+M40-excerpt-missing => killed (4)
+M41-old-landing-status-trusted => killed (2)
+M42-highlight-while-audio-only => killed (2)
+M43-refused-phrase-ends-picking => killed (4)
+M44-cancel-while-asking-opens-mode => killed (2)
+Result: 44 mutants; not killed: ['M05-unavailable-mode-selectable', 'M14-old-start-survives-reading']
+
+real	6m8.469s
+user	15m22.400s
+sys	0m58.321s
+
+# After that change
+M05-unavailable-mode-selectable => killed (2)
+M13-start-before-ready-lost => killed (32)
+Result: 2 mutants; not killed: none

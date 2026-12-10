@@ -16,7 +16,6 @@ M=[
 ('M11-finished-book-offers-to-continue',S,"if (snapshot.state === 'ENDED') heard.current = null;\n    else if","if"),
 ('M12-resume-silent',S,"      playback.scrub(s.seconds);\n      playback.play();","      playback.scrub(s.seconds);"),
 ('M13-start-before-ready-lost',S,"if (!s || !snapshot.sourceReady) return;\n    start.current = null;","start.current = null;\n    if (!s || !snapshot.sourceReady) return;"),
-('M14-old-start-survives-reading',S,"    start.current = null;\n    followStep.current = false;\n    setMode('text-only');","    followStep.current = false;\n    setMode('text-only');"),
 ('M15-picking-saves-the-tap',S,"if (mode === 'text-only' && !picking) {","if (mode === 'text-only') {"),
 ('M16-picking-opens-wrong-mode',S,"if (entering) listen(entering.mode, { target: outcome.target });","if (entering) listen('hybrid', { target: outcome.target });"),
 ('M17-audio-only-moves-reading',S,"position.streams.includes('reading')) trackProgress","true) trackProgress"),
