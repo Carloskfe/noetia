@@ -1,0 +1,52 @@
+# mobile: full suite with coverage. A non-zero exit comes only from global coverage thresholds that are unmet on main too.
+PASS tests/unit/lib/playback/use-reader-playback.spec.ts
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+PASS tests/unit/screens/ReaderScreen.navigation.spec.ts
+PASS tests/unit/lib/playback/expo-av-adapter.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+All files                 |   63.36 |    59.21 |    49.4 |   64.68 |                                                                                                             
+  AudioPlayerBar.tsx      |      80 |    79.41 |      60 |   83.33 | 103-107                                                                                                     
+  phrase-navigation.ts    |     100 |      100 |     100 |     100 |                                                                                                             
+  reader-mode.ts          |     100 |      100 |     100 |     100 |                                                                                                             
+  reader-navigation.ts    |     100 |      100 |     100 |     100 |                                                                                                             
+ src/lib/playback         |   96.31 |    91.42 |   95.91 |   98.03 |                                                                                                             
+  compatibility.ts        |     100 |      100 |     100 |     100 |                                                                                                             
+  expo-av-adapter.ts      |    97.6 |    87.03 |   96.96 |     100 | 57-82,142-143,158,189                                                                                       
+  reader-playback.ts      |     100 |    90.32 |     100 |     100 | 30,81-82                                                                                                    
+  seek-controller.ts      |   98.16 |    94.47 |     100 |   99.57 | 644-645                                                                                                     
+  use-reader-playback.ts  |   79.77 |    56.25 |      75 |   83.78 | 47,123-124,129-138                                                                                          
+  PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                                                                                                       
+  ReaderScreen.tsx        |   63.19 |    58.33 |   44.73 |    65.8 | 162-164,181-187,194-195,211-213,243-246,251-260,265-281,286-304,337-342,352,361-375,386-389,407-416,490-569 
+Jest: "global" coverage threshold for statements (80%) not met: 63.36%
+Jest: "global" coverage threshold for branches (80%) not met: 59.21%
+Jest: "global" coverage threshold for lines (80%) not met: 64.68%
+Jest: "global" coverage threshold for functions (80%) not met: 49.4%
+Test Suites: 31 passed, 31 total
+Tests:       679 passed, 679 total
+wall 13.15 s maxrss 644968 KiB

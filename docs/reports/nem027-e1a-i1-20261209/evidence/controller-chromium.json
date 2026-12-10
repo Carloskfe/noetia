@@ -1,0 +1,2797 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "startedAt": "2026-12-10T03:08:23.900Z",
+ "scenarios": [
+  {
+   "name": "01 fresh playback without an initial seek",
+   "pass": true,
+   "wallMs": 1649,
+   "checks": [
+    {
+     "what": "ready",
+     "ok": true
+    },
+    {
+     "what": "nothing eligible before progress",
+     "ok": true
+    },
+    {
+     "what": "progresses",
+     "ok": true
+    },
+    {
+     "what": "no highlight before the first narrated phrase",
+     "ok": true
+    },
+    {
+     "what": "natural origin, eligible, no seek issued",
+     "ok": true
+    },
+    {
+     "what": "early positions carry no phrase",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "02 natural progression and pause",
+   "pass": true,
+   "wallMs": 7450,
+   "checks": [
+    {
+     "what": "first phrase",
+     "ok": true
+    },
+    {
+     "what": "next phrase",
+     "ok": true
+    },
+    {
+     "what": "paused",
+     "ok": true
+    },
+    {
+     "what": "still while paused",
+     "ok": true
+    },
+    {
+     "what": "resumes",
+     "ok": true
+    },
+    {
+     "what": "no false jump",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     13,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ],
+    [
+     5363,
+     "el0:pause",
+     5.264614
+    ],
+    [
+     6886,
+     "el0:playing",
+     5.34059
+    ]
+   ]
+  },
+  {
+   "name": "03 rapidly superseded seeks",
+   "pass": true,
+   "wallMs": 1258,
+   "checks": [
+    {
+     "what": "confirmed",
+     "ok": true
+    },
+    {
+     "what": "only the last request",
+     "ok": true
+    },
+    {
+     "what": "no other position offered",
+     "ok": true
+    },
+    {
+     "what": "same-task burst",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     32,
+     "el0:playing",
+     0
+    ],
+    [
+     843,
+     "request",
+     {
+      "id": 1,
+      "target": 40,
+      "reason": "time"
+     }
+    ],
+    [
+     844,
+     "el0:seeking",
+     40
+    ],
+    [
+     844,
+     "el0:waiting",
+     40
+    ],
+    [
+     848,
+     "el0:seeked",
+     40
+    ],
+    [
+     848,
+     "el0:playing",
+     40
+    ],
+    [
+     862,
+     "request",
+     {
+      "id": 2,
+      "target": 10,
+      "reason": "time"
+     }
+    ],
+    [
+     862,
+     "el0:seeking",
+     10
+    ],
+    [
+     862,
+     "el0:waiting",
+     10
+    ],
+    [
+     866,
+     "el0:seeked",
+     10
+    ],
+    [
+     866,
+     "el0:playing",
+     10
+    ],
+    [
+     878,
+     "request",
+     {
+      "id": 3,
+      "target": 50,
+      "reason": "time"
+     }
+    ],
+    [
+     878,
+     "el0:seeking",
+     50
+    ],
+    [
+     878,
+     "el0:waiting",
+     50
+    ],
+    [
+     879,
+     "el0:seeked",
+     50
+    ],
+    [
+     879,
+     "el0:playing",
+     50
+    ],
+    [
+     894,
+     "request",
+     {
+      "id": 4,
+      "target": 20,
+      "reason": "time"
+     }
+    ],
+    [
+     894,
+     "el0:seeking",
+     20
+    ],
+    [
+     894,
+     "el0:waiting",
+     20
+    ],
+    [
+     895,
+     "el0:seeked",
+     20
+    ],
+    [
+     895,
+     "el0:playing",
+     20
+    ],
+    [
+     1049,
+     "confirmed",
+     {
+      "id": 4,
+      "target": 20,
+      "landed": 20
+     }
+    ],
+    [
+     1061,
+     "request",
+     {
+      "id": 5,
+      "target": 30,
+      "reason": "time"
+     }
+    ],
+    [
+     1061,
+     "request",
+     {
+      "id": 6,
+      "target": 35,
+      "reason": "time"
+     }
+    ],
+    [
+     1061,
+     "request",
+     {
+      "id": 7,
+      "target": 33,
+      "reason": "time"
+     }
+    ],
+    [
+     1061,
+     "el0:seeking",
+     33
+    ],
+    [
+     1062,
+     "el0:waiting",
+     33
+    ],
+    [
+     1062,
+     "el0:seeking",
+     33
+    ],
+    [
+     1062,
+     "el0:seeking",
+     33
+    ],
+    [
+     1062,
+     "el0:seeked",
+     33
+    ],
+    [
+     1062,
+     "el0:playing",
+     33
+    ],
+    [
+     1218,
+     "confirmed",
+     {
+      "id": 7,
+      "target": 33,
+      "landed": 33
+     }
+    ]
+   ]
+  },
+  {
+   "name": "04 nearby, repeated, forward and backward targets",
+   "pass": true,
+   "wallMs": 1315,
+   "checks": [
+    {
+     "what": "confirmed 20",
+     "ok": true
+    },
+    {
+     "what": "confirmed 20",
+     "ok": true
+    },
+    {
+     "what": "confirmed 20.05",
+     "ok": true
+    },
+    {
+     "what": "confirmed 19.97",
+     "ok": true
+    },
+    {
+     "what": "confirmed 45",
+     "ok": true
+    },
+    {
+     "what": "confirmed 5",
+     "ok": true
+    },
+    {
+     "what": "in-flight neighbours confirm the newer",
+     "ok": true
+    },
+    {
+     "what": "no retry was needed",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     24,
+     "request",
+     {
+      "id": 1,
+      "target": 20,
+      "reason": "time"
+     }
+    ],
+    [
+     24,
+     "el0:seeking",
+     20
+    ],
+    [
+     28,
+     "el0:seeked",
+     20
+    ],
+    [
+     182,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 20,
+      "landed": 20
+     }
+    ],
+    [
+     203,
+     "request",
+     {
+      "id": 2,
+      "target": 20,
+      "reason": "time"
+     }
+    ],
+    [
+     203,
+     "el0:seeking",
+     20
+    ],
+    [
+     203,
+     "el0:seeked",
+     20
+    ],
+    [
+     369,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 20,
+      "landed": 20
+     }
+    ],
+    [
+     386,
+     "request",
+     {
+      "id": 3,
+      "target": 20.05,
+      "reason": "time"
+     }
+    ],
+    [
+     386,
+     "el0:seeking",
+     20.05
+    ],
+    [
+     387,
+     "el0:seeked",
+     20.05
+    ],
+    [
+     543,
+     "confirmed",
+     {
+      "id": 3,
+      "target": 20.05,
+      "landed": 20.05
+     }
+    ],
+    [
+     569,
+     "request",
+     {
+      "id": 4,
+      "target": 19.97,
+      "reason": "time"
+     }
+    ],
+    [
+     569,
+     "el0:seeking",
+     19.97
+    ],
+    [
+     571,
+     "el0:seeked",
+     19.97
+    ],
+    [
+     726,
+     "confirmed",
+     {
+      "id": 4,
+      "target": 19.97,
+      "landed": 19.97
+     }
+    ],
+    [
+     746,
+     "request",
+     {
+      "id": 5,
+      "target": 45,
+      "reason": "time"
+     }
+    ],
+    [
+     747,
+     "el0:seeking",
+     45
+    ],
+    [
+     750,
+     "el0:seeked",
+     45
+    ],
+    [
+     905,
+     "confirmed",
+     {
+      "id": 5,
+      "target": 45,
+      "landed": 45
+     }
+    ],
+    [
+     933,
+     "request",
+     {
+      "id": 6,
+      "target": 5,
+      "reason": "time"
+     }
+    ],
+    [
+     933,
+     "el0:seeking",
+     5
+    ],
+    [
+     934,
+     "el0:seeked",
+     5
+    ],
+    [
+     1103,
+     "confirmed",
+     {
+      "id": 6,
+      "target": 5,
+      "landed": 5
+     }
+    ],
+    [
+     1109,
+     "request",
+     {
+      "id": 7,
+      "target": 30,
+      "reason": "time"
+     }
+    ],
+    [
+     1112,
+     "el0:seeking",
+     30
+    ],
+    [
+     1117,
+     "el0:seeked",
+     30
+    ],
+    [
+     1117,
+     "request",
+     {
+      "id": 8,
+      "target": 30.04,
+      "reason": "time"
+     }
+    ],
+    [
+     1117,
+     "el0:seeking",
+     30.04
+    ],
+    [
+     1118,
+     "el0:seeked",
+     30.04
+    ],
+    [
+     1286,
+     "confirmed",
+     {
+      "id": 8,
+      "target": 30.04,
+      "landed": 30.04
+     }
+    ]
+   ]
+  },
+  {
+   "name": "05 events delayed by a blocked page",
+   "pass": true,
+   "wallMs": 3946,
+   "checks": [
+    {
+     "what": "confirmed",
+     "ok": true
+    },
+    {
+     "what": "without a retry",
+     "ok": true
+    },
+    {
+     "what": "no false jump after a long block",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     26,
+     "el0:playing",
+     0
+    ],
+    [
+     835,
+     "request",
+     {
+      "id": 1,
+      "target": 25,
+      "reason": "time"
+     }
+    ],
+    [
+     1536,
+     "el0:seeking",
+     25
+    ],
+    [
+     1536,
+     "el0:waiting",
+     25
+    ],
+    [
+     1540,
+     "el0:seeked",
+     25
+    ],
+    [
+     1540,
+     "el0:playing",
+     25
+    ],
+    [
+     1705,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 25,
+      "landed": 25
+     }
+    ]
+   ]
+  },
+  {
+   "name": "06 source replacement during playback",
+   "pass": true,
+   "wallMs": 1936,
+   "checks": [
+    {
+     "what": "old element silent and detached at once",
+     "ok": true
+    },
+    {
+     "what": "new source ready",
+     "ok": true
+    },
+    {
+     "what": "fresh state",
+     "ok": true
+    },
+    {
+     "what": "old element does not advance",
+     "ok": true
+    },
+    {
+     "what": "old position kept as history",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     24,
+     "el0:playing",
+     0
+    ],
+    [
+     1095,
+     "el0:emptied",
+     0
+    ],
+    [
+     1100,
+     "el1:loadedmetadata",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "07 source replacement during a pending seek",
+   "pass": true,
+   "wallMs": 868,
+   "checks": [
+    {
+     "what": "request dropped",
+     "ok": true
+    },
+    {
+     "what": "old element silent",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     9,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     23,
+     "request",
+     {
+      "id": 1,
+      "target": 50,
+      "reason": "time"
+     }
+    ],
+    [
+     24,
+     "el0:emptied",
+     0
+    ],
+    [
+     27,
+     "el1:loadedmetadata",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "08 source replacement during a pending play",
+   "pass": true,
+   "wallMs": 860,
+   "checks": [
+    {
+     "what": "nothing plays",
+     "ok": true
+    },
+    {
+     "what": "stale promise ignored",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     23,
+     "stale_play_resolution",
+     null
+    ],
+    [
+     23,
+     "el0:emptied",
+     0
+    ],
+    [
+     25,
+     "el1:loadedmetadata",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "09a buffering and recovery",
+   "pass": true,
+   "wallMs": 11773,
+   "checks": [
+    {
+     "what": "buffering seen",
+     "ok": true
+    },
+    {
+     "what": "highlight held, nothing offered",
+     "ok": true
+    },
+    {
+     "what": "resumes",
+     "ok": true
+    },
+    {
+     "what": "no false jump",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     23,
+     "el0:playing",
+     0
+    ],
+    [
+     5645,
+     "el0:waiting",
+     5.456921
+    ],
+    [
+     6523,
+     "el0:stalled",
+     5.456921
+    ],
+    [
+     10031,
+     "el0:playing",
+     5.526349
+    ]
+   ]
+  },
+  {
+   "name": "09b recovery exhaustion",
+   "pass": true,
+   "wallMs": 1062,
+   "checks": [
+    {
+     "what": "gives up",
+     "ok": true
+    },
+    {
+     "what": "bounded",
+     "ok": true
+    },
+    {
+     "what": "all released",
+     "ok": true
+    },
+    {
+     "what": "stays stopped",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:error",
+     0
+    ],
+    [
+     7,
+     "recover",
+     {
+      "attempt": 1,
+      "seconds": null
+     }
+    ],
+    [
+     7,
+     "el0:emptied",
+     0
+    ],
+    [
+     15,
+     "el1:error",
+     0
+    ],
+    [
+     15,
+     "recover",
+     {
+      "attempt": 2,
+      "seconds": null
+     }
+    ],
+    [
+     15,
+     "el1:emptied",
+     0
+    ],
+    [
+     20,
+     "el2:error",
+     0
+    ],
+    [
+     20,
+     "recover",
+     {
+      "attempt": 3,
+      "seconds": null
+     }
+    ],
+    [
+     20,
+     "el2:emptied",
+     0
+    ],
+    [
+     22,
+     "el3:error",
+     0
+    ],
+    [
+     22,
+     "recover",
+     {
+      "attempt": 4,
+      "seconds": null
+     }
+    ],
+    [
+     22,
+     "el3:emptied",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "09c recovery resumes at the legitimate position",
+   "pass": true,
+   "wallMs": 3958,
+   "checks": [
+    {
+     "what": "resumes playing",
+     "ok": true
+    },
+    {
+     "what": "from where the user was",
+     "ok": true
+    },
+    {
+     "what": "old element silent",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     27,
+     "el0:playing",
+     0
+    ],
+    [
+     3757,
+     "el0:error",
+     3.634456
+    ],
+    [
+     3757,
+     "recover",
+     {
+      "attempt": 1,
+      "seconds": 3.622234
+     }
+    ],
+    [
+     3757,
+     "el0:emptied",
+     0
+    ],
+    [
+     3759,
+     "el1:loadedmetadata",
+     0
+    ],
+    [
+     3759,
+     "request",
+     {
+      "id": 1,
+      "target": 3.622234,
+      "reason": "restore"
+     }
+    ],
+    [
+     3759,
+     "el1:seeking",
+     3.622234
+    ],
+    [
+     3760,
+     "el1:seeked",
+     3.622234
+    ],
+    [
+     3916,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 3.622234,
+      "landed": 3.622234
+     }
+    ],
+    [
+     3916,
+     "el1:playing",
+     3.622234
+    ]
+   ]
+  },
+  {
+   "name": "10 disposal",
+   "pass": true,
+   "wallMs": 2049,
+   "checks": [
+    {
+     "what": "silent at once",
+     "ok": true
+    },
+    {
+     "what": "controller says nothing more",
+     "ok": true
+    },
+    {
+     "what": "source released",
+     "ok": true
+    },
+    {
+     "what": "network connection closed",
+     "ok": true
+    },
+    {
+     "what": "commands refused",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     29,
+     "el0:playing",
+     0
+    ],
+    [
+     829,
+     "request",
+     {
+      "id": 1,
+      "target": 40,
+      "reason": "time"
+     }
+    ],
+    [
+     829,
+     "el0:emptied",
+     0
+    ],
+    [
+     2035,
+     "refused",
+     "destroyed"
+    ]
+   ]
+  },
+  {
+   "name": "11 mode change keeps a compatible request",
+   "pass": true,
+   "wallMs": 1251,
+   "checks": [
+    {
+     "what": "retained",
+     "ok": true
+    },
+    {
+     "what": "confirmed",
+     "ok": true
+    },
+    {
+     "what": "audio stream only",
+     "ok": true
+    },
+    {
+     "what": "time request retained into hybrid",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ],
+    [
+     837,
+     "request",
+     {
+      "id": 1,
+      "target": 21,
+      "reason": "phrase"
+     }
+    ],
+    [
+     837,
+     "el0:seeking",
+     21
+    ],
+    [
+     837,
+     "el0:waiting",
+     21
+    ],
+    [
+     846,
+     "el0:seeked",
+     21
+    ],
+    [
+     846,
+     "el0:playing",
+     21
+    ],
+    [
+     1024,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 21,
+      "landed": 21
+     }
+    ],
+    [
+     1044,
+     "request",
+     {
+      "id": 2,
+      "target": 30,
+      "reason": "time"
+     }
+    ],
+    [
+     1045,
+     "el0:seeking",
+     30
+    ],
+    [
+     1045,
+     "el0:waiting",
+     30
+    ],
+    [
+     1046,
+     "el0:seeked",
+     30
+    ],
+    [
+     1046,
+     "el0:playing",
+     30
+    ],
+    [
+     1206,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 30,
+      "landed": 30
+     }
+    ]
+   ]
+  },
+  {
+   "name": "12a external seek",
+   "pass": true,
+   "wallMs": 6470,
+   "checks": [
+    {
+     "what": "unverified",
+     "ok": true
+    },
+    {
+     "what": "nothing offered, no highlight, audio continues",
+     "ok": true
+    },
+    {
+     "what": "a controller request restores trust",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ],
+    [
+     3758,
+     "el0:seeking",
+     40
+    ],
+    [
+     3759,
+     "external_seek",
+     null
+    ],
+    [
+     3759,
+     "el0:waiting",
+     40
+    ],
+    [
+     3760,
+     "el0:seeked",
+     40
+    ],
+    [
+     3760,
+     "seeked_without_request",
+     null
+    ],
+    [
+     3760,
+     "el0:playing",
+     40
+    ],
+    [
+     6279,
+     "request",
+     {
+      "id": 1,
+      "target": 42.3261,
+      "reason": "external"
+     }
+    ],
+    [
+     6280,
+     "el0:seeking",
+     42.3261
+    ],
+    [
+     6280,
+     "el0:waiting",
+     42.3261
+    ],
+    [
+     6281,
+     "el0:seeked",
+     42.3261
+    ],
+    [
+     6281,
+     "el0:playing",
+     42.3261
+    ],
+    [
+     6440,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 42.3261,
+      "landed": 42.3261
+     }
+    ]
+   ]
+  },
+  {
+   "name": "12b external play and pause",
+   "pass": true,
+   "wallMs": 57,
+   "checks": [
+    {
+     "what": "followed",
+     "ok": true
+    },
+    {
+     "what": "followed",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ],
+    [
+     23,
+     "el0:pause",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "12c media session handlers",
+   "pass": true,
+   "wallMs": 390,
+   "checks": [
+    {
+     "what": "media session available",
+     "ok": true
+    },
+    {
+     "what": "actions accepted by the browser",
+     "ok": true
+    },
+    {
+     "what": "seekto confirmed as a request",
+     "ok": true
+    },
+    {
+     "what": "seekbackward",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     27,
+     "request",
+     {
+      "id": 1,
+      "target": 25,
+      "reason": "external"
+     }
+    ],
+    [
+     27,
+     "el0:seeking",
+     25
+    ],
+    [
+     29,
+     "el0:seeked",
+     25
+    ],
+    [
+     185,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 25,
+      "landed": 25
+     }
+    ],
+    [
+     199,
+     "request",
+     {
+      "id": 2,
+      "target": 15,
+      "reason": "external"
+     }
+    ],
+    [
+     199,
+     "el0:seeking",
+     15
+    ],
+    [
+     200,
+     "el0:seeked",
+     15
+    ],
+    [
+     357,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 15,
+      "landed": 15
+     }
+    ]
+   ]
+  },
+  {
+   "name": "13 five playback rates",
+   "pass": true,
+   "wallMs": 13284,
+   "checks": [
+    {
+     "what": "0.75x confirms the unscaled target",
+     "ok": true
+    },
+    {
+     "what": "0.75x really plays at that rate",
+     "ok": true
+    },
+    {
+     "what": "1x confirms the unscaled target",
+     "ok": true
+    },
+    {
+     "what": "1x really plays at that rate",
+     "ok": true
+    },
+    {
+     "what": "1.25x confirms the unscaled target",
+     "ok": true
+    },
+    {
+     "what": "1.25x really plays at that rate",
+     "ok": true
+    },
+    {
+     "what": "1.5x confirms the unscaled target",
+     "ok": true
+    },
+    {
+     "what": "1.5x really plays at that rate",
+     "ok": true
+    },
+    {
+     "what": "2x confirms the unscaled target",
+     "ok": true
+    },
+    {
+     "what": "2x really plays at that rate",
+     "ok": true
+    },
+    {
+     "what": "no false jump across live rate changes",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     10,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     25,
+     "request",
+     {
+      "id": 1,
+      "target": 10,
+      "reason": "time"
+     }
+    ],
+    [
+     26,
+     "el0:seeking",
+     10
+    ],
+    [
+     28,
+     "el0:seeked",
+     10
+    ],
+    [
+     195,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 10,
+      "landed": 10
+     }
+    ],
+    [
+     217,
+     "el0:playing",
+     10
+    ],
+    [
+     2240,
+     "el0:pause",
+     11.417935
+    ],
+    [
+     2260,
+     "request",
+     {
+      "id": 2,
+      "target": 10,
+      "reason": "time"
+     }
+    ],
+    [
+     2260,
+     "el0:seeking",
+     10
+    ],
+    [
+     2261,
+     "el0:seeked",
+     10
+    ],
+    [
+     2424,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 10,
+      "landed": 10
+     }
+    ],
+    [
+     2437,
+     "el0:playing",
+     10
+    ],
+    [
+     4463,
+     "el0:pause",
+     11.947286
+    ],
+    [
+     4483,
+     "request",
+     {
+      "id": 3,
+      "target": 10,
+      "reason": "time"
+     }
+    ],
+    [
+     4484,
+     "el0:seeking",
+     10
+    ],
+    [
+     4485,
+     "el0:seeked",
+     10
+    ],
+    [
+     4640,
+     "confirmed",
+     {
+      "id": 3,
+      "target": 10,
+      "landed": 10
+     }
+    ],
+    [
+     4652,
+     "el0:playing",
+     10
+    ],
+    [
+     6675,
+     "el0:pause",
+     12.386026
+    ],
+    [
+     6703,
+     "request",
+     {
+      "id": 4,
+      "target": 10,
+      "reason": "time"
+     }
+    ],
+    [
+     6703,
+     "el0:seeking",
+     10
+    ],
+    [
+     6704,
+     "el0:seeked",
+     10
+    ],
+    [
+     6856,
+     "confirmed",
+     {
+      "id": 4,
+      "target": 10,
+      "landed": 10
+     }
+    ],
+    [
+     6877,
+     "el0:playing",
+     10
+    ],
+    [
+     8897,
+     "el0:pause",
+     12.891951
+    ],
+    [
+     8918,
+     "request",
+     {
+      "id": 5,
+      "target": 10,
+      "reason": "time"
+     }
+    ],
+    [
+     8918,
+     "el0:seeking",
+     10
+    ],
+    [
+     8918,
+     "el0:seeked",
+     10
+    ],
+    [
+     9074,
+     "confirmed",
+     {
+      "id": 5,
+      "target": 10,
+      "landed": 10
+     }
+    ],
+    [
+     9095,
+     "el0:playing",
+     10
+    ],
+    [
+     11118,
+     "el0:pause",
+     13.849168
+    ],
+    [
+     11139,
+     "el0:playing",
+     13.891266
+    ]
+   ]
+  },
+  {
+   "name": "14 near the end of the file",
+   "pass": true,
+   "wallMs": 2318,
+   "checks": [
+    {
+     "what": "ends",
+     "ok": true
+    },
+    {
+     "what": "confirmed, no retry",
+     "ok": true
+    },
+    {
+     "what": "no restart loop",
+     "ok": true
+    },
+    {
+     "what": "clamped to the end",
+     "ok": true
+    },
+    {
+     "what": "play after the end restarts as a request",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ],
+    [
+     843,
+     "request",
+     {
+      "id": 1,
+      "target": 5.8,
+      "reason": "time"
+     }
+    ],
+    [
+     843,
+     "el0:seeking",
+     5.8
+    ],
+    [
+     843,
+     "el0:waiting",
+     5.8
+    ],
+    [
+     844,
+     "el0:seeked",
+     5.8
+    ],
+    [
+     844,
+     "el0:playing",
+     5.8
+    ],
+    [
+     1005,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 5.8,
+      "landed": 5.8
+     }
+    ],
+    [
+     1144,
+     "el0:pause",
+     6
+    ],
+    [
+     1144,
+     "el0:ended",
+     6
+    ],
+    [
+     1959,
+     "request",
+     {
+      "id": 2,
+      "target": 6,
+      "reason": "time"
+     }
+    ],
+    [
+     1959,
+     "el0:seeking",
+     6
+    ],
+    [
+     1960,
+     "el0:seeked",
+     6
+    ],
+    [
+     2116,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 6,
+      "landed": 6
+     }
+    ],
+    [
+     2127,
+     "request",
+     {
+      "id": 3,
+      "target": 0,
+      "reason": "replay"
+     }
+    ],
+    [
+     2128,
+     "el0:seeking",
+     0
+    ],
+    [
+     2128,
+     "el0:waiting",
+     0
+    ],
+    [
+     2129,
+     "el0:seeked",
+     0
+    ],
+    [
+     2129,
+     "el0:playing",
+     0
+    ],
+    [
+     2297,
+     "confirmed",
+     {
+      "id": 3,
+      "target": 0,
+      "landed": 0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "15 synchronization unavailable",
+   "pass": true,
+   "wallMs": 5905,
+   "checks": [
+    {
+     "what": "plays",
+     "ok": true
+    },
+    {
+     "what": "reported, no highlight",
+     "ok": true
+    },
+    {
+     "what": "audio only, no phrase",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     22,
+     "el0:playing",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "16 no fabricated zero target",
+   "pass": true,
+   "wallMs": 545,
+   "checks": [
+    {
+     "what": "refuses NaN",
+     "ok": true
+    },
+    {
+     "what": "refuses undefined",
+     "ok": true
+    },
+    {
+     "what": "refuses null",
+     "ok": true
+    },
+    {
+     "what": "refuses Infinity",
+     "ok": true
+    },
+    {
+     "what": "position untouched",
+     "ok": true
+    },
+    {
+     "what": "unknown bundle needs reconciliation",
+     "ok": true
+    },
+    {
+     "what": "no seek, reference kept",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     7,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     21,
+     "request",
+     {
+      "id": 1,
+      "target": 30,
+      "reason": "time"
+     }
+    ],
+    [
+     22,
+     "el0:seeking",
+     30
+    ],
+    [
+     25,
+     "el0:seeked",
+     30
+    ],
+    [
+     185,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 30,
+      "landed": 30
+     }
+    ],
+    [
+     199,
+     "refused",
+     "invalid_target"
+    ],
+    [
+     199,
+     "refused",
+     "invalid_target"
+    ],
+    [
+     199,
+     "refused",
+     "invalid_target"
+    ],
+    [
+     199,
+     "refused",
+     "invalid_target"
+    ],
+    [
+     500,
+     "el0:emptied",
+     0
+    ],
+    [
+     503,
+     "el1:loadedmetadata",
+     0
+    ],
+    [
+     503,
+     "reconciliation_required",
+     "missing_compatibility_evidence"
+    ]
+   ]
+  },
+  {
+   "name": "17 nothing eligible from an unconfirmed seek",
+   "pass": true,
+   "wallMs": 6238,
+   "checks": [
+    {
+     "what": "gives up and returns",
+     "ok": true
+    },
+    {
+     "what": "nothing offered",
+     "ok": true
+    },
+    {
+     "what": "one retry only",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     21,
+     "request",
+     {
+      "id": 1,
+      "target": 40,
+      "reason": "time"
+     }
+    ],
+    [
+     21,
+     "el0:seeking",
+     6
+    ],
+    [
+     21,
+     "foreign_seeking",
+     null
+    ],
+    [
+     22,
+     "el0:seeked",
+     6
+    ],
+    [
+     22,
+     "seeked_before_own_seeking",
+     null
+    ],
+    [
+     3038,
+     "reissue",
+     1
+    ],
+    [
+     3038,
+     "el0:seeking",
+     6
+    ],
+    [
+     3038,
+     "foreign_seeking",
+     null
+    ],
+    [
+     3039,
+     "el0:seeked",
+     6
+    ],
+    [
+     3039,
+     "seeked_before_own_seeking",
+     null
+    ],
+    [
+     3039,
+     "el0:ended",
+     6
+    ],
+    [
+     6039,
+     "unconfirmed",
+     1
+    ],
+    [
+     6039,
+     "request",
+     {
+      "id": 2,
+      "target": 0,
+      "reason": "recovery"
+     }
+    ],
+    [
+     6039,
+     "el0:seeking",
+     0
+    ],
+    [
+     6040,
+     "el0:seeked",
+     0
+    ],
+    [
+     6195,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 0,
+      "landed": 0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "18 recovery after a P-E cancellation",
+   "pass": true,
+   "wallMs": 6351,
+   "checks": [
+    {
+     "what": "cancelled and unverified",
+     "ok": true
+    },
+    {
+     "what": "trust returns without the user",
+     "ok": true
+    },
+    {
+     "what": "at the last legitimate position",
+     "ok": true
+    },
+    {
+     "what": "still playing, highlighted",
+     "ok": true
+    },
+    {
+     "what": "the cancelled target was never offered",
+     "ok": true
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     24,
+     "el0:playing",
+     0
+    ],
+    [
+     5356,
+     "request",
+     {
+      "id": 1,
+      "target": 50,
+      "reason": "phrase"
+     }
+    ],
+    [
+     5358,
+     "intent_cancelled",
+     1
+    ],
+    [
+     5358,
+     "request",
+     {
+      "id": 2,
+      "target": 5.239267,
+      "reason": "recovery"
+     }
+    ],
+    [
+     5358,
+     "el0:seeking",
+     5.239267
+    ],
+    [
+     5358,
+     "el0:waiting",
+     5.239267
+    ],
+    [
+     5358,
+     "el0:seeking",
+     5.239267
+    ],
+    [
+     5359,
+     "el0:seeked",
+     5.239267
+    ],
+    [
+     5359,
+     "el0:playing",
+     5.239267
+    ],
+    [
+     5518,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 5.239267,
+      "landed": 5.239267
+     }
+    ]
+   ]
+  },
+  {
+   "name": "X1 existing 250 ms offset compared with identity",
+   "pass": true,
+   "wallMs": 4377,
+   "checks": [
+    {
+     "what": "all confirmed",
+     "ok": true
+    },
+    {
+     "what": "paused landings resolve to the sought phrase either way",
+     "ok": true
+    }
+   ],
+   "comparison": [
+    {
+     "phrase": 1,
+     "kind": "identity",
+     "commanded": 3,
+     "reported": 3,
+     "error": 0,
+     "plainHighlight": 1
+    },
+    {
+     "phrase": 1,
+     "kind": "legacy",
+     "commanded": 3.25,
+     "reported": 3.25,
+     "error": 0,
+     "plainHighlight": 1
+    },
+    {
+     "phrase": 2,
+     "kind": "identity",
+     "commanded": 5,
+     "reported": 5,
+     "error": 0,
+     "plainHighlight": 2
+    },
+    {
+     "phrase": 2,
+     "kind": "legacy",
+     "commanded": 5.25,
+     "reported": 5.25,
+     "error": 0,
+     "plainHighlight": 2
+    },
+    {
+     "phrase": 3,
+     "kind": "identity",
+     "commanded": 7,
+     "reported": 7,
+     "error": 0,
+     "plainHighlight": 3
+    },
+    {
+     "phrase": 3,
+     "kind": "legacy",
+     "commanded": 7.25,
+     "reported": 7.25,
+     "error": 0,
+     "plainHighlight": 3
+    },
+    {
+     "phrase": 4,
+     "kind": "identity",
+     "commanded": 9,
+     "reported": 9,
+     "error": 0,
+     "plainHighlight": 4
+    },
+    {
+     "phrase": 4,
+     "kind": "legacy",
+     "commanded": 9.25,
+     "reported": 9.25,
+     "error": 0,
+     "plainHighlight": 4
+    },
+    {
+     "phrase": 5,
+     "kind": "identity",
+     "commanded": 11,
+     "reported": 11,
+     "error": 0,
+     "plainHighlight": 5
+    },
+    {
+     "phrase": 5,
+     "kind": "legacy",
+     "commanded": 11.25,
+     "reported": 11.25,
+     "error": 0,
+     "plainHighlight": 5
+    },
+    {
+     "phrase": 6,
+     "kind": "identity",
+     "commanded": 13,
+     "reported": 13,
+     "error": 0,
+     "plainHighlight": 6
+    },
+    {
+     "phrase": 6,
+     "kind": "legacy",
+     "commanded": 13.25,
+     "reported": 13.25,
+     "error": 0,
+     "plainHighlight": 6
+    },
+    {
+     "phrase": 7,
+     "kind": "identity",
+     "commanded": 15,
+     "reported": 15,
+     "error": 0,
+     "plainHighlight": 7
+    },
+    {
+     "phrase": 7,
+     "kind": "legacy",
+     "commanded": 15.25,
+     "reported": 15.25,
+     "error": 0,
+     "plainHighlight": 7
+    },
+    {
+     "phrase": 8,
+     "kind": "identity",
+     "commanded": 17,
+     "reported": 17,
+     "error": 0,
+     "plainHighlight": 8
+    },
+    {
+     "phrase": 8,
+     "kind": "legacy",
+     "commanded": 17.25,
+     "reported": 17.25,
+     "error": 0,
+     "plainHighlight": 8
+    },
+    {
+     "phrase": 9,
+     "kind": "identity",
+     "commanded": 19,
+     "reported": 19,
+     "error": 0,
+     "plainHighlight": 9
+    },
+    {
+     "phrase": 9,
+     "kind": "legacy",
+     "commanded": 19.25,
+     "reported": 19.25,
+     "error": 0,
+     "plainHighlight": 9
+    },
+    {
+     "phrase": 10,
+     "kind": "identity",
+     "commanded": 21,
+     "reported": 21,
+     "error": 0,
+     "plainHighlight": 10
+    },
+    {
+     "phrase": 10,
+     "kind": "legacy",
+     "commanded": 21.25,
+     "reported": 21.25,
+     "error": 0,
+     "plainHighlight": 10
+    },
+    {
+     "phrase": 11,
+     "kind": "identity",
+     "commanded": 23,
+     "reported": 23,
+     "error": 0,
+     "plainHighlight": 11
+    },
+    {
+     "phrase": 11,
+     "kind": "legacy",
+     "commanded": 23.25,
+     "reported": 23.25,
+     "error": 0,
+     "plainHighlight": 11
+    },
+    {
+     "phrase": 12,
+     "kind": "identity",
+     "commanded": 25,
+     "reported": 25,
+     "error": 0,
+     "plainHighlight": 12
+    },
+    {
+     "phrase": 12,
+     "kind": "legacy",
+     "commanded": 25.25,
+     "reported": 25.25,
+     "error": 0,
+     "plainHighlight": 12
+    }
+   ],
+   "trace": [
+    [
+     6,
+     "el0:loadedmetadata",
+     0
+    ],
+    [
+     24,
+     "request",
+     {
+      "id": 1,
+      "target": 3,
+      "reason": "time"
+     }
+    ],
+    [
+     24,
+     "el0:seeking",
+     3
+    ],
+    [
+     26,
+     "el0:seeked",
+     3
+    ],
+    [
+     180,
+     "confirmed",
+     {
+      "id": 1,
+      "target": 3,
+      "landed": 3
+     }
+    ],
+    [
+     207,
+     "request",
+     {
+      "id": 2,
+      "target": 3.25,
+      "reason": "time"
+     }
+    ],
+    [
+     207,
+     "el0:seeking",
+     3.25
+    ],
+    [
+     208,
+     "el0:seeked",
+     3.25
+    ],
+    [
+     368,
+     "confirmed",
+     {
+      "id": 2,
+      "target": 3.25,
+      "landed": 3.25
+     }
+    ],
+    [
+     391,
+     "request",
+     {
+      "id": 3,
+      "target": 5,
+      "reason": "time"
+     }
+    ],
+    [
+     391,
+     "el0:seeking",
+     5
+    ],
+    [
+     392,
+     "el0:seeked",
+     5
+    ],
+    [
+     543,
+     "confirmed",
+     {
+      "id": 3,
+      "target": 5,
+      "landed": 5
+     }
+    ],
+    [
+     551,
+     "request",
+     {
+      "id": 4,
+      "target": 5.25,
+      "reason": "time"
+     }
+    ],
+    [
+     551,
+     "el0:seeking",
+     5.25
+    ],
+    [
+     552,
+     "el0:seeked",
+     5.25
+    ],
+    [
+     741,
+     "confirmed",
+     {
+      "id": 4,
+      "target": 5.25,
+      "landed": 5.25
+     }
+    ],
+    [
+     741,
+     "request",
+     {
+      "id": 5,
+      "target": 7,
+      "reason": "time"
+     }
+    ],
+    [
+     741,
+     "el0:seeking",
+     7
+    ],
+    [
+     743,
+     "el0:seeked",
+     7
+    ],
+    [
+     942,
+     "confirmed",
+     {
+      "id": 5,
+      "target": 7,
+      "landed": 7
+     }
+    ],
+    [
+     963,
+     "request",
+     {
+      "id": 6,
+      "target": 7.25,
+      "reason": "time"
+     }
+    ],
+    [
+     963,
+     "el0:seeking",
+     7.25
+    ],
+    [
+     964,
+     "el0:seeked",
+     7.25
+    ],
+    [
+     1124,
+     "confirmed",
+     {
+      "id": 6,
+      "target": 7.25,
+      "landed": 7.25
+     }
+    ],
+    [
+     1151,
+     "request",
+     {
+      "id": 7,
+      "target": 9,
+      "reason": "time"
+     }
+    ],
+    [
+     1151,
+     "el0:seeking",
+     9
+    ],
+    [
+     1152,
+     "el0:seeked",
+     9
+    ],
+    [
+     1312,
+     "confirmed",
+     {
+      "id": 7,
+      "target": 9,
+      "landed": 9
+     }
+    ],
+    [
+     1325,
+     "request",
+     {
+      "id": 8,
+      "target": 9.25,
+      "reason": "time"
+     }
+    ],
+    [
+     1325,
+     "el0:seeking",
+     9.25
+    ],
+    [
+     1326,
+     "el0:seeked",
+     9.25
+    ],
+    [
+     1485,
+     "confirmed",
+     {
+      "id": 8,
+      "target": 9.25,
+      "landed": 9.25
+     }
+    ],
+    [
+     1509,
+     "request",
+     {
+      "id": 9,
+      "target": 11,
+      "reason": "time"
+     }
+    ],
+    [
+     1509,
+     "el0:seeking",
+     11
+    ],
+    [
+     1511,
+     "el0:seeked",
+     11
+    ],
+    [
+     1664,
+     "confirmed",
+     {
+      "id": 9,
+      "target": 11,
+      "landed": 11
+     }
+    ],
+    [
+     1677,
+     "request",
+     {
+      "id": 10,
+      "target": 11.25,
+      "reason": "time"
+     }
+    ],
+    [
+     1677,
+     "el0:seeking",
+     11.25
+    ],
+    [
+     1678,
+     "el0:seeked",
+     11.25
+    ],
+    [
+     1830,
+     "confirmed",
+     {
+      "id": 10,
+      "target": 11.25,
+      "landed": 11.25
+     }
+    ],
+    [
+     1842,
+     "request",
+     {
+      "id": 11,
+      "target": 13,
+      "reason": "time"
+     }
+    ],
+    [
+     1842,
+     "el0:seeking",
+     13
+    ],
+    [
+     1843,
+     "el0:seeked",
+     13
+    ],
+    [
+     2006,
+     "confirmed",
+     {
+      "id": 11,
+      "target": 13,
+      "landed": 13
+     }
+    ],
+    [
+     2015,
+     "request",
+     {
+      "id": 12,
+      "target": 13.25,
+      "reason": "time"
+     }
+    ],
+    [
+     2015,
+     "el0:seeking",
+     13.25
+    ],
+    [
+     2018,
+     "el0:seeked",
+     13.25
+    ],
+    [
+     2174,
+     "confirmed",
+     {
+      "id": 12,
+      "target": 13.25,
+      "landed": 13.25
+     }
+    ],
+    [
+     2186,
+     "request",
+     {
+      "id": 13,
+      "target": 15,
+      "reason": "time"
+     }
+    ],
+    [
+     2186,
+     "el0:seeking",
+     15
+    ],
+    [
+     2187,
+     "el0:seeked",
+     15
+    ],
+    [
+     2341,
+     "confirmed",
+     {
+      "id": 13,
+      "target": 15,
+      "landed": 15
+     }
+    ],
+    [
+     2358,
+     "request",
+     {
+      "id": 14,
+      "target": 15.25,
+      "reason": "time"
+     }
+    ],
+    [
+     2358,
+     "el0:seeking",
+     15.25
+    ],
+    [
+     2360,
+     "el0:seeked",
+     15.25
+    ],
+    [
+     2515,
+     "confirmed",
+     {
+      "id": 14,
+      "target": 15.25,
+      "landed": 15.25
+     }
+    ],
+    [
+     2535,
+     "request",
+     {
+      "id": 15,
+      "target": 17,
+      "reason": "time"
+     }
+    ],
+    [
+     2535,
+     "el0:seeking",
+     17
+    ],
+    [
+     2536,
+     "el0:seeked",
+     17
+    ]
+   ]
+  }
+ ],
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.7727.15 Safari/537.36",
+ "capabilities": {
+  "play": "resolved",
+  "ms": 1535,
+  "advanced": 1.453354,
+  "mp3": "probably",
+  "mediaSession": true
+ }
+}

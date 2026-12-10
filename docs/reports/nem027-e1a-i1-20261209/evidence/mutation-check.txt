@@ -1,0 +1,88 @@
+# Full run, 73 mutants. Four were open: two did not compile (S23, S27) and two survived (I08, I13).
+S01-confirm-without-settle => web: killed (2); mobile: killed (2)
+S02-confirm-without-own-seeking => web: killed (1); mobile: killed (1)
+S03-landing-not-checked => web: killed (2); mobile: killed (2)
+S04-observation-confirms-estimate => web: killed (1); mobile: killed (3)
+S05-unbounded-reissue => web: killed (9); mobile: killed (7)
+S06-unbounded-recovery => web: killed (33); mobile: killed (4)
+S07-restore-resets-recovery-count => web: killed (1); mobile: killed (1)
+S08-stale-events-accepted => web: killed (4); mobile: killed (4)
+S09-old-media-not-released => web: killed (3); mobile: killed (4)
+S10-new-source-does-not-wait => web: killed (2); mobile: killed (3)
+S11-external-seek-trusted => web: killed (1); mobile: killed (1)
+S12-jump-trusted => web: killed (2); mobile: killed (2)
+S13-cancel-keeps-trust => web: killed (1); mobile: killed (1)
+S14-cancel-without-recovery => web: killed (3); mobile: killed (3)
+S16-incompatible-intent-kept => web: killed (4); mobile: killed (4)
+S18-invalid-target-becomes-zero => web: killed (5); mobile: killed (5)
+S19-eligible-while-pending => web: killed (1); mobile: killed (1)
+S21-eligible-when-unverified => web: killed (4); mobile: killed (4)
+S22-audio-only-moves-reading => web: killed (4); mobile: killed (2)
+S23-pre-narration-highlight => web: TS-ERROR; mobile: TS-ERROR
+S24-hidden-offset => web: killed (80); mobile: killed (70)
+S26-restore-plays-early => web: killed (1); mobile: killed (1)
+S28-late-pause-obeyed => web: killed (1); mobile: killed (1)
+S31-phrase-from-other-map-accepted => web: killed (1); mobile: killed (1)
+C01-descriptor-field-ignored => web: killed (4); mobile: killed (4)
+C02-approval-not-checked => web: killed (2); mobile: killed (2)
+C03-timeline-not-checked => web: killed (1); mobile: killed (1)
+C04-range-not-checked => web: killed (3); mobile: killed (3)
+W01-release-keeps-source => web: killed (2)
+W02-release-keeps-listeners => web: killed (1)
+W03-session-zero-fallback => web: killed (1)
+X01-acceptance-is-landing => mobile: killed (1)
+X02-silent-death-unnoticed => mobile: killed (2)
+X03-call-is-fatal => mobile: killed (2)
+X04-leak-when-released-loading => mobile: killed (2)
+X05-interrupted-seek-fatal => mobile: killed (1)
+X06-default-tolerance => mobile: killed (2)
+X07-unload-unbounded => mobile: killed (1)
+X08-seek-status-dropped => mobile: killed (5)
+S15-distrusted-highlight-kept => web: killed (5); mobile: killed (4)
+S17-clamp-to-engine-duration => web: killed (2); mobile: killed (2)
+S20-eligible-while-buffering => web: killed (2); mobile: killed (4)
+S27-saved-position-lost-on-load-error => web: TS-ERROR; mobile: TS-ERROR
+S29-replay-at-end-missing => web: killed (3); mobile: killed (2)
+S30-burst-rebased => web: killed (1); mobile: killed (1)
+S32-landing-phrase-ignored => web: killed (1); mobile: killed (1)
+I01-engine-claim-believed (WebKit) => web: killed (3); mobile: killed (2)
+I02-claim-of-data-believed (Firefox) => web: killed (1); mobile: killed (1)
+I03-failed-seek-does-not-return => web: killed (6); mobile: killed (3)
+I04-return-is-unbounded => web: killed (5); mobile: killed (5)
+I05-unearned-start-counts-as-progress => web: killed (2); mobile: killed (2)
+I06-lost-position-not-reported => web: killed (2); mobile: killed (2)
+I07-landing-without-data-offered => web: killed (1); mobile: killed (1)
+I08-play-past-a-wrong-length-restarts => web: SURVIVED; mobile: SURVIVED
+I09-unsafe-identity-saved => web: killed (1); mobile: killed (1)
+I10-steps-ignore-the-request-in-flight (SC-2) => web: killed (3); mobile: killed (1)
+I11-degraded-keeps-phrase-steps => web: killed (1); mobile: killed (1)
+I12-changed-map-trusted => web: killed (3); mobile: killed (1)
+I13-refused-target-still-plays => web: SURVIVED; mobile: SURVIVED
+I14-choice-before-ready-forgotten => web: killed (1); mobile: killed (5)
+I15-player-not-destroyed => web: killed (1); mobile: killed (1)
+I16-text-only-audio-moves-reading => web: killed (2); mobile: SURVIVED
+I17-web-saves-without-reading-stream => web: killed (2)
+I18-web-opening-saves => web: killed (1)
+I19-web-save-postponed-for-ever => web: killed (1)
+I20-web-place-lost-on-close => web: killed (1)
+I21-web-resume-from-loading-place => web: killed (1)
+I22-mobile-plays-the-storage-key => mobile: killed (2)
+I23-mobile-tap-saves-the-request => mobile: killed (1)
+I24-mobile-accepted-place-stays-queued => mobile: killed (1)
+I25-mobile-old-answer-marks-newer => mobile: killed (1)
+I26-mobile-follows-a-place-from-another-map => mobile: killed (3)
+I27-mobile-highlight-by-canonical-index => mobile: killed (1)
+Result: 73 mutants; not killed: [('S23-pre-narration-highlight', 'web'), ('S23-pre-narration-highlight', 'mobile'), ('S27-saved-position-lost-on-load-error', 'web'), ('S27-saved-position-lost-on-load-error', 'mobile'), ('I08-play-past-a-wrong-length-restarts', 'web'), ('I08-play-past-a-wrong-length-restarts', 'mobile'), ('I13-refused-target-still-plays', 'web'), ('I13-refused-target-still-plays', 'mobile'), ('I16-text-only-audio-moves-reading', 'mobile')]
+
+real	28m40.749s
+user	36m13.912s
+sys	2m42.231s
+
+# After two new tests and two corrected patterns; the source code did not change in between.
+S23-pre-narration-highlight => web: killed (6); mobile: killed (6)
+S27-saved-position-lost-on-load-error => web: TS-ERROR; mobile: TS-ERROR
+I08-play-past-a-wrong-length-restarts => web: killed (1); mobile: killed (1)
+I13-refused-target-still-plays => web: killed (1); mobile: killed (1)
+Result: 4 mutants; not killed: [('S27-saved-position-lost-on-load-error', 'web'), ('S27-saved-position-lost-on-load-error', 'mobile')]
+S27-saved-position-lost-on-load-error => web: killed (2); mobile: killed (2)
+Result: 1 mutants; not killed: none

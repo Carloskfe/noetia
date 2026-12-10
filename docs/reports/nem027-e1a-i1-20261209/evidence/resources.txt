@@ -1,0 +1,8 @@
+Local only, one heavy job at a time. Nothing downloaded. Browser containers ran with --network none, limited to 2 GiB.
+Whole reader per engine: 1.5 to 4.5 min. Controller harness per engine: 1.5 to 2 min. About 60 min of browser time in all, including probes.
+Mutation check: 73 mutants, 28 min 41 s, plus short re-runs. Next build: about 40 s, five times.
+Firefox only: a private PipeWire null output from packages already on this machine, stopped after each run.
+full jest suite: PASS tests/unit/screens/PaywallScreen.spec.ts
+full jest suite:   PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                                                                                                       
+full jest suite: wall 13.15 s maxrss 644968 KiB
+full jest suite: wall 25.04 s maxrss 1049320 KiB
