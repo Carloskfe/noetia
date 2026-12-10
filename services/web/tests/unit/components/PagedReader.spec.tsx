@@ -62,3 +62,19 @@ it('reports the first phrase of the new page while it is still sliding in', asyn
   await turn('ArrowLeft', -400);
   expect(reported.at(-1)).toBe(3);
 });
+
+it.each([[400, 0], [1000, 2]])('the page is as wide as the text really has, at %s px', async (width, border) => {
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => width });
+  const refs = { current: [] as (HTMLElement | null)[] };
+  act(() => root.render(
+    <PagedReader phrases={phrases} phraseRefs={refs} fontSizeClass="" dark={false} getSpanClass={() => ''} onPhraseClick={() => {}}
+      onPhraseContextMenu={() => {}} onPagePhraseChange={() => {}} followActive={false} activePhraseIndex={-1} />,
+  ));
+  await frame();
+  const content = box.querySelector<HTMLElement>('[style*="column"]')!;
+  const card = content.parentElement!;
+  const px = (v: string) => parseFloat(v) || 0;
+
+  expect(card.className.split(" ").includes("border")).toBe(border === 2);
+  expect(px(content.style.columnWidth)).toBe(px(card.style.width) - px(card.style.paddingLeft) - px(card.style.paddingRight) - border);
+});

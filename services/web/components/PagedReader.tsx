@@ -107,7 +107,8 @@ export default function PagedReader({
     setFramed(isFramed);
     setInnerX(ix);
     setFrameWidth(frameW);
-    setPageWidth(Math.max(0, frameW - 2 * ix));
+    // The framed card has a 1px border on each side. Ignoring it shifts the text by 2px more on every page.
+    setPageWidth(Math.max(0, frameW - 2 * ix - (isFramed ? 2 : 0)));
   }, []);
 
   useEffect(() => {

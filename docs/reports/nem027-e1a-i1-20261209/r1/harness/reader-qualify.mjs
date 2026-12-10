@@ -451,9 +451,11 @@ const scenarios = {
     const long = []; for (let i = 0; i < 400; i += 1) long.push({ index: i, text: `Frase${i}. Texto de relleno para que el libro tenga varias páginas de verdad. `, type: 'text', startTime: i * 0.15, endTime: (i + 1) * 0.15 });
     const r = await open({ phrases: long, saved: 200 });
     await sleep(1000);
-    await r.page.getByRole('button', { name: copy.es.nav.increaseFontSize }).click();
-    await sleep(2500);
-    ok('a larger font saves nothing', same(r.writes(), []), r.writes());
+    const drift = await r.page.evaluate(() => {
+      const c = [...document.querySelectorAll('div')].find((d) => d.style.columnWidth); const left = c.getBoundingClientRect().left; const pitch = parseFloat(c.style.columnWidth) + parseFloat(c.style.columnGap);
+      return Math.max(...[...c.querySelectorAll('p')].flatMap((p) => [...p.getClientRects()]).map((b) => { const m = (b.left - left) % pitch; return Math.min(m, pitch - m); }));
+    });
+    ok('pages do not drift sideways', drift < 1, drift);
     await r.page.keyboard.press('ArrowRight');
     await sleep(2500);
     const read = r.writes();
@@ -468,6 +470,14 @@ const scenarios = {
     await r.label('fromStart').click();
     await sleep(3500);
     ok('no older page after the newer listening place', r.writes()[2] === read[0] && r.writes().slice(3).every((w) => w < read[0]) && r.writes().length > 3, r.writes());
+    return r;
+  },
+  async 'R8 a larger font on a book just opened'(ok) {
+    const r = await open({ saved: 9 });
+    await sleep(1000);
+    await r.page.getByRole('button', { name: copy.es.nav.increaseFontSize }).click();
+    await sleep(2500);
+    ok('a larger font saves nothing', same(r.writes(), []), r.writes());
     return r;
   },
   async 'R5 another book during a write'(ok) {
