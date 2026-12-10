@@ -276,6 +276,18 @@ describe('mode transitions and text-only reading', () => {
     expect(seeks()).toEqual([]);
   });
 
+  it('a step left unanswered when the player closes does not scroll the next session', async () => {
+    await open(BOOK);
+    await startAudio();
+    playbackAt(16, false);
+    press('forward');
+    bar().props.onClose();
+    await host.settle();
+    await startAudio();
+    playbackAt(13, false);
+    expect(mockScrollToIndex).not.toHaveBeenCalled();
+  });
+
   it('works without an audio file', async () => {
     await open(BOOK, { audio: null });
     tap(3);

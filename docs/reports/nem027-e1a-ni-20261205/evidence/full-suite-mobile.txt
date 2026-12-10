@@ -1,0 +1,44 @@
+# mobile: full suite with coverage, 2026-12-09. Exit is non-zero only because of the pre-existing global coverage thresholds.
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/screens/ReaderScreen.navigation.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+PASS tests/unit/hooks/useAudioPlayer.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+All files                 |   47.95 |    39.34 |   33.25 |   49.63 |                                                                                                               
+  AudioPlayerBar.tsx      |      76 |    87.87 |      40 |   79.16 | 85-106                                                                                                        
+  useAudioPlayer.ts       |   90.47 |       76 |   73.33 |      92 | 106,126,138-139,148-149                                                                                       
+  phrase-navigation.ts    |     100 |      100 |     100 |     100 |                                                                                                               
+  reader-mode.ts          |     100 |      100 |     100 |     100 |                                                                                                               
+  reader-navigation.ts    |     100 |      100 |     100 |     100 |                                                                                                               
+  PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                                                                                                         
+  ReaderScreen.tsx        |   58.19 |    53.38 |   35.29 |   61.72 | 96-98,115-120,127-128,142-144,186-189,194-203,208-224,229-247,272,288-293,303,312-326,337-340,358-367,412-514 
+Jest: "global" coverage threshold for statements (80%) not met: 47.95%
+Jest: "global" coverage threshold for branches (80%) not met: 39.34%
+Jest: "global" coverage threshold for lines (80%) not met: 49.63%
+Jest: "global" coverage threshold for functions (80%) not met: 33.25%
+Test Suites: 28 passed, 28 total
+Tests:       536 passed, 536 total
+wall 7.83 s maxrss 442976 KiB

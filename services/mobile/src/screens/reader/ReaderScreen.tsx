@@ -167,9 +167,11 @@ export function ReaderScreen() {
     }
   }, [audio.isLoaded, savedIndex, phrases, navigator]);
 
-  // Reset the one-shot guard when audio mode is closed so the next session seeks correctly.
+  // Reset the one-shot guards when audio mode is closed so the next session seeks correctly.
   useEffect(() => {
-    if (!audioMode) audioSeekOnLoadDone.current = false;
+    if (audioMode) return;
+    audioSeekOnLoadDone.current = false;
+    followStep.current = false;
   }, [audioMode]);
 
   const trackProgress = useCallback((phraseIndex: number) => {
