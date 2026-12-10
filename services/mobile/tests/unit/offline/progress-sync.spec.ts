@@ -213,3 +213,14 @@ it('a full storage does not stop sending', async () => {
   await settle(100);
   expect(server.log).toEqual([`ana:${book}=5`]);
 });
+
+it('a slow storage is waited for: what is sent is always stored first', async () => {
+  let storeIt: () => void = () => {};
+  (AsyncStorage.setItem as jest.Mock).mockImplementationOnce((k: string, v: string) => new Promise<void>((r) => { storeIt = () => { store[k] = v; r(); }; }));
+  openProgress(book).record(5, 0);
+  await settle(100);
+  expect(global.fetch).not.toHaveBeenCalled();
+  storeIt();
+  await settle(100);
+  expect(server.log).toEqual([`ana:${book}=5`]);
+});
