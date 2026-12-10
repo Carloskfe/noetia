@@ -432,6 +432,7 @@ const scenarios = {
     await r.until(async () => api.arrived.length === 1, 5000);
     await r.label('backTwoPhrases').click(); // backward is newer
     await r.until(async () => (await r.lit())[0] < 9);
+    await sleep(600); // WebKit: a place counts once the audio has moved
     await r.toggle();
     await sleep(800);
     ok('waits', api.arrived.length === 1, api.arrived);

@@ -1,10 +1,11 @@
-"""NEM-027 E-1A-I1 mutation check: the E-1A-S1 defects on the integrated controller (S*, C*, W*, X*; patterns updated where
+"""NEM-027 E-1A-I1-R1 mutation check, extending E-1A-I1 with R*. Cases whose code R1 replaced are marked (R1). Original: the E-1A-S1 defects on the integrated controller (S*, C*, W*, X*; patterns updated where
 the code moved) and new defects in the integration (I*). Run from the repository root; optional arguments select ids.
 Mirrored files are mutated on both platforms, so byte parity cannot be what kills a mutant. Files are always restored."""
-import re, subprocess, sys
+import os, re, signal, subprocess, sys
 G=['services/web/lib/playback/reader-playback.ts','services/mobile/src/lib/playback/reader-playback.ts']
 U=['services/web/lib/playback/use-reader-playback.ts','services/mobile/src/lib/playback/use-reader-playback.ts']
 P=['services/web/app/(reader)/reader/[id]/page.tsx']; T=['services/mobile/src/screens/reader/ReaderScreen.tsx']
+WR=['services/web/lib/progress-writer.ts','services/mobile/src/lib/progress-writer.ts']; Y=['services/mobile/src/offline/progress-sync.ts']; Z=['services/mobile/src/offline/progress-storage.ts']
 K=['services/web/lib/playback/seek-controller.ts','services/mobile/src/lib/playback/seek-controller.ts']
 Q=['services/web/lib/playback/compatibility.ts','services/mobile/src/lib/playback/compatibility.ts']
 W=['services/web/lib/playback/web-media-adapter.ts']; X=['services/mobile/src/lib/playback/expo-av-adapter.ts']
@@ -67,27 +68,69 @@ M=[
 ('I09-unsafe-identity-saved',K,"const phrase = this.highlight?.phraseIndex == null ? null : this.highlight;","const phrase = this.highlight;"),
 ('I10-steps-ignore-the-request-in-flight (SC-2)',G,"return snapshot.logicalPhrase?.position ?? -1;","return snapshot.highlight?.position ?? -1;"),
 ('I11-degraded-keeps-phrase-steps',G,"mode === 'hybrid' && snapshot.synchronization === 'unavailable' ? 'audio-only' : mode","mode"),
-('I12-changed-map-trusted',G,"return changed <= saved ? 'ready' : 'review';","return 'ready';"),
 ('I13-refused-target-still-plays',U,"      return; // refused for another reason: nothing moves, and nothing starts playing elsewhere","      if (play) c.play();\n      return;"),
 ('I14-choice-before-ready-forgotten',U,"if (result.reason === 'not_ready') waiting.current = { target, play };",""),
 ('I15-player-not-destroyed',U,"      c.destroy();\n",""),
 ('I16-text-only-audio-moves-reading',U,"(mode === 'hybrid' ? 'hybrid' : 'audio-only')","'hybrid' as const"),
-('I17-web-saves-without-reading-stream',P,"if (position.phraseIndex === null || !position.streams.includes('reading')) return;","if (position.phraseIndex === null) return;"),
-('I18-web-opening-saves',P,"      if (!readerActedRef.current) return;\n",""),
-('I19-web-save-postponed-for-ever',P,"const timer = listenedRef.current?.timer ?? setTimeout(flushListened, 2000);","if (listenedRef.current) clearTimeout(listenedRef.current.timer);\n    const timer = setTimeout(flushListened, 2000);"),
-('I20-web-place-lost-on-close',P,"    window.addEventListener('pagehide', flushListened);\n",""),
-('I21-web-resume-from-loading-place',P,"    setPlace({ index: phraseIndex, savedAt: 'this-visit' });\n",""),
+('I17-web-saves-without-reading-stream (R1)',P,"position.phraseIndex !== null && position.streams.includes('reading')","position.phraseIndex !== null"),
 ('I22-mobile-plays-the-storage-key',T,"book?.audioStreamUrl ?? book?.audioFileUrl ?? null","(book as any)?.audioStreamKey ?? null"),
-('I23-mobile-tap-saves-the-request',T,"    setNeedsReview(false);\n    playback.goTo(outcome.target, false);\n  }, [audioMode, playback","    setNeedsReview(false);\n    trackProgress(item.index);\n    playback.goTo(outcome.target, false);\n  }, [audioMode, playback"),
-('I24-mobile-accepted-place-stays-queued',T,"(write === latestWrite.current ? markProgressSynced(bookId) : undefined)","undefined"),
-('I25-mobile-old-answer-marks-newer',T,"(write === latestWrite.current ? markProgressSynced(bookId) : undefined)","markProgressSynced(bookId)"),
-('I26-mobile-follows-a-place-from-another-map',T,"if (saved === 'ready' && outcome.kind === 'target')","if (outcome.kind === 'target')"),
 ('I27-mobile-highlight-by-canonical-index',T,"activePhraseIndex === index;","activePhraseIndex === item.index;"),
+('I12-changed-map-trusted (R1)',G,"return place.source === loaded ? 'current' : 'unverified';","return 'current';"),
+('I18-web-opening-saves (R1)',P,"if (!readerActedRef.current) return;\n      timer","timer"),
+('I19-save-postponed-for-ever (R1)',WR,"else this.timer ??= setTimeout(","else if (this.stopTimer(), true) this.timer = setTimeout("),
+('I20-web-place-lost-on-close (R1)',P,"    window.addEventListener('pagehide', leave);\n",""),
+('I21-web-resume-from-loading-place (R1)',P,"if (progressRef.current?.record(phraseIndex, delayMs)) setPlace({ index: phraseIndex, source: bundle });","progressRef.current?.record(phraseIndex, delayMs);"),
+('I23-mobile-tap-saves-the-request (R1)',T,"    setPlaceToCheck(null);\n    playback.goTo(outcome.target, false);\n  }, [audioMode, playback","    setPlaceToCheck(null);\n    trackProgress(item.index);\n    playback.goTo(outcome.target, false);\n  }, [audioMode, playback"),
+('I24-mobile-accepted-place-stays-queued (R1)',Y,"        markProgressSynced({ account, bookId, intentId: id }).catch(() => {});\n",""),
+('I25-stale-acknowledgement (R1)',Z,"    if (stored && stored.intentId !== intentId) return;\n",""),
+('I26-automatic-unverified-restore-mobile (R1)',T,"if (standing === 'unverified') setPlaceToCheck(outcome.target);\n    else if","if"),
+('R01-dates-make-it-trusted',G,"  return { index: r.phraseIndex, identity: null };","  return r.updatedAt ? ({ index: r.phraseIndex, trusted: true } as any) : { index: r.phraseIndex, identity: null };"),
+('R02-automatic-unverified-restore-web',P,"  const placeUnverified = placeStanding === 'unverified';","  const placeUnverified = placeStanding === 'unverified';\n  useEffect(() => { if (placeUnverified) goTo(placeOutcome, false); });"),
+('R03-unverified-shown-as-certain-web',P,"  const placeUnverified = placeStanding === 'unverified';","  const placeUnverified = false;"),
+('R04-play-does-not-wait-web',P,"disabled={playAwaitsChoice}","disabled={false}"),
+('R05-play-does-not-wait-mobile',T,"isLoaded={!placeToCheck && (snapshot","isLoaded={(snapshot"),
+('R06-phrase-not-quoted-web',P,"{phrases[placeTarget].text}",""),
+('R07-bare-zero-is-a-place',G,"  if (!recorded && (r.phraseIndex === 0 || r.phraseIndex === undefined || r.phraseIndex === null)) return null;\n",""),
+('R08-phrase-zero-is-nothing',G,"  const recorded = Boolean(r.id) || Boolean(r.updatedAt);","  const recorded = r.phraseIndex !== 0 && (Boolean(r.id) || Boolean(r.updatedAt));"),
+('R09-nearest-phrase-opened',G,"phrases[index]?.index === index ? index : null;","phrases.length > 0 ? Math.min(index, phrases.length - 1) : null;"),
+('R10-other-identity-accepted',G,"  return same ? 'verified' : 'invalid';","  return same || place.identity ? 'verified' : 'invalid';"),
+('R11-no-2x-button',['services/web/lib/reader-preferences.ts'],"[0.75, 1, 1.25, 1.5, 2]","[0.75, 1, 1.25, 1.5]"),
+('R12-chosen-speed-not-marked',['services/web/components/SpeedSelector.tsx'],"aria-pressed={speed === s}","aria-pressed={false}"),
+('R13-two-requests-at-once',WR,"    if (this.underWay.size > 0) return;\n",""),
+('R14-stale-ack-covers-newer',WR,"    this.confirmed = entry.order;","    this.confirmed = this.order;"),
+('R15-stored-position-replaces-newer',WR,"if (!this.latest) this.latest = { ...intent","this.latest = { ...intent"),
+('R16-furthest-wins',WR,"    this.latest = { id: newId(), phraseIndex,","    if (this.latest && this.latest.phraseIndex > phraseIndex) return;\n    this.latest = { id: newId(), phraseIndex,"),
+('R17-failed-position-forgotten',WR,"      () => finish(this.latest !== entry), // a failed","      () => { this.confirmed = Math.max(this.confirmed, entry.order); finish(this.latest !== entry); }, // a failed"),
+('R18-failed-position-loops',WR,"      () => finish(this.latest !== entry), // a failed","      () => finish(true), // a failed"),
+('R19-hung-request-blocks',WR,"setTimeout(() => finish(this.latest !== entry), SEND_LIMIT_MS)","setTimeout(() => {}, SEND_LIMIT_MS)"),
+('R20-late-old-request-not-repaired',WR,"      this.confirmed = latest.order - 1;\n",""),
+('R21-closing-waits-for-its-turn',WR,"    if (this.unsent() && !this.underWay.has(this.latest as Entry)) this.start(this.latest as Entry);","    void this.flush();"),
+('R22-web-other-account-written',['services/web/lib/progress-sync.ts'],"        if (currentAccount() !== account) throw new Error('account changed');\n",""),
+('R23-web-renewed-token-of-other',['services/web/lib/api.ts'],"  if (account !== undefined && accountOf(token) !== account) throw new Error('account changed');\n",""),
+('R24-mobile-other-account-written',['services/mobile/src/api/client.ts'],"  if (account !== undefined && accountOf(token) !== account) throw new Error('account changed');\n",""),
+('R25-queue-shared-by-accounts',Z,"const unsyncedKey = (account: string) => `noetia_unsynced_progress_${account}`;","const unsyncedKey = (_account: string) => 'noetia_unsynced_progress';"),
+('R26-sent-position-replayed',Z,"if (p && !p.synced) results.push(p);","if (p) results.push(p);"),
+('R27-storage-changes-overlap',Z,"  const result = turn.then(run);","  const result = run();"),
+('R28-sent-before-stored',Y,"        await stored;\n",""),
+('R29-replay-runs-twice',['services/mobile/src/offline/sync.ts'],"  running ??= replay(client)","  running = replay(client)"),
+('R30-left-web-reader-still-records',['services/web/lib/progress-sync.ts'],"      open = false;\n",""),
+('R31-left-mobile-reader-still-records',Y,"      open = false;\n",""),
+('R32-book-change-keeps-reader',P,"<BookReader key={id} bookId={id} />","<BookReader bookId={id} />"),
+('R33-mobile-book-change-keeps-reader',T,"<BookReader key={bookId} ","<BookReader "),
+('R34-new-layout-counts-as-reading',P,"    readerActedRef.current = false;\n",""),
+('R35-buttons-count-as-reading',P,"if (!around) readerActedRef","readerActedRef"),
+('R36-outgoing-page-reported',['services/web/components/PagedReader.tsx'],"(contentRef.current?.getBoundingClientRect().left ?? 0)","(20 - pageRef.current * (pageWidthRef.current + GAP))"),
+('R37-page-drift',['services/web/components/PagedReader.tsx']," - (isFramed ? 2 : 0)",""),
+('R39-controller-claims-reading-in-audio-only',K,"this.mode === 'hybrid' && phrase ? ['reading', 'audio'] : ['audio']","phrase ? ['reading', 'audio'] : ['audio']"),
 ]
 
 def jest(svc):
     for _ in range(2):      # a run without a summary proves nothing: repeat it
-        r=subprocess.run(['npx','jest','--maxWorkers=2','playback|reader|Reader'],cwd='services/'+svc,capture_output=True,text=True); t=r.stdout+r.stderr
+        # A defect may loop for ever: a run far beyond the normal time counts as noticed.
+        p=subprocess.Popen(['npx','jest','--maxWorkers=2','playback|reader|Reader|progress|offline|lib/api|api/client'],cwd='services/'+svc,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
+        try: t=p.communicate(timeout=180)[0]
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid,signal.SIGKILL); p.communicate(); return '1 failed (endless loop)',False
         m=re.search(r'^Tests:\s+(.*)$',t,re.M)
         if m: return m.group(1),bool(re.search(r'error.*TS\d+',t))
     return None,False

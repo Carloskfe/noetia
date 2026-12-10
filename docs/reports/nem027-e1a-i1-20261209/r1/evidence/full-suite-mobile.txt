@@ -1,0 +1,51 @@
+# mobile: full suite with coverage. A non-zero exit comes only from global coverage thresholds that are unmet on main too.
+PASS tests/unit/lib/progress-writer.spec.ts
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+PASS tests/unit/screens/ReaderScreen.navigation.spec.ts (8.533 s)
+PASS tests/unit/lib/playback/expo-av-adapter.spec.ts
+PASS tests/unit/lib/playback/use-reader-playback.spec.ts
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/offline/progress-sync.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+All files                 |   66.19 |    62.28 |   53.95 |   67.41 |                                                                                                             
+  client.ts               |   88.88 |    84.61 |   78.57 |   97.29 | 46                                                                                                          
+  progress-writer.ts      |   98.83 |       96 |     100 |     100 | 144                                                                                                         
+ src/lib/playback         |    97.3 |    93.11 |   96.64 |   99.03 |                                                                                                             
+  reader-playback.ts      |     100 |    95.91 |     100 |     100 | 31,78                                                                                                       
+  use-reader-playback.ts  |   88.76 |       75 |      80 |   93.24 | 47,123-124,129-130                                                                                          
+  progress-storage.ts     |     100 |      100 |     100 |     100 |                                                                                                             
+  progress-sync.ts        |   93.93 |       80 |   92.85 |   96.55 | 48                                                                                                          
+  PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                                                                                                       
+  ReaderScreen.tsx        |   63.15 |    62.22 |   46.05 |   65.48 | 157-159,182-187,194-195,209-211,240-243,248-257,262-278,283-301,334-339,349,358-372,383-386,404-413,510-589 
+Jest: "global" coverage threshold for statements (80%) not met: 66.19%
+Jest: "global" coverage threshold for branches (80%) not met: 62.28%
+Jest: "global" coverage threshold for lines (80%) not met: 67.41%
+Jest: "global" coverage threshold for functions (80%) not met: 53.95%
+Test Suites: 33 passed, 33 total
+Tests:       745 passed, 745 total
+wall 17.36 s maxrss 651684 KiB
