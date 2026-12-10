@@ -5,6 +5,7 @@
  */
 import type { PhraseNavigator } from '../phrase-navigation';
 import { ReadingMode, TransportControls, transportControls } from '../reader-navigation';
+import { isValidDescriptor, sameDescriptor } from './compatibility';
 import type { BundleDescriptor, NarratedPhrase, PlaybackBundle, PlaybackSnapshot } from './contracts';
 
 interface TimedPhrase {
@@ -59,26 +60,50 @@ export function noticeFor(snapshot: PlaybackSnapshot): PlaybackNotice {
   return snapshot.synchronization === 'unavailable' ? 'no-sync' : null;
 }
 
-/**
- * Whether a place saved without a phrase-set identity still means the same phrase (UX-3).
- *  none    nothing was saved
- *  ready   the map has not changed since it was saved
- *  review  it changed, or nobody can tell: the user has to confirm the place
- *  lost    it names no phrase that can be resolved in this map
- */
-export type SavedPlace = 'none' | 'ready' | 'review' | 'lost';
+/** A reading place, and what is known about the phrase list its index refers to. */
+export type ReadingPlace =
+  /** Reached during this visit, in exactly this loaded map. */
+  | { index: unknown; source: PlaybackBundle }
+  /** From the server. The legacy API names no phrase list, so `identity` is null. */
+  | { index: unknown; identity: BundleDescriptor | null };
 
-export function assessSavedPlace(
-  navigator: PhraseNavigator,
-  savedIndex: number,
-  /** Server timestamps. 'this-visit': saved against the map that is loaded now. */
-  savedAt: string | null | undefined,
-  mapUpdatedAt: string | null | undefined,
-): SavedPlace {
-  if (!(savedIndex > 0)) return 'none';
-  if (navigator.resolveSavedIndex(savedIndex).kind !== 'target') return 'lost';
-  if (savedAt === 'this-visit') return 'ready';
-  const saved = Date.parse(savedAt ?? '');
-  const changed = Date.parse(mapUpdatedAt ?? '');
-  return changed <= saved ? 'ready' : 'review'; // false for NaN
+/**
+ * The place a progress response describes, kept exactly as received. Without a record the endpoint
+ * answers a bare index 0; a record at phrase 0 also carries its id or its date.
+ */
+export function historicalPlace(response: unknown): ReadingPlace | null {
+  if (response === null || typeof response !== 'object') return null;
+  const r = response as { phraseIndex?: unknown; id?: unknown; updatedAt?: unknown };
+  const recorded = Boolean(r.id) || Boolean(r.updatedAt);
+  if (!recorded && (r.phraseIndex === 0 || r.phraseIndex === undefined || r.phraseIndex === null)) return null;
+  return { index: r.phraseIndex, identity: null };
+}
+
+/**
+ * What a place may be used for (PA-I1-01).
+ *  none        nothing was saved
+ *  current     reached during this visit in the map that is loaded now
+ *  verified    from an earlier visit, with the identity of the same phrase list
+ *  unverified  from an earlier visit, without an identity: it resolves here, but may be another phrase.
+ *              Only the user can decide to go there, and that is a new choice, not a confirmation
+ *  invalid     it names no phrase here from which narration can be reached, or it belongs to another list
+ *
+ * Dates take no part in this. The server dates a write when it arrives, so a late write from an old
+ * map is newer than the new map.
+ */
+export type PlaceStanding = 'none' | 'current' | 'verified' | 'unverified' | 'invalid';
+
+export function assessPlace(navigator: PhraseNavigator, place: ReadingPlace | null, loaded: PlaybackBundle): PlaceStanding {
+  if (place === null) return 'none';
+  if (navigator.resolveSavedIndex(place.index).kind !== 'target') return 'invalid';
+  if ('source' in place) return place.source === loaded ? 'current' : 'unverified';
+  if (place.identity === null) return 'unverified';
+  const same = isValidDescriptor(place.identity) && isValidDescriptor(loaded.descriptor) && sameDescriptor(place.identity, loaded.descriptor);
+  return same ? 'verified' : 'invalid';
+}
+
+/** Where to open the text: the phrase that has this index in this list, or null. Never the nearest one. */
+export function textPosition(phrases: readonly { index?: unknown }[], place: ReadingPlace | null): number | null {
+  const index = place?.index;
+  return typeof index === 'number' && Number.isInteger(index) && index >= 0 && phrases[index]?.index === index ? index : null;
 }

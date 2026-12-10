@@ -13,13 +13,15 @@ import { DownloadButton } from '../../components/DownloadButton';
 import { useTranslation } from '../../i18n';
 import { saveFragment } from '../../offline/fragment-storage';
 import { toggleSelection, buildFragmentFromSelection } from '../../lib/fragment-selection';
-import { createPhraseNavigator, NavigationDirection } from '../../lib/phrase-navigation';
+import { createPhraseNavigator, NavigationDirection, NavigationTarget } from '../../lib/phrase-navigation';
 import { readingModeFor, TIME_SKIP_SECONDS } from '../../lib/reader-mode';
 import type { EligiblePosition } from '../../lib/playback/contracts';
 import { createExpoMedia, SoundLike } from '../../lib/playback/expo-av-adapter';
-import { assessSavedPlace, controlsFor, noticeFor, playbackBundle } from '../../lib/playback/reader-playback';
+import {
+  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPosition,
+} from '../../lib/playback/reader-playback';
 import { useReaderPlayback } from '../../lib/playback/use-reader-playback';
-import { markProgressSynced, saveProgress } from '../../offline/progress-storage';
+import { openProgress, ProgressSession } from '../../offline/progress-sync';
 import { loadChapter } from '../../offline/book-storage';
 import type { LibraryStackParamList } from '../../navigation/types';
 
@@ -49,20 +51,19 @@ interface BookData {
 
 const audioAddress = (book: BookData | null) => book?.audioStreamUrl ?? book?.audioFileUrl ?? null;
 
-interface SavedProgress {
-  phraseIndex?: number;
-  updatedAt?: string;
-}
-
 const PROGRESS_DEBOUNCE = 3000;
 
 // The local expo-av typings cover only part of the installed class.
 const createMedia = createExpoMedia(() => new Audio.Sound() as unknown as SoundLike);
 
+/** Another book is another reader: nothing of the previous one, text, place or player, carries over. */
 export function ReaderScreen() {
-  const route = useRoute<Route>();
+  const { bookId, bookTitle } = useRoute<Route>().params;
+  return <BookReader key={bookId} bookId={bookId} bookTitle={bookTitle} />;
+}
+
+export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: string }) {
   const navigation = useNavigation<Nav>();
-  const { bookId, bookTitle } = route.params;
 
   const [phrases, setPhrases] = useState<SyncPhrase[]>([]);
   const [rawParagraphs, setRawParagraphs] = useState<string[]>([]);
@@ -70,7 +71,6 @@ export function ReaderScreen() {
   const { t } = useTranslation();
   const [audioMode, setAudioMode] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const [mapUpdatedAt, setMapUpdatedAt] = useState<string | null>(null);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [savedIndex, setSavedIndex] = useState(0);
@@ -84,33 +84,30 @@ export function ReaderScreen() {
   const [postingClub, setPostingClub]          = useState(false);
 
   const listRef = useRef<FlatList>(null);
-  const progressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savedPhraseIds = useRef<Set<number>>(new Set());
   const lastScrolledIndex = useRef(-1);
 
   // Set by a phrase step so the list follows it even while paused.
   const followStep = useRef(false);
-  /** Where to start listening: the saved place, then whatever is saved during this visit. */
-  const place = useRef<{ index: number; savedAt: string | null }>({ index: 0, savedAt: null });
+  /** Where the user is reading: what the server has, then whatever is reached during this visit. */
+  const place = useRef<ReadingPlace | null>(null);
+
+  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
+  const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
 
   // ── Progress ──────────────────────────────────────────────────────────────
-  const latestWrite = useRef(0);
-  const trackProgress = useCallback((phraseIndex: number) => {
-    place.current = { index: phraseIndex, savedAt: 'this-visit' };
-    if (progressTimer.current) return; // it will save the latest place; short phrases must not postpone it for ever
-    progressTimer.current = setTimeout(() => {
-      progressTimer.current = null;
-      const { index } = place.current;
-      const write = ++latestWrite.current;
-      const stored = saveProgress({ bookId, chapterIndex: 0, phraseIndex: index, updatedAt: Date.now(), synced: false }).catch(() => {});
-      // Once the server has it, the offline queue must not send it again: after a later reconnection
-      // it would overwrite newer progress made on another device.
-      apiClient.post(`/books/${bookId}/progress`, { phraseIndex: index })
-        .then(() => stored)
-        .then(() => (write === latestWrite.current ? markProgressSynced(bookId) : undefined))
-        .catch(() => {});
-    }, PROGRESS_DEBOUNCE);
+  const progress = useRef<ProgressSession | null>(null);
+  useEffect(() => {
+    const session = openProgress(bookId);
+    progress.current = session;
+    return session.close;
   }, [bookId]);
+
+  /** The one way to save a reading position. The order of the calls is the order of the user's intents. */
+  const trackProgress = useCallback((phraseIndex: number) => {
+    place.current = { index: phraseIndex, source: bundle };
+    progress.current?.record(phraseIndex, PROGRESS_DEBOUNCE);
+  }, [bundle]);
 
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio has nowhere to go.
@@ -119,8 +116,6 @@ export function ReaderScreen() {
   }, [trackProgress]);
 
   // ── Playback ──────────────────────────────────────────────────────────────
-  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
-  const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
   const readingMode = readingModeFor(audioMode);
   const playback = useReaderPlayback({
     url: audioMode ? audioUrl : null,
@@ -174,30 +169,33 @@ export function ReaderScreen() {
   }, [bookId, bookTitle, navigation, selectionMode, t]);
 
   useEffect(() => {
+    // Opens the text at the saved place. The audio never goes there by itself, and nothing is written.
+    function showSavedPlace(list: SyncPhrase[], response: unknown) {
+      place.current = historicalPlace(response);
+      setSavedIndex(textPosition(list, place.current) ?? 0);
+    }
+
     async function loadContent() {
       // Check offline cache first
       const cached = await loadChapter(bookId, 0);
       if (cached?.phrases?.length) {
         setPhrases(cached.phrases as SyncPhrase[]);
-        const progress = await apiClient.get<SavedProgress>(`/books/${bookId}/progress`).catch(() => null);
+        const saved = await apiClient.get(`/books/${bookId}/progress`).catch(() => null);
         const frags = await apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []);
-        setSavedIndex(progress?.phraseIndex ?? 0);
-        place.current = { index: progress?.phraseIndex ?? 0, savedAt: progress?.updatedAt ?? null };
+        showSavedPlace(cached.phrases as SyncPhrase[], saved);
         savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
         return;
       }
 
       // Fetch from API
-      const [book, syncMap, progress, frags] = await Promise.all([
+      const [book, syncMap, saved, frags] = await Promise.all([
         apiClient.get<BookData>(`/books/${bookId}`),
-        apiClient.get<{ phrases?: SyncPhrase[]; updatedAt?: string }>(`/books/${bookId}/sync-map`).catch(() => null),
-        apiClient.get<SavedProgress>(`/books/${bookId}/progress`).catch(() => null),
+        apiClient.get<{ phrases?: SyncPhrase[] }>(`/books/${bookId}/sync-map`).catch(() => null),
+        apiClient.get(`/books/${bookId}/progress`).catch(() => null),
         apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []),
       ]);
 
-      setSavedIndex(progress?.phraseIndex ?? 0);
-      place.current = { index: progress?.phraseIndex ?? 0, savedAt: progress?.updatedAt ?? null };
-      setMapUpdatedAt(syncMap?.updatedAt ?? null);
+      showSavedPlace(syncMap?.phrases ?? [], saved);
       savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
 
       setAudioUrl(audioAddress(book));
@@ -219,23 +217,22 @@ export function ReaderScreen() {
 
   useEffect(() => {
     if (savedIndex > 0 && phrases.length > 0 && !audioMode) {
-      const idx = Math.min(savedIndex, phrases.length - 1);
-      setTimeout(() => listRef.current?.scrollToIndex({ index: idx, animated: true }), 600);
+      setTimeout(() => listRef.current?.scrollToIndex({ index: savedIndex, animated: true }), 600);
     }
   }, [savedIndex, phrases, audioMode]);
 
-  // Opening the player starts where the user was, once. If the map changed since that place was saved,
-  // nobody can say it is still the same phrase: leave it to the user.
-  const [needsReview, setNeedsReview] = useState(false);
+  // Opening the player starts where the user was reading during this visit. A place from an earlier
+  // visit may mean another phrase by now, so the user decides first (PA-I1-01).
+  const [placeToCheck, setPlaceToCheck] = useState<NavigationTarget | null>(null);
   useEffect(() => {
     followStep.current = false;
-    setNeedsReview(false);
-    if (!audioMode) return;
-    const { index, savedAt } = place.current;
-    const saved = assessSavedPlace(navigator, index, savedAt, mapUpdatedAt);
-    if (saved === 'review') setNeedsReview(true);
-    const outcome = navigator.resolveSavedIndex(index);
-    if (saved === 'ready' && outcome.kind === 'target') playback.goTo(outcome.target, false);
+    setPlaceToCheck(null);
+    if (!audioMode || !place.current) return;
+    const standing = assessPlace(navigator, place.current, bundle);
+    const outcome = navigator.resolveSavedIndex(place.current.index);
+    if (outcome.kind !== 'target') return;
+    if (standing === 'unverified') setPlaceToCheck(outcome.target);
+    else if (standing !== 'invalid') playback.goTo(outcome.target, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per opening
   }, [audioMode]);
 
@@ -313,7 +310,7 @@ export function ReaderScreen() {
     // Here reading follows the audio: the place is saved once the audio has really got there.
     const outcome = navigator.resolveSelection(position);
     if (outcome.kind !== 'target') return;
-    setNeedsReview(false);
+    setPlaceToCheck(null);
     playback.goTo(outcome.target, false);
   }, [audioMode, playback, navigator, trackProgress]);
 
@@ -430,10 +427,34 @@ export function ReaderScreen() {
         </TouchableOpacity>
       )}
 
+      {/* A place from an earlier visit: the user reads the phrase and decides. Until then nothing plays. */}
+      {audioMode && placeToCheck && (
+        <View style={styles.checkPlace}>
+          <Text style={styles.checkPlaceText}>{t.reader.placeNeedsReview}</Text>
+          <Text style={styles.checkPlaceExcerpt} numberOfLines={2}>{phrases[placeToCheck.position].text}</Text>
+          <View style={styles.checkPlaceActions}>
+            <TouchableOpacity
+              style={styles.checkPlaceBtn}
+              onPress={() => { setPlaceToCheck(null); playback.goTo(placeToCheck, true); }}
+              accessibilityRole="button"
+            >
+              <Text style={styles.checkPlaceBtnText}>{t.reader.startHere}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.checkPlaceBtn}
+              onPress={() => { setPlaceToCheck(null); playback.playFromStart(); }}
+              accessibilityRole="button"
+            >
+              <Text style={styles.checkPlaceBtnText}>{t.reader.fromStart}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+
       {/* Audio player bar */}
       {audioMode && (
         <AudioPlayerBar
-          isLoaded={snapshot.sourceReady || snapshot.state === 'PLAYBACK_FAILED'}
+          isLoaded={!placeToCheck && (snapshot.sourceReady || snapshot.state === 'PLAYBACK_FAILED')}
           isLoading={snapshot.state === 'LOADING'}
           isPlaying={snapshot.wantsPlay}
           position={snapshot.pendingTarget ?? snapshot.enginePosition ?? 0}
@@ -443,7 +464,6 @@ export function ReaderScreen() {
             notice === 'failed' ? t.reader.playbackFailed
             : notice === 'position-lost' ? t.reader.positionLost
             : notice === 'no-sync' ? t.reader.noSyncWarning
-            : needsReview ? t.reader.placeNeedsReview
             : snapshot.playBlocked ? t.reader.playBlocked
             : null
           }
@@ -603,6 +623,12 @@ const styles = StyleSheet.create({
   headerBtnActive:   { backgroundColor: '#4F46E5' },
   headerBtnText:     { fontSize: 18, color: '#374151' },
   headerBtnTextActive: { color: '#fff' },
+  checkPlace:        { backgroundColor: '#FEF3C7', paddingHorizontal: 16, paddingVertical: 12 },
+  checkPlaceText:    { fontSize: 13, color: '#92400E' },
+  checkPlaceExcerpt: { fontSize: 14, color: '#374151', fontStyle: 'italic', marginTop: 6 },
+  checkPlaceActions: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  checkPlaceBtn:     { flex: 1, minHeight: 44, borderRadius: 10, backgroundColor: '#4F46E5', alignItems: 'center', justifyContent: 'center' },
+  checkPlaceBtnText: { color: '#fff', fontSize: 14, fontWeight: '600' },
   selectionBanner:   { backgroundColor: '#EEF2FF', paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#C7D2FE' },
   selectionBannerText: { fontSize: 13, color: '#4338CA', textAlign: 'center' },
   overlay:           { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },

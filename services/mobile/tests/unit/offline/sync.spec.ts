@@ -37,6 +37,8 @@ const FRAGMENT: OfflineFragment = {
 };
 
 const PROGRESS: ReadingProgress = {
+  account: 'user-1',
+  intentId: 'i1',
   bookId: 'book-1',
   chapterIndex: 2,
   phraseIndex: 5,
@@ -124,13 +126,8 @@ describe('syncOfflineData — progress', () => {
 
     const result = await syncOfflineData(client);
 
-    expect(client.updateProgress).toHaveBeenCalledWith({
-      bookId: 'book-1',
-      chapterIndex: 2,
-      phraseIndex: 5,
-      updatedAt: 1714000000000,
-    });
-    expect(mockMarkProgressSynced).toHaveBeenCalledWith('book-1');
+    expect(client.updateProgress).toHaveBeenCalledWith(PROGRESS);
+    expect(mockMarkProgressSynced).toHaveBeenCalledWith(PROGRESS); // this exact position, not the book
     expect(result.progressSynced).toBe(1);
     expect(result.errors).toHaveLength(0);
   });
@@ -151,6 +148,20 @@ describe('syncOfflineData — progress', () => {
     expect(result.errors).toHaveLength(1);
     expect(result.errors[0]).toContain('book-1');
     expect(result.errors[0]).toContain('timeout');
+  });
+});
+
+describe('syncOfflineData — reconnecting repeatedly', () => {
+  it('joins the replay under way instead of sending everything twice', async () => {
+    mockGetUnsyncedFragments.mockResolvedValue([FRAGMENT]);
+    mockGetUnsyncedProgress.mockResolvedValue([PROGRESS]);
+    const client = makeClient();
+    const [a, b] = await Promise.all([syncOfflineData(client), syncOfflineData(client)]);
+    expect(a).toBe(b);
+    expect(client.updateProgress).toHaveBeenCalledTimes(1);
+    expect(client.createFragment).toHaveBeenCalledTimes(1);
+    await syncOfflineData(client); // a later one runs again
+    expect(client.updateProgress).toHaveBeenCalledTimes(2);
   });
 });
 

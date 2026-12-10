@@ -1,7 +1,10 @@
+import { accountOf } from './progress-writer';
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
-async function fetchWithToken(path: string, init: RequestInit = {}) {
+async function fetchWithToken(path: string, init: RequestInit = {}, account?: string) {
   const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null;
+  if (account !== undefined && accountOf(token) !== account) throw new Error('account changed');
   return fetch(`${API_URL}${path}`, {
     ...init,
     credentials: 'include',
@@ -45,16 +48,18 @@ export interface ApiFetchOptions {
    * `{ status: 401 }` and the caller decides — a guest opening the page is never redirected.
    */
   redirectOnAuthFailure?: boolean;
+  /** Send only while this account is signed in. Checked on the very token that is sent, also after a renewal. */
+  account?: string;
 }
 
 export async function apiFetch(path: string, init: RequestInit = {}, opts: ApiFetchOptions = {}): Promise<any> {
-  let res = await fetchWithToken(path, init);
+  let res = await fetchWithToken(path, init, opts.account);
 
   // Auto-refresh an expired (or absent) access token once (shared/de-duped), then retry.
   // With no stored token the request still 401s and a valid httpOnly refresh cookie re-issues one.
   if (res.status === 401 && !path.startsWith('/auth/')) {
     if (await refreshAccessToken()) {
-      res = await fetchWithToken(path, init);
+      res = await fetchWithToken(path, init, opts.account);
     } else {
       if (opts.redirectOnAuthFailure !== false && typeof window !== 'undefined') window.location.href = '/login';
       throw Object.assign(new Error('Session expired'), { status: 401 });

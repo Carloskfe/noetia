@@ -1,5 +1,5 @@
 /**
- * NEM-027 E-1A-I1, SIMULATED mobile qualification: the real ReaderScreen, playback hook, controller,
+ * NEM-027 E-1A-I1 and I1-R1, SIMULATED mobile qualification: the real ReaderScreen, playback hook, controller,
  * expo-av adapter and player bar, over the installed expo-av Sound class and a fake native module
  * (expo-sound.ts). No device or emulator is involved.
  */
@@ -29,10 +29,12 @@ const mockPost = jest.fn();
 jest.mock('../../../src/api/client', () => ({ apiClient: { get: (u: string) => mockGet(u), post: (...a: any[]) => mockPost(...a), patch: jest.fn() } }));
 const mockSaveProgress = jest.fn().mockResolvedValue(undefined);
 const mockMarkSynced = jest.fn().mockResolvedValue(undefined);
-jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (id: string) => mockMarkSynced(id) }));
+jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (p: any) => mockMarkSynced(p) }));
+let mockToken = '';
+jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken }));
 jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: jest.fn().mockResolvedValue(null) }));
 
-import { ReaderScreen } from '../../../src/screens/reader/ReaderScreen';
+import { BookReader, ReaderScreen } from '../../../src/screens/reader/ReaderScreen';
 import { AudioPlayerBar } from '../../../src/components/AudioPlayerBar';
 import { en } from '../../../src/i18n/en';
 import { es } from '../../../src/i18n/es';
@@ -45,12 +47,14 @@ const br = (index: number) => ({ index, text: '', type: 'paragraph-break', start
 const BOOK = [u(0), h(1), n(2, 12, 15), n(3, 15, 18), u(4), n(5, 18, 21), br(6), h(7), n(8, 21, 24), n(9, 24, 27), n(10, 27, 30), h(11), u(12)];
 const ZERO = [h(0), n(1, 0, 3), n(2, 3, 6), n(3, 6, 9)];
 
+let visit = 0;
 let host: HookHost<any>;
 let mounted = false;
 let ticking: ReturnType<typeof setInterval> | null = null;
 
 beforeEach(() => {
   jest.useFakeTimers();
+  mockToken = `visitor-${(visit += 1)}`; // writers outlive a reader: no test may inherit one
   mockNative = new FakeNative('android');
   mockNative.durationMillis = 30000;
   [mockScrollToIndex, mockPost, mockSaveProgress, mockMarkSynced].forEach((m) => m.mockClear());
@@ -79,16 +83,16 @@ async function wait(ms: number) {
   }
 }
 
-interface Open { saved?: number; audio?: string | null; mapAt?: string; book?: object }
-async function open(phrases: any[] | null, { saved = 0, audio = 'https://x/a.mp3', mapAt = '2026-12-01T00:00:00Z', book = {} }: Open = {}) {
+interface Open { saved?: unknown; savedAt?: string | null; progress?: object; audio?: string | null; mapAt?: string; book?: object }
+async function open(phrases: any[] | null, { saved = 0, audio = 'https://x/a.mp3', mapAt = '2026-12-01T00:00:00Z', savedAt = '2026-12-02T00:00:00Z', book = {}, progress }: Open = {}) {
   mockGet.mockImplementation((url: string) => {
     if (url.endsWith('/sync-map')) return phrases ? Promise.resolve({ phrases, updatedAt: mapAt }) : Promise.reject(new Error('404'));
-    if (url.endsWith('/progress')) return Promise.resolve({ phraseIndex: saved, updatedAt: '2026-12-02T00:00:00Z' });
+    if (url.endsWith('/progress')) return Promise.resolve(progress ?? { id: 'p1', phraseIndex: saved, updatedAt: savedAt });
     if (url.endsWith('/fragments')) return Promise.resolve([]);
     return Promise.resolve({ audioStreamKey: 'books/raw-key.mp3', audioStreamUrl: audio, textFileUrl: 't.txt', ...book });
   });
   (global as any).fetch = jest.fn().mockResolvedValue({ text: () => Promise.resolve('one\n\ntwo') });
-  host = new HookHost(ReaderScreen as any, {});
+  host = new HookHost(BookReader as any, { bookId: 'b1', bookTitle: 'T' });
   mounted = true;
   await host.settle();
   if (list().ref) list().ref.current = { scrollToIndex: mockScrollToIndex };
@@ -101,6 +105,8 @@ function controls() {
   const t = elements(barHost.tree).filter((e) => e.type === 'TouchableOpacity');
   return { back: t[0], play: t[1], forward: t[2], speed: t[3], text: textOf(barHost.tree) };
 }
+const button = (key: 'startHere' | 'fromStart') => elements(host.tree).find((e) => e.props.accessibilityRole === 'button' && textOf(e) === es.reader[key]);
+const pressButton = (key: 'startHere' | 'fromStart') => { button(key).props.onPress(); host.flush(); };
 const press = (which: 'back' | 'play' | 'forward' | 'speed') => {
   const b = controls()[which];
   if (!b.props.disabled) b.props.onPress();
@@ -306,33 +312,78 @@ describe('highlight', () => {
   });
 });
 
-describe('resuming', () => {
+describe('resuming (PA-I1-01)', () => {
   it.each([
-    ['narrated', BOOK, 5, [18]],
-    ['unmatched', BOOK, 4, [15]],
-    ['heading', BOOK, 7, [21]],
-    ['past the end of the map', BOOK, 99, []],
-    ['with nothing narrated after it', BOOK, 11, []],
-    ['zero-second phrase reached from an unmatched one', [n(0, 0, 3), u(1), n(2, 3, 6)], 1, [0]],
-  ])('saved position: %s', async (_n, map, saved, want) => {
+    ['newer than the map, as a late write from an old map is', {}],
+    ['older than the map', { mapAt: '2026-12-03T00:00:00Z' }],
+    ['exactly as old as the map', { mapAt: '2026-12-02T00:00:00Z' }],
+    ['undated', { savedAt: null }],
+    ['with dates that are no dates', { savedAt: 'x', mapAt: 'y' }],
+  ])('a place from an earlier visit, %s, has to be checked by the user', async (_n, over) => {
+    await open(BOOK, { saved: 5, ...over });
+    await startAudio();
+    await wait(5000);
+    expect(seeks()).toEqual([]);
+    expect(posted()).toEqual([]);
+    expect(textOf(host.tree)).toContain(es.reader.placeNeedsReview);
+    expect(textOf(host.tree)).toContain('n5'); // the phrase itself, to be read
+    expect(controls().play.props.disabled).toBe(true); // from 0:00 it would soon replace the place
+  });
+
+  it.each([
+    ['narrated', BOOK, 5, 'n5', [18]],
+    ['unmatched', BOOK, 4, 'n3', [15]],
+    ['heading', BOOK, 7, 'n8', [21]],
+    ['zero-second phrase reached from an unmatched one', [n(0, 0, 3), u(1), n(2, 3, 6)], 1, 'n0', [0]],
+    ['phrase 0 itself', [n(0, 0, 3), n(1, 3, 6)], 0, 'n0', [0]],
+  ])('confirming a saved place starts at the phrase that was shown: %s', async (_n, map, saved, text, want) => {
     await open(map, { saved });
     await startAudio();
+    expect(textOf(host.tree)).toContain(text);
+    pressButton('startHere');
+    await wait(400);
     expect(seeks()).toEqual(want);
+    expect([...mockNative.players.values()][0].shouldPlay).toBe(true);
+    expect(textOf(host.tree)).not.toContain(es.reader.placeNeedsReview);
   });
 
-  it('does not guess when the map changed after the place was saved', async () => {
-    await open(BOOK, { saved: 5, mapAt: '2026-12-03T00:00:00Z' });
+  it.each([
+    ['past the end of the map', BOOK, { saved: 99 }],
+    ['with nothing narrated after it', BOOK, { saved: 11 }],
+    ['not a number', BOOK, { saved: '5' }],
+    ['never saved', [n(0, 0, 3), n(1, 3, 6)], { progress: { phraseIndex: 0 } }],
+  ])('a place that is %s is not offered, and moves nothing', async (_n, map, over) => {
+    await open(map, over);
     await startAudio();
+    expect(button('startHere')).toBeUndefined();
+    expect(controls().play.props.disabled).toBe(false);
     expect(seeks()).toEqual([]);
-    expect(controls().text).toContain(es.reader.placeNeedsReview);
+    await wait(700);
+    expect(mockScrollToIndex.mock.calls.every(([a]) => a.index === 11)).toBe(true); // never the nearest phrase
+  });
+
+  it('declining: from the beginning, by another phrase, or by closing', async () => {
+    await open(BOOK, { saved: 5 });
+    await startAudio();
+    bar().props.onClose();
     await wait(5000);
     expect(posted()).toEqual([]);
-    tap(3);
+    await startAudio();
+    tap(9);
     await wait(400);
-    expect(controls().text).not.toContain(es.reader.placeNeedsReview);
+    expect(seeks()).toEqual([24]);
+    expect(button('startHere')).toBeUndefined();
+    leave();
+    mockNative.calls = [];
+    await open(BOOK, { saved: 5 });
+    await startAudio();
+    pressButton('fromStart');
+    await wait(400);
+    expect(seeks()).toEqual([]);
+    expect([...mockNative.players.values()][0].shouldPlay).toBe(true);
   });
 
-  it('reopening the player starts where the user got to, not where the book was opened', async () => {
+  it('reopening the player goes to the place of this visit without asking', async () => {
     await open(BOOK, { saved: 3 });
     await startAudio();
     tap(9);
@@ -340,7 +391,15 @@ describe('resuming', () => {
     bar().props.onClose();
     await wait(200);
     await startAudio();
-    expect(seeks()).toEqual([15, 24, 24]);
+    expect(button('startHere')).toBeUndefined();
+    expect(seeks()).toEqual([24, 24]);
+  });
+
+  it('another book is another reader', () => {
+    const { tree } = new HookHost(ReaderScreen as any, {});
+    expect(tree.type).toBe(BookReader);
+    expect(tree.key).toBe('b1');
+    expect(tree.props).toEqual({ bookId: 'b1', bookTitle: 'T' });
   });
 });
 
@@ -377,7 +436,7 @@ describe('progress writes', () => {
     tap(3);
     await wait(3100);
     expect(mockSaveProgress).toHaveBeenCalledWith(expect.objectContaining({ phraseIndex: 3, synced: false }));
-    expect(mockMarkSynced).toHaveBeenCalledWith('b1');
+    expect(mockMarkSynced).toHaveBeenCalledWith({ account: expect.any(String), bookId: 'b1', intentId: mockSaveProgress.mock.calls[0][0].intentId });
   });
 
   it('a place the server did not get stays queued', async () => {
@@ -397,10 +456,35 @@ describe('progress writes', () => {
     await wait(3100);
     tap(5);
     await wait(3100);
+    expect(posted()).toEqual([3]); // one at a time
     answer();
     await wait(100);
-    expect(mockMarkSynced).not.toHaveBeenCalled();
+    const [first, second] = mockSaveProgress.mock.calls.map(([p]) => p);
+    expect(second.phraseIndex).toBe(5);
+    expect(mockMarkSynced.mock.calls.map(([p]) => p.intentId)).toEqual([first.intentId]);
   });
+
+  it('leaving sends the last confirmed place at once, and nothing later', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(9);
+    await wait(500);
+    expect(posted()).toEqual([]);
+    leave();
+    await jest.advanceTimersByTimeAsync(0);
+    expect(posted()).toEqual([9]);
+    await jest.advanceTimersByTimeAsync(20000);
+    expect(posted()).toEqual([9]);
+  });
+});
+
+it('the speed button names the rate', async () => {
+  await open(BOOK);
+  await startAudio();
+  const names = [];
+  for (let i = 0; i < 5; i++) { names.push(controls().speed.props.accessibilityLabel); press('speed'); await wait(50); }
+  expect(names).toEqual([1, 1.25, 1.5, 2, 0.75].map(es.reader.speed));
+  expect(seeks()).toEqual([]);
 });
 
 it('every new message exists in both languages and differs', () => {

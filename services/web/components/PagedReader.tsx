@@ -54,27 +54,25 @@ export default function PagedReader({
   const pageRef = useRef(0);
   const totalRef = useRef(1);
   const pageWidthRef = useRef(0);
-  const innerXRef = useRef(INNER_X_MOBILE);
   const anchorRef = useRef(initialPhraseIndex); // phrase kept visible across reflow
   const didInitRef = useRef(false);
   pageRef.current = page;
   totalRef.current = total;
   pageWidthRef.current = pageWidth;
-  innerXRef.current = innerX;
 
   const pitch = pageWidth + GAP;
 
-  // The page a phrase sits on. Its rect.left is relative to the CURRENT (already
-  // translated) page, so recover the absolute content offset first, then floor.
+  // Offset of a phrase in the laid-out text. Measured against the text itself: while a page slides in,
+  // both move together, so this does not report the page that is sliding out.
+  const offsetOf = useCallback((el: HTMLElement) =>
+    el.getBoundingClientRect().left - (contentRef.current?.getBoundingClientRect().left ?? 0), []);
+
+  // The page a phrase sits on.
   const pageOfPhrase = useCallback((i: number): number | null => {
-    const frame = frameRef.current;
     const el = phraseRefs.current[i];
-    if (!frame || !el || pageWidthRef.current <= 0) return null;
-    const leftEdge = frame.getBoundingClientRect().left + innerXRef.current;
-    const pitchNow = pageWidthRef.current + GAP;
-    const absoluteLeft = pageRef.current * pitchNow + (el.getBoundingClientRect().left - leftEdge);
-    return clampPage(pageForOffset(absoluteLeft, pageWidthRef.current, GAP), totalRef.current);
-  }, [phraseRefs]);
+    if (!el || pageWidthRef.current <= 0) return null;
+    return clampPage(pageForOffset(offsetOf(el), pageWidthRef.current, GAP), totalRef.current);
+  }, [phraseRefs, offsetOf]);
 
   const goToPhrase = useCallback((i: number) => {
     const p = pageOfPhrase(i);
@@ -83,19 +81,18 @@ export default function PagedReader({
 
   // First narratable phrase visible on the current page.
   const firstPhraseOnPage = useCallback((): number => {
-    const frame = frameRef.current;
-    if (!frame || pageWidthRef.current <= 0) return -1;
-    const leftEdge = frame.getBoundingClientRect().left + innerXRef.current;
+    if (pageWidthRef.current <= 0) return -1;
+    const pageStart = pageRef.current * (pageWidthRef.current + GAP);
     for (let i = 0; i < phrases.length; i++) {
       const ph = phrases[i];
       if (ph.endTime <= ph.startTime) continue; // skip headings / markers
       const el = phraseRefs.current[i];
       if (!el) continue;
-      const left = el.getBoundingClientRect().left;
-      if (left >= leftEdge - 2 && left < leftEdge + pageWidthRef.current) return i;
+      const left = offsetOf(el);
+      if (left >= pageStart - 2 && left < pageStart + pageWidthRef.current) return i;
     }
     return -1;
-  }, [phrases, phraseRefs]);
+  }, [phrases, phraseRefs, offsetOf]);
 
   // ── Measure & paginate ──────────────────────────────────────────────────
   const measure = useCallback(() => {

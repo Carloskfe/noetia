@@ -1,4 +1,4 @@
-import { saveToken, clearToken, saveUserType, getUserType, saveEmailConfirmed, getEmailConfirmed, postAuthRedirect } from '../../../lib/api';
+import { saveToken, clearToken, saveUserType, getUserType, saveEmailConfirmed, getEmailConfirmed, postAuthRedirect, apiFetch } from '../../../lib/api';
 
 const mockStorage: Record<string, string> = {};
 const localStorageMock = {
@@ -225,5 +225,32 @@ describe('apiFetch', () => {
       global.fetch = jest.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.reject(new SyntaxError('Unexpected end of JSON input')) })) as unknown as typeof fetch;
       await expect(apiFetch('/causes/preferences')).resolves.toEqual({});
     });
+  });
+});
+
+describe('apiFetch for one account only (NEM-027 E-1A-I1-R1)', () => {
+  const jwt = (sub: string) => `h.${Buffer.from(JSON.stringify({ sub })).toString('base64url')}.s`;
+  const answer = (status: number, body: object = {}) => ({ ok: status < 400, status, json: async () => body });
+  const send = () => apiFetch('/books/b/progress', { method: 'POST', body: '{}' }, { account: 'ana' });
+
+  it('sends while that account is signed in', async () => {
+    mockStorage.access_token = jwt('ana');
+    global.fetch = jest.fn().mockResolvedValue(answer(201));
+    await send();
+    expect((global.fetch as jest.Mock).mock.calls[0][1].headers.Authorization).toBe(`Bearer ${jwt('ana')}`);
+  });
+
+  it.each([['another account', () => { mockStorage.access_token = jwt('ben'); }], ['nobody', () => {}]])('sends nothing for %s', async (_n, sign) => {
+    sign();
+    global.fetch = jest.fn();
+    await expect(send()).rejects.toThrow('account changed');
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it('does not repeat the request with a token renewed for somebody else', async () => {
+    mockStorage.access_token = jwt('ana');
+    global.fetch = jest.fn().mockResolvedValueOnce(answer(401)).mockResolvedValueOnce(answer(200, { accessToken: jwt('ben') }));
+    await expect(send()).rejects.toThrow('account changed');
+    expect((global.fetch as jest.Mock).mock.calls.map(([url]) => url.split('4000')[1])).toEqual(['/books/b/progress', '/auth/refresh']);
   });
 });

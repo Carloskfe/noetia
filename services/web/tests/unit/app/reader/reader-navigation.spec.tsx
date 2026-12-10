@@ -1,5 +1,5 @@
 /**
- * NEM-027 E-1A-I1: the real web reader page, mounted, with the real controller and web adapter.
+ * NEM-027 E-1A-I1 and I1-R1: the real web reader page, mounted, with the real controller and web adapter.
  * Replaced: the network, the router, decorative components, and the audio element (sim-audio.ts).
  * Numbers in test names refer to the mission's scenario list (section 12).
  */
@@ -9,8 +9,9 @@ import { SimAudio } from './sim-audio';
 
 const mockApi = jest.fn();
 jest.mock('@/lib/api', () => ({ apiFetch: (...a: unknown[]) => mockApi(...a) }));
+const mockBook = { id: 'b1' };
 const mockRouter = { replace: jest.fn() }; // stable, as in Next: the page's data effect depends on it
-jest.mock('next/navigation', () => ({ useParams: () => ({ id: 'b1' }), useRouter: () => mockRouter }));
+jest.mock('next/navigation', () => ({ useParams: () => ({ id: mockBook.id }), useRouter: () => mockRouter }));
 jest.mock('@/components/ReaderTopBar', () => ({
   __esModule: true,
   default: (p: any) => (
@@ -42,6 +43,7 @@ const BOOK = [u(0), h(1), n(2, 12, 15), n(3, 15, 18), u(4), n(5, 18, 21), br(6),
 const ZERO = [h(0), n(1, 0, 3), n(2, 3, 6), n(3, 6, 9)];
 const SAVED_AT = '2026-12-02T00:00:00Z';
 
+let visit = 0;
 let container: HTMLDivElement;
 let root: Root;
 let mounted = false;
@@ -52,7 +54,8 @@ beforeEach(() => {
   SimAudio.install();
   mockHeartbeat.mockClear();
   localStorage.clear();
-  localStorage.setItem('access_token', 'x');
+  localStorage.setItem('access_token', `visitor-${(visit += 1)}`); // writers outlive a reader: no test may inherit one
+  mockBook.id = 'b1';
   localStorage.setItem('reader-layout', 'scroll');
   scrolled = [];
   Element.prototype.scrollIntoView = function (this: Element) { scrolled.push(this); } as any;
@@ -70,13 +73,13 @@ afterEach(() => {
 
 const wait = (ms: number) => act(async () => { await jest.advanceTimersByTimeAsync(ms); });
 
-interface Open { saved?: number; mapAt?: string | null; savedAt?: string | null; book?: object }
-async function open(phrases: any[] | null, { saved = 0, mapAt = '2026-12-01T00:00:00Z', savedAt = SAVED_AT, book = {} }: Open = {}) {
+interface Open { saved?: unknown; progress?: object; mapAt?: string | null; savedAt?: string | null; book?: object }
+async function open(phrases: any[] | null, { saved = 0, mapAt = '2026-12-01T00:00:00Z', savedAt = SAVED_AT, book = {}, progress }: Open = {}) {
   mockApi.mockReset();
   mockApi.mockImplementation((url: string, init?: any) => {
     if (init?.method === 'POST') return Promise.resolve({});
     if (url.endsWith('/sync-map')) return phrases ? Promise.resolve({ phrases, updatedAt: mapAt }) : Promise.reject(new Error('404'));
-    if (url.endsWith('/progress')) return Promise.resolve({ phraseIndex: saved, updatedAt: savedAt });
+    if (url.endsWith('/progress')) return Promise.resolve(progress ?? { id: 'p1', phraseIndex: saved, updatedAt: savedAt });
     if (url.endsWith('/fragments')) return Promise.resolve([]);
     return Promise.resolve({ id: 'b1', title: 'T', author: 'A', audioStreamUrl: 'a.mp3', audioFileUrl: null, textFileUrl: null, isFree: false, ...book });
   });
@@ -99,6 +102,9 @@ const byText = (key: Key) => buttons().find((b) => copy(key).includes((b.textCon
 const shown = (key: Key) => copy(key).some((c) => container.textContent?.includes(c));
 const resumeButton = (i: number) => buttons().find((b) =>
   [en.reader.audio.continueFromPhrase(i + 1), es.reader.audio.continueFromPhrase(i + 1)].includes((b.textContent ?? '').trim()));
+/** The choice for a place from an earlier visit: it names the phrase and quotes it. */
+const checkButton = (i: number) => buttons().find((b) =>
+  [en.reader.audio.startAtPhrase(i + 1), es.reader.audio.startAtPhrase(i + 1)].some((label) => (b.textContent ?? '').startsWith(label)));
 const phrase = (i: number) => container.querySelector(`[data-phrase-index="${i}"]`);
 const highlighted = () => Array.from(container.querySelectorAll('.bg-sky-300')).map((e) => Number(e.getAttribute('data-phrase-index')));
 const writes = () => mockApi.mock.calls.filter(([url, i]) => url.endsWith('/progress') && i?.method === 'POST').map(([, i]) => JSON.parse(i.body).phraseIndex);
@@ -506,49 +512,105 @@ describe('starting and ending (2, 13, 14, 18)', () => {
   });
 });
 
-describe('saved places (26)', () => {
-  it.each([['narrated', 5, 18], ['unmatched', 4, 15], ['heading', 7, 21]])('resumes a saved %s phrase', async (_n, saved, seconds) => {
-    await open(BOOK, { saved });
-    toggleMode();
-    expect(shown('placeNeedsReview')).toBe(false);
-    click(resumeButton(saved));
-    await wait(400);
-    expect(seeks()).toEqual([seconds]);
-    expect(SimAudio.now.audible).toBe(true);
-  });
-
+describe('saved places (26, PA-I1-01)', () => {
+  // The server dates a write when it arrives. None of these dates may make the place trusted.
   it.each([
-    ['the map changed after it was saved', { mapAt: '2026-12-03T00:00:00Z' }],
-    ['nobody knows when it was saved', { savedAt: null }],
-    ['nobody knows when the map changed', { mapAt: null }],
-  ])('asks the user to check the place when %s', async (_n, over) => {
+    ['newer than the map, as a late write from an old map is', {}],
+    ['older than the map', { mapAt: '2026-12-03T00:00:00Z' }],
+    ['exactly as old as the map', { mapAt: SAVED_AT }],
+    ['undated', { savedAt: null }],
+    ['next to an undated map', { mapAt: null }],
+    ['with dates that are no dates', { savedAt: 'yesterday', mapAt: '???' }],
+  ])('a place from an earlier visit, %s, has to be checked by the user', async (_n, over) => {
     await open(BOOK, { saved: 5, ...over });
+    await wait(3000);
     toggleMode();
     expect(shown('placeNeedsReview')).toBe(true);
-    expect(resumeButton(5)).toBeDefined();
+    expect(resumeButton(5)).toBeUndefined();
+    expect(checkButton(5)?.textContent).toContain('n5'); // the phrase itself, to be read
+    await wait(3000);
     expect(seeks()).toEqual([]);
+    expect(writes()).toEqual([]);
+  });
+
+  it.each([['narrated', 5, 5, 18], ['unmatched', 4, 3, 15], ['heading', 7, 8, 21]])(
+    'confirming a %s place starts at the phrase that was shown', async (_n, saved, shownPhrase, seconds) => {
+      await open(BOOK, { saved });
+      toggleMode();
+      expect(checkButton(shownPhrase)?.textContent).toContain(`n${shownPhrase}`);
+      click(checkButton(shownPhrase));
+      await wait(400);
+      expect(seeks()).toEqual([seconds]);
+      expect(SimAudio.now.audible).toBe(true);
+      await wait(2100);
+      expect(writes()).toEqual([shownPhrase]); // a new place of this visit, on the user's decision
+      toggleMode();
+      toggleMode();
+      expect(shown('placeNeedsReview')).toBe(false);
+    });
+
+  it('declining changes nothing, and the place stays available', async () => {
+    await open(BOOK, { saved: 5 });
+    toggleMode();
+    click(buttons().filter((b) => [en.reader.audio.cancel, es.reader.audio.cancel].includes((b.textContent ?? '').trim()))[0]);
+    await wait(5000);
+    expect(seeks()).toEqual([]);
+    expect(writes()).toEqual([]);
+    expect(SimAudio.now.audible).toBe(false);
+    toggleMode();
+    expect(checkButton(5)).toBeDefined();
+  });
+
+  it('play waits for the decision, or 0:00 would soon replace the place', async () => {
+    await open(BOOK, { saved: 5 });
+    toggleMode();
+    const panelButton = (key: Key) => byLabel(key).find((b) => b.closest('aside')) as HTMLButtonElement;
+    expect(panelButton('play').disabled).toBe(true);
+    click(byText('fromStart'));
+    await wait(300);
+    expect(SimAudio.now.audible).toBe(true);
+    expect(panelButton('pause').disabled).toBe(false);
   });
 
   it.each([
     ['past the end of the map', BOOK, 99],
     ['with nothing narrated after it', BOOK, 11],
     ['that does not match the canonical index', BOOK.map((p) => ({ ...p, index: p.index + 100 })), 5],
-  ])('does not offer a place %s, and leaves it on the server', async (_n, map, saved) => {
+    ['negative', BOOK, -1],
+    ['that is not a number', BOOK, '5'],
+  ])('does not offer a place %s, opens no text there, and leaves it on the server', async (_n, map, saved) => {
     await open(map, { saved });
+    expect(scrolled).toEqual(saved === 11 ? [phrase(11)] : []);
     toggleMode();
-    expect(resumeButton(saved)).toBeUndefined();
+    expect(shown('placeNeedsReview')).toBe(false);
     expect(byText('fromStart')).toBeDefined();
     await wait(5000);
     expect(writes()).toEqual([]);
   });
 
-  it('offers the place reached during this visit, not the one from loading', async () => {
+  it('a place at phrase 0 is a place; the bare 0 of a book never opened is not', async () => {
+    const first = [n(0, 0, 3), n(1, 3, 6)];
+    await open(first, { saved: 0 });
+    toggleMode();
+    click(checkButton(0));
+    await wait(400);
+    expect(seeks()).toEqual([0]);
+    leave();
+    root = createRoot(container);
+    mounted = true;
+    await open(first, { progress: { phraseIndex: 0 } });
+    toggleMode();
+    expect(checkButton(0)).toBeUndefined();
+    expect(shown('placeNeedsReview')).toBe(false);
+  });
+
+  it('a place reached during this visit needs no check', async () => {
     await open(BOOK, { saved: 3 });
     await listenFrom(8);
-    await wait(2500);
     toggleMode();
     toggleMode();
-    expect(resumeButton(3)).toBeUndefined();
+    expect(shown('placeNeedsReview')).toBe(false);
+    expect(checkButton(3)).toBeUndefined();
     expect(resumeButton(8)).toBeDefined();
   });
 });
@@ -559,6 +621,19 @@ describe('progress writes (23)', () => {
     act(() => { window.dispatchEvent(new Event('scroll')); }); // the automatic scroll to the saved phrase
     await wait(5000);
     expect(writes()).toEqual([]);
+  });
+
+  it('a button around the text is not reading; touching the text is', async () => {
+    await open(BOOK, { saved: 5 });
+    const scroll = () => act(() => { window.dispatchEvent(new Event('scroll')); });
+    act(() => { container.querySelector('[data-testid="chapters"]')!.dispatchEvent(new Event('pointerdown', { bubbles: true })); });
+    scroll(); // the text was laid out again
+    await wait(3000);
+    expect(writes()).toEqual([]);
+    act(() => { phrase(3)!.dispatchEvent(new Event('touchstart', { bubbles: true })); });
+    scroll();
+    await wait(3000);
+    expect(writes()).toHaveLength(1);
   });
 
   it('scrolling by the reader still saves', async () => {
@@ -620,6 +695,151 @@ describe('progress writes (23)', () => {
     await wait(12000);
     expect(seeks()).toEqual([6, 6, 0]);
     expect(writes()).toEqual([]);
+  });
+});
+
+describe('order of progress writes (PA-I1-03)', () => {
+  /** Answers progress requests by hand. */
+  function holdWrites() {
+    const held: Array<{ phraseIndex: number; url: string; ok: () => void; fail: () => void }> = [];
+    const real = mockApi.getMockImplementation()!;
+    mockApi.mockImplementation((url: string, init?: any, opts?: any) => {
+      if (init?.method !== 'POST' || !url.endsWith('/progress')) return real(url, init, opts);
+      return new Promise((resolve, reject) => {
+        held.push({ phraseIndex: JSON.parse(init.body).phraseIndex, url, ok: () => resolve({}), fail: () => reject(new Error('offline')) });
+      });
+    });
+    return held;
+  }
+  const answer = (run: () => void) => act(async () => { run(); await jest.advanceTimersByTimeAsync(0); });
+  const changeBook = async (id: string) => {
+    mockBook.id = id;
+    await act(async () => { root.render(<ReaderPage />); });
+    await wait(100);
+  };
+
+  it('a newer place waits for the request under way, and then only the newest is sent', async () => {
+    await open(BOOK);
+    const held = holdWrites();
+    await listenFrom(8);
+    await wait(2000);
+    expect(held.map((h) => h.phraseIndex)).toEqual([8]);
+    click(phrase(9)); click(byText('moveHere'));
+    await wait(2500);
+    click(phrase(3)); click(byText('moveHere')); // backward, and newest
+    await wait(2500);
+    expect(held).toHaveLength(1);
+    await answer(held[0].ok);
+    expect(held.map((h) => h.phraseIndex)).toEqual([8, 3]);
+  });
+
+  it('a failed place is sent again with the next one, or when the connection returns', async () => {
+    await open(BOOK);
+    const held = holdWrites();
+    await listenFrom(3);
+    toggleMode();
+    await answer(held[0].fail);
+    expect(held).toHaveLength(1);
+    act(() => { window.dispatchEvent(new Event('online')); });
+    expect(held.map((h) => h.phraseIndex)).toEqual([3, 3]);
+  });
+
+  it('listening to reading: what was heard is sent at once, and the new layout is not a reading movement', async () => {
+    await open(BOOK);
+    await listenFrom(8);
+    toggleMode();
+    act(() => { window.dispatchEvent(new Event('scroll')); }); // the text is laid out again
+    await wait(5000);
+    expect(writes()).toEqual([8]);
+  });
+
+  it('reading to listening: the place read just before is kept, and is not sent after a newer one', async () => {
+    await open(BOOK);
+    Element.prototype.getBoundingClientRect = function (this: Element) { return { bottom: this.getAttribute('data-phrase-index') === '5' ? 100 : 0 } as DOMRect; };
+    act(() => { window.dispatchEvent(new Event('wheel')); window.dispatchEvent(new Event('scroll')); });
+    await wait(350);
+    await listenFrom(9);
+    await wait(5000);
+    const sent = writes();
+    expect(sent[0]).toBe(5);
+    expect(sent.slice(1).every((i) => i >= 9)).toBe(true);
+    delete (Element.prototype as any).getBoundingClientRect;
+  });
+
+  it('another book: the old place goes to the old book, and nothing of it reaches the new one', async () => {
+    await open(BOOK);
+    const held = holdWrites();
+    await listenFrom(8);
+    await changeBook('b2');
+    expect(SimAudio.all.filter((a) => a.audible)).toEqual([]);
+    expect(shown('positionLost')).toBe(false);
+    await wait(5000);
+    expect(held.map((h) => [h.url, h.phraseIndex])).toEqual([['/books/b1/progress', 8]]);
+    toggleMode();
+    expect(resumeButton(8)).toBeUndefined();
+  });
+
+  it('another book without a map does not keep the old text', async () => {
+    await open(BOOK);
+    const real = mockApi.getMockImplementation()!;
+    mockApi.mockImplementation((url: string, init?: any) => (url === '/books/b2/sync-map' ? Promise.reject(new Error('404')) : real(url, init)));
+    await changeBook('b2');
+    expect(phrase(3)).toBeNull();
+  });
+
+  it('a book change while the user is asked about a place drops the question', async () => {
+    await open(BOOK, { saved: 5 });
+    toggleMode();
+    expect(checkButton(5)).toBeDefined();
+    await changeBook('b2');
+    expect(shown('placeNeedsReview')).toBe(false);
+    expect(seeks()).toEqual([]);
+    expect(writes()).toEqual([]);
+  });
+
+  it('another account signed in meanwhile does not receive the place', async () => {
+    await open(BOOK);
+    await listenFrom(8);
+    localStorage.setItem('access_token', 'somebody-else');
+    leave();
+    await jest.advanceTimersByTimeAsync(5000);
+    expect(writes()).toEqual([]);
+  });
+
+  it('a reader that was left records nothing more', async () => {
+    await open(BOOK);
+    await listenFrom(8);
+    leave();
+    const sent = writes().length;
+    await jest.advanceTimersByTimeAsync(20000);
+    act(() => { window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('pagehide')); });
+    await jest.advanceTimersByTimeAsync(5000);
+    expect(writes()).toHaveLength(sent);
+  });
+});
+
+describe('playback speed (PA-I1-02)', () => {
+  const speeds = () => Array.from(container.querySelectorAll('[role="group"]')).find((g) =>
+    [en.reader.audio.speedGroup, es.reader.audio.speedGroup].includes(g.getAttribute('aria-label') ?? ''))!.querySelectorAll('button');
+
+  it.each(['Escucha Activa', 'audio only'])('%s: all five can be chosen, the chosen one is marked, and nothing is sought', async (view) => {
+    await open(BOOK);
+    await listenFrom(3);
+    if (view === 'audio only') click(byText('soloAudio'));
+    const before = [...seeks()];
+    expect(Array.from(speeds()).map((b) => b.textContent)).toEqual(['0.75×', '1×', '1.25×', '1.5×', '2×']);
+    for (let i = 4; i >= 0; i -= 1) {
+      click(speeds()[i]);
+      await wait(200);
+      const rate = [0.75, 1, 1.25, 1.5, 2][i];
+      expect(SimAudio.now.el.playbackRate).toBe(rate);
+      expect(Array.from(speeds()).map((b) => b.getAttribute('aria-pressed') === 'true')).toEqual([0, 1, 2, 3, 4].map((k) => k === i));
+      expect([en.reader.audio.speed(rate), es.reader.audio.speed(rate)]).toContain(speeds()[i].getAttribute('aria-label'));
+      expect(localStorage.getItem('reader-speed') ?? String(rate)).toBe(String(rate));
+    }
+    expect(seeks()).toEqual(before);
+    if (view !== 'audio only') expect(highlighted()).toHaveLength(1); // the position is still trusted
+    expect(SimAudio.all).toHaveLength(1);
   });
 });
 

@@ -3,7 +3,7 @@ import {
   markFragmentSynced,
   purgeFragment,
 } from './fragment-storage';
-import { getUnsyncedProgress, markProgressSynced } from './progress-storage';
+import { getUnsyncedProgress, markProgressSynced, ReadingProgress } from './progress-storage';
 
 export interface SyncClient {
   createFragment(payload: {
@@ -13,12 +13,8 @@ export interface SyncClient {
     createdAt: number;
   }): Promise<{ id: string }>;
   deleteFragment(serverId: string): Promise<void>;
-  updateProgress(payload: {
-    bookId: string;
-    chapterIndex: number;
-    phraseIndex: number;
-    updatedAt: number;
-  }): Promise<void>;
+  /** Resolves only when the server has the position, or a newer one of the same account and book. */
+  updateProgress(progress: ReadingProgress): Promise<void>;
 }
 
 export interface SyncResult {
@@ -27,7 +23,15 @@ export interface SyncResult {
   errors: string[];
 }
 
-export async function syncOfflineData(client: SyncClient): Promise<SyncResult> {
+let running: Promise<SyncResult> | null = null;
+
+/** Reconnecting again while a replay is under way joins it: nothing is sent twice. */
+export function syncOfflineData(client: SyncClient): Promise<SyncResult> {
+  running ??= replay(client).finally(() => { running = null; });
+  return running;
+}
+
+async function replay(client: SyncClient): Promise<SyncResult> {
   const result: SyncResult = { fragmentsSynced: 0, progressSynced: 0, errors: [] };
 
   const fragments = await getUnsyncedFragments();
@@ -56,13 +60,8 @@ export async function syncOfflineData(client: SyncClient): Promise<SyncResult> {
   const progressItems = await getUnsyncedProgress();
   for (const progress of progressItems) {
     try {
-      await client.updateProgress({
-        bookId: progress.bookId,
-        chapterIndex: progress.chapterIndex,
-        phraseIndex: progress.phraseIndex,
-        updatedAt: progress.updatedAt,
-      });
-      await markProgressSynced(progress.bookId);
+      await client.updateProgress(progress);
+      await markProgressSynced(progress);
       result.progressSynced++;
     } catch (e) {
       result.errors.push(`progress ${progress.bookId}: ${(e as Error).message}`);

@@ -86,6 +86,9 @@ export function AudioPlayerBar({
           onPress={() => onSetSpeed(nextSpeed)}
           style={styles.speedBtn}
           disabled={!isLoaded}
+          accessibilityRole="button"
+          accessibilityLabel={t.reader.speed(speed)}
+          accessibilityState={{ disabled: !isLoaded }}
         >
           <Text style={[styles.speedText, !isLoaded && styles.disabled]}>
             {speed.toFixed(2).replace('.00', '').replace('.75', '.75')}x
