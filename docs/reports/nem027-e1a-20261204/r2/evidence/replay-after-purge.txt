@@ -1,0 +1,6 @@
+1 first delivery       ('DONE', {'reading': 'CONFLICT:CANDIDATE_CREATED'})
+2 user dismisses       RESOLVED
+3 retry before purge   DUPLICATE -> candidates: []
+4 replay after purge   ('DONE', {'reading': 'CONFLICT:CANDIDATE_CREATED'}) -> candidates: [('phone', 'reading')]
+   overwrote applied state: False
+   resurrected a resolved candidate: True

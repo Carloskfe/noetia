@@ -1,0 +1,7 @@
+CONFIRMED  PA-E1A-10: unrelated function applied under approved evidence -> 10.19 qualified:rogue
+CONFIRMED  PA-E1A-11: restore into an unrelated bundle accepted on evidence alone -> state CONFIRMED
+CONFIRMED  PA-E1A-12: engine at 5.00s, estimate=None, persisted=0, state=READY
+CONFIRMED  PA-E1A-13: 2 unpaused elements after recovery (old element never stopped or released)
+CONFIRMED  DEP-1: INT_MAX=9007199254740991; total_rev()=4294967294 exceeds int4
+CONFIRMED  R2-F2: same opId with a different payload -> DUPLICATE
+6/6 R1 defects reproduced

@@ -1,0 +1,87 @@
+[
+ {
+  "id": "R1",
+  "claim": "web: selecting an unmatched phrase seeks to 0 (D-1 expects the nearest preceding narrated phrase)",
+  "observed": [
+   {
+    "phrase": 2,
+    "webSeekTarget": 0
+   },
+   {
+    "phrase": 3,
+    "webSeekTarget": 0
+   }
+  ],
+  "approved_rule_expectation": "phrase 1 (start 10)"
+ },
+ {
+  "id": "R2",
+  "claim": "web: highlight after that seek resolves to no phrase / beginning",
+  "observed": {
+   "activeAfterSeek": -1
+  },
+  "approved_rule_expectation": "phrase 1"
+ },
+ {
+  "id": "R3",
+  "claim": "web: universal offset applied to every narrated phrase",
+  "observed": {
+   "PHRASE_SYNC_OFFSET_SECONDS": 0.25,
+   "seekTargets": [
+    [
+     1,
+     10.25
+    ],
+    [
+     4,
+     20.25
+    ],
+    [
+     6,
+     30.25
+    ]
+   ],
+   "highlightAt20_1": 1
+  },
+  "approved_rule_expectation": "no universal constant (measured, scoped model or none)"
+ },
+ {
+  "id": "R4",
+  "claim": "mobile: seekToPhrase uses raw startTime (no offset); unmatched -> 0",
+  "observed": {
+   "mobileSeekMillisFor": [
+    [
+     1,
+     10000
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "note": "useAudioPlayer.seekToPhrase = setPositionAsync(startTime*1000); evaluated from source, the hook itself needs expo-av"
+  },
+  "approved_rule_expectation": "D-1 for unmatched; same resolution rule as web"
+ },
+ {
+  "id": "R5",
+  "claim": "web vs mobile highlight differ at the same position",
+  "observed": {
+   "position": 20.1,
+   "web": 1,
+   "mobile": 4
+  },
+  "approved_rule_expectation": "identical"
+ },
+ {
+  "id": "R6",
+  "claim": "mobile: highlight before the first narrated phrase returns 0 (a heading), web returns -1",
+  "observed": {
+   "at5": {
+    "web": -1,
+    "mobile": 0
+   }
+  },
+  "approved_rule_expectation": "defined, identical behaviour"
+ }
+]
