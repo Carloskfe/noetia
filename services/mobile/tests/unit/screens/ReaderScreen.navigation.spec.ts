@@ -1,12 +1,13 @@
 /**
- * NEM-027 E-1A-I1, SIMULATED mobile qualification: the real ReaderScreen, playback hook, controller,
- * expo-av adapter and player bar, over the installed expo-av Sound class and a fake native module
- * (expo-sound.ts). No device or emulator is involved.
+ * NEM-027 E-1A-I1 and E-1A-M1, SIMULATED mobile qualification: the real ReaderScreen, playback hook,
+ * controller, expo-av adapter, mode tabs, start sheet and player bar, over the installed expo-av Sound
+ * class and a fake native module (expo-sound.ts). No device or emulator is involved.
  */
 import { HookHost, elements, textOf } from '../../helpers/hook-host';
-import { createSoundFactory, FakeNative } from '../lib/playback/expo-sound';
+import { createSoundFactory, FakeNative, playContinuously, stallAtLanding } from '../lib/playback/expo-sound';
 
 const mockScrollToIndex = jest.fn();
+const mockScrollToOffset = jest.fn();
 let mockNative: FakeNative;
 jest.mock('react-native', () => ({
   ActivityIndicator: 'ActivityIndicator', FlatList: 'FlatList', Modal: 'Modal', SafeAreaView: 'SafeAreaView',
@@ -30,10 +31,16 @@ jest.mock('../../../src/api/client', () => ({ apiClient: { get: (u: string) => m
 const mockSaveProgress = jest.fn().mockResolvedValue(undefined);
 const mockMarkSynced = jest.fn().mockResolvedValue(undefined);
 jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (id: string) => mockMarkSynced(id) }));
-jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: jest.fn().mockResolvedValue(null) }));
+const mockLoadChapter = jest.fn();
+jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: (...a: any[]) => mockLoadChapter(...a) }));
 
 import { ReaderScreen } from '../../../src/screens/reader/ReaderScreen';
 import { AudioPlayerBar } from '../../../src/components/AudioPlayerBar';
+import { ReadingModeTabs } from '../../../src/components/ReadingModeTabs';
+import { StartListeningSheet } from '../../../src/components/StartListeningSheet';
+import type { StartChoice } from '../../../src/lib/reader-mode';
+import { READING_MODES } from '../../../src/lib/reader-mode';
+import type { ReadingMode } from '../../../src/lib/reader-navigation';
 import { en } from '../../../src/i18n/en';
 import { es } from '../../../src/i18n/es';
 
@@ -45,26 +52,20 @@ const br = (index: number) => ({ index, text: '', type: 'paragraph-break', start
 const BOOK = [u(0), h(1), n(2, 12, 15), n(3, 15, 18), u(4), n(5, 18, 21), br(6), h(7), n(8, 21, 24), n(9, 24, 27), n(10, 27, 30), h(11), u(12)];
 const ZERO = [h(0), n(1, 0, 3), n(2, 3, 6), n(3, 6, 9)];
 
+describe.each(['android', 'ios'] as const)('simulated %s', (platform) => {
 let host: HookHost<any>;
 let mounted = false;
 let ticking: ReturnType<typeof setInterval> | null = null;
 
 beforeEach(() => {
   jest.useFakeTimers();
-  mockNative = new FakeNative('android');
+  mockNative = new FakeNative(platform);
   mockNative.durationMillis = 30000;
   [mockScrollToIndex, mockPost, mockSaveProgress, mockMarkSynced].forEach((m) => m.mockClear());
   mockPost.mockResolvedValue({});
-  // The fake engine plays on by itself and reports every 250 ms, as configured by the adapter.
-  ticking = setInterval(() => {
-    for (const [key, p] of mockNative.players) {
-      if (!p.shouldPlay || p.buffering || p.interrupted) continue;
-      p.position = Math.min(mockNative.durationMillis, p.position + 250 * p.rate);
-      const done = p.position >= mockNative.durationMillis;
-      if (done) p.shouldPlay = false;
-      mockNative.push(key, done ? { didJustFinish: true } : {});
-    }
-  }, 250);
+  mockLoadChapter.mockResolvedValue(null);
+  mockScrollToOffset.mockClear();
+  ticking = playContinuously(mockNative);
 });
 const leave = () => { if (mounted) host.unmount(); mounted = false; };
 afterEach(() => {
@@ -91,7 +92,7 @@ async function open(phrases: any[] | null, { saved = 0, audio = 'https://x/a.mp3
   host = new HookHost(ReaderScreen as any, {});
   mounted = true;
   await host.settle();
-  if (list().ref) list().ref.current = { scrollToIndex: mockScrollToIndex };
+  if (list().ref) list().ref.current = { scrollToIndex: mockScrollToIndex, scrollToOffset: mockScrollToOffset };
 }
 const list = () => elements(host.tree).find((e) => e.type === 'FlatList');
 const bar = () => elements(host.tree).find((e) => e.type === AudioPlayerBar);
@@ -111,12 +112,38 @@ const highlighted = () => list().props.data
   .map((item: any, index: number) => ({ index, el: list().props.renderItem({ item, index }) }))
   .filter(({ el }: any) => elements(el).some((e) => Array.isArray(e.props.style) && e.props.style.some((s: any) => s && s.backgroundColor === '#DBEAFE')))
   .map(({ index }: any) => index);
-const audioButton = () => elements(host.tree).find((e) => e.props.accessibilityLabel === es.reader.audioMode);
-async function startAudio() {
-  audioButton().props.onPress();
+const tabs = () => {
+  const el = elements(host.tree).find((e) => e.type === ReadingModeTabs);
+  if (!el) return null;
+  const t = elements(new HookHost(ReadingModeTabs as any, el.props).tree).filter((e) => e.type === 'TouchableOpacity');
+  return Object.fromEntries(READING_MODES.map((m, i) => [m, t[i].props])) as Record<ReadingMode, any>;
+};
+const shownMode = () => READING_MODES.find((m) => tabs()?.[m].accessibilityState.selected);
+const select = (m: ReadingMode) => { const p = tabs()![m]; if (!p.disabled) p.onPress(); host.flush(); };
+const sheet = () => elements(host.tree).find((e) => e.type === StartListeningSheet)!.props;
+const sheetText = () => textOf(new HookHost(StartListeningSheet as any, sheet()).tree);
+const choose = (c: StartChoice) => {
+  expect(sheet().visible).toBe(true);
+  expect(sheet().choices).toContain(c);
+  sheet().onChoose(c);
   host.flush();
+};
+/** Opens a listening mode from the beginning and pauses there. */
+async function startAudio(mode: ReadingMode = 'hybrid') {
+  select(mode);
+  if (sheet().visible) choose('beginning');
+  await wait(400);
+  if (bar().props.isPlaying) press('play');
+  await wait(50);
+}
+/** Opens a listening mode with one of the offered choices, playing. */
+async function listenFrom(choice: StartChoice, mode: ReadingMode = 'hybrid') {
+  select(mode);
+  choose(choice);
   await wait(400);
 }
+const close = async () => { bar().props.onClose(); host.flush(); await wait(400); };
+const playing = () => [...mockNative.players.values()].some((p) => p.shouldPlay);
 const seeks = () => mockNative.calls.filter(([c, s]) => c === 'set' && 'positionMillis' in s).map(([, s]) => s.positionMillis / 1000);
 const posted = () => mockPost.mock.calls.filter(([url]) => url === '/books/b1/progress').map(([, b]) => b.phraseIndex);
 const loads = () => mockNative.calls.filter(([c]) => c === 'load');
@@ -135,8 +162,7 @@ describe('playback authority', () => {
     await startAudio();
     press('play');
     await wait(500);
-    bar().props.onClose();
-    await wait(200);
+    await close();
     expect(mockNative.players.size).toBe(0);
     await startAudio();
     leave();
@@ -257,13 +283,14 @@ describe('hybrid transport', () => {
     mockNative.durationMillis = 100000;
     await open(null);
     expect(list().props.data).toEqual(['one', 'two']);
-    await startAudio();
+    await startAudio('audio-only');
     press('play');
     await wait(5000);
     expect(controls().text).toContain('15▶');
     expect(controls().text).toContain(es.reader.noSyncWarning);
     press('forward');
     expect(seeks()[0]).toBeGreaterThan(19);
+    expect(controls().forward.props.accessibilityLabel).toBe(es.reader.forwardSeconds(15));
     press('back');
     expect(seeks()[1]).toBeCloseTo(seeks()[0] - 15);
   });
@@ -300,47 +327,44 @@ describe('highlight', () => {
     await wait(14000);
     expect(highlighted()).toEqual([]);
     expect(controls().text).toContain(es.reader.positionLost);
+    select('audio-only'); // there is no phrase to tap here
+    expect(controls().text).toContain(es.reader.seekFailed);
+    select('hybrid');
+    expect(highlighted()).toEqual([]);
     expect(controls().text).toContain('15▶');
     await wait(5000);
     expect(posted()).toEqual([3]);
   });
 });
 
-describe('resuming', () => {
+describe('starting where the user is reading', () => {
   it.each([
     ['narrated', BOOK, 5, [18]],
     ['unmatched', BOOK, 4, [15]],
     ['heading', BOOK, 7, [21]],
-    ['past the end of the map', BOOK, 99, []],
-    ['with nothing narrated after it', BOOK, 11, []],
     ['zero-second phrase reached from an unmatched one', [n(0, 0, 3), u(1), n(2, 3, 6)], 1, [0]],
   ])('saved position: %s', async (_n, map, saved, want) => {
     await open(map, { saved });
-    await startAudio();
+    await listenFrom('reading');
     expect(seeks()).toEqual(want);
+    expect(playing()).toBe(true);
   });
 
-  it('does not guess when the map changed after the place was saved', async () => {
+  it.each([['past the end of the map', 99], ['with nothing narrated after it', 11], ['nothing saved', 0]])(
+    'is not offered: %s', async (_n, saved) => {
+      await open(BOOK, { saved });
+      select('hybrid');
+      expect(sheet().choices).toEqual(['pick', 'beginning']);
+    });
+
+  it('warns when the map changed after the place was saved, and moves nothing by itself', async () => {
     await open(BOOK, { saved: 5, mapAt: '2026-12-03T00:00:00Z' });
-    await startAudio();
-    expect(seeks()).toEqual([]);
-    expect(controls().text).toContain(es.reader.placeNeedsReview);
+    select('hybrid');
     await wait(5000);
+    expect(sheetText()).toContain(es.reader.placeNeedsReview);
+    expect(sheetText()).toContain('n5'); // the phrase itself, so the user can check it
+    expect(loads()).toHaveLength(0);
     expect(posted()).toEqual([]);
-    tap(3);
-    await wait(400);
-    expect(controls().text).not.toContain(es.reader.placeNeedsReview);
-  });
-
-  it('reopening the player starts where the user got to, not where the book was opened', async () => {
-    await open(BOOK, { saved: 3 });
-    await startAudio();
-    tap(9);
-    await wait(500);
-    bar().props.onClose();
-    await wait(200);
-    await startAudio();
-    expect(seeks()).toEqual([15, 24, 24]);
   });
 });
 
@@ -365,7 +389,7 @@ describe('progress writes', () => {
 
   it('a tap while reading without audio still saves the tapped phrase', async () => {
     await open(BOOK, { audio: null });
-    expect(audioButton()).toBeUndefined();
+    expect(tabs()).toBeNull();
     tap(4);
     await wait(3100);
     expect(posted()).toEqual([4]);
@@ -403,8 +427,427 @@ describe('progress writes', () => {
   });
 });
 
+describe('reading modes (E-1A-M1)', () => {
+  it('a book without audio is readable and shows no mode selector', async () => {
+    await open(BOOK, { audio: null });
+    expect(tabs()).toBeNull();
+    expect(bar()).toBeUndefined();
+    expect(list().props.data).toHaveLength(BOOK.length);
+  });
+
+  it('a book with audio and no map offers reading and audio only', async () => {
+    await open(null);
+    expect(shownMode()).toBe('text-only');
+    expect(tabs()!.hybrid).toMatchObject({ disabled: true, accessibilityState: { disabled: true }, accessibilityHint: es.reader.modes.unavailable });
+    select('hybrid');
+    expect(shownMode()).toBe('text-only');
+    select('audio-only'); // one possible start: no question
+    expect(sheet().visible).toBe(false);
+    await wait(400);
+    expect(playing()).toBe(true);
+    expect(shownMode()).toBe('audio-only');
+  });
+
+  it('a map without usable times does not count as synchronization', async () => {
+    await open([u(0), h(1), u(2)]);
+    expect(tabs()!.hybrid.disabled).toBe(true);
+    expect(tabs()!['audio-only'].disabled).toBe(false);
+  });
+
+  it('a book with audio and no text opens as audio only', async () => {
+    await open(null, { book: { textFileUrl: null } });
+    await wait(400);
+    expect(shownMode()).toBe('audio-only');
+    expect(tabs()!['text-only'].disabled).toBe(true);
+    expect(bar().props.onClose).toBeUndefined();
+    expect(playing()).toBe(false);
+    press('play');
+    await wait(500);
+    expect(playing()).toBe(true);
+  });
+
+  it('offers all three for a synchronized book, and reading creates no player', async () => {
+    await open(BOOK);
+    expect(READING_MODES.map((m) => tabs()![m].disabled)).toEqual([false, false, false]);
+    tap(3);
+    await wait(500);
+    expect(highlighted()).toEqual([]);
+    expect(loads()).toHaveLength(0);
+  });
+
+  it('switches between hybrid and audio only on the same player, while playing', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(3);
+    press('play');
+    await wait(1000);
+    select('audio-only');
+    await wait(1000);
+    expect(highlighted()).toEqual([]);
+    expect(controls().text).toContain('15▶');
+    expect(playing()).toBe(true);
+    select('hybrid');
+    await wait(1500);
+    expect(controls().text).toContain('▶▶');
+    expect(highlighted()).toEqual([5]);
+    expect(seeks()).toEqual([15]);
+    expect(loads()).toHaveLength(1);
+    expect(mockNative.players.size).toBe(1);
+  });
+
+  it('switching while paused keeps it paused, and shows the phrase again', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(3);
+    await wait(400);
+    select('audio-only');
+    await wait(400);
+    mockScrollToIndex.mockClear();
+    select('hybrid');
+    await wait(400);
+    expect(playing()).toBe(false);
+    expect(highlighted()).toEqual([3]);
+    expect(mockScrollToIndex.mock.calls.map(([a]) => a.index)).toEqual([3]);
+  });
+
+  it('a pending seek survives hybrid to audio only, and is dropped by reading (P-E)', async () => {
+    mockNative.seekMs = 1500;
+    await open(BOOK);
+    await startAudio();
+    tap(9);
+    select('audio-only');
+    await wait(5000);
+    expect(seeks()).toEqual([24]);
+    expect(bar().props.position).toBeCloseTo(24);
+    expect(posted()).toEqual([]); // it landed in audio only: reading has not moved
+    tap(3);
+    select('text-only');
+    await wait(5000);
+    expect(mockNative.players.size).toBe(0);
+    expect(posted()).toEqual([]);
+    select('hybrid');
+    expect(sheet().heardSeconds).toBeCloseTo(24); // not the 15 s nobody reached
+  });
+
+  it('audio only never moves the reading place, and reading never moves the audio place', async () => {
+    await open(BOOK, { saved: 3 });
+    await listenFrom('reading', 'audio-only');
+    await wait(8000);
+    expect(posted()).toEqual([]);
+    await close();
+    tap(9);
+    await wait(3100);
+    expect(posted()).toEqual([9]);
+    select('audio-only');
+    expect(sheet().choices).toEqual(['heard', 'reading', 'pick', 'beginning']);
+    expect(sheet().heardSeconds).toBeGreaterThan(22);
+    expect(sheet().heardSeconds).toBeLessThan(24.5);
+    expect(sheet().readingExcerpt).toBe('n9');
+  });
+
+  it('skips 15 s and not phrases in audio only, also with a map', async () => {
+    mockNative.durationMillis = 100000;
+    await open(BOOK);
+    await startAudio('audio-only');
+    press('forward');
+    await wait(400);
+    expect(seeks()[0]).toBeGreaterThanOrEqual(15);
+    expect(seeks()[0]).toBeLessThan(16);
+  });
+});
+
+describe('returning from reading to listening (D-3)', () => {
+  it('resumes the last heard position, and then reading follows again', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(3);
+    press('play');
+    await wait(1500);
+    await close();
+    tap(9);
+    await wait(3100);
+    mockPost.mockClear();
+    await listenFrom('heard');
+    expect(seeks()[1]).toBeGreaterThan(15.9);
+    expect(seeks()[1]).toBeLessThan(17);
+    await wait(3500);
+    expect(playing()).toBe(true);
+    expect(posted()[0]).toBeLessThan(6);
+  });
+
+  it('opening or cancelling the question changes nothing', async () => {
+    await open(BOOK, { saved: 3 });
+    select('audio-only');
+    sheet().onCancel();
+    host.flush();
+    await wait(4000);
+    expect(shownMode()).toBe('text-only');
+    expect(sheet().visible).toBe(false);
+    expect(loads()).toHaveLength(0);
+    expect(mockSaveProgress).not.toHaveBeenCalled();
+  });
+
+  it.each(['hybrid', 'audio-only'] as const)('picks a phrase in the text, then opens %s there', async (mode) => {
+    await open(BOOK);
+    select(mode);
+    choose('pick');
+    expect(shownMode()).toBe(mode);
+    expect(textOf(host.tree)).toContain(es.reader.start.pickBanner);
+    tap(0); // nothing narrated to start from: keep waiting
+    expect(loads()).toHaveLength(0);
+    tap(4);
+    await wait(400);
+    expect(seeks()).toEqual([15]);
+    expect(playing()).toBe(true);
+    expect(textOf(host.tree)).not.toContain(es.reader.start.pickBanner);
+    await wait(3100);
+    expect(posted()).toEqual(mode === 'hybrid' ? [expect.any(Number)] : []);
+  });
+
+  it('picking can be abandoned without writing anything', async () => {
+    await open(BOOK);
+    select('hybrid');
+    choose('pick');
+    select('text-only');
+    expect(textOf(host.tree)).not.toContain(es.reader.start.pickBanner);
+    await wait(4000);
+    expect(mockSaveProgress).not.toHaveBeenCalled();
+    expect(loads()).toHaveLength(0);
+  });
+
+  it('from the beginning plays from the beginning, also after listening', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(9);
+    await wait(400);
+    await close();
+    mockNative.calls = [];
+    await listenFrom('beginning');
+    expect(seeks()).toEqual([]);
+    expect(playing()).toBe(true);
+  });
+
+  it('a book heard to the end does not offer to continue', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(10);
+    press('play');
+    await wait(4500);
+    expect(playing()).toBe(false);
+    await close();
+    select('audio-only');
+    expect(sheet().choices).not.toContain('heard');
+  });
+
+  it('a start chosen before the source failed is kept for the retry', async () => {
+    await open(BOOK, { saved: 5 });
+    mockNative.failLoad = true;
+    await listenFrom('reading');
+    await wait(500);
+    expect(controls().text).toContain(es.reader.playbackFailed);
+    mockNative.failLoad = false;
+    press('play');
+    await wait(500);
+    expect(seeks()).toEqual([18]);
+  });
+
+  it('after closing and reopening the book only the reading place is known', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(9);
+    await wait(400);
+    leave();
+    await jest.advanceTimersByTimeAsync(3100);
+    expect(posted()).toEqual([9]); // confirmed before leaving
+    expect(mockNative.players.size).toBe(0);
+    await open(BOOK, { saved: 9 });
+    select('audio-only');
+    expect(sheet().choices).toEqual(['reading', 'pick', 'beginning']);
+  });
+});
+
+describe('the text keeps its place', () => {
+  const drag = () => { list().props.onScrollBeginDrag(); };
+  const see = (...i: number[]) => { list().props.onViewableItemsChanged({ viewableItems: i.map((x) => ({ item: list().props.data[x] })) }); host.flush(); };
+
+  it('scrolling by hand while reading moves the reading place; automatic scrolling does not', async () => {
+    await open(BOOK, { saved: 5 });
+    await wait(700);
+    see(3, 4, 5);
+    await wait(3100);
+    expect(posted()).toEqual([]);
+    drag();
+    see(6, 7, 8); // 6 is only a paragraph break
+    await wait(3100);
+    expect(posted()).toEqual([7]);
+  });
+
+  it('looking around for a phrase to start from, or while listening, saves nothing', async () => {
+    await open(BOOK);
+    select('audio-only');
+    choose('pick');
+    drag();
+    see(8, 9);
+    await wait(3100);
+    tap(3);
+    await wait(400);
+    press('play');
+    select('hybrid');
+    await wait(3500);
+    mockPost.mockClear();
+    drag();
+    see(8, 9);
+    await wait(3100);
+    expect(posted()).toEqual([]);
+  });
+
+  it('audio only covers the text without removing it, and hides it from assistive technology', async () => {
+    await open(BOOK);
+    await startAudio();
+    const mounted = list();
+    select('audio-only');
+    expect(list().props.data).toBe(mounted.props.data);
+    const wrapper = elements(host.tree).find((e) => e.props.importantForAccessibility === 'no-hide-descendants' && elements(e).some((x) => x.type === 'FlatList'));
+    expect(wrapper?.props.accessibilityElementsHidden).toBe(true);
+    const header = () => elements(mockNavigation.setOptions.mock.calls.at(-1)[0].headerRight()).map((e) => e.props.accessibilityLabel);
+    expect(header()).not.toContain(es.reader.selectionMode);
+    select('hybrid');
+    expect(header()).toContain(es.reader.selectionMode);
+  });
+
+  it('closing the player returns to the narrated phrase, not to where the book was opened', async () => {
+    await open(BOOK, { saved: 2 });
+    await wait(700);
+    await startAudio();
+    tap(9);
+    await wait(400);
+    mockScrollToIndex.mockClear();
+    await close();
+    await wait(1000);
+    expect(mockScrollToIndex.mock.calls.map(([a]) => a.index)).toEqual([9]);
+  });
+
+  it('reaches a phrase the list has not laid out yet, and gives up after bounded attempts', async () => {
+    await open(BOOK, { saved: 9 });
+    mockScrollToIndex.mockImplementation(({ index }) => list().props.onScrollToIndexFailed({ index, averageItemLength: 30, highestMeasuredFrameIndex: 3 }));
+    await wait(3000);
+    expect(mockScrollToOffset.mock.calls[0][0]).toEqual({ offset: 270, animated: false });
+    expect(mockScrollToOffset).toHaveBeenCalledTimes(8);
+    mockScrollToIndex.mockReset();
+  });
+});
+
+describe('downloaded books', () => {
+  const copy = (map: any[]) => mockLoadChapter.mockResolvedValue({ bookId: 'b1', chapterIndex: 0, phrases: map });
+
+  it('offer all modes when the copy is the current text, with the current times', async () => {
+    copy(BOOK.map((p) => ({ ...p, startTime: p.startTime && p.startTime + 1 })));
+    await open(BOOK, { saved: 5 });
+    expect(tabs()!.hybrid.disabled).toBe(false);
+    await listenFrom('reading');
+    expect(seeks()).toEqual([18]);
+  });
+
+  it('do not follow the audio when the text has changed since, and say why', async () => {
+    copy(BOOK.map((p) => (p.index === 5 ? { ...p, text: 'old' } : p)));
+    await open(BOOK);
+    expect(textOf(list().props.renderItem({ item: list().props.data[5], index: 5 }))).toBe('old');
+    expect(tabs()!.hybrid.disabled).toBe(true);
+    await startAudio('audio-only');
+    expect(controls().text).toContain(es.reader.downloadOutdated);
+  });
+
+  it('stay readable without a connection', async () => {
+    copy(BOOK);
+    mockGet.mockReset();
+    const realOpen = open;
+    await realOpen(BOOK, { audio: null });
+    expect(list().props.data).toHaveLength(BOOK.length);
+    expect(tabs()).toBeNull();
+  });
+});
+
+describe('restrictions and interruptions', () => {
+  it('a book the server refuses shows no text, no modes and no player', async () => {
+    mockGet.mockRejectedValue(Object.assign(new Error('403'), { status: 403 }));
+    host = new HookHost(ReaderScreen as any, {});
+    mounted = true;
+    await host.settle();
+    expect(textOf(host.tree)).toContain(es.reader.errorBook);
+    expect(tabs()).toBeNull();
+    expect(loads()).toHaveLength(0);
+  });
+
+  it('a downloaded book the server now refuses offers no audio', async () => {
+    mockLoadChapter.mockResolvedValue({ phrases: BOOK });
+    mockGet.mockRejectedValue(Object.assign(new Error('403'), { status: 403 }));
+    host = new HookHost(ReaderScreen as any, {});
+    mounted = true;
+    await host.settle();
+    expect(list().props.data).toHaveLength(BOOK.length);
+    expect(tabs()).toBeNull();
+  });
+
+  it('background: playback that went on while no status arrived is followed, not mistaken for a jump', async () => {
+    mockNative.durationMillis = 100000;
+    await open([...BOOK, n(13, 30, 40), n(14, 40, 60)]);
+    await startAudio();
+    tap(3);
+    press('play');
+    await wait(1000);
+    const [p] = [...mockNative.players.values()];
+    const push = mockNative.push.bind(mockNative);
+    mockNative.push = () => {}; // the app is suspended, the engine is not
+    await wait(20000);
+    mockNative.push = push;
+    await wait(500);
+    expect(p.position).toBeGreaterThan(35000);
+    expect(highlighted()).toEqual([13]);
+    await wait(3100);
+    expect(posted().at(-1)).toBe(13);
+  });
+
+  it('the system pausing the audio keeps mode and place', async () => {
+    await open(BOOK);
+    await startAudio('audio-only');
+    press('play');
+    await wait(2000);
+    const [[key, p]] = [...mockNative.players];
+    p.shouldPlay = false;
+    mockNative.push(key);
+    await wait(500);
+    expect(bar().props.isPlaying).toBe(false);
+    expect(shownMode()).toBe('audio-only');
+    press('play');
+    await wait(500);
+    expect(playing()).toBe(true);
+    expect(seeks()).toEqual([]);
+    expect(loads()).toHaveLength(1);
+  });
+
+  it('says so when another app holds the audio, also without a map', async () => {
+    await open(null);
+    await startAudio('audio-only');
+    mockNative.refusePlay = true;
+    press('play');
+    await wait(400);
+    expect(controls().text).toContain(es.reader.playBlocked);
+  });
+});
+
+it.each([0, 150, 300, 800])('a phone that is busy for %s ms when the audio lands does not make it jump back', async (ms) => {
+  mockNative.durationMillis = 600000;
+  await open(BOOK, { saved: 5 });
+  stallAtLanding(mockNative, ms);
+  await listenFrom('reading');
+  await wait(5000);
+  expect(seeks()).toEqual([18]);
+  expect(highlighted()).toEqual([8]);
+});
+});
+
 it('every new message exists in both languages and differs', () => {
-  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'playBlocked'] as const).forEach((k) => {
+  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'playBlocked', 'seekFailed', 'downloadOutdated'] as const).forEach((k) => {
     expect(en.reader[k]).toBeTruthy();
     expect(es.reader[k]).toBeTruthy();
     expect(es.reader[k]).not.toBe(en.reader[k]);

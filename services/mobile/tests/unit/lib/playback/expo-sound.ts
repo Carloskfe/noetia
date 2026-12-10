@@ -91,6 +91,74 @@ export class FakeNative {
   }
 }
 
+/**
+ * Lets the fake engine play by itself. The position is a function of time, as in a real player, and is
+ * reported every 250 ms as the adapter configures. Nothing plays while a seek is under way.
+ */
+export function playContinuously(native: FakeNative): ReturnType<typeof setInterval> {
+  const advance = (p: any) => {
+    const now = Date.now();
+    const running = p.shouldPlay && !p.buffering && !p.interrupted && !p.seeking;
+    if (running) p.position = Math.min(native.durationMillis, p.position + (now - (p.at ?? now)) * p.rate);
+    p.at = now;
+  };
+  const status = native.status.bind(native);
+  native.status = (key) => {
+    advance(native.players.get(key));
+    return status(key);
+  };
+  const set = native.setStatusForSound;
+  native.setStatusForSound = async (key, next) => {
+    const p = native.players.get(key);
+    if (!p) return set(key, next);
+    advance(p);
+    if (!('positionMillis' in next)) return set(key, next);
+    const id = (p.seeks = (p.seeks ?? 0) + 1);
+    p.seeking = true;
+    try {
+      return await set(key, next);
+    } finally {
+      if (p.seeks === id) {
+        p.seeking = false;
+        p.at = Date.now();
+      }
+    }
+  };
+  return setInterval(() => {
+    for (const [key, p] of native.players) {
+      advance(p);
+      if (!p.shouldPlay || p.buffering || p.interrupted) continue;
+      const done = p.position >= native.durationMillis;
+      if (done) p.shouldPlay = false;
+      native.push(key, done ? { didJustFinish: true } : {});
+    }
+  }, 250);
+}
+
+/** The JavaScript thread is busy: whatever the native side sends meanwhile arrives afterwards, in order and unchanged. */
+export function stallAtLanding(native: FakeNative, ms: number) {
+  let busyUntil = 0;
+  let done = false;
+  const queue: Array<() => void> = [];
+  const deliver = (run: () => void) => void (Date.now() < busyUntil ? queue.push(run) : run());
+  const emit = native.emit.bind(native);
+  native.emit = (name, payload) => deliver(() => emit(name, payload));
+  const set = native.setStatusForSound;
+  native.setStatusForSound = (key, next) => new Promise((resolve, reject) => {
+    set(key, next).then((result) => {
+      if ('positionMillis' in next && !done) {
+        done = true;
+        busyUntil = Date.now() + ms;
+        setTimeout(() => {
+          busyUntil = 0;
+          queue.splice(0).forEach((run) => run());
+        }, ms);
+      }
+      deliver(() => resolve(result));
+    }, (error) => deliver(() => reject(error)));
+  });
+}
+
 const BUILD = path.join(path.dirname(require.resolve('expo-av/package.json', { paths: [__dirname] })), 'build');
 
 /** Load an ES module from the package as CommonJS, with the native boundary replaced. */

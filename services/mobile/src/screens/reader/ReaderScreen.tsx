@@ -10,11 +10,14 @@ import { apiClient } from '../../api/client';
 import { clubsApi, ClubMember } from '../../api/clubs';
 import { AudioPlayerBar } from '../../components/AudioPlayerBar';
 import { DownloadButton } from '../../components/DownloadButton';
+import { ReadingModeTabs } from '../../components/ReadingModeTabs';
+import { StartListeningSheet } from '../../components/StartListeningSheet';
 import { useTranslation } from '../../i18n';
 import { saveFragment } from '../../offline/fragment-storage';
 import { toggleSelection, buildFragmentFromSelection } from '../../lib/fragment-selection';
-import { createPhraseNavigator, NavigationDirection } from '../../lib/phrase-navigation';
-import { readingModeFor, TIME_SKIP_SECONDS } from '../../lib/reader-mode';
+import { createPhraseNavigator, NavigationDirection, NavigationTarget } from '../../lib/phrase-navigation';
+import { isModeAvailable, isSameText, StartChoice, startChoices, TIME_SKIP_SECONDS } from '../../lib/reader-mode';
+import type { ReadingMode } from '../../lib/reader-navigation';
 import type { EligiblePosition } from '../../lib/playback/contracts';
 import { createExpoMedia, SoundLike } from '../../lib/playback/expo-av-adapter';
 import { assessSavedPlace, controlsFor, noticeFor, playbackBundle } from '../../lib/playback/reader-playback';
@@ -55,6 +58,12 @@ interface SavedProgress {
 }
 
 const PROGRESS_DEBOUNCE = 3000;
+const VIEWABILITY = { itemVisiblePercentThreshold: 50 };
+/** Attempts to reach a phrase the list has not laid out yet. */
+const MAX_SCROLL_RETRIES = 8;
+
+/** Where a listening session begins. Carried out once its source is ready. */
+type Start = { target: NavigationTarget } | { seconds: number } | 'beginning';
 
 // The local expo-av typings cover only part of the installed class.
 const createMedia = createExpoMedia(() => new Audio.Sound() as unknown as SoundLike);
@@ -68,7 +77,12 @@ export function ReaderScreen() {
   const [rawParagraphs, setRawParagraphs] = useState<string[]>([]);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const { t } = useTranslation();
-  const [audioMode, setAudioMode] = useState(false);
+  const [mode, setMode] = useState<ReadingMode>('text-only');
+  const listening = mode !== 'text-only';
+  /** Entering a listening mode: first asking where to start, then perhaps picking a phrase in the text. */
+  const [entering, setEntering] = useState<{ mode: ReadingMode; step: 'ask' | 'pick' } | null>(null);
+  const picking = entering?.step === 'pick';
+  const [downloadOutdated, setDownloadOutdated] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [mapUpdatedAt, setMapUpdatedAt] = useState<string | null>(null);
   const [selectionMode, setSelectionMode] = useState(false);
@@ -90,8 +104,15 @@ export function ReaderScreen() {
 
   // Set by a phrase step so the list follows it even while paused.
   const followStep = useRef(false);
-  /** Where to start listening: the saved place, then whatever is saved during this visit. */
+  /** Where the user is reading: the saved place, then whatever is saved during this visit. */
   const place = useRef<{ index: number; savedAt: string | null }>({ index: 0, savedAt: null });
+
+  /**
+   * The last confirmed audio position, apart from the reading place (D-3). It lasts for this visit
+   * only: the server has nowhere to store it, and device-only storage would contradict other devices.
+   */
+  const heard = useRef<number | null>(null);
+  const start = useRef<Start | null>(null);
 
   // ── Progress ──────────────────────────────────────────────────────────────
   const latestWrite = useRef(0);
@@ -115,24 +136,28 @@ export function ReaderScreen() {
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio has nowhere to go.
   const handleEligiblePosition = useCallback((position: EligiblePosition) => {
+    heard.current = position.seconds;
     if (position.phraseIndex !== null && position.streams.includes('reading')) trackProgress(position.phraseIndex);
   }, [trackProgress]);
 
   // ── Playback ──────────────────────────────────────────────────────────────
   const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
   const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
-  const readingMode = readingModeFor(audioMode);
+  const book = {
+    hasText: phrases.length > 0 || rawParagraphs.length > 0,
+    hasAudio: audioUrl !== null,
+    hasSync: navigator.narratedPositions.length > 0,
+  };
   const playback = useReaderPlayback({
-    url: audioMode ? audioUrl : null,
+    url: listening ? audioUrl : null, // the same player for both listening modes, none for reading
     bundle,
     navigator,
-    mode: readingMode,
+    mode,
     rate: speed,
     skipSeconds: TIME_SKIP_SECONDS,
     createMedia,
     refreshUrl: async () => {
-      const book = await apiClient.get<BookData>(`/books/${bookId}`);
-      return audioAddress(book) as string;
+      return audioAddress(await apiClient.get<BookData>(`/books/${bookId}`)) as string;
     },
     onEligiblePosition: handleEligiblePosition,
   });
@@ -141,18 +166,64 @@ export function ReaderScreen() {
   const notice = noticeFor(snapshot);
 
   useEffect(() => {
-    if (!audioMode) return;
+    if (!listening) return;
     Audio.setAudioModeAsync({ playsInSilentModeIOS: true, staysActiveInBackground: true }).catch(() => {});
-  }, [audioMode]);
+  }, [listening]);
+
+  // The start the user chose, as soon as the source can go there. Nothing is heard before it lands.
+  useEffect(() => {
+    const s = start.current;
+    if (!s || !snapshot.sourceReady) return;
+    start.current = null;
+    if (s === 'beginning') playback.playFromStart();
+    else if ('target' in s) playback.goTo(s.target, true);
+    else {
+      playback.scrub(s.seconds);
+      playback.play();
+    }
+  }, [snapshot.sourceReady, playback]);
+
+  // ── Scrolling ─────────────────────────────────────────────────────────────
+  const scroll = useRef({ index: -1, viewPosition: 0, retries: 0 });
+  const scrollToPhrase = useCallback((index: number, viewPosition: number) => {
+    scroll.current = { index, viewPosition, retries: 0 };
+    listRef.current?.scrollToIndex({ index, animated: true, viewPosition });
+  }, []);
+  // The list only knows the height of rows it has laid out. Get closer and try again.
+  const handleScrollFailed = useCallback((info: { index: number; averageItemLength: number }) => {
+    const s = scroll.current;
+    if (s.index !== info.index || s.retries >= MAX_SCROLL_RETRIES) return;
+    s.retries += 1;
+    listRef.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: false });
+    setTimeout(() => {
+      if (scroll.current === s) listRef.current?.scrollToIndex({ index: s.index, animated: false, viewPosition: s.viewPosition });
+    }, 100);
+  }, []);
+
+  // Scrolling by hand while reading moves the reading place, as on web. Automatic scrolling, and
+  // looking for a phrase to start from, do not.
+  const followsReading = useRef(false);
+  followsReading.current = mode === 'text-only' && !entering && !selectionMode;
+  const scrolledByHand = useRef(false);
+  const handleScrollBegin = useRef(() => {
+    scroll.current = { index: -1, viewPosition: 0, retries: 0 }; // the user's scroll wins
+    scrolledByHand.current = followsReading.current;
+  }).current;
+  const handleViewable = useRef(({ viewableItems }: { viewableItems: Array<{ item: SyncPhrase }> }) => {
+    if (!scrolledByHand.current || !followsReading.current) return;
+    const first = viewableItems.find(({ item }) => item.type !== 'paragraph-break');
+    if (first) trackProgress(first.item.index);
+  }).current;
 
   // Auto-scroll to active phrase when audio is playing, or once after a phrase step
   useEffect(() => {
-    if (!audioMode || !(snapshot.wantsPlay || followStep.current)) return;
+    if (mode !== 'hybrid' || !(snapshot.wantsPlay || followStep.current)) return;
     if (activePhraseIndex === lastScrolledIndex.current || activePhraseIndex < 0) return;
     followStep.current = false;
     lastScrolledIndex.current = activePhraseIndex;
-    listRef.current?.scrollToIndex({ index: activePhraseIndex, animated: true, viewPosition: 0.4 });
-  }, [audioMode, snapshot.wantsPlay, activePhraseIndex]);
+    scrolledByHand.current = false;
+    scrollToPhrase(activePhraseIndex, 0.4);
+  }, [mode, snapshot.wantsPlay, activePhraseIndex, scrollToPhrase]);
 
   // Header options — re-runs whenever selectionMode toggles
   useEffect(() => {
@@ -160,25 +231,44 @@ export function ReaderScreen() {
       title: bookTitle,
       headerRight: () => (
         <View style={styles.headerRight}>
-          <TouchableOpacity
+          {mode !== 'audio-only' && <TouchableOpacity
             onPress={() => setSelectionMode((prev) => { if (prev) setSelectedIndices([]); return !prev; })}
             style={[styles.headerBtn, selectionMode && styles.headerBtnActive]}
             accessibilityLabel={t.reader.selectionMode}
           >
             <Text style={[styles.headerBtnText, selectionMode && styles.headerBtnTextActive]}>✎</Text>
-          </TouchableOpacity>
+          </TouchableOpacity>}
           <DownloadButton bookId={bookId} />
         </View>
       ),
     });
-  }, [bookId, bookTitle, navigation, selectionMode, t]);
+  }, [bookId, bookTitle, mode, navigation, selectionMode, t]);
 
   useEffect(() => {
+    // The copy is readable at once. Audio needs the network, and may have changed since the download.
+    async function loadAudioForCopy(copy: SyncPhrase[]) {
+      const [data, map] = await Promise.all([
+        apiClient.get<BookData>(`/books/${bookId}`).catch(() => null),
+        apiClient.get<{ phrases?: SyncPhrase[]; updatedAt?: string }>(`/books/${bookId}/sync-map`).catch(() => null),
+      ]);
+      const url = audioAddress(data);
+      if (!url) return;
+      const current = map?.phrases?.length ? map.phrases : null;
+      const same = current !== null && isSameText(copy, current);
+      // Other text: its times belong to other phrases. Without times there is no synchronization.
+      setPhrases(same ? current : copy.map((p) => ({ ...p, startTime: 0, endTime: 0 })));
+      setDownloadOutdated(current !== null && !same);
+      setMapUpdatedAt(map?.updatedAt ?? null);
+      setAudioUrl(url);
+    }
+
     async function loadContent() {
       // Check offline cache first
       const cached = await loadChapter(bookId, 0);
       if (cached?.phrases?.length) {
-        setPhrases(cached.phrases as SyncPhrase[]);
+        const copy = cached.phrases as SyncPhrase[];
+        setPhrases(copy);
+        void loadAudioForCopy(copy);
         const progress = await apiClient.get<SavedProgress>(`/books/${bookId}/progress`).catch(() => null);
         const frags = await apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []);
         setSavedIndex(progress?.phraseIndex ?? 0);
@@ -200,44 +290,91 @@ export function ReaderScreen() {
       setMapUpdatedAt(syncMap?.updatedAt ?? null);
       savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
 
-      setAudioUrl(audioAddress(book));
+      const url = audioAddress(book);
+      setAudioUrl(url);
 
+      let paragraphs: string[] | null = [];
       if (syncMap?.phrases?.length) {
         setPhrases(syncMap.phrases);
-      } else if (book?.textFileUrl) {
-        fetch(book.textFileUrl)
-          .then((r) => r.text())
-          .then((txt) => setRawParagraphs(txt.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean)))
-          .catch(() => setError(t.reader.errorText));
-      } else {
-        setError(t.reader.errorUnavailable);
+        return;
       }
+      if (book?.textFileUrl) {
+        paragraphs = await fetch(book.textFileUrl)
+          .then((r) => r.text())
+          .then((txt) => txt.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean))
+          .catch(() => null);
+      }
+      if (paragraphs?.length) setRawParagraphs(paragraphs);
+      else if (url) setMode('audio-only'); // nothing to read, but the book can still be heard
+      else setError(paragraphs ? t.reader.errorUnavailable : t.reader.errorText);
     }
 
     loadContent().catch(() => setError(t.reader.errorBook)).finally(() => setLoading(false));
   }, [bookId]);
 
+  // Opening a book shows the saved place.
   useEffect(() => {
-    if (savedIndex > 0 && phrases.length > 0 && !audioMode) {
-      const idx = Math.min(savedIndex, phrases.length - 1);
-      setTimeout(() => listRef.current?.scrollToIndex({ index: idx, animated: true }), 600);
-    }
-  }, [savedIndex, phrases, audioMode]);
+    if (savedIndex <= 0 || phrases.length === 0 || scrolledByHand.current) return undefined;
+    const timer = setTimeout(() => scrollToPhrase(Math.min(savedIndex, phrases.length - 1), 0), 600);
+    return () => clearTimeout(timer);
+  }, [savedIndex, phrases, scrollToPhrase]);
 
-  // Opening the player starts where the user was, once. If the map changed since that place was saved,
-  // nobody can say it is still the same phrase: leave it to the user.
-  const [needsReview, setNeedsReview] = useState(false);
-  useEffect(() => {
+  // ── Reading modes ─────────────────────────────────────────────────────────
+  const readingPlace = navigator.resolveSavedIndex(place.current.index);
+  const readingState = assessSavedPlace(navigator, place.current.index, place.current.savedAt, mapUpdatedAt);
+
+  const listen = useCallback((next: ReadingMode, from: Start | null) => {
+    start.current = from;
+    lastScrolledIndex.current = -1;
+    setEntering(null);
+    setMode(next);
+  }, []);
+
+  const stopListening = useCallback(() => {
+    // Only a position that could also be saved counts as heard.
+    if (snapshot.state === 'ENDED') heard.current = null;
+    else if (snapshot.eligibility.eligible) heard.current = snapshot.estimate;
+    start.current = null;
     followStep.current = false;
-    setNeedsReview(false);
-    if (!audioMode) return;
-    const { index, savedAt } = place.current;
-    const saved = assessSavedPlace(navigator, index, savedAt, mapUpdatedAt);
-    if (saved === 'review') setNeedsReview(true);
-    const outcome = navigator.resolveSavedIndex(index);
-    if (saved === 'ready' && outcome.kind === 'target') playback.goTo(outcome.target, false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per opening
-  }, [audioMode]);
+    setMode('text-only');
+    // Back to the phrase being narrated. Audio alone has not moved the text.
+    if (mode === 'hybrid' && activePhraseIndex >= 0) setTimeout(() => scrollToPhrase(activePhraseIndex, 0.3), 300);
+  }, [activePhraseIndex, mode, scrollToPhrase, snapshot]);
+
+  const handleSelectMode = useCallback((next: ReadingMode) => {
+    if (entering) {
+      setEntering(null);
+      if (next === mode) return;
+    }
+    if (next === mode || !isModeAvailable(next, book)) return;
+    if (next === 'audio-only') {
+      setSelectionMode(false);
+      setSelectedIndices([]);
+    }
+    if (next === 'text-only') stopListening();
+    else if (mode === 'text-only') {
+      // Reading and listening have separate places, so the user says where to go on (D-3).
+      const choices = startChoices(heard.current, readingState, book);
+      if (choices.length > 1) setEntering({ mode: next, step: 'ask' });
+      else listen(next, 'beginning');
+    } else {
+      followStep.current = next === 'hybrid'; // show the phrase being narrated, even while paused
+      lastScrolledIndex.current = -1;
+      setMode(next);
+    }
+  }, [book, entering, listen, mode, readingState, stopListening]);
+
+  const handleChooseStart = useCallback((choice: StartChoice) => {
+    if (!entering) return;
+    if (choice === 'pick') {
+      setSelectionMode(false);
+      setSelectedIndices([]);
+      setEntering({ mode: entering.mode, step: 'pick' });
+    } else if (choice === 'reading') {
+      if (readingPlace.kind === 'target') listen(entering.mode, { target: readingPlace.target });
+    } else if (choice === 'heard' && heard.current !== null) listen(entering.mode, { seconds: heard.current });
+    else listen(entering.mode, 'beginning');
+  }, [entering, listen, readingPlace]);
 
   const handleOpenClubComment = useCallback(async () => {
     try {
@@ -306,16 +443,17 @@ export function ReaderScreen() {
   }, [bookId, phrases, rawParagraphs, selectedIndices]);
 
   const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
-    if (!audioMode) {
+    if (mode === 'text-only' && !picking) {
+      scrolledByHand.current = false;
       trackProgress(item.index);
       return;
     }
     // Here reading follows the audio: the place is saved once the audio has really got there.
     const outcome = navigator.resolveSelection(position);
-    if (outcome.kind !== 'target') return;
-    setNeedsReview(false);
-    playback.goTo(outcome.target, false);
-  }, [audioMode, playback, navigator, trackProgress]);
+    if (outcome.kind !== 'target') return; // while picking: keep waiting for another phrase
+    if (entering) listen(entering.mode, { target: outcome.target });
+    else playback.goTo(outcome.target, false);
+  }, [entering, listen, mode, picking, playback, navigator, trackProgress]);
 
   const handleStep = useCallback((direction: NavigationDirection) => {
     followStep.current = true;
@@ -326,7 +464,7 @@ export function ReaderScreen() {
     if (item.type === 'paragraph-break') return <View style={styles.gap} />;
     const isHeading = item.type === 'heading';
     const isSaved = savedPhraseIds.current.has(item.index);
-    const isActive = audioMode && activePhraseIndex === index; // array position, not item.index
+    const isActive = mode === 'hybrid' && activePhraseIndex === index; // array position, not item.index
     const textStyle = [
       styles.phrase,
       isHeading && styles.heading,
@@ -355,7 +493,7 @@ export function ReaderScreen() {
         <Text style={textStyle}>{item.text}</Text>
       </TouchableOpacity>
     );
-  }, [audioMode, activePhraseIndex, handlePhrasePress, selectionMode, selectedIndices]);
+  }, [mode, activePhraseIndex, handlePhrasePress, selectionMode, selectedIndices]);
 
   const renderParagraph = useCallback(({ item, index }: { item: string; index: number }) => {
     if (selectionMode) {
@@ -393,45 +531,75 @@ export function ReaderScreen() {
     );
   }
 
+  const excerpt = readingPlace.kind === 'target' ? phrases[readingPlace.target.position].text : null;
+
   return (
     <SafeAreaView style={styles.container}>
+      {book.hasAudio && <ReadingModeTabs mode={entering?.mode ?? mode} book={book} onSelect={handleSelectMode} />}
+      {picking && (
+        <View style={[styles.selectionBanner, styles.pickBanner]}>
+          <Text style={[styles.selectionBannerText, styles.pickText]} accessibilityLiveRegion="polite">{t.reader.start.pickBanner}</Text>
+          <TouchableOpacity onPress={() => setEntering(null)} accessibilityRole="button" style={styles.pickCancel}>
+            <Text style={styles.pickCancelText}>{t.reader.cancel}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
       {selectionMode && (
         <View style={styles.selectionBanner}>
           <Text style={styles.selectionBannerText}>✎  {t.reader.selectionModeHint}</Text>
         </View>
       )}
+      <View style={styles.body}>
+      {/* Audio only covers the text instead of removing it, so the text keeps its exact place. */}
+      <View
+        style={styles.body}
+        accessibilityElementsHidden={mode === 'audio-only'}
+        importantForAccessibility={mode === 'audio-only' ? 'no-hide-descendants' : 'auto'}
+      >
       {phrases.length > 0 ? (
         <FlatList
           ref={listRef}
           data={phrases}
           keyExtractor={(item) => String(item.index)}
           renderItem={renderPhrase}
-          extraData={[audioMode, activePhraseIndex, selectionMode]}
-          contentContainerStyle={[styles.content, audioMode && styles.contentWithPlayer]}
-          onScrollToIndexFailed={() => {}}
+          extraData={[mode, activePhraseIndex, selectionMode, picking]}
+          contentContainerStyle={styles.content}
+          onScrollToIndexFailed={handleScrollFailed}
+          onScrollBeginDrag={handleScrollBegin}
+          onViewableItemsChanged={handleViewable}
+          viewabilityConfig={VIEWABILITY}
         />
       ) : (
         <FlatList
           data={rawParagraphs}
           keyExtractor={(_, i) => String(i)}
           renderItem={renderParagraph}
-          contentContainerStyle={[styles.content, audioMode && styles.contentWithPlayer]}
+          contentContainerStyle={styles.content}
         />
       )}
-
-      {/* Audio mode FAB — only shown when audio is available */}
-      {audioUrl && !audioMode && (
-        <TouchableOpacity
-          style={styles.fab}
-          onPress={() => setAudioMode(true)}
-          accessibilityLabel={t.reader.audioMode}
-        >
-          <Text style={styles.fabText}>🎧</Text>
-        </TouchableOpacity>
+      </View>
+      {mode === 'audio-only' && (
+        <View style={styles.audioOnly}>
+          <View style={styles.audioArt} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Text style={styles.audioArtIcon}>🎧</Text>
+          </View>
+          <Text style={styles.audioTitle} accessibilityRole="header">{bookTitle}</Text>
+        </View>
       )}
+      </View>
+
+      <StartListeningSheet
+        visible={entering?.step === 'ask'}
+        choices={startChoices(heard.current, readingState, book)}
+        heardSeconds={heard.current}
+        readingExcerpt={excerpt}
+        needsReview={readingState === 'review'}
+        onChoose={handleChooseStart}
+        onCancel={() => setEntering(null)}
+      />
 
       {/* Audio player bar */}
-      {audioMode && (
+      {listening && (
         <AudioPlayerBar
           isLoaded={snapshot.sourceReady || snapshot.state === 'PLAYBACK_FAILED'}
           isLoading={snapshot.state === 'LOADING'}
@@ -441,34 +609,20 @@ export function ReaderScreen() {
           speed={speed}
           message={
             notice === 'failed' ? t.reader.playbackFailed
-            : notice === 'position-lost' ? t.reader.positionLost
+            : snapshot.playBlocked ? t.reader.playBlocked // the one message that asks for something now
+            : notice === 'position-lost' ? (mode === 'hybrid' ? t.reader.positionLost : t.reader.seekFailed)
+            : downloadOutdated ? t.reader.downloadOutdated
             : notice === 'no-sync' ? t.reader.noSyncWarning
-            : needsReview ? t.reader.placeNeedsReview
-            : snapshot.playBlocked ? t.reader.playBlocked
             : null
           }
-          transport={controlsFor(navigator, readingMode, snapshot)}
+          transport={controlsFor(navigator, mode, snapshot)}
           onPlay={playback.play}
           onPause={playback.pause}
           onSkipBack={() => handleStep(-1)}
           onSkipForward={() => handleStep(1)}
           onSeek={playback.scrub}
           onSetSpeed={setSpeed}
-          onClose={() => {
-            // Capture where narration is BEFORE tearing down the audio hook, then
-            // return the reader to that phrase — otherwise the list stays wherever
-            // it happened to be (paused, manually scrolled, or reflowed when the
-            // player bar's padding is removed).
-            const idx = activePhraseIndex;
-            setAudioMode(false);
-            if (idx > 0 && idx < phrases.length) {
-              lastScrolledIndex.current = -1; // let the next audio session re-scroll
-              setTimeout(
-                () => listRef.current?.scrollToIndex({ index: idx, animated: true, viewPosition: 0.3 }),
-                300,
-              );
-            }
-          }}
+          onClose={book.hasText ? stopListening : undefined}
         />
       )}
 
@@ -580,7 +734,15 @@ const styles = StyleSheet.create({
   container:         { flex: 1, backgroundColor: '#fff' },
   center:            { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   content:           { padding: 20, paddingBottom: 60 },
-  contentWithPlayer: { paddingBottom: 120 },
+  body:              { flex: 1 },
+  audioOnly:         { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  audioArt:          { width: 144, height: 144, borderRadius: 28, backgroundColor: '#0D1B2A', alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
+  audioArtIcon:      { fontSize: 64 },
+  audioTitle:        { fontSize: 20, fontWeight: '700', color: '#0D1B2A', textAlign: 'center' },
+  pickBanner:        { flexDirection: 'row', alignItems: 'center' },
+  pickText:          { flex: 1, textAlign: 'left' },
+  pickCancel:        { paddingVertical: 10, paddingLeft: 16 },
+  pickCancelText:    { fontSize: 14, fontWeight: '600', color: '#4F46E5' },
   phrase:            { fontSize: 17, lineHeight: 28, color: '#1F2937', marginBottom: 2 },
   heading:           { fontSize: 20, fontWeight: '700', color: '#0D1B2A', marginTop: 20, marginBottom: 4 },
   saved:             { backgroundColor: '#EDE9FE' },
@@ -596,8 +758,6 @@ const styles = StyleSheet.create({
   errorText:         { fontSize: 15, color: '#EF4444', textAlign: 'center', marginBottom: 16 },
   backBtn:           { paddingHorizontal: 20, paddingVertical: 10 },
   backBtnText:       { color: '#4F46E5', fontSize: 16, fontWeight: '600' },
-  fab:               { position: 'absolute', bottom: 24, right: 20, width: 56, height: 56, borderRadius: 28, backgroundColor: '#0D1B2A', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.25, shadowRadius: 4, elevation: 5 },
-  fabText:           { fontSize: 24 },
   headerRight:       { flexDirection: 'row', alignItems: 'center', gap: 4, marginRight: 4 },
   headerBtn:         { padding: 7, borderRadius: 8 },
   headerBtnActive:   { backgroundColor: '#4F46E5' },

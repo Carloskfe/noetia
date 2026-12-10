@@ -4,16 +4,11 @@ import {
   TouchableOpacity, View,
 } from 'react-native';
 import { useTranslation } from '../i18n';
+import { formatTime } from '../lib/format-time';
 import type { TransportControls } from '../lib/reader-navigation';
 import { TIME_SKIP_SECONDS } from '../lib/reader-mode';
 
 const SPEEDS = [0.75, 1.0, 1.25, 1.5, 2.0];
-
-function formatTime(secs: number): string {
-  const m = Math.floor(secs / 60);
-  const s = Math.floor(secs % 60);
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
 
 interface Props {
   isLoaded: boolean;
@@ -32,7 +27,8 @@ interface Props {
   onSkipForward: () => void;
   onSeek: (secs: number) => void;
   onSetSpeed: (rate: number) => void;
-  onClose: () => void;
+  /** Absent when there is no text to go back to. */
+  onClose?: () => void;
 }
 
 export function AudioPlayerBar({
@@ -49,6 +45,8 @@ export function AudioPlayerBar({
   const byPhrase = transport.kind === 'phrase';
   const canBack = isLoaded && transport.backward;
   const canForward = isLoaded && transport.forward;
+  const canScrub = isLoaded && duration > 0;
+  const skipTo = (delta: number) => onSeek(Math.min(duration, Math.max(0, position + delta)));
 
   return (
     <View style={styles.container}>
@@ -58,7 +56,9 @@ export function AudioPlayerBar({
           onPress={onSkipBack}
           style={styles.skipBtn}
           disabled={!canBack}
-          accessibilityLabel={byPhrase ? t.reader.backTwoPhrases : undefined}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canBack }}
+          accessibilityLabel={byPhrase ? t.reader.backTwoPhrases : t.reader.backSeconds(TIME_SKIP_SECONDS)}
         >
           <Text style={[styles.skipText, !canBack && styles.disabled]}>{byPhrase ? '◀◀' : `◀${TIME_SKIP_SECONDS}`}</Text>
         </TouchableOpacity>
@@ -67,6 +67,9 @@ export function AudioPlayerBar({
           onPress={isPlaying ? onPause : onPlay}
           style={styles.playBtn}
           disabled={!isLoaded}
+          accessibilityRole="button"
+          accessibilityLabel={isPlaying ? t.reader.pause : t.reader.play}
+          accessibilityState={{ disabled: !isLoaded, busy: isLoading }}
         >
           {isLoading
             ? <ActivityIndicator color="#fff" size="small" />
@@ -77,7 +80,9 @@ export function AudioPlayerBar({
           onPress={onSkipForward}
           style={styles.skipBtn}
           disabled={!canForward}
-          accessibilityLabel={byPhrase ? t.reader.forwardTwoPhrases : undefined}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !canForward }}
+          accessibilityLabel={byPhrase ? t.reader.forwardTwoPhrases : t.reader.forwardSeconds(TIME_SKIP_SECONDS)}
         >
           <Text style={[styles.skipText, !canForward && styles.disabled]}>{byPhrase ? '▶▶' : `${TIME_SKIP_SECONDS}▶`}</Text>
         </TouchableOpacity>
@@ -86,15 +91,25 @@ export function AudioPlayerBar({
           onPress={() => onSetSpeed(nextSpeed)}
           style={styles.speedBtn}
           disabled={!isLoaded}
+          accessibilityRole="button"
+          accessibilityLabel={t.reader.speed(speed)}
+          accessibilityState={{ disabled: !isLoaded }}
         >
           <Text style={[styles.speedText, !isLoaded && styles.disabled]}>
             {speed.toFixed(2).replace('.00', '').replace('.75', '.75')}x
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-          <Text style={styles.closeText}>✕</Text>
-        </TouchableOpacity>
+        {onClose && (
+          <TouchableOpacity
+            onPress={onClose}
+            style={styles.closeBtn}
+            accessibilityRole="button"
+            accessibilityLabel={t.reader.closePlayer}
+          >
+            <Text style={styles.closeText}>✕</Text>
+          </TouchableOpacity>
+        )}
       </View>
 
       {/* Progress bar */}
@@ -102,11 +117,21 @@ export function AudioPlayerBar({
         activeOpacity={1}
         onLayout={(e) => setBarWidth(e.nativeEvent.layout.width)}
         onPress={(e) => {
-          if (!isLoaded || duration === 0) return;
+          if (!canScrub) return;
           const x = e.nativeEvent.locationX;
           onSeek((x / barWidth) * duration);
         }}
+        hitSlop={{ top: 16, bottom: 16 }}
         style={styles.progressTrack}
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={t.reader.progress}
+        accessibilityState={{ disabled: !canScrub }}
+        accessibilityValue={{ text: `${formatTime(position)} / ${duration > 0 ? formatTime(duration) : '--:--'}` }}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        onAccessibilityAction={(e) => {
+          if (canScrub) skipTo(e.nativeEvent.actionName === 'increment' ? TIME_SKIP_SECONDS : -TIME_SKIP_SECONDS);
+        }}
       >
         <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
         <View style={[styles.progressThumb, { left: `${progress * 100}%` as any }]} />
@@ -116,7 +141,7 @@ export function AudioPlayerBar({
       <View style={styles.timeRow}>
         <Text style={styles.timeText}>{formatTime(position)}</Text>
         {!message && isLoading && <Text style={styles.timeText}>{t.reader.audioLoading}</Text>}
-        <Text style={styles.timeText}>{formatTime(duration)}</Text>
+        <Text style={styles.timeText}>{duration > 0 ? formatTime(duration) : '--:--'}</Text>
       </View>
       {message && <Text style={styles.message} accessibilityRole="alert">{message}</Text>}
     </View>

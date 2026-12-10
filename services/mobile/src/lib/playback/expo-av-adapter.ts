@@ -14,7 +14,7 @@
  *  - unloadAsync() does nothing while loadAsync() is running, so a release during loading has to
  *    unload once the load finishes.
  *  - Status is pushed, not read: position() is the latest reported value. A status identical to one
- *    pushed less than 100 ms earlier is dropped, so the status a seek returns is used directly.
+ *    pushed less than 100 ms earlier is dropped, so after a seek the status is asked for.
  *  - A rejected command does not mean the player is gone (Android refuses to play during a call), so
  *    the player is asked before it is declared failed.
  *  - The OS may pause playback (call, other app) and iOS resumes it by itself.
@@ -170,7 +170,9 @@ export function createExpoMedia(createSound: () => SoundLike): CreateMedia {
         status = { ...status, positionMillis: seconds * 1000 };
         finished = false;
         emit('seeking');
-        sound.setPositionAsync(Math.round(seconds * 1000), EXACT).then(
+        // The status a seek returns was taken when it landed. A busy app reads it late, and the next
+        // status would then look like a jump. So ask where the player is now.
+        sound.setPositionAsync(Math.round(seconds * 1000), EXACT).then(() => sound.getStatusAsync()).then(
           (result) => {
             if (released || seek?.id !== id) return;
             seek.accepted = true;
