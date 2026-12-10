@@ -1,0 +1,82 @@
+{
+ "note": "E-1B-P2 additions to ../../p1/harness/pg_two_session_matrix.json (PG-1…PG-20, unchanged). NOT EXECUTED: no database connection is authorized. READ COMMITTED, PostgreSQL 16. PG-8 and PG-9 are read with the P2 key (device, baseGen, ordinal).",
+ "supersedes": {
+  "PG-8": "PK is now (userId, bookId, device, baseGen, ordinal); outcomes unchanged",
+  "PG-9": "also assert that rows holding a watermark of EITHER stream survive"
+ },
+ "cases": [
+  {
+   "id": "PG-21",
+   "S1": "old ingestion: UPDATE sync_maps SET phrases (text-only book; trigger updates books)",
+   "S2": "protocol-2 reading write on that book (books FOR SHARE)",
+   "expect": "serialized on books; after S1, S2 answers NO_PHRASE_SET and keeps a candidate; nothing is written against the old identity"
+  },
+  {
+   "id": "PG-22",
+   "S1": "old ingestion on sync_maps (then books)",
+   "S2": "delete_book (books, then sync_maps by cascade)",
+   "expect": "deadlock possible (40P01); the retry succeeds; no partial state",
+   "deadlock_allowed": true
+  },
+  {
+   "id": "PG-23",
+   "S1": "retry of a reconcile whose row is older than 30 days",
+   "S2": "technical purge",
+   "expect": "DUPLICATE or NOT_NEWER; never a new candidate; state unchanged"
+  },
+  {
+   "id": "PG-24",
+   "S1": "legacy UPDATE that makes the trigger raise (invalid value; exhausted candidate id or revision)",
+   "S2": "-",
+   "expect": "whole statement rolled back: progress, candidate and counters unchanged"
+  },
+  {
+   "id": "PG-25",
+   "S1": "legacy UPDATE on a legacy record",
+   "S2": "first protocol-2 claim on it",
+   "expect": "serialized: applied before the claim, or diverted after it; never applied after it"
+  },
+  {
+   "id": "PG-26",
+   "S1": "server step sets currentPhraseSetId from phrases it has read",
+   "S2": "UPDATE sync_maps SET phrases",
+   "expect": "the step locks books, then re-reads phrases; the committed identity always matches the committed phrases, or is NULL"
+  },
+  {
+   "id": "PG-27",
+   "S1": "retire a bundle",
+   "S2": "reconcile offline audio on that bundle",
+   "expect": "S2 first: retirement refused while the candidate exists. S1 first: candidate kept with BUNDLE_RETIRED"
+  },
+  {
+   "id": "PG-28",
+   "S1": "API 8f2f294: POST progress on a protected record, then GET",
+   "S2": "-",
+   "expect": "POST reports the submitted value; GET returns the protected one; the legacy candidate holds the submitted one"
+  },
+  {
+   "id": "PG-29",
+   "S1": "delete_account",
+   "S2": "reconcile or purge for that user",
+   "expect": "no orphan rows; S2 finds no user or no record"
+  },
+  {
+   "id": "PG-30",
+   "S1": "publish a map version and pointers",
+   "S2": "claim, then reading write",
+   "expect": "serialized on books; the write is judged against the committed phrase set"
+  },
+  {
+   "id": "PG-31",
+   "S1": "100 sessions writing progress on one book for 60 s",
+   "S2": "publication on that book",
+   "expect": "measurement, no pass value set here: write latency, WAL volume, dead rows on books, publication wait. Compare with a version that re-checks the pointer instead of locking"
+  },
+  {
+   "id": "PG-32",
+   "S1": "TypeORM save() of 8f2f294 against the new table",
+   "S2": "-",
+   "expect": "the UPDATE names no new column; every P1 and P2 guard stays silent for legacy records"
+  }
+ ]
+}
