@@ -51,7 +51,7 @@ is killed before, the person is still signed in after the restart. Neither is sh
 
 | Check | Result |
 |---|---|
-| Mobile suite | 298/298 (SEC-01: 273). Four earlier tests that named the three old keys now cover the one record; two became one |
+| Mobile suite | 301/301 (SEC-01: 273). Four earlier tests that named the three old keys now cover the one record; two became one |
 | Security tests | 108 (SEC-01: 80) |
 | Random orderings | 400 (SEC-01) and 400 with kills and failures (new) |
 | Mutation check | 66 cases: 64 noticed. **B04** (the generation check in renewal) and **B11** (removing the old keys after the record) are **equivalent**: the comparison with the stored record now refuses the same renewals, and a failed record removal leaves the person signed in either way |
