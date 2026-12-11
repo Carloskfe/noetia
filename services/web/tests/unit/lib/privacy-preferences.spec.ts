@@ -9,7 +9,9 @@ beforeEach(() => {
   localStorage.clear(); localStorage.setItem('access_token', jwt(ANA));
   server = new PrivacyServer(); global.fetch = server.fetch as any; seen = [];
 });
-afterEach(() => jest.useRealTimers());
+const later: Array<() => void> = [];
+const afterNext = (f: () => void) => later.push(f);
+afterEach(() => { jest.useRealTimers(); later.splice(0).forEach((f) => f()); });
 const open = async () => { const p = new PrivacyPreferences((s) => seen.push(s)); await p.load(); return p; };
 const insights = (p: PrivacyPreferences) => p.current.entries!.allowInsights;
 /** Was "saved" ever said while the server did not hold it? */
@@ -50,6 +52,7 @@ describe('a change', () => {
     gate.open(); await done;
     expect(insights(p)).toEqual({ confirmed: false, wanted: null, phase: 'saved' });
     expect(server.changes()).toEqual([[ANA, { allowInsights: false }]]);
+    expect(server.seen.find((s) => s.method === 'PATCH')!.keepalive).toBe(true); // also if the page is closed at once
     expect(insights(await open()).confirmed).toBe(false);
   });
 
@@ -179,11 +182,23 @@ describe('the session', () => {
 
   it('(6, 8) expired and not renewable: the session ended, nothing is called saved, and the page is not left', async () => {
     const p = await open(); server.expired.add(jwt(ANA)); server.cookie = null; const before = window.location.href;
+    const moved: string[] = []; const real = window.location;
+    Object.defineProperty(window, 'location', { configurable: true, value: { get href() { return before; }, set href(v: string) { moved.push(v); } } });
+    afterNext(() => Object.defineProperty(window, 'location', { configurable: true, value: real }));
     await p.choose('allowInsights', false);
     expect(p.current).toEqual({ status: 'ended', entries: null });
     expect(saidSaved()).toBe(false);
     expect(server.stored[ANA].allowInsights).toBe(true);
     expect(window.location.href).toBe(before);
+    expect(moved).toEqual([]);
+  });
+
+  it('(10) somebody else signs in while the values are being loaded: they are not shown', async () => {
+    const gate = server.hold('GET');
+    const p = new PrivacyPreferences((s) => seen.push(s)); const loading = p.load(); await settle();
+    localStorage.setItem('access_token', jwt(BEN)); gate.open(); await loading;
+    expect(p.current).toEqual({ status: 'ended', entries: null });
+    expect(seen.some((s) => s.entries !== null)).toBe(false);
   });
 
   it('(8) the same when opening', async () => {

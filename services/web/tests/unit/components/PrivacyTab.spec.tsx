@@ -95,6 +95,15 @@ it('closed while loading: nothing more happens', async () => {
   expect(quiet).not.toHaveBeenCalled(); quiet.mockRestore(); root = createRoot(box);
 });
 
+it('a page drawn twice (as React does in development) shows only what its own last load found', async () => {
+  const gate = server.hold('GET');
+  localStorage.setItem('noetia_lang', 'es');
+  await act(async () => { root.render(<React.StrictMode><LanguageProvider><PrivacyTab /></LanguageProvider></React.StrictMode>); }); await flush();
+  expect(on()).toBe(true);
+  server.stored[ANA].allowInsights = false; gate.open(); await flush(); // the first one's answer, now out of date
+  expect(on()).toBe(true);
+});
+
 it('(15) every message exists in both languages, and differs', () => {
   for (const k of ['saving', 'saved', 'loadFailed', 'retry', 'sessionEnded', 'signIn'] as const) { expect(es.privacy[k]).toBeTruthy(); expect(en.privacy[k]).toBeTruthy(); expect(es.privacy[k]).not.toBe(en.privacy[k]); }
   for (const k of ['notSaved', 'unconfirmed'] as const) for (const t of [es, en]) expect(t.privacy[k](true)).not.toBe(t.privacy[k](false));

@@ -6,7 +6,7 @@ export const DEFAULTS = { shareReadingProgress: true, shareLibrary: false, share
 const who = (auth?: string) => { try { return JSON.parse(atob(auth!.slice(7).split('.')[1])).sub as string; } catch { return null; } };
 export const settle = async (n = 60) => { for (let i = 0; i < n; i += 1) await Promise.resolve(); };
 
-export interface Seen { method: string; as: string | null; body: any }
+export interface Seen { method: string; as: string | null; body: any; keepalive?: boolean }
 
 export class PrivacyServer {
   stored: Record<string, Record<string, unknown>> = { [ANA]: { id: ANA, ...DEFAULTS }, [BEN]: { id: BEN, ...DEFAULTS } };
@@ -36,7 +36,7 @@ export class PrivacyServer {
     const method = init.method ?? 'GET';
     if (url.endsWith('/auth/refresh')) return this.cookie ? PrivacyServer.reply(200, { accessToken: jwt(this.cookie, 2 + this.expired.size) }) : PrivacyServer.reply(401);
     const auth = init.headers?.Authorization; const as = who(auth);
-    const seen: Seen = { method, as, body: init.body && JSON.parse(init.body) }; this.seen.push(seen);
+    const seen: Seen = { method, as, body: init.body && JSON.parse(init.body), ...(init.keepalive ? { keepalive: true } : {}) }; this.seen.push(seen);
     const early = this.interfere(seen, this.seen.filter((s) => s.method === method).length);
     if (early !== undefined) { const r = await early; if (r) return r; }
     let answer: any;
