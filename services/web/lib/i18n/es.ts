@@ -523,6 +523,13 @@ export const es: Translations = {
     insights: 'Contribuir a Noetia Insights',
     insightsDesc: 'Noetia usa tus patrones de lectura y fragmentos para construir tu perfil de lector y mejorar las recomendaciones. Desactívalo para optar por no participar en los análisis.',
     saved: 'Guardado',
+    saving: 'Guardando…',
+    notSaved: (on: boolean) => `No se guardó. Sigue ${on ? 'activado' : 'desactivado'}. Inténtalo de nuevo.`,
+    unconfirmed: (on: boolean) => `No pudimos confirmar el cambio. Lo último que sabemos es que está ${on ? 'activado' : 'desactivado'}. Revísalo o inténtalo de nuevo.`,
+    loadFailed: 'No pudimos cargar tus preferencias de privacidad.',
+    retry: 'Intentar de nuevo',
+    sessionEnded: 'Tu sesión terminó o cambió. Si tenías un cambio sin confirmar, revísalo cuando vuelvas a entrar.',
+    signIn: 'Iniciar sesión',
   },
   nav: {
     myLibrary: 'Mi Biblioteca',

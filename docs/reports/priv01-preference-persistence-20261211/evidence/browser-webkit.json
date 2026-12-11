@@ -1,0 +1,27 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "build": "fAFifuS2g6bHJC37xilrr",
+ "checks": [
+  {
+   "what": "shows the stored opt-out",
+   "ok": true
+  },
+  {
+   "what": "saved after the server confirmed, with the session of the app",
+   "ok": true
+  },
+  {
+   "what": "still there after reloading",
+   "ok": true
+  },
+  {
+   "what": "a refused opt-out is said, and the switch is on again",
+   "ok": true
+  },
+  {
+   "what": "while there is no answer: \"Guardando…\", busy, never \"Guardado\"",
+   "ok": true
+  }
+ ]
+}

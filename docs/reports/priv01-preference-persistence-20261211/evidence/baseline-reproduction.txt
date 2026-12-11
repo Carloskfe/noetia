@@ -1,0 +1,13 @@
+PASS tests/unit/zz.spec.tsx
+  ✓ signing in stores the session under one key; the switches read another (21 ms)
+  ✓ so made-up values are shown: this person had opted out, and the switch says they take part (16 ms)
+  ✓ opting out is sent as "Bearer null", the server refuses it, and the page says "Saved" (10 ms)
+  ✓ even with the right key, a refusal would be shown as saved (6 ms)
+  ✓ without a connection "Saved" is shown while the switch goes back (6 ms)
+  ✓ "Saved" is shown before the server has answered at all (10 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        4.32 s
+Ran all test suites matching /zz.spec/i.
