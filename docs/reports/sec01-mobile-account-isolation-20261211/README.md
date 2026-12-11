@@ -1,5 +1,7 @@
 # SEC-01: mobile account isolation and authentication lifecycle
 
+> **Continued by [SEC-01-R1](r1/README.md)** (2026-12-11): the session is now one checked record, and a restart finds one whole session or none. H-1 approved. This text is kept as it was.
+
 **Status: REVIEW. STOP for independent PA review and a separate release authorization.** Draft PR, isolated base at `main` `8f2f294`. Nothing merged or deployed.
 All evidence uses two made-up accounts, a fake phone and a fake server. No device, no production system and no real data were used.
 

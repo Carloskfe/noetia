@@ -29,7 +29,9 @@
 | L-8 | A request belongs to the session it was made in, from the first attempt to the last |
 | L-9 | If the phone cannot forget a session, `logout` fails visibly, and can be repeated |
 
-After a restart there is no unfinished work, and what is stored is one person's session or none.
+| L-10 | **One record, one key, one write** (SEC-01-R1). Read only if whole and consistent. The three keys of earlier versions are carried over only when coherent |
+
+After a restart there is no unfinished work, and what is stored is one person's session or none: one record, whole, or nothing.
 
 ## 3. Old data
 
