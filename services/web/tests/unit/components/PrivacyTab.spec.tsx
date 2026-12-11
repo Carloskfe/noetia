@@ -5,7 +5,7 @@ import PrivacyTab from '@/components/PrivacyTab';
 import { LanguageProvider } from '@/lib/i18n';
 import { en } from '@/lib/i18n/en';
 import { es } from '@/lib/i18n/es';
-import { ANA, BEN, jwt, PrivacyServer, settle } from '../../helpers/privacy-server';
+import { ANA, BEN, DEFAULTS, jwt, PrivacyServer, settle } from '../../helpers/privacy-server';
 
 (global as any).IS_REACT_ACT_ENVIRONMENT = true;
 let server: PrivacyServer; let box: HTMLDivElement; let root: Root;
@@ -96,11 +96,13 @@ it('closed while loading: nothing more happens', async () => {
 });
 
 it('a page drawn twice (as React does in development) shows only what its own last load found', async () => {
-  const gate = server.hold('GET');
+  const gate = server.hold('GET'); let first = true;
+  server.interfere = (s) => (s.method === 'GET' && first ? (first = false, undefined) : undefined);
   localStorage.setItem('noetia_lang', 'es');
   await act(async () => { root.render(<React.StrictMode><LanguageProvider><PrivacyTab /></LanguageProvider></React.StrictMode>); }); await flush();
   expect(on()).toBe(true);
-  server.stored[ANA].allowInsights = false; gate.open(); await flush(); // the first one's answer, now out of date
+  let gets = 0; server.garble = (s, answer) => (s.method === 'GET' && ++gets === 1 ? reply(200, { id: ANA, ...DEFAULTS, allowInsights: false }) : answer);
+  gate.open(); await flush(); // the first one's answer, different and out of date
   expect(on()).toBe(true);
 });
 

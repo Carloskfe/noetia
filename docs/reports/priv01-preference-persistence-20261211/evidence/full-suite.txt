@@ -1,0 +1,7 @@
+Statements   : 79.13% ( 455/575 )
+Branches     : 78.9% ( 273/346 )
+Functions    : 58.88% ( 116/197 )
+Lines        : 77.77% ( 378/486 )
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                   
+Test Suites: 31 passed, 31 total
+Tests:       492 passed, 492 total
