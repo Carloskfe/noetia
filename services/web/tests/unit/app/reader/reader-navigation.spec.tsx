@@ -1,5 +1,5 @@
 /**
- * NEM-027 E-1A-I1 and I1-R1: the real web reader page, mounted, with the real controller and web adapter.
+ * NEM-027 E-1A-I1, I1-R1 and E-1A-R2: the real web reader page, mounted, with the real controller and web adapter.
  * Replaced: the network, the router, decorative components, and the audio element (sim-audio.ts).
  * Numbers in test names refer to the mission's scenario list (section 12).
  */
@@ -44,6 +44,8 @@ const ZERO = [h(0), n(1, 0, 3), n(2, 3, 6), n(3, 6, 9)];
 const SAVED_AT = '2026-12-02T00:00:00Z';
 
 let visit = 0;
+/** A token as the API issues it, for a generated account id. */
+const tokenFor = (account: number, iat = 0) => `h.${btoa(JSON.stringify({ sub: `00000000-0000-4000-8000-${String(account).padStart(12, '0')}`, iat }))}.s`;
 let container: HTMLDivElement;
 let root: Root;
 let mounted = false;
@@ -54,7 +56,7 @@ beforeEach(() => {
   SimAudio.install();
   mockHeartbeat.mockClear();
   localStorage.clear();
-  localStorage.setItem('access_token', `visitor-${(visit += 1)}`); // writers outlive a reader: no test may inherit one
+  localStorage.setItem('access_token', tokenFor(visit += 1)); // writers outlive a reader: no test may inherit one
   mockBook.id = 'b1';
   localStorage.setItem('reader-layout', 'scroll');
   scrolled = [];
@@ -94,7 +96,7 @@ const click = (el: Element | null | undefined) => {
   });
 };
 type Key = 'backTwoPhrases' | 'forwardTwoPhrases' | 'rewind10' | 'forward10' | 'play' | 'pause' | 'fromStart' | 'tapWhereReading'
-  | 'soloAudio' | 'viewText' | 'moveHere' | 'createQuote' | 'openInReading' | 'goToAudio' | 'positionLost' | 'playbackFailed' | 'noSyncWarning' | 'placeNeedsReview';
+  | 'closePanel' | 'textPlaceUnconfirmed' | 'soloAudio' | 'viewText' | 'moveHere' | 'createQuote' | 'openInReading' | 'goToAudio' | 'positionLost' | 'playbackFailed' | 'noSyncWarning' | 'placeNeedsReview';
 const copy = (key: Key) => [en.reader.audio[key], es.reader.audio[key]] as string[];
 const buttons = () => Array.from(container.querySelectorAll('button'));
 const byLabel = (key: Key) => buttons().filter((b) => copy(key).includes(b.getAttribute('aria-label') ?? ''));
@@ -105,6 +107,7 @@ const resumeButton = (i: number) => buttons().find((b) =>
 /** The choice for a place from an earlier visit: it names the phrase and quotes it. */
 const checkButton = (i: number) => buttons().find((b) =>
   [en.reader.audio.startAtPhrase(i + 1), es.reader.audio.startAtPhrase(i + 1)].some((label) => (b.textContent ?? '').startsWith(label)));
+const continueButton = () => buttons().find((b) => /^(Continuar escuchando|Continue listening) · /.test((b.textContent ?? '').trim()));
 const phrase = (i: number) => container.querySelector(`[data-phrase-index="${i}"]`);
 const highlighted = () => Array.from(container.querySelectorAll('.bg-sky-300')).map((e) => Number(e.getAttribute('data-phrase-index')));
 const writes = () => mockApi.mock.calls.filter(([url, i]) => url.endsWith('/progress') && i?.method === 'POST').map(([, i]) => JSON.parse(i.body).phraseIndex);
@@ -124,6 +127,8 @@ async function listenFrom(i: number) {
   click(phrase(i));
   await wait(400);
 }
+/** Opens Escucha Activa with the question still open: the next tap on a phrase answers it. */
+const ask = () => toggleMode();
 /** One audible element at most, and only the newest. */
 const assertOneVoice = () => {
   const audible = SimAudio.all.filter((a) => a.audible);
@@ -160,6 +165,7 @@ describe('phrase selection (4, 5, 19, 21)', () => {
     ['trailing unmatched goes to the last narrated phrase', 12, 27],
   ])('%s: the exact stored time, without an offset', async (_n, i, seconds) => {
     await open(BOOK);
+    ask();
     click(phrase(i));
     await wait(400);
     expect(seeks()).toEqual([seconds]);
@@ -170,6 +176,7 @@ describe('phrase selection (4, 5, 19, 21)', () => {
     ['trailing heading (Q-N1)', 11],
   ])('%s issues no seek', async (_n, i) => {
     await open(BOOK);
+    ask();
     click(phrase(i));
     await wait(400);
     expect(seeks()).toEqual([]);
@@ -177,9 +184,8 @@ describe('phrase selection (4, 5, 19, 21)', () => {
 
   it('a legitimate zero-second phrase is a valid target', async () => {
     await open(ZERO);
-    click(phrase(3));
-    await wait(400);
-    click(phrase(1));
+    await listenFrom(3);
+    click(phrase(1)); click(byText('moveHere'));
     await wait(400);
     expect(seeks()).toEqual([6, 0]);
     expect(highlighted()).toEqual([1]);
@@ -187,6 +193,7 @@ describe('phrase selection (4, 5, 19, 21)', () => {
 
   it('an invalid canonical identity issues no seek', async () => {
     await open([n(0, 1, 3), { ...n(1, 3, 6), index: '1' }, n(2, 6, 9)]);
+    ask();
     click(phrase(1));
     await wait(400);
     expect(seeks()).toEqual([]);
@@ -210,6 +217,7 @@ describe('phrase selection (4, 5, 19, 21)', () => {
     mounted = true;
     await act(async () => { root.render(<ReaderPage />); });
     await act(async () => {});
+    ask();
     click(phrase(3));
     click(phrase(8));
     expect(seeks()).toEqual([]);
@@ -322,17 +330,6 @@ describe('modes (1, 3, 10, 24)', () => {
     expect(writes()).toEqual([3, 9]); // text and audio together again
   });
 
-  it('audio going on behind text-only reading does not move the reading place either', async () => {
-    await open(BOOK);
-    await listenFrom(3);
-    await wait(2500);
-    toggleMode(); // back to reading, audio continues
-    const before = writes();
-    await wait(8000);
-    expect(SimAudio.now.audible).toBe(true);
-    expect(writes()).toEqual(before);
-  });
-
   it('a mode change keeps a compatible request in flight', async () => {
     SimAudio.latencyMs = 600;
     await open(BOOK);
@@ -344,6 +341,258 @@ describe('modes (1, 3, 10, 24)', () => {
     expect(seeks()).toEqual([12, 18]);
     expect(SimAudio.now.pos).toBeGreaterThanOrEqual(18);
   });
+});
+
+describe('reading the text alone (Q-I1-2)', () => {
+  it.each(['Escucha Activa', 'audio only'])('from %s: the audio pauses, keeps its place and its player, and is not highlighted', async (view) => {
+    await open(BOOK);
+    await listenFrom(3);
+    await wait(1500);
+    if (view === 'audio only') click(byText('soloAudio'));
+    toggleMode();
+    expect(SimAudio.now.audible).toBe(false);
+    expect(highlighted()).toEqual([]);
+    const at = SimAudio.now.pos;
+    expect(at).toBeGreaterThan(16);
+    await wait(8000);
+    expect(SimAudio.now.pos).toBe(at);
+    expect(SimAudio.all).toHaveLength(1);
+    expect(writes()).toEqual([3]); // nothing after what was read while listening
+  });
+
+  it.each(['closePanel', 'question', 'tap'])('by every way back: %s', async (way) => {
+    await open(BOOK);
+    if (way === 'closePanel') {
+      await listenFrom(3);
+      click(byLabel('closePanel')[0]);
+    } else {
+      toggleMode();
+      if (way === 'tap') click(byText('tapWhereReading'));
+      click(buttons().find((b) => [en.reader.audio.cancel, es.reader.audio.cancel].includes((b.textContent ?? '').trim())));
+    }
+    click(phrase(9));
+    await wait(1600);
+    expect(SimAudio.now.audible).toBe(false);
+    expect(seeks()).toEqual(way === 'closePanel' ? [15] : []);
+    expect(writes().at(-1)).toBe(9);
+  });
+
+  it('a tap says where the reader is; the audio keeps its own place', async () => {
+    await open(BOOK);
+    await listenFrom(3);
+    toggleMode();
+    click(phrase(9));
+    await wait(1600);
+    expect(writes()).toEqual([3, 9]);
+    expect(seeks()).toEqual([15]);
+    toggleMode();
+    expect(continueButton()).toBeDefined();
+    expect(resumeButton(9)).toBeDefined();
+  });
+
+  it('the context menu moves no audio either', async () => {
+    await open(BOOK);
+    act(() => { phrase(9)!.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); });
+    await wait(300);
+    expect(seeks()).toEqual([]);
+  });
+
+  it('a seek still under way lands in silence, and does not move the reading place', async () => {
+    SimAudio.latencyMs = 1500;
+    await open(BOOK);
+    await listenFrom(3);
+    await wait(2000);
+    click(phrase(9)); click(byText('moveHere'));
+    toggleMode();
+    const before = writes();
+    await wait(6000);
+    expect(SimAudio.now.audible).toBe(false);
+    expect(writes()).toEqual(before);
+    expect(before).not.toContain(9);
+  });
+
+  it('a choice made before the audio was ready is dropped', async () => {
+    await open(BOOK);
+    leave();
+    root = createRoot(container);
+    mounted = true;
+    await act(async () => { root.render(<ReaderPage />); });
+    await act(async () => {});
+    ask();
+    click(phrase(3));
+    toggleMode();
+    await wait(1000);
+    expect(seeks()).toEqual([]);
+    expect(SimAudio.now.audible).toBe(false);
+  });
+
+  it('nothing outside the page starts it again, nor while the user is being asked', async () => {
+    const keys: Record<string, (d: object) => void> = {};
+    Object.defineProperty(navigator, 'mediaSession', { configurable: true, value: { setActionHandler: (a: string, f: any) => { keys[a] = f; } } });
+    await open(BOOK);
+    await listenFrom(3);
+    toggleMode();
+    const external = () => act(() => { keys.play({}); keys.seekforward({}); keys.seekto({ seekTime: 2 }); });
+    external();
+    await wait(300);
+    expect(SimAudio.now.audible).toBe(false);
+    act(() => { void SimAudio.now.el.play(); }); // the system, without asking us
+    await wait(300);
+    expect(SimAudio.now.audible).toBe(false);
+    toggleMode(); // the question
+    external();
+    await wait(300);
+    expect(SimAudio.now.audible).toBe(false);
+    expect(seeks()).toEqual([15]);
+    click(continueButton());
+    await wait(300);
+    act(() => { keys.pause({}); });
+    expect(SimAudio.now.audible).toBe(false);
+    external();
+    await wait(300);
+    expect(SimAudio.now.audible).toBe(true);
+    delete (navigator as any).mediaSession;
+  });
+});
+
+describe('returning from reading to listening (D-3, Q-M1-1)', () => {
+  const choices = () => [continueButton(), byText('tapWhereReading'), buttons().find((b) => /frase \d+|phrase \d+/.test(b.textContent ?? '')), byText('fromStart')].map(Boolean);
+
+  it('asks every time, and offers only what exists', async () => {
+    await open(BOOK);
+    toggleMode();
+    expect(choices()).toEqual([false, true, false, true]); // never listened, never read
+    click(phrase(3));
+    await wait(1500);
+    toggleMode();
+    toggleMode();
+    expect(choices()).toEqual([true, true, true, true]);
+    expect(SimAudio.now.audible).toBe(false);
+    click(continueButton());
+    await wait(300);
+    toggleMode();
+    toggleMode();
+    expect(choices()).toEqual([true, true, true, true]);
+  });
+
+  it('continues where the audio was heard last, without moving it', async () => {
+    await open(BOOK);
+    await listenFrom(3);
+    await wait(1500);
+    toggleMode();
+    const at = SimAudio.now.pos;
+    click(phrase(9));
+    toggleMode();
+    click(continueButton());
+    expect(SimAudio.now.pos).toBeCloseTo(at);
+    await wait(300);
+    expect(SimAudio.now.audible).toBe(true);
+    expect(seeks()).toEqual([15]);
+  });
+
+  it('goes back there when the player has been moved by something else', async () => {
+    await open(BOOK);
+    await listenFrom(3);
+    await wait(1500);
+    toggleMode();
+    await wait(300);
+    act(() => SimAudio.now.moveTo(2));
+    await wait(300);
+    toggleMode();
+    click(continueButton());
+    await wait(300);
+    expect(seeks().at(-1)).toBeGreaterThan(16);
+    expect(seeks().at(-1)).toBeLessThan(18);
+    expect(SimAudio.now.audible).toBe(true);
+  });
+
+  it('a position nobody vouched for is not what was heard last', async () => {
+    await open(BOOK);
+    await listenFrom(3);
+    await wait(1500);
+    act(() => SimAudio.now.moveTo(25)); // not our request
+    await wait(1000);
+    toggleMode();
+    toggleMode();
+    click(continueButton());
+    await wait(300);
+    expect(seeks().at(-1)).toBeGreaterThanOrEqual(15);
+    expect(seeks().at(-1)).toBeLessThan(17.5);
+  });
+
+  it('starts at the phrase where the user is reading', async () => {
+    await open(BOOK);
+    await listenFrom(3);
+    toggleMode();
+    click(phrase(9));
+    toggleMode();
+    click(resumeButton(9));
+    await wait(300);
+    expect(seeks()).toEqual([15, 24]);
+  });
+
+  it('a book heard to its end has nothing to continue', async () => {
+    await open(BOOK);
+    await listenFrom(10);
+    await wait(4000);
+    toggleMode();
+    toggleMode();
+    expect(continueButton()).toBeUndefined();
+  });
+
+  it('an audiobook without a map asks as well', async () => {
+    await open(null);
+    toggleMode();
+    expect(choices()).toEqual([false, false, false, true]);
+    click(byText('fromStart'));
+    await wait(3000);
+    toggleMode();
+    toggleMode();
+    expect(choices()).toEqual([true, false, false, true]);
+  });
+
+  it('until the answer, no control plays or moves the audio', async () => {
+    await open(BOOK);
+    toggleMode();
+    const panel = () => Array.from(container.querySelectorAll('aside button, aside input')) as HTMLButtonElement[];
+    const waiting = () => panel().filter((b) => b.disabled).map((b) => b.getAttribute('aria-label') ?? 'position');
+    expect(waiting()).toHaveLength(4); // back, play, forward, position
+    click(byText('tapWhereReading'));
+    expect(waiting()).toHaveLength(4);
+    click(phrase(3));
+    await wait(300);
+    expect(waiting()).toEqual([]);
+  });
+});
+
+describe('the text opened at a place from an earlier visit (Q-R1-1)', () => {
+  it('says that nobody can confirm it, moves no audio, saves nothing, and is gone once the user acts', async () => {
+    await open(BOOK, { saved: 5 });
+    expect(scrolled).toEqual([phrase(5)]);
+    expect(shown('textPlaceUnconfirmed')).toBe(true);
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    await wait(5000);
+    expect(seeks()).toEqual([]);
+    expect(writes()).toEqual([]);
+    click(phrase(8));
+    expect(shown('textPlaceUnconfirmed')).toBe(false);
+    await wait(1600);
+    expect(writes()).toEqual([8]);
+  });
+
+  it('also where nothing is narrated, and no longer once listening has begun', async () => {
+    await open(BOOK, { saved: 11 });
+    expect(shown('textPlaceUnconfirmed')).toBe(true);
+    await listenFrom(3);
+    toggleMode();
+    expect(shown('textPlaceUnconfirmed')).toBe(false);
+  });
+
+  it.each([['at the beginning', { saved: 0 }], ['of a book never opened', { progress: { phraseIndex: 0 } }], ['that names no phrase here', { saved: 99 }]])(
+    'says nothing for a place %s: the text opens at its beginning', async (_n, over) => {
+      await open(BOOK, over);
+      expect(shown('textPlaceUnconfirmed')).toBe(false);
+    });
 });
 
 describe('failure and degradation (15, 16, 20, 25)', () => {
@@ -473,6 +722,23 @@ describe('starting and ending (2, 13, 14, 18)', () => {
     expect(seeks()).toEqual([15]);
   });
 
+  it('an engine that resumes without a playing event (WebKit) goes on saving, and can still be silenced', async () => {
+    await open(BOOK);
+    await listenFrom(3);
+    await wait(1000);
+    click(byLabel('pause')[0]);
+    await wait(3000);
+    SimAudio.faults.silentResume = true;
+    click(byLabel('play')[0]);
+    await wait(9000);
+    expect(writes().at(-1)).toBeGreaterThanOrEqual(8);
+    toggleMode();
+    await wait(300);
+    act(() => { void SimAudio.now.el.play(); }); // the system, unannounced
+    await wait(1000);
+    expect(SimAudio.now.audible).toBe(false);
+  });
+
   it('play after the end restarts from the beginning, as one explicit request (Q-S1-4)', async () => {
     await open(BOOK);
     await listenFrom(10);
@@ -505,7 +771,9 @@ describe('starting and ending (2, 13, 14, 18)', () => {
     click(byText('openInReading'));
     await wait(200);
     expect(SimAudio.now.audible).toBe(false);
-    click(byText('goToAudio'));
+    click(byText('goToAudio')); // a return from reading: the user is asked here too
+    expect(SimAudio.now.audible).toBe(false);
+    click(continueButton());
     await wait(200);
     expect(seeks()).toEqual([]);
     expect(SimAudio.now.audible).toBe(true);
@@ -691,7 +959,9 @@ describe('progress writes (23)', () => {
   it('a failed return to the start of a book just opened does not overwrite the saved place', async () => {
     await open(ZERO, { saved: 2 });
     SimAudio.faults.stuckAt = (t) => t === 6;
+    ask();
     click(phrase(3));
+    click(byLabel('pause')[0]);
     await wait(12000);
     expect(seeks()).toEqual([6, 6, 0]);
     expect(writes()).toEqual([]);
@@ -800,7 +1070,7 @@ describe('order of progress writes (PA-I1-03)', () => {
   it('another account signed in meanwhile does not receive the place', async () => {
     await open(BOOK);
     await listenFrom(8);
-    localStorage.setItem('access_token', 'somebody-else');
+    localStorage.setItem('access_token', tokenFor(999999));
     leave();
     await jest.advanceTimersByTimeAsync(5000);
     expect(writes()).toEqual([]);
@@ -853,7 +1123,7 @@ describe('interface (27)', () => {
   });
 
   it('every new message exists in both languages and differs', () => {
-    (['positionLost', 'playbackFailed', 'placeNeedsReview', 'noSyncWarning'] as const).forEach((k) => {
+    (['positionLost', 'playbackFailed', 'placeNeedsReview', 'noSyncWarning', 'textPlaceUnconfirmed'] as const).forEach((k) => {
       expect(en.reader.audio[k]).toBeTruthy();
       expect(es.reader.audio[k]).toBeTruthy();
       expect(es.reader.audio[k]).not.toBe(en.reader.audio[k]);

@@ -31,6 +31,35 @@ describe('createWebMedia', () => {
     expect(t.events).toEqual(['ready', 'seeking', 'seeked', 'observed', 'playing', 'waiting', 'paused', 'ended', 'error']);
   });
 
+  it('an engine that resumes without saying so is noticed by its movement, once', () => {
+    const t = setup();
+    t.media.start();
+    const tick = (at: number) => { t.state.currentTime = at; t.el.dispatchEvent(new Event('timeupdate')); };
+    const says = () => t.events.filter((e) => e === 'playing').length;
+    tick(5);
+    tick(6); // paused: the position changed, but nothing plays
+    expect(says()).toBe(0);
+    t.state.paused = false;
+    tick(6);
+    expect(says()).toBe(0); // not moved yet
+    tick(6.2);
+    tick(6.4);
+    expect(says()).toBe(1);
+    expect(t.events.slice(-3)).toEqual(['playing', 'observed', 'observed']);
+    t.el.dispatchEvent(new Event('pause'));
+    tick(9);
+    t.el.dispatchEvent(new Event('seeking')); // a jump is not movement
+    tick(30);
+    expect(says()).toBe(1);
+    tick(30.2);
+    expect(says()).toBe(2);
+    t.el.dispatchEvent(new Event('pause'));
+    t.el.dispatchEvent(new Event('playing'));
+    tick(31);
+    tick(32);
+    expect(says()).toBe(3); // the engine said it itself
+  });
+
   it('passes positions through unchanged: no offset', () => {
     const t = setup();
     t.media.seek(12.345);

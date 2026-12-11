@@ -98,12 +98,22 @@ export function assessPlace(navigator: PhraseNavigator, place: ReadingPlace | nu
   if (navigator.resolveSavedIndex(place.index).kind !== 'target') return 'invalid';
   if ('source' in place) return place.source === loaded ? 'current' : 'unverified';
   if (place.identity === null) return 'unverified';
-  const same = isValidDescriptor(place.identity) && isValidDescriptor(loaded.descriptor) && sameDescriptor(place.identity, loaded.descriptor);
-  return same ? 'verified' : 'invalid';
+  return hasIdentityOf(place.identity, loaded) ? 'verified' : 'invalid';
 }
+
+const hasIdentityOf = (identity: BundleDescriptor | null, loaded: PlaybackBundle): boolean =>
+  isValidDescriptor(identity) && isValidDescriptor(loaded.descriptor) && sameDescriptor(identity, loaded.descriptor);
 
 /** Where to open the text: the phrase that has this index in this list, or null. Never the nearest one. */
 export function textPosition(phrases: readonly { index?: unknown }[], place: ReadingPlace | null): number | null {
   const index = place?.index;
   return typeof index === 'number' && Number.isInteger(index) && index >= 0 && phrases[index]?.index === index ? index : null;
+}
+
+/**
+ * The text stands at a place from an earlier visit that nobody can confirm (Q-R1-1): say so. Not at the
+ * beginning, where every book opens, and not once the user has reached a place in this visit.
+ */
+export function textPlaceUnconfirmed(phrases: readonly { index?: unknown }[], place: ReadingPlace | null, loaded: PlaybackBundle): boolean {
+  return place !== null && 'identity' in place && (textPosition(phrases, place) ?? 0) > 0 && !hasIdentityOf(place.identity, loaded);
 }

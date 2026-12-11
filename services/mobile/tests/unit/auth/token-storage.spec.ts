@@ -1,7 +1,7 @@
 import {
   saveToken, getToken, clearToken,
   saveRefreshToken, getRefreshToken,
-  saveUserType, getUserType, isLoggedIn,
+  saveUserType, getUserType, isLoggedIn, sessionGeneration,
 } from '../../../src/auth/token-storage';
 
 describe('token-storage', () => {
@@ -69,5 +69,22 @@ describe('token-storage', () => {
     it('returns false when no token is stored', async () => {
       expect(await isLoggedIn()).toBe(false);
     });
+  });
+});
+
+describe('sessionGeneration (NEM-027 E-1A-R2)', () => {
+  const jwt = (sub: string, iat = 0) => `h.${Buffer.from(JSON.stringify({ sub, iat })).toString('base64url')}.s`;
+  const ANA = 'a0000000-0000-4000-8000-00000000000a';
+  const BEN = 'b0000000-0000-4000-8000-00000000000b';
+  const changes = async (run: () => Promise<void>) => { const before = sessionGeneration(); await run(); return sessionGeneration() !== before; };
+
+  it('stays for a renewed token, and changes for anything else', async () => {
+    await clearToken();
+    expect(await changes(() => saveToken(jwt(ANA)))).toBe(true);
+    expect(await changes(() => saveToken(jwt(ANA, 2)))).toBe(false);
+    expect(await changes(() => saveToken(jwt(BEN)))).toBe(true);
+    expect(await changes(() => saveToken('opaque'))).toBe(true);
+    expect(await changes(() => saveToken('opaque'))).toBe(true); // nobody is not "the same as before"
+    expect(await changes(clearToken)).toBe(true);
   });
 });

@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { saveToken, saveRefreshToken, getRefreshToken } from '../auth/token-storage';
-import { accountOf } from '../lib/progress-writer';
+import { saveToken, saveRefreshToken, getRefreshToken, getToken } from '../auth/token-storage';
+import { accountOf } from '../lib/account';
 
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000';
 
@@ -31,6 +31,7 @@ async function tryRefresh(): Promise<boolean> {
     refreshInFlight = (async () => {
       const refreshToken = await getRefreshToken();
       if (!refreshToken) return false;
+      const owner = accountOf(await getToken());
       const res = await fetch(`${BASE_URL}/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Client-Type': 'mobile' },
@@ -39,6 +40,10 @@ async function tryRefresh(): Promise<boolean> {
       if (!res.ok) return false;
       const data = (await res.json().catch(() => null)) as { accessToken?: string; refreshToken?: string } | null;
       if (!data?.accessToken) return false;
+      // Renewed for somebody else: what the app was doing is not theirs.
+      if (owner !== null && accountOf(data.accessToken) !== owner) return false;
+      // Signed out, or signed in again, while this was under way: a late answer must not undo that.
+      if ((await getRefreshToken()) !== refreshToken) return false;
       await saveToken(data.accessToken);
       if (data.refreshToken) await saveRefreshToken(data.refreshToken);
       return true;

@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { accountOf } from '../lib/account';
 
 const KEYS = {
   TOKEN: 'noetia_access_token',
@@ -6,7 +7,17 @@ const KEYS = {
   USER_TYPE: 'noetia_user_type',
 } as const;
 
+let generation = 0;
+
+/**
+ * Changes whenever the signed-in account ends or is replaced, and not when its token is renewed.
+ * Whatever was opened under another value has lost its authority.
+ */
+export const sessionGeneration = (): number => generation;
+
 export async function saveToken(token: string): Promise<void> {
+  const before = accountOf(await AsyncStorage.getItem(KEYS.TOKEN).catch(() => null));
+  if (before === null || accountOf(token) !== before) generation += 1;
   await AsyncStorage.setItem(KEYS.TOKEN, token);
 }
 
@@ -26,6 +37,7 @@ export async function getRefreshToken(): Promise<string | null> {
 }
 
 export async function clearToken(): Promise<void> {
+  generation += 1;
   await AsyncStorage.removeItem(KEYS.TOKEN);
   await AsyncStorage.removeItem(KEYS.REFRESH);
   await AsyncStorage.removeItem(KEYS.USER_TYPE);

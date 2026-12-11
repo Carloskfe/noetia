@@ -31,7 +31,7 @@ const mockSaveProgress = jest.fn().mockResolvedValue(undefined);
 const mockMarkSynced = jest.fn().mockResolvedValue(undefined);
 jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (p: any) => mockMarkSynced(p) }));
 let mockToken = '';
-jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken }));
+jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken, sessionGeneration: () => 0 }));
 jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: jest.fn().mockResolvedValue(null) }));
 
 import { BookReader, ReaderScreen } from '../../../src/screens/reader/ReaderScreen';
@@ -54,7 +54,7 @@ let ticking: ReturnType<typeof setInterval> | null = null;
 
 beforeEach(() => {
   jest.useFakeTimers();
-  mockToken = `visitor-${(visit += 1)}`; // writers outlive a reader: no test may inherit one
+  mockToken = `h.${Buffer.from(JSON.stringify({ sub: `00000000-0000-4000-8000-${String((visit += 1)).padStart(12, '0')}` })).toString('base64url')}.s`; // writers outlive a reader: no test may inherit one
   mockNative = new FakeNative('android');
   mockNative.durationMillis = 30000;
   [mockScrollToIndex, mockPost, mockSaveProgress, mockMarkSynced].forEach((m) => m.mockClear());

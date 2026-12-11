@@ -1,4 +1,4 @@
-import { accountOf } from './progress-writer';
+import { accountOf } from './account';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
@@ -27,11 +27,18 @@ let refreshInFlight: Promise<boolean> | null = null;
 
 async function refreshAccessToken(): Promise<boolean> {
   if (!refreshInFlight) {
+    const before = localStorage.getItem('access_token');
+    const owner = accountOf(before);
     refreshInFlight = fetch(`${API_URL}/auth/refresh`, { method: 'POST', credentials: 'include' })
       .then(async (r) => {
         if (!r.ok) return false;
         const d = await r.json().catch(() => null);
         if (!d?.accessToken) return false;
+        // The session ended, or was replaced, while this was under way: a late answer must not undo that.
+        const now = localStorage.getItem('access_token');
+        if (now !== before) return now !== null && (before === null || (owner !== null && accountOf(now) === owner));
+        // Renewed for somebody else: what this page was doing is not theirs.
+        if (owner !== null && accountOf(d.accessToken) !== owner) return false;
         saveToken(d.accessToken);
         return true;
       })
