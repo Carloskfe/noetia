@@ -1,6 +1,6 @@
 X01-reader-position-sent-for-whoever-is-signed-in => killed (3)
 X02-replayed-position-not-bound => killed (1)
 X03-left-reader-still-records => killed (4)
-X04-reader-asks-again-whose-it-is => SURVIVED
-X05-reader-fragments-for-whoever-is-signed-in => SURVIVED
-Result: 5 mutants; not killed: ['X04-reader-asks-again-whose-it-is', 'X05-reader-fragments-for-whoever-is-signed-in']
+X04-reader-asks-again-whose-it-is => SURVIVED: equivalent (README §4)
+X05-reader-fragments-for-whoever-is-signed-in => killed (1), after a test was added (first run: SURVIVED)
+Result: 5 cases; 4 noticed, 1 equivalent.
