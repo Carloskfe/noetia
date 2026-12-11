@@ -478,6 +478,34 @@ describe('progress writes', () => {
   });
 });
 
+describe('reading places by a tap (K-1)', () => {
+  it('text without audio is a place; a heading means the text after it; an unsafe identity is never sent', async () => {
+    const list = BOOK.map((p) => (p.index === 5 ? { ...p, index: '5' } : p));
+    await open(list as any, { audio: null });
+    for (const i of [4, 5, 7, 12]) { tap(i); await wait(3100); }
+    expect(posted()).toEqual([4, 8, 12]);
+  });
+
+  it('the first place asked for cannot be reached (K-2): silence, a notice, nothing saved; play tries again there', async () => {
+    await open(BOOK);
+    await startAudio();
+    const real = mockNative.setStatusForSound;
+    mockNative.setStatusForSound = (key: number, s: any) => ('positionMillis' in s ? new Promise(() => {}) : real(key, s));
+    tap(9);
+    press('play');
+    await wait(8000);
+    expect([...mockNative.players.values()].some((p) => p.shouldPlay)).toBe(false);
+    expect(controls().text).toContain(es.reader.startFailed);
+    expect(posted()).toEqual([]);
+    mockNative.setStatusForSound = real;
+    press('play');
+    await wait(400);
+    expect(seeks().at(-1)).toBe(24);
+    expect(highlighted()).toEqual([9]);
+    expect(controls().text).not.toContain(es.reader.startFailed);
+  });
+});
+
 it('the speed button names the rate', async () => {
   await open(BOOK);
   await startAudio();
@@ -488,7 +516,7 @@ it('the speed button names the rate', async () => {
 });
 
 it('every new message exists in both languages and differs', () => {
-  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'playBlocked'] as const).forEach((k) => {
+  (['audioLoading', 'noSyncWarning', 'startFailed', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'playBlocked'] as const).forEach((k) => {
     expect(en.reader[k]).toBeTruthy();
     expect(es.reader[k]).toBeTruthy();
     expect(es.reader[k]).not.toBe(en.reader[k]);

@@ -230,7 +230,24 @@ describe('resumePhraseIndex', () => {
     expect(resumePhraseIndex(timed, (i) => bottoms[i], 64)).toBe(3);
   });
 
-  it('skips zero-duration markers (headings / paragraph breaks)', () => {
+  it('a book without audio has no times, and is read all the same (K-1)', () => {
+    const plain: Phrase[] = [
+      { index: 0, text: 'CAP. I', startTime: 0, endTime: 0, type: 'heading' },
+      { index: 1, text: 'First.', startTime: 0, endTime: 0, type: 'text' },
+      { index: 2, text: '', startTime: 0, endTime: 0, type: 'paragraph-break' },
+      { index: 3, text: 'Second.', startTime: 0, endTime: 0, type: 'text' },
+    ];
+    expect(resumePhraseIndex(plain, (i) => [10, 20, null, 190][i], 64)).toBe(3);
+    expect(resumePhraseIndex(plain, (i) => [-300, -240, null, -120][i], 64)).toBe(3);
+    expect(resumePhraseIndex(plain, (i) => [70, 130, null, 190][i], 64)).toBe(1);
+  });
+
+  it('passes over what may not be saved', () => {
+    expect(resumePhraseIndex(timed, () => 100, 64, (i) => i !== 0 && i !== 1)).toBe(2);
+    expect(resumePhraseIndex(timed, () => 100, 64, () => false)).toBe(-1);
+  });
+
+  it('skips headings and paragraph breaks by their type', () => {
     const withMarker: Phrase[] = [
       { index: 0, text: 'CAP. I', startTime: 0, endTime: 0, type: 'heading' }, // marker
       { index: 1, text: 'First.', startTime: 0, endTime: 3, type: 'text' },

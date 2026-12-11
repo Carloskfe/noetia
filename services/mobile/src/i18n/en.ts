@@ -74,6 +74,7 @@ export const en = {
     audioLoading: 'Loading…',
     noSyncWarning: "This book doesn't have text-audio sync yet. The audio plays but phrases won't be highlighted.",
     positionLost: 'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
+    startFailed: "The audio couldn't get to that point. Press play to try again, or choose another place.",
     playbackFailed: 'Playback stopped. Press play to try again.',
     placeNeedsReview: "We can't confirm that this is exactly where you left off. Check it, or tap another phrase.",
     startHere: 'Start here',

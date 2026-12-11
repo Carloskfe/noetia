@@ -304,7 +304,8 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
 
   const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
     if (!audioMode) {
-      trackProgress(item.index);
+      const index = navigator.readingIndexAt(position);
+      if (index !== null) trackProgress(index); // without a safe identity there is nothing to save
       return;
     }
     // Here reading follows the audio: the place is saved once the audio has really got there.
@@ -462,6 +463,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
           speed={speed}
           message={
             notice === 'failed' ? t.reader.playbackFailed
+            : notice === 'seek-failed' ? t.reader.startFailed
             : notice === 'position-lost' ? t.reader.positionLost
             : notice === 'no-sync' ? t.reader.noSyncWarning
             : snapshot.playBlocked ? t.reader.playBlocked

@@ -65,15 +65,13 @@ const SEEK_TICK_MS = 50;
 const PLAYING_TICK_MS = 250;
 
 /** `saved` must prove it belongs to this bundle; `session` is our own position in the source being reopened. */
-type Restore = { kind: 'saved'; reference: SavedReference } | { kind: 'session'; seconds: number; earned: boolean };
+type Restore = { kind: 'saved'; reference: SavedReference } | { kind: 'session'; seconds: number };
 
 interface PendingSeek {
   id: number;
   target: number;
   reason: SeekReason;
   phrase: NarratedPhrase | null;
-  /** False when returning to a start nobody had listened from: arriving there must not look like progress. */
-  earned: boolean;
   issuedAt: number;
   ownSeekingSeen: boolean;
   reissues: number;
@@ -148,6 +146,8 @@ export class SeekController {
   private lastOffered: { seconds: number; phraseIndex: number | null } | null = null;
   private restoring: Restore | null = null;
   private positionLost = false;
+  /** The request that failed before anything had been heard. Only the user may try it again. */
+  private failedRequest: { seconds: number; reason: SeekReason; phrase: NarratedPhrase | null } | null = null;
 
   // survives source replacement
   private state: PlaybackState = 'IDLE';
@@ -157,9 +157,14 @@ export class SeekController {
   private playBlocked = false;
   private requests = 0;
   private recoveryAttempts = 0;
-  /** Seconds in the current bundle. It never outlives that bundle except as `historicalReference`. */
+  /**
+   * The last position the user earned: one that was really played, or a request of theirs that was confirmed.
+   * Where an engine happens to stand when it opens is not one (K-2). Seconds in the current bundle; it never
+   * outlives that bundle except as `historicalReference`.
+   */
   private lastLegitimate: number | null = null;
-  private lastEarned = false;
+  /** The saved reference being restored, until it is confirmed. It is history, not a place to return to. */
+  private unconfirmedReference: SavedReference | null = null;
   private failedAt: Restore | null = null;
   private historicalReference: SavedReference | null = null;
 
@@ -176,19 +181,23 @@ export class SeekController {
     if (this.state === 'DESTROYED') return this.refuse('destroyed');
     this.wantsPlay = false;
     this.recoveryAttempts = 0;
-    this.historicalReference = restore === null ? this.reference(this.lastLegitimate) : null;
+    this.historicalReference = restore === null ? this.reference(this.lastLegitimate) ?? this.unconfirmedReference : null;
+    this.unconfirmedReference = restore;
     this.lastLegitimate = null;
     this.failedAt = null;
     this.open(url, bundle, restore && { kind: 'saved', reference: restore });
     return true;
   }
 
-  /** Try again after PLAYBACK_FAILED, from where playback was lost. Only on an explicit user action. */
-  retry(): boolean {
+  /**
+   * Try again after PLAYBACK_FAILED: from where playback was lost, or from another place the user chose.
+   * Only on an explicit user action.
+   */
+  retry(seconds: number | null = null, play = true): boolean {
     if (this.state !== 'PLAYBACK_FAILED') return this.refuse('not_failed');
     this.recoveryAttempts = 0;
-    this.wantsPlay = true;
-    this.reopen(this.failedAt);
+    this.wantsPlay = play;
+    this.reopen(seconds === null ? this.failedAt : { kind: 'session', seconds });
     return true;
   }
 
@@ -260,6 +269,7 @@ export class SeekController {
     this.lastOffered = null;
     this.restoring = null;
     this.positionLost = false;
+    this.failedRequest = null;
     this.playBlocked = false;
   }
 
@@ -280,12 +290,12 @@ export class SeekController {
    * when there is nowhere to go, so that pressing back at the start is not taken for listening there.
    */
   skipTime(deltaSeconds: number, reason: 'time' | 'external' = 'time'): SeekResult {
-    const from = this.pending?.target ?? this.media?.position() ?? NaN;
+    const from = this.pending?.target ?? this.failedRequest?.seconds ?? this.media?.position() ?? NaN;
     const landing = timeSkipTarget(from, deltaSeconds < 0 ? -1 : 1, Math.abs(deltaSeconds), this.knownDuration() ?? 0);
     return this.request(landing ?? NaN, reason, null);
   }
 
-  private request(seconds: number, reason: SeekReason, phrase: NarratedPhrase | null, earned = true): SeekResult {
+  private request(seconds: number, reason: SeekReason, phrase: NarratedPhrase | null): SeekResult {
     const media = this.media;
     if (!media || !this.bundle || !this.sourceReady) {
       const reasons = { DESTROYED: 'destroyed', PLAYBACK_FAILED: 'playback_failed' } as const;
@@ -311,7 +321,6 @@ export class SeekController {
       target,
       reason,
       phrase,
-      earned,
       issuedAt: this.clock.now(),
       ownSeekingSeen: false,
       reissues: 0,
@@ -319,6 +328,7 @@ export class SeekController {
       landedAt: 0,
       moved: false,
     };
+    this.failedRequest = null;
     this.seekLayer = 'pending';
     this.highlightHeld = true;
     this.trace('request', { id: this.requests, target, reason });
@@ -333,6 +343,10 @@ export class SeekController {
       this.refuse('play');
       return;
     }
+    if (this.sourceReady && !this.pending && this.origin === null && !this.resumeRequest()) {
+      this.refuse('no_position');
+      return;
+    }
     this.wantsPlay = true;
     // A pending restore starts playback itself once confirmed, so nothing is heard from the wrong place.
     if (this.sourceReady && this.pending?.reason !== 'restore') {
@@ -342,6 +356,17 @@ export class SeekController {
       this.playMedia();
     }
     this.changed();
+  }
+
+  /**
+   * Play pressed where the position is unknown. After a failed first request: try exactly that one again.
+   * After a cancelled one: go back to where the user was. False: there is neither, so nothing may be heard.
+   */
+  private resumeRequest(): boolean {
+    const failed = this.failedRequest;
+    if (failed) return this.request(failed.seconds, failed.reason === 'restore' ? 'time' : failed.reason, failed.phrase).accepted;
+    if (this.seekLayer !== 'cancelled') return true; // lost or moved by others: audio may go on (UX-2)
+    return this.lastLegitimate !== null && this.request(this.lastLegitimate, 'recovery', null).accepted;
   }
 
   /** Judged on the qualified duration: the engine's own may be one chapter of a longer book. */
@@ -412,19 +437,41 @@ export class SeekController {
       this.changed();
       return p ? 'retained' : 'unchanged';
     }
-    this.trace('intent_cancelled', p.id);
-    this.pending = null;
-    this.seekLayer = 'cancelled';
-    this.distrustPosition();
-    this.returnToLegitimate();
+    this.cancelPending(p);
+    if (this.lastLegitimate !== null) this.request(this.lastLegitimate, 'recovery', null);
+    else this.silence();
     this.changed();
     return 'cancelled';
   }
 
-  /** Once, through the ordinary seek rules. Without anywhere to return to, the position is lost. */
-  private returnToLegitimate(): void {
-    if (this.lastLegitimate === null) this.losePosition();
-    else this.request(this.lastLegitimate, 'recovery', null, this.lastEarned);
+  /**
+   * The user goes back to the text alone (I-4). The player stays, silent. Whatever was on its way is void, as if
+   * the player had been released: it is neither confirmed nor remembered, and its late events mean nothing.
+   */
+  suspend(): void {
+    if (this.state === 'DESTROYED') return;
+    const back: Restore | null = this.lastLegitimate === null ? null : { kind: 'session', seconds: this.lastLegitimate };
+    // Still opening, or given up: what it was opening for is void too. A saved reference stays, as history.
+    if (this.restoring?.kind === 'session') this.restoring = back;
+    if (this.failedAt) this.failedAt = back;
+    this.failedRequest = null;
+    this.positionLost = false;
+    if (this.pending) this.cancelPending(this.pending);
+    else if (this.origin === null && this.sourceReady) this.seekLayer = 'cancelled';
+    this.silence();
+    this.changed();
+  }
+
+  private cancelPending(p: PendingSeek): void {
+    this.trace('intent_cancelled', p.id);
+    this.pending = null;
+    this.seekLayer = 'cancelled';
+    this.distrustPosition();
+  }
+
+  private silence(): void {
+    this.wantsPlay = false;
+    if (this.sourceReady) this.media?.pause();
   }
 
   /** UX-2 and Q-S1-3: audio may go on, without highlight or persistence, until a seek is confirmed. */
@@ -502,7 +549,6 @@ export class SeekController {
     this.restoring = null;
     if (restore) {
       let seconds: number;
-      const earned = restore.kind === 'saved' || restore.earned;
       if (restore.kind === 'session') seconds = restore.seconds;
       else {
         const outcome = resolveRestore(
@@ -518,10 +564,7 @@ export class SeekController {
         }
         seconds = outcome.seconds;
       }
-      // Until the engine confirms it, the position being restored is the last legitimate one.
-      this.lastLegitimate = seconds;
-      this.lastEarned = earned;
-      this.request(seconds, 'restore', null, earned);
+      this.request(seconds, 'restore', null);
     } else {
       this.trust('natural_start', media.position());
     }
@@ -667,7 +710,8 @@ export class SeekController {
     this.landingPhrase = p.phrase;
     if (p.reason !== 'recovery' && p.reason !== 'restore') this.recoveryAttempts = 0;
     this.enginePosition = media.position();
-    this.trust(p.earned ? 'confirmed_seek' : 'natural_start', media.position());
+    this.unconfirmedReference = null;
+    this.trust('confirmed_seek', media.position());
     if (media.ended()) this.setState('ENDED');
     else this.setState(media.paused() ? 'PAUSED' : 'PLAYING');
     // An engine may report a landing where it has no data yet. Then the first movement vouches for it.
@@ -681,12 +725,16 @@ export class SeekController {
     this.pending = null;
     this.seekLayer = 'unconfirmed';
     this.origin = null;
-    if (p.reason === 'recovery' || p.reason === 'restore') {
-      if (p.reason === 'restore') this.wantsPlay = false; // nothing is heard from an unknown place unasked
-      this.losePosition();
-    } else {
+    if (p.reason === 'recovery') this.losePosition();
+    else if (p.reason !== 'restore' && this.lastLegitimate !== null) {
       // Q-S1-3: go back by ourselves. UX-1 keeps the legitimate highlight meanwhile.
-      this.returnToLegitimate();
+      this.request(this.lastLegitimate, 'recovery', null);
+    } else {
+      // K-2: nothing was heard yet, so there is nowhere to return to. The start of the book is not a substitute.
+      this.failedRequest = { seconds: p.target, reason: p.reason, phrase: p.phrase };
+      if (this.unconfirmedReference) this.historicalReference = this.unconfirmedReference;
+      this.silence();
+      this.losePosition();
     }
     this.changed();
   }
@@ -709,18 +757,17 @@ export class SeekController {
   // ── recovery ───────────────────────────────────────────────────────────────
 
   private recover(): void {
-    // The latest intent wins; then where the user legitimately was; then a restore that never ran.
-    const intent = this.pending && this.pending.reason !== 'recovery' ? this.pending : null;
-    const seconds = intent ? intent.target : this.lastLegitimate;
-    const target: Restore | null =
-      seconds === null ? this.restoring : { kind: 'session', seconds, earned: intent ? intent.earned : this.lastEarned };
+    // The latest intent wins, also one that failed or was not carried out yet; then where the user was.
+    const intent = this.pending && this.pending.reason !== 'recovery' ? this.pending.target : this.failedRequest?.seconds ?? null;
+    const seconds = intent ?? (this.restoring ? null : this.lastLegitimate);
+    const target: Restore | null = seconds === null ? this.restoring : { kind: 'session', seconds };
     this.recoveryAttempts += 1;
     this.trace('recover', { attempt: this.recoveryAttempts, seconds });
     if (this.recoveryAttempts > MAX_RECOVERIES) {
       void this.closeMedia();
       this.resetPosition();
       this.failedAt = target;
-      this.historicalReference = target?.kind === 'saved' ? target.reference : this.reference(seconds);
+      this.historicalReference = target?.kind === 'saved' ? target.reference : this.reference(target?.seconds ?? null) ?? this.unconfirmedReference;
       this.wantsPlay = false;
       this.setState('PLAYBACK_FAILED');
       this.changed();
@@ -742,7 +789,7 @@ export class SeekController {
     const epoch = this.epoch;
     const previous = this.url;
     this.options.refreshUrl().catch(() => previous).then((url) =>
-      this.whenOwned(epoch, 'stale_url', () => this.open(url, bundle, target)));
+      this.whenOwned(epoch, 'stale_url', () => this.open(url, bundle, this.restoring))); // it may be void by now
   }
 
   // ── position, highlight, eligibility ───────────────────────────────────────
@@ -774,15 +821,18 @@ export class SeekController {
   }
 
   private rememberLegitimate(): void {
-    if (this.estimate === null) return;
-    this.lastLegitimate = this.estimate;
-    this.lastEarned = this.origin === 'confirmed_seek' || this.progressed;
+    if (this.estimate !== null && !this.unheardStart()) this.lastLegitimate = this.estimate;
+  }
+
+  /** The engine opened here by itself, and nothing has been played yet. */
+  private unheardStart(): boolean {
+    return this.origin === 'natural_start' && !this.progressed;
   }
 
   /** UX-7: the last narrated phrase that has begun, in map order; none before the first. */
   private updateHighlight(): void {
     if (this.highlightHeld) return;
-    if (!this.timeline || this.origin === null || this.estimate === null) {
+    if (!this.timeline || this.origin === null || this.estimate === null || this.unheardStart()) {
       this.highlight = null;
       return;
     }
@@ -812,7 +862,7 @@ export class SeekController {
     if (this.origin === null || this.estimate === null) blocks.push('position_unverified');
     if (this.pending) blocks.push('seek_pending');
     if (this.bufferingSince !== null) blocks.push('buffering');
-    if (this.origin === 'natural_start' && !this.progressed) blocks.push('no_progress_yet');
+    if (this.unheardStart()) blocks.push('no_progress_yet');
     return blocks;
   }
 
@@ -862,9 +912,12 @@ export class SeekController {
       origin: this.origin,
       estimate: this.estimate,
       highlight: this.highlight,
-      logicalPhrase: this.pending ? this.pending.phrase ?? this.phraseAt(this.pending.target) : this.highlight,
+      logicalPhrase: this.pending ? this.pending.phrase ?? this.phraseAt(this.pending.target)
+        : this.unheardStart() ? this.phraseAt(this.estimate as number) : this.highlight,
       durationSeconds: this.knownDuration() ?? 0,
       positionLost: this.positionLost,
+      retryTarget: this.failedRequest?.seconds ?? null,
+      legitimate: this.lastLegitimate,
       synchronization: !this.timeline || this.positionLost
         ? 'unavailable'
         : this.origin === null || this.pending || this.bufferingSince !== null
