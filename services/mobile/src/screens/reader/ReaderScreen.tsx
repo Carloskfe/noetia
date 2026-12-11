@@ -7,13 +7,14 @@ import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Audio } from 'expo-av';
 import { apiClient } from '../../api/client';
+import { openOwner } from '../../auth/token-storage';
 import { clubsApi, ClubMember } from '../../api/clubs';
 import { AudioPlayerBar } from '../../components/AudioPlayerBar';
 import { DownloadButton } from '../../components/DownloadButton';
 import { ReadingModeTabs } from '../../components/ReadingModeTabs';
 import { StartListeningSheet } from '../../components/StartListeningSheet';
 import { useTranslation } from '../../i18n';
-import { saveFragment } from '../../offline/fragment-storage';
+import { keepUnownedFragment, newLocalId, OfflineFragment, saveFragment } from '../../offline/fragment-storage';
 import { toggleSelection, buildFragmentFromSelection } from '../../lib/fragment-selection';
 import { createPhraseNavigator, NavigationDirection, NavigationTarget } from '../../lib/phrase-navigation';
 import { isModeAvailable, isSameText, StartChoice, startChoices, TIME_SKIP_SECONDS } from '../../lib/reader-mode';
@@ -96,6 +97,9 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   const [clubPickerClubs, setClubPickerClubs]  = useState<ClubMember[]>([]);
   const [clubComment, setClubComment]          = useState('');
   const [postingClub, setPostingClub]          = useState(false);
+
+  /** Whose reader this is, as long as it is open. Whatever it saves, however late, is theirs (SEC-01). */
+  const [owner] = useState(openOwner);
 
   const listRef = useRef<FlatList>(null);
   const savedPhraseIds = useRef<Set<number>>(new Set());
@@ -414,26 +418,35 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     }
   }, [bookId, clubComment, selectedPhrase]);
 
+  /** In the store of the owner of this reader, even if somebody else has signed in meanwhile. */
+  const keepFragment = useCallback(async (fragment: Omit<OfflineFragment, 'bookId' | 'chapterIndex' | 'createdAt'>) => {
+    const account = await owner.account;
+    const entry = { ...fragment, bookId, chapterIndex: 0, createdAt: Date.now() };
+    await (account ? saveFragment(account, entry) : keepUnownedFragment(entry));
+  }, [bookId, owner]);
+
+  const createFragment = useCallback(async (body: object) => {
+    const account = await owner.account;
+    return apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, body, account ? { account } : undefined);
+  }, [bookId, owner]);
+
   const handleSaveFragment = useCallback(async () => {
     if (!selectedPhrase) return;
     setSavingFragment(true);
     const text = selectedPhrase.text;
     const idx = selectedPhrase.index;
     try {
-      const res = await apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, {
-        text, startPhraseIndex: idx, endPhraseIndex: idx,
-      });
+      const res = await createFragment({ text, startPhraseIndex: idx, endPhraseIndex: idx });
       savedPhraseIds.current.add(idx);
-      await saveFragment({ localId: res.id, serverId: res.id, bookId, text, chapterIndex: 0, createdAt: Date.now(), synced: true });
+      await keepFragment({ localId: res.id, serverId: res.id, text, synced: true });
     } catch {
-      const localId = `local_${Date.now()}`;
       savedPhraseIds.current.add(idx);
-      await saveFragment({ localId, bookId, text, chapterIndex: 0, createdAt: Date.now(), synced: false }).catch(() => {});
+      await keepFragment({ localId: newLocalId(), text, synced: false }).catch(() => {});
     } finally {
       setSavingFragment(false);
       setSelectedPhrase(null);
     }
-  }, [bookId, selectedPhrase]);
+  }, [createFragment, keepFragment, selectedPhrase]);
 
   const handleSaveSelection = useCallback(async () => {
     const source = phrases.length > 0
@@ -444,19 +457,18 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     setSavingFragment(true);
     const body = { text: frag.text, startPhraseIndex: frag.startPhraseIndex, endPhraseIndex: frag.endPhraseIndex };
     try {
-      const res = await apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, body);
+      const res = await createFragment(body);
       selectedIndices.forEach((i) => savedPhraseIds.current.add(i));
-      await saveFragment({ localId: res.id, serverId: res.id, bookId, text: frag.text, chapterIndex: 0, createdAt: Date.now(), synced: true });
+      await keepFragment({ localId: res.id, serverId: res.id, text: frag.text, synced: true });
     } catch {
-      const localId = `local_${Date.now()}`;
       selectedIndices.forEach((i) => savedPhraseIds.current.add(i));
-      await saveFragment({ localId, bookId, text: frag.text, chapterIndex: 0, createdAt: Date.now(), synced: false }).catch(() => {});
+      await keepFragment({ localId: newLocalId(), text: frag.text, synced: false }).catch(() => {});
     } finally {
       setSavingFragment(false);
       setSelectedIndices([]);
       setSelectionMode(false);
     }
-  }, [bookId, phrases, rawParagraphs, selectedIndices]);
+  }, [createFragment, keepFragment, phrases, rawParagraphs, selectedIndices]);
 
   const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
     if (mode === 'text-only' && !picking) {

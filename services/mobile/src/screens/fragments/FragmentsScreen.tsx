@@ -4,6 +4,7 @@ import {
   ActivityIndicator, Alert, RefreshControl,
 } from 'react-native';
 import { apiClient } from '../../api/client';
+import { openOwner } from '../../auth/token-storage';
 import { loadFragments, deleteFragment } from '../../offline/fragment-storage';
 import { useTranslation } from '../../i18n';
 import { ShareSheet } from '../../components/ShareSheet';
@@ -21,12 +22,15 @@ export function FragmentsScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [sharing, setSharing] = useState<Fragment | null>(null);
+  const [owner] = useState(openOwner); // whose fragments this screen shows, as long as it is open
 
   const load = useCallback(async () => {
+    const account = await owner.account;
     const [apiRes, offlineRes] = await Promise.allSettled([
-      apiClient.get<Fragment[]>('/fragments'),
-      loadFragments(),
+      apiClient.get<Fragment[]>('/fragments', account ? { account } : undefined),
+      account ? loadFragments(account) : [],
     ]);
+    if (!owner.isCurrent()) return;
 
     const api = apiRes.status === 'fulfilled' ? (apiRes.value ?? []) : [];
     const offline = offlineRes.status === 'fulfilled' ? offlineRes.value : [];
@@ -42,7 +46,7 @@ export function FragmentsScreen() {
       }));
 
     setFragments([...api, ...offlineOnly]);
-  }, []);
+  }, [owner]);
 
   useEffect(() => { load().finally(() => setLoading(false)); }, [load]);
 
@@ -58,13 +62,14 @@ export function FragmentsScreen() {
       {
         text: t.fragments.delete, style: 'destructive',
         onPress: async () => {
-          await apiClient.delete(`/fragments/${frag.id}`).catch(() => {});
-          await deleteFragment(frag.id).catch(() => {});
+          const account = await owner.account;
+          await apiClient.delete(`/fragments/${frag.id}`, account ? { account } : undefined).catch(() => {});
+          if (account) await deleteFragment(account, frag.id).catch(() => {});
           setFragments((prev) => prev.filter((f) => f.id !== frag.id));
         },
       },
     ]);
-  }, [t]);
+  }, [owner, t]);
 
   if (loading) {
     return <View style={styles.center}><ActivityIndicator size="large" color="#4F46E5" /></View>;

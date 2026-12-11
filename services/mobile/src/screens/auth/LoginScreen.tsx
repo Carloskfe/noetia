@@ -4,7 +4,7 @@ import {
   KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator,
 } from 'react-native';
 import { apiClient } from '../../api/client';
-import { saveToken, saveRefreshToken, saveUserType } from '../../auth/token-storage';
+import { sessionGeneration, startSession } from '../../auth/token-storage';
 import { SocialAuthButtons } from '../../auth/SocialAuthButtons';
 import { useTranslation } from '../../i18n';
 
@@ -24,14 +24,12 @@ export function LoginScreen({ onLogin, onRegister }: Props) {
     if (!email.trim() || !password.trim()) { setError(t.auth.login.errors.empty); return; }
     setLoading(true);
     setError('');
+    const attempt = sessionGeneration();
     try {
       const data = await apiClient.post<{ accessToken: string; refreshToken?: string; userType?: string }>(
         '/auth/login', { email: email.trim().toLowerCase(), password },
       );
-      await saveToken(data.accessToken);
-      if (data.refreshToken) await saveRefreshToken(data.refreshToken);
-      if (data.userType) await saveUserType(data.userType);
-      onLogin();
+      if (await startSession(data, attempt)) onLogin(); // false: somebody signed in meanwhile
     } catch (err: unknown) {
       const status = (err as { status?: number }).status;
       setError(status === 401 ? t.auth.login.errors.invalid : t.auth.login.errors.generic);

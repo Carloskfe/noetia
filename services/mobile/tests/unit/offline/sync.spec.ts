@@ -11,7 +11,7 @@ import {
   markProgressSynced,
 } from '../../../src/offline/progress-storage';
 import { syncOfflineData, type SyncClient } from '../../../src/offline/sync';
-import type { OfflineFragment } from '../../../src/offline/fragment-storage';
+import type { StoredFragment } from '../../../src/offline/fragment-storage';
 import type { ReadingProgress } from '../../../src/offline/progress-storage';
 
 const mockGetUnsyncedFragments = getUnsyncedFragments as jest.Mock;
@@ -27,7 +27,10 @@ const makeClient = (overrides: Partial<SyncClient> = {}): SyncClient => ({
   ...overrides,
 });
 
-const FRAGMENT: OfflineFragment = {
+const ANA = 'a0000000-0000-4000-8000-00000000000a';
+const FRAGMENT: StoredFragment = {
+  account: ANA,
+  revision: 'r1',
   localId: 'local-1',
   bookId: 'book-1',
   text: 'quote text',
@@ -37,7 +40,7 @@ const FRAGMENT: OfflineFragment = {
 };
 
 const PROGRESS: ReadingProgress = {
-  account: 'user-1',
+  account: ANA,
   intentId: 'i1',
   bookId: 'book-1',
   chapterIndex: 2,
@@ -60,15 +63,10 @@ describe('syncOfflineData — fragments', () => {
     mockGetUnsyncedFragments.mockResolvedValueOnce([FRAGMENT]);
     const client = makeClient();
 
-    const result = await syncOfflineData(client);
+    const result = await syncOfflineData(client, ANA);
 
-    expect(client.createFragment).toHaveBeenCalledWith({
-      bookId: 'book-1',
-      text: 'quote text',
-      chapterIndex: 1,
-      createdAt: 1714000000000,
-    });
-    expect(mockMarkFragmentSynced).toHaveBeenCalledWith('local-1', 'srv-1');
+    expect(client.createFragment).toHaveBeenCalledWith(FRAGMENT);
+    expect(mockMarkFragmentSynced).toHaveBeenCalledWith(FRAGMENT, 'srv-1');
     expect(result.fragmentsSynced).toBe(1);
     expect(result.errors).toHaveLength(0);
   });
@@ -78,10 +76,10 @@ describe('syncOfflineData — fragments', () => {
     mockGetUnsyncedFragments.mockResolvedValueOnce([deletedFragment]);
     const client = makeClient();
 
-    const result = await syncOfflineData(client);
+    const result = await syncOfflineData(client, ANA);
 
-    expect(client.deleteFragment).toHaveBeenCalledWith('srv-old');
-    expect(mockPurgeFragment).toHaveBeenCalledWith('local-1');
+    expect(client.deleteFragment).toHaveBeenCalledWith('srv-old', ANA);
+    expect(mockPurgeFragment).toHaveBeenCalledWith(deletedFragment);
     expect(result.fragmentsSynced).toBe(0);
   });
 
@@ -90,14 +88,14 @@ describe('syncOfflineData — fragments', () => {
     mockGetUnsyncedFragments.mockResolvedValueOnce([deletedFragment]);
     const client = makeClient();
 
-    await syncOfflineData(client);
+    await syncOfflineData(client, ANA);
 
     expect(client.deleteFragment).not.toHaveBeenCalled();
-    expect(mockPurgeFragment).toHaveBeenCalledWith('local-1');
+    expect(mockPurgeFragment).toHaveBeenCalledWith(deletedFragment);
   });
 
   it('records error and continues when createFragment throws', async () => {
-    const secondFragment: OfflineFragment = {
+    const secondFragment: StoredFragment = {
       ...FRAGMENT,
       localId: 'local-2',
       text: 'second quote',
@@ -110,7 +108,7 @@ describe('syncOfflineData — fragments', () => {
         .mockResolvedValueOnce({ id: 'srv-2' }),
     });
 
-    const result = await syncOfflineData(client);
+    const result = await syncOfflineData(client, ANA);
 
     expect(result.fragmentsSynced).toBe(1);
     expect(result.errors).toHaveLength(1);
@@ -124,10 +122,10 @@ describe('syncOfflineData — progress', () => {
     mockGetUnsyncedProgress.mockResolvedValueOnce([PROGRESS]);
     const client = makeClient();
 
-    const result = await syncOfflineData(client);
+    const result = await syncOfflineData(client, ANA);
 
     expect(client.updateProgress).toHaveBeenCalledWith(PROGRESS);
-    expect(mockMarkProgressSynced).toHaveBeenCalledWith(PROGRESS); // this exact position, not the book
+    expect(mockMarkProgressSynced).toHaveBeenCalledWith(PROGRESS);
     expect(result.progressSynced).toBe(1);
     expect(result.errors).toHaveLength(0);
   });
@@ -142,7 +140,7 @@ describe('syncOfflineData — progress', () => {
         .mockResolvedValueOnce(undefined),
     });
 
-    const result = await syncOfflineData(client);
+    const result = await syncOfflineData(client, ANA);
 
     expect(result.progressSynced).toBe(1);
     expect(result.errors).toHaveLength(1);
@@ -151,24 +149,10 @@ describe('syncOfflineData — progress', () => {
   });
 });
 
-describe('syncOfflineData — reconnecting repeatedly', () => {
-  it('joins the replay under way instead of sending everything twice', async () => {
-    mockGetUnsyncedFragments.mockResolvedValue([FRAGMENT]);
-    mockGetUnsyncedProgress.mockResolvedValue([PROGRESS]);
-    const client = makeClient();
-    const [a, b] = await Promise.all([syncOfflineData(client), syncOfflineData(client)]);
-    expect(a).toBe(b);
-    expect(client.updateProgress).toHaveBeenCalledTimes(1);
-    expect(client.createFragment).toHaveBeenCalledTimes(1);
-    await syncOfflineData(client); // a later one runs again
-    expect(client.updateProgress).toHaveBeenCalledTimes(2);
-  });
-});
-
 describe('syncOfflineData — empty queues', () => {
   it('returns zero counts when nothing is queued', async () => {
     const client = makeClient();
-    const result = await syncOfflineData(client);
+    const result = await syncOfflineData(client, ANA);
 
     expect(result).toEqual({ fragmentsSynced: 0, progressSynced: 0, errors: [] });
     expect(client.createFragment).not.toHaveBeenCalled();

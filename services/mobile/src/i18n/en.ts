@@ -122,6 +122,7 @@ export const en = {
     },
     logout: 'Sign out',
     logoutConfirm: 'Are you sure you want to sign out?',
+    logoutFailed: "We couldn't sign you out on this phone. Please try again.",
     cancel: 'Cancel',
     language: 'Language',
   },

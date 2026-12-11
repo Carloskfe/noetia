@@ -7,7 +7,7 @@ jest.mock('@react-native-async-storage/async-storage');
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { useNetworkSync } from '../../../src/hooks/useNetworkSync';
-import { clearToken, saveToken } from '../../../src/auth/token-storage';
+import { endSession, readSession, renewSession, sessionGeneration, startSession } from '../../../src/auth/token-storage';
 import { HookHost } from '../../helpers/hook-host';
 
 const ANA = 'a0000000-0000-4000-8000-00000000000a';
@@ -23,8 +23,18 @@ let openProgress: Sync['openProgress'];
 let test = 0;
 let book = '';
 const jwt = (sub: string, iat = 0) => `h.${Buffer.from(JSON.stringify({ sub, iat })).toString('base64url')}.s`;
-/** As the app does it: through the token store, which notices a change of account. */
-const signIn = (account: string | null, iat = 0) => (account ? saveToken(jwt(account, iat)) : clearToken());
+/**
+ * As the app does it, through the session of SEC-01 (integration, SEC-01-I1): a sign-in, a sign-out, or, when the same
+ * account is already signed in and the token is a later one, a renewal.
+ */
+const signIn = async (account: string | null, iat = 0, refreshToken?: string) => {
+  if (account === null) return void (await endSession());
+  const now = await readSession();
+  if (iat > 0 && now.account === account) return void (await renewSession(now, { accessToken: jwt(account, iat) }));
+  await startSession({ accessToken: jwt(account, iat), refreshToken }, sessionGeneration());
+};
+/** A session whose token names nobody, as an earlier version might have stored it. */
+const signInAs = (accessToken: string) => startSession({ accessToken }, sessionGeneration());
 const settle = async (ms = 0) => { for (let i = 0; i < 8; i += 1) await jest.advanceTimersByTimeAsync(ms / 8); };
 const unsent = (account: string) => JSON.parse(store[`noetia_unsynced_progress_${account}`] ?? '[]');
 
@@ -192,7 +202,7 @@ it('signing out during a request: it is finished for its own account, and the ne
 
 it('a token renewed for somebody else is not used', async () => {
   const real = global.fetch as jest.Mock;
-  store.noetia_refresh_token = 'r';
+  await signIn(ANA, 0, 'r');
   global.fetch = jest.fn(async (url: string, init: any) => {
     if (url.includes('/auth/refresh')) return { ok: true, json: async () => ({ accessToken: jwt(BEN) }) };
     if ((global.fetch as jest.Mock).mock.calls.length === 1) return { ok: false, status: 401, json: async () => ({}) };
@@ -208,8 +218,8 @@ const unresolved = () => JSON.parse(store.noetia_unresolved_progress ?? '[]').ma
 
 it.each([['nobody signed in', null], ['a malformed token', 'opaque'], ['a token without a valid account id', jwt('ana')]])(
   '%s: the position is kept apart, never sent, and never given to whoever signs in next', async (_n, token) => {
-    await clearToken();
-    if (token) store.noetia_access_token = token;
+    await endSession();
+    if (token) await signInAs(token);
     disconnect();
     const reader = openProgress(book);
     reader.record(5, 0);
@@ -227,15 +237,16 @@ it.each([['nobody signed in', null], ['a malformed token', 'opaque'], ['a token 
     expect(JSON.stringify(store.noetia_unresolved_progress)).not.toContain('opaque');
   });
 
-it('the session ending before the account was read leaves the position without an owner', async () => {
+it('a position recorded while A was signed in stays A’s when B signs in before it was sent (SEC-01-I1)', async () => {
   const reader = openProgress(book);
-  reader.record(5, 0); // accepted, while the account is still being looked up
+  reader.record(5, 0); // accepted while A is signed in; the session of SEC-01 reads A's account before B's turn comes
   (AsyncStorage.getItem as jest.Mock).mockClear();
   await signIn(BEN);
   await settle(100);
-  expect(server.log).toEqual([]);
+  expect(server.log).toEqual([]); // not sent as B
   expect(unsent(BEN)).toEqual([]);
-  expect(unresolved()).toEqual([[book, 5]]);
+  expect(unsent(ANA)).toEqual([book]); // it waits for A
+  expect(unresolved()).toEqual([]);
 });
 
 it('a renewed token of the same account keeps the reader going', async () => {
@@ -285,7 +296,8 @@ it('offline, signed out, another account in and online: the first one keeps its 
 it('no token reaches a storage key or a progress entry', async () => {
   openProgress(book).record(5, 5000);
   await settle();
-  const { noetia_access_token: token, ...rest } = store;
+  const { noetia_session: session, ...rest } = store;
+  const token: string = JSON.parse(session).accessToken;
   expect(token).toBeTruthy();
   token.split('.').slice(1, 2).forEach((part) => expect(JSON.stringify(rest)).not.toContain(part));
 });

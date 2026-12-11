@@ -1,6 +1,7 @@
 jest.mock('@react-native-async-storage/async-storage');
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { accountOf } from '../../../src/lib/account';
 import {
   getUnsyncedProgress, keepUnresolvedProgress, loadProgress, markProgressSynced, ReadingProgress, saveProgress,
 } from '../../../src/offline/progress-storage';
@@ -9,7 +10,9 @@ const ANA = 'a0000000-0000-4000-8000-00000000000a';
 const BEN = 'b0000000-0000-4000-8000-00000000000b';
 let store: Record<string, string>;
 const jwt = (sub: string) => `h.${Buffer.from(JSON.stringify({ sub })).toString('base64url')}.s`;
-const signIn = (account: string) => { store.noetia_access_token = jwt(account); };
+// The session as SEC-01-R1 stores it: one record.
+const session = (token: string | null) => { if (token === null) delete store.noetia_session; else store.noetia_session = JSON.stringify({ v: 1, accessToken: token, refreshToken: null, userType: null, account: accountOf(token) }); };
+const signIn = (account: string) => session(jwt(account));
 const entry = (over: Partial<ReadingProgress> = {}): ReadingProgress => ({
   account: ANA, bookId: 'book-1', chapterIndex: 0, phraseIndex: 12, updatedAt: 1714000000000, synced: false, intentId: 'i1', ...over,
 });
@@ -78,7 +81,7 @@ it('belongs to one account only', async () => {
   signIn(BEN);
   expect(await getUnsyncedProgress()).toEqual([]);
   expect(await loadProgress(BEN, 'book-1')).toBeNull();
-  delete store.noetia_access_token;
+  session(null);
   expect(await getUnsyncedProgress()).toEqual([]);
   signIn(ANA);
   expect(await getUnsyncedProgress()).toHaveLength(1);
@@ -102,7 +105,7 @@ it('damaged data counts as nothing, and a failed write does not stop later ones'
 });
 
 it.each([['malformed', 'opaque'], ['without a valid account id', jwt('ana')]])('a token %s lists nothing, also not what was stored for a hash of it', async (_n, token) => {
-  store.noetia_access_token = token;
+  session(token);
   store['noetia_unsynced_progress_token-1x2y3z'] = JSON.stringify(['book-1']);
   expect(await getUnsyncedProgress()).toEqual([]);
 });

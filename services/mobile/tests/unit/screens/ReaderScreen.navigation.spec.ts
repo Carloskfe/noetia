@@ -35,7 +35,11 @@ const mockSaveProgress = jest.fn().mockResolvedValue(undefined);
 const mockMarkSynced = jest.fn().mockResolvedValue(undefined);
 jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (p: any) => mockMarkSynced(p) }));
 let mockToken = '';
-jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken, sessionGeneration: () => 0 }));
+jest.mock('../../../src/auth/token-storage', () => ({
+  getToken: async () => mockToken, sessionGeneration: () => 0,
+  // SEC-01-I1: whose fragments the screen keeps
+  openOwner: () => ({ account: Promise.resolve(JSON.parse(Buffer.from(mockToken.split('.')[1], 'base64url').toString()).sub), isCurrent: () => true }),
+}));
 const mockLoadChapter = jest.fn();
 jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: (...a: any[]) => mockLoadChapter(...a) }));
 
