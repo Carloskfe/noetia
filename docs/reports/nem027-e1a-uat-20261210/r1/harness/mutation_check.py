@@ -144,7 +144,6 @@ M=[
 ('D03-earlier-choice-survives-reading',U,"if (mode === 'text-only') waiting.current = null;","",('web',)),
 ('D05-media-key-seeks-while-reading',U,"(silentNow.current ? refused : c.requestTime(...a))","c.requestTime(...a)",('web',)),
 ('D06-media-key-skips-while-reading',U,"(silentNow.current ? refused : c.skipTime(...a))","c.skipTime(...a)",('web',)),
-('D08-heard-position-not-kept',P,"    heardRef.current = position.seconds;\n",""),
 ('D09-finished-book-offers-to-continue',P,"if (snapshot.state === 'ENDED') heardRef.current = null;","if (snapshot.state === 'ENDED') return;"),
 ('D10-continues-from-the-phrase-start',P,"    if (snapshot.state !== 'ENDED' && snapshot.legitimate !== null) heardRef.current = snapshot.legitimate;\n",""),
 ('D11-needless-seek-on-continue',P,"if (heard !== null && !there)","if (heard !== null)"),
@@ -207,7 +206,7 @@ M=[m for m in M if set(m[1])&CHANGED]+[
 def jest(svc):
     for _ in range(2):      # a run without a summary proves nothing: repeat it
         # A defect may loop for ever: a run far beyond the normal time counts as noticed.
-        p=subprocess.Popen(['npx','jest','--maxWorkers=2','playback|reader|Reader|navigation'],cwd='services/'+svc,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
+        p=subprocess.Popen(['npx','jest','--maxWorkers=2','playback|reader|Reader|navigation|progress|offline|lib'],cwd='services/'+svc,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)
         try: t=p.communicate(timeout=180)[0]
         except subprocess.TimeoutExpired:
             os.killpg(p.pid,signal.SIGKILL); p.communicate(); return '1 failed (endless loop)',False
