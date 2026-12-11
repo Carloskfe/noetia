@@ -1,5 +1,8 @@
 # NEM-027 E-1A-I1-R1: order of progress writes
 
+> **Corrected by E-1A-R2 (PA-R1-02):** "one request at a time" and "latest intent last" below are not unconditional. See
+> [`write-order-limits.md`](../../nem027-e1a-r2-20261210/write-order-limits.md).
+
 **The endpoint** stores one number per account and book. Whatever it processes last stays. It has no condition, order or
 duplicate check, and it was not changed.
 
