@@ -1,8 +1,9 @@
 import React, { createContext, useCallback, useContext } from 'react';
-import { apiClient } from '../api/client';
-import { clearToken, getRefreshToken } from './token-storage';
+import { revokeSession } from '../api/client';
+import { endSession } from './token-storage';
 
 interface AuthContextValue {
+  /** Rejects if this phone could not forget the session. The user is then still where they were, and can try again. */
   logout: () => Promise<void>;
 }
 
@@ -16,10 +17,10 @@ export function AuthProvider({
   onLogout: () => void;
 }) {
   const logout = useCallback(async () => {
-    // Send the refresh token so the server invalidates it (no cookie on native).
-    const refreshToken = await getRefreshToken();
-    await apiClient.post('/auth/logout', refreshToken ? { refreshToken } : undefined).catch(() => {});
-    await clearToken();
+    // Here first: without a connection, or while something is being renewed, the session ends all the same (SEC-01).
+    const ended = await endSession();
+    // Then the server, so that it invalidates the refresh token (no cookie on native). Nobody waits for it.
+    void revokeSession(ended);
     onLogout();
   }, [onLogout]);
 

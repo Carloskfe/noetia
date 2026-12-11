@@ -31,7 +31,7 @@ export function AccountScreen() {
   const handleLogout = useCallback(() => {
     Alert.alert(t.account.logout, t.account.logoutConfirm, [
       { text: t.account.cancel, style: 'cancel' },
-      { text: t.account.logout, style: 'destructive', onPress: logout },
+      { text: t.account.logout, style: 'destructive', onPress: () => { logout().catch(() => Alert.alert(t.account.logout, t.account.logoutFailed)); } },
     ]);
   }, [logout, t]);
 

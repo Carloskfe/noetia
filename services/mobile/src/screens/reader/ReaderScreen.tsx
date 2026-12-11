@@ -6,14 +6,15 @@ import {
 import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { apiClient } from '../../api/client';
+import { openOwner } from '../../auth/token-storage';
 import { clubsApi, ClubMember } from '../../api/clubs';
 import { AudioPlayerBar } from '../../components/AudioPlayerBar';
 import { DownloadButton } from '../../components/DownloadButton';
 import { useAudioPlayer } from '../../hooks/useAudioPlayer';
 import { useTranslation } from '../../i18n';
-import { saveFragment } from '../../offline/fragment-storage';
+import { keepUnownedFragment, newLocalId, OfflineFragment, saveFragment } from '../../offline/fragment-storage';
 import { toggleSelection, buildFragmentFromSelection } from '../../lib/fragment-selection';
-import { saveProgress } from '../../offline/progress-storage';
+import { keepUnresolvedProgress, markProgressSynced, saveProgress } from '../../offline/progress-storage';
 import { loadChapter } from '../../offline/book-storage';
 import type { LibraryStackParamList } from '../../navigation/types';
 
@@ -63,8 +64,12 @@ export function ReaderScreen() {
   const [clubComment, setClubComment]          = useState('');
   const [postingClub, setPostingClub]          = useState(false);
 
+  /** Whose reader this is, as long as it is open. Whatever it saves, however late, is theirs (SEC-01). */
+  const [owner] = useState(openOwner);
+
   const listRef = useRef<FlatList>(null);
   const progressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const progressReader = useRef(newLocalId());
   const savedPhraseIds = useRef<Set<number>>(new Set());
   const lastScrolledIndex = useRef(-1);
 
@@ -168,11 +173,18 @@ export function ReaderScreen() {
 
   const trackProgress = useCallback((phraseIndex: number) => {
     if (progressTimer.current) clearTimeout(progressTimer.current);
-    progressTimer.current = setTimeout(() => {
-      saveProgress({ bookId, chapterIndex: 0, phraseIndex, updatedAt: Date.now(), synced: false }).catch(() => {});
-      apiClient.post(`/books/${bookId}/progress`, { phraseIndex }).catch(() => {});
+    progressTimer.current = setTimeout(async () => {
+      const account = await owner.account;
+      const reached = { bookId, phraseIndex, updatedAt: Date.now() };
+      if (!account) {
+        await keepUnresolvedProgress({ ...reached, readerId: progressReader.current }).catch(() => {});
+        return;
+      }
+      const entry = { ...reached, account, chapterIndex: 0, synced: false, intentId: newLocalId() };
+      await saveProgress(entry).catch(() => {});
+      await apiClient.post(`/books/${bookId}/progress`, { phraseIndex }, { account }).then(() => markProgressSynced(entry)).catch(() => {});
     }, PROGRESS_DEBOUNCE);
-  }, [bookId]);
+  }, [bookId, owner]);
 
   const handleOpenClubComment = useCallback(async () => {
     try {
@@ -196,26 +208,35 @@ export function ReaderScreen() {
     }
   }, [bookId, clubComment, selectedPhrase]);
 
+  /** In the store of the owner of this reader, even if somebody else has signed in meanwhile. */
+  const keepFragment = useCallback(async (fragment: Omit<OfflineFragment, 'bookId' | 'chapterIndex' | 'createdAt'>) => {
+    const account = await owner.account;
+    const entry = { ...fragment, bookId, chapterIndex: 0, createdAt: Date.now() };
+    await (account ? saveFragment(account, entry) : keepUnownedFragment(entry));
+  }, [bookId, owner]);
+
+  const createFragment = useCallback(async (body: object) => {
+    const account = await owner.account;
+    return apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, body, account ? { account } : undefined);
+  }, [bookId, owner]);
+
   const handleSaveFragment = useCallback(async () => {
     if (!selectedPhrase) return;
     setSavingFragment(true);
     const text = selectedPhrase.text;
     const idx = selectedPhrase.index;
     try {
-      const res = await apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, {
-        text, startPhraseIndex: idx, endPhraseIndex: idx,
-      });
+      const res = await createFragment({ text, startPhraseIndex: idx, endPhraseIndex: idx });
       savedPhraseIds.current.add(idx);
-      await saveFragment({ localId: res.id, serverId: res.id, bookId, text, chapterIndex: 0, createdAt: Date.now(), synced: true });
+      await keepFragment({ localId: res.id, serverId: res.id, text, synced: true });
     } catch {
-      const localId = `local_${Date.now()}`;
       savedPhraseIds.current.add(idx);
-      await saveFragment({ localId, bookId, text, chapterIndex: 0, createdAt: Date.now(), synced: false }).catch(() => {});
+      await keepFragment({ localId: newLocalId(), text, synced: false }).catch(() => {});
     } finally {
       setSavingFragment(false);
       setSelectedPhrase(null);
     }
-  }, [bookId, selectedPhrase]);
+  }, [createFragment, keepFragment, selectedPhrase]);
 
   const handleSaveSelection = useCallback(async () => {
     const source = phrases.length > 0
@@ -226,19 +247,18 @@ export function ReaderScreen() {
     setSavingFragment(true);
     const body = { text: frag.text, startPhraseIndex: frag.startPhraseIndex, endPhraseIndex: frag.endPhraseIndex };
     try {
-      const res = await apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, body);
+      const res = await createFragment(body);
       selectedIndices.forEach((i) => savedPhraseIds.current.add(i));
-      await saveFragment({ localId: res.id, serverId: res.id, bookId, text: frag.text, chapterIndex: 0, createdAt: Date.now(), synced: true });
+      await keepFragment({ localId: res.id, serverId: res.id, text: frag.text, synced: true });
     } catch {
-      const localId = `local_${Date.now()}`;
       selectedIndices.forEach((i) => savedPhraseIds.current.add(i));
-      await saveFragment({ localId, bookId, text: frag.text, chapterIndex: 0, createdAt: Date.now(), synced: false }).catch(() => {});
+      await keepFragment({ localId: newLocalId(), text: frag.text, synced: false }).catch(() => {});
     } finally {
       setSavingFragment(false);
       setSelectedIndices([]);
       setSelectionMode(false);
     }
-  }, [bookId, phrases, rawParagraphs, selectedIndices]);
+  }, [createFragment, keepFragment, phrases, rawParagraphs, selectedIndices]);
 
   const handlePhrasePress = useCallback((item: SyncPhrase) => {
     if (audioMode && audio.isLoaded) {

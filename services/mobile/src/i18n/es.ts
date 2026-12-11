@@ -91,6 +91,7 @@ export const es: MobileTranslations = {
     },
     logout: 'Cerrar sesión',
     logoutConfirm: '¿Estás seguro de que quieres cerrar sesión?',
+    logoutFailed: 'No pudimos cerrar la sesión en este teléfono. Inténtalo de nuevo.',
     cancel: 'Cancelar',
     language: 'Idioma',
   },

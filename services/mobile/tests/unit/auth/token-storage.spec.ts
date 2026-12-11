@@ -1,73 +1,34 @@
-import {
-  saveToken, getToken, clearToken,
-  saveRefreshToken, getRefreshToken,
-  saveUserType, getUserType, isLoggedIn,
-} from '../../../src/auth/token-storage';
+import { endSession, getToken, getUserType, isLoggedIn, readSession, sessionGeneration, startSession } from '../../../src/auth/token-storage';
 
+// What happens when several of these meet is in tests/unit/security/session-lifecycle.spec.ts.
 describe('token-storage', () => {
-  beforeEach(async () => { await clearToken(); });
+  beforeEach(async () => { await endSession(); });
+  const start = (tokens: Parameters<typeof startSession>[0]) => startSession(tokens, sessionGeneration());
 
-  describe('saveToken / getToken', () => {
-    it('saves and retrieves the token', async () => {
-      await saveToken('tok-123');
-      expect(await getToken()).toBe('tok-123');
-    });
-
-    it('returns null when no token has been saved', async () => {
-      expect(await getToken()).toBeNull();
-    });
+  it('keeps and returns the session', async () => {
+    expect(await start({ accessToken: 'tok-123', refreshToken: 'refresh-abc', userType: 'author' })).toBe(true);
+    expect(await getToken()).toBe('tok-123');
+    expect(await getUserType()).toBe('author');
+    expect(await isLoggedIn()).toBe(true);
+    expect(await readSession()).toMatchObject({ accessToken: 'tok-123', refreshToken: 'refresh-abc', account: null });
   });
 
-  describe('clearToken', () => {
-    it('removes the token', async () => {
-      await saveToken('tok-abc');
-      await clearToken();
-      expect(await getToken()).toBeNull();
-    });
-
-    it('also removes the user type', async () => {
-      await saveUserType('personal');
-      await clearToken();
-      expect(await getUserType()).toBeNull();
-    });
-
-    it('also removes the refresh token', async () => {
-      await saveRefreshToken('refresh-xyz');
-      await clearToken();
-      expect(await getRefreshToken()).toBeNull();
-    });
+  it('has nothing when nobody is signed in', async () => {
+    expect(await readSession()).toMatchObject({ accessToken: null, refreshToken: null, account: null });
+    expect([await getToken(), await getUserType(), await isLoggedIn()]).toEqual([null, null, false]);
   });
 
-  describe('saveRefreshToken / getRefreshToken', () => {
-    it('saves and retrieves the refresh token', async () => {
-      await saveRefreshToken('refresh-abc');
-      expect(await getRefreshToken()).toBe('refresh-abc');
-    });
-
-    it('returns null when no refresh token is saved', async () => {
-      expect(await getRefreshToken()).toBeNull();
-    });
+  it('signing out removes everything, and returns what ended', async () => {
+    await start({ accessToken: 'tok-abc', refreshToken: 'refresh-xyz', userType: 'personal' });
+    expect(await endSession()).toMatchObject({ accessToken: 'tok-abc', refreshToken: 'refresh-xyz' });
+    expect([await getToken(), await getUserType(), await isLoggedIn()]).toEqual([null, null, false]);
+    expect((await readSession()).refreshToken).toBeNull();
   });
 
-  describe('saveUserType / getUserType', () => {
-    it('saves and retrieves the user type', async () => {
-      await saveUserType('author');
-      expect(await getUserType()).toBe('author');
-    });
-
-    it('returns null when no user type is saved', async () => {
-      expect(await getUserType()).toBeNull();
-    });
-  });
-
-  describe('isLoggedIn', () => {
-    it('returns true when a token is stored', async () => {
-      await saveToken('valid-token');
-      expect(await isLoggedIn()).toBe(true);
-    });
-
-    it('returns false when no token is stored', async () => {
-      expect(await isLoggedIn()).toBe(false);
-    });
+  it('a new sign-in takes nothing over from the one before', async () => {
+    await start({ accessToken: 'one', refreshToken: 'refresh-one', userType: 'author' });
+    await start({ accessToken: 'two' });
+    expect(await readSession()).toMatchObject({ accessToken: 'two', refreshToken: null });
+    expect(await getUserType()).toBeNull();
   });
 });
