@@ -115,7 +115,11 @@ export class Phone {
     return { ...session, ...fragments, ...progress, api: apiClient, signIn, signOut, sync: syncSignedInAccount };
   }
 
-  tokens() { return { access: this.store.noetia_access_token ?? null, refresh: this.store.noetia_refresh_token ?? null }; }
+  /** The session as stored: one record (SEC-01-R1). */
+  record(): { accessToken: string; refreshToken: string | null; userType: string | null; account: string | null } | null {
+    try { return JSON.parse(this.store.noetia_session ?? 'null'); } catch { return null; }
+  }
+  tokens() { const r = this.record(); return { access: r?.accessToken ?? null, refresh: r?.refreshToken ?? null }; }
   /** Everything stored, as one text: to prove that something is nowhere. */
   dump() { return JSON.stringify(this.store); }
 }

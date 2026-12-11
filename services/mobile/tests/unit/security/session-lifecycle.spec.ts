@@ -25,11 +25,10 @@ async function expectSession(account: string | null) {
 describe('a renewal and a sign-out', () => {
   // Every point at which the sign-out can meet the renewal.
   it.each([
-    ['before it is asked for (13)', 'get noetia_refresh_token'],
+    ['before it is asked for (13)', 'get noetia_session'],
     ['while the server has not received it', 'POST /auth/refresh'],
     ['while the answer is on its way (12)', 'answer POST /auth/refresh'],
-    ['while the new refresh token is being written', 'set noetia_refresh_token'],
-    ['between the two writes', 'set noetia_access_token'],
+    ['while the renewed session is being written', 'set noetia_session'],
   ])('%s: the session stays ended, and the request of A is not repeated', async (_n, step) => {
     await app.signIn(ANA); expire();
     phone.sent.length = 0;
@@ -73,7 +72,7 @@ describe('a renewal and a sign-out', () => {
 
   it('a phone that cannot forget the session says so, and the next try finishes it', async () => {
     await app.signIn(ANA);
-    phone.failing = (s) => s === 'remove noetia_access_token';
+    phone.failing = (s) => s === 'remove noetia_session';
     await expect(app.signOut()).rejects.toThrow('storage failed');
     expect(await signedIn()).toBeNull(); // nothing works with it any more
     await expect(app.api.post('/fragments', { text: 'x' }, { account: ANA })).rejects.toMatchObject({ code: 'SESSION_CHANGED' });
@@ -85,7 +84,7 @@ describe('a renewal and a sign-out', () => {
 });
 
 describe('a renewal and another account', () => {
-  it.each([['POST /auth/refresh'], ['answer POST /auth/refresh'], ['set noetia_refresh_token'], ['set noetia_access_token']])(
+  it.each([['POST /auth/refresh'], ['answer POST /auth/refresh'], ['set noetia_session']])(
     '(15, 17) B signs in while A is held at "%s": B stays', async (step) => {
       await app.signIn(ANA); expire();
       const gate = phone.hold(step);
@@ -187,7 +186,7 @@ describe('signing in', () => {
 
   it('right after a sign-out that is still emptying the storage', async () => {
     await app.signIn(ANA);
-    const gate = phone.hold('remove noetia_access_token');
+    const gate = phone.hold('remove noetia_session');
     const out = app.signOut(); await settle();
     const next = app.signIn(BEN); await settle();
     gate.open(); await out;
@@ -195,7 +194,7 @@ describe('signing in', () => {
     await expectSession(BEN);
   });
 
-  it.each([['set noetia_access_token'], ['set noetia_refresh_token'], ['remove noetia_refresh_token']])(
+  it.each([['set noetia_session']])(
     'a phone that fails at "%s" ends with nobody, never with a mixture', async (step) => {
       await app.signIn(ANA);
       let failed = false;
@@ -208,7 +207,7 @@ describe('signing in', () => {
       await expectSession(BEN);
     });
 
-  it.each([['remove noetia_refresh_token'], ['set noetia_access_token'], ['set noetia_refresh_token']])(
+  it.each([['remove noetia_session'], ['set noetia_session']])(
     'the app is closed while B is being stored, at "%s": afterwards nothing of A is left beside her', async (step) => {
       await app.signIn(ANA);
       phone.hold(step); // the write never happens: the app is gone
@@ -231,7 +230,7 @@ describe('what a request belongs to', () => {
 
   it('a request that was reading its session when that ended is not sent any more', async () => {
     await app.signIn(ANA); phone.sent.length = 0;
-    const gate = phone.hold('get noetia_refresh_token');
+    const gate = phone.hold('get noetia_session');
     const request = app.api.post('/fragments', { text: 'de Ana' }); const result = request.then(() => 'sent', (e) => e.code); await settle();
     expect(gate.reached()).toBe(true);
     const out = app.signOut(); gate.open();
@@ -242,7 +241,7 @@ describe('what a request belongs to', () => {
 
   it('nobody sees half a session: a read waits for the change before it', async () => {
     await app.signIn(ANA);
-    const gate = phone.hold('set noetia_access_token');
+    const gate = phone.hold('set noetia_session');
     const change = app.signIn(BEN); await settle();
     const read = app.readSession(); await settle();
     gate.open(); await change;
@@ -268,7 +267,7 @@ describe('any order at all', () => {
         const job = rnd(7);
         if (job === 0) jobs.push(app.signIn(account).then((ok) => { const g = app.sessionGeneration(); if (ok && g > expected.generation) expected = { generation: g, account }; }));
         else if (job === 1) { const out = app.signOut(); expected = { generation: app.sessionGeneration(), account: null }; jobs.push(out.then((o) => o.told)); }
-        else if (job === 2 && phone.store.noetia_access_token) { phone.expired.add(phone.store.noetia_access_token); jobs.push(app.api.get('/x')); }
+        else if (job === 2 && phone.tokens().access) { phone.expired.add(phone.tokens().access!); jobs.push(app.api.get('/x')); }
         else if (job === 3) jobs.push(app.sync());
         else {
           const owner = app.openOwner();

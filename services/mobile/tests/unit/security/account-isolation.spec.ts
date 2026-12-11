@@ -200,7 +200,7 @@ describe('what has no owner (SEC-01-A)', () => {
   it('no token, or part of one, is in the name or content of any other entry', async () => {
     await app.signIn(ANA); await app.saveFragment(ANA, note('x')); await app.saveProgress(position(ANA));
     const { access, refresh } = phone.tokens();
-    const rest = JSON.stringify(Object.entries(phone.store).filter(([k]) => !/_(access|refresh)_token$/.test(k)));
+    const rest = JSON.stringify(Object.entries(phone.store).filter(([k]) => k !== 'noetia_session'));
     for (const secret of [access!, access!.split('.')[1], refresh!.split(':')[1]]) expect(rest).not.toContain(secret);
   });
 });
@@ -216,7 +216,7 @@ describe('who a screen works for', () => {
 
   it('is nobody when the session changes while it is being read', async () => {
     await app.signIn(ANA);
-    const gate = phone.hold('get noetia_access_token');
+    const gate = phone.hold('get noetia_session');
     const read = app.readSession(); // holds the queue
     const owner = app.openOwner();
     const out = app.signOut();

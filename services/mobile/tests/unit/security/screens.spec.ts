@@ -268,7 +268,7 @@ describe('reconnecting', () => {
 
   it('a live session that was left before it connected does not connect with the next person’s token', async () => {
     await app.signIn(ANA);
-    const gate = phone.hold('get noetia_access_token');
+    const gate = phone.hold('get noetia_session');
     const h = mount(() => load('hooks/useClubSession').useClubSession('s1'), {}); await settle();
     h.unmount(); hosts.length = 0;
     const change = app.signOut().then(() => app.signIn(BEN));

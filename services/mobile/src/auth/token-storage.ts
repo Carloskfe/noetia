@@ -11,11 +11,29 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { accountOf } from '../lib/account';
 
-const KEYS = {
+/**
+ * The whole session is ONE record under ONE key, written by one call (SEC-01-R1). Two keys could be left half
+ * written by a crash or a failed write; one key holds its old value or its new one. That is how the installed
+ * storage behaves (an SQLite transaction on Android, atomic file writes on iOS); its documentation does not promise it.
+ */
+const SESSION_KEY = 'noetia_session';
+const RECORD_VERSION = 1;
+
+/** Where earlier versions kept the session, in three keys. Read once to carry a coherent session over, then removed. */
+const LEGACY = {
   TOKEN: 'noetia_access_token',
   REFRESH: 'noetia_refresh_token',
   USER_TYPE: 'noetia_user_type',
 } as const;
+
+interface SessionRecord {
+  v: typeof RECORD_VERSION;
+  accessToken: string;
+  refreshToken: string | null;
+  userType: string | null;
+  /** The account its access token names, written with it. A record whose token names another one is not used. */
+  account: string | null;
+}
 
 export interface SessionTokens {
   accessToken: string;
@@ -50,22 +68,70 @@ export const sessionGeneration = (): number => generation;
 
 const NOBODY = { accessToken: null, refreshToken: null, account: null };
 
+const text = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
+
+/** The stored record, if it is whole and says one thing. Anything else is no session. */
+function parse(raw: string | null): SessionRecord | null {
+  if (raw === null) return null;
+  try {
+    const r = JSON.parse(raw) as Partial<SessionRecord>;
+    const ok = r !== null && typeof r === 'object' && r.v === RECORD_VERSION && text(r.accessToken)
+      && (r.refreshToken === null || text(r.refreshToken)) && (r.userType === null || text(r.userType))
+      && (r.account ?? null) === accountOf(r.accessToken);
+    return ok ? (r as SessionRecord) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A session kept by an earlier version, in three keys that may have been left half written. It is carried over only if
+ * the refresh token belongs to the account of the access token: the server issues them as `<account>:<id>`. This is a
+ * consistency check, nothing more. Otherwise there is no session, and the person signs in again.
+ */
+async function adoptLegacy(): Promise<SessionRecord | null> {
+  const [accessToken, refreshToken, userType] = await Promise.all(Object.values(LEGACY).map((k) => AsyncStorage.getItem(k)));
+  if (accessToken === null && refreshToken === null && userType === null) return null;
+  const account = accountOf(accessToken);
+  const coherent = text(accessToken) && account !== null && (refreshToken === null || refreshToken.split(':')[0] === account);
+  const record: SessionRecord | null = coherent
+    ? { v: RECORD_VERSION, accessToken, refreshToken, userType: text(userType) ? userType : null, account }
+    : null;
+  if (record) await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(record)); // the record first: a crash now leaves it
+  await removeLegacy();
+  return record;
+}
+
+const removeLegacy = () => Promise.all(Object.values(LEGACY).map((k) => AsyncStorage.removeItem(k)));
+
+async function load(): Promise<SessionRecord | null> {
+  const raw = await AsyncStorage.getItem(SESSION_KEY);
+  if (raw === null) return adoptLegacy();
+  const record = parse(raw);
+  // Unreadable, or a token of one account beside the name of another: not used, and not kept. It holds credentials and nothing of the person's work.
+  if (record === null) await AsyncStorage.removeItem(SESSION_KEY).catch(() => {});
+  return record;
+}
+
 async function read(): Promise<Session> {
   if (stored !== generation) return { generation, ...NOBODY };
   const at = generation;
-  const accessToken = await AsyncStorage.getItem(KEYS.TOKEN);
-  const refreshToken = await AsyncStorage.getItem(KEYS.REFRESH);
-  return { generation: at, accessToken, refreshToken, account: accountOf(accessToken) };
+  const record = await load();
+  return record
+    ? { generation: at, accessToken: record.accessToken, refreshToken: record.refreshToken, account: record.account }
+    : { generation: at, ...NOBODY };
 }
 
 export const readSession = (): Promise<Session> => inTurn(read);
 
+/** Removes the session, all of it, also an earlier version's keys. A second try, after a failure, has less to do. */
 async function erase(): Promise<void> {
-  // All of them, even if one fails: a second try has less to do.
-  const results = await Promise.allSettled(Object.values(KEYS).map((key) => AsyncStorage.removeItem(key)));
+  const results = await Promise.allSettled([AsyncStorage.removeItem(SESSION_KEY), removeLegacy()]);
   const failed = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
   if (failed) throw failed.reason;
 }
+
+const write = (record: SessionRecord) => AsyncStorage.setItem(SESSION_KEY, JSON.stringify(record));
 
 /**
  * Signs in. `attempt` is `sessionGeneration()` from before the credentials were sent: if the session changed
@@ -75,12 +141,13 @@ export function startSession(tokens: SessionTokens & { userType?: string | null 
   return inTurn(async () => {
     if (attempt !== generation) return false;
     const mine = (generation += 1);
+    // One write replaces the person before, whole. If it fails, the record before is still whole: it is removed.
     try {
-      // The earlier person's keys go first. One person's access is never stored beside another's renewal.
-      await erase();
-      await AsyncStorage.setItem(KEYS.TOKEN, tokens.accessToken);
-      if (tokens.refreshToken) await AsyncStorage.setItem(KEYS.REFRESH, tokens.refreshToken);
-      if (tokens.userType) await AsyncStorage.setItem(KEYS.USER_TYPE, tokens.userType);
+      await write({
+        v: RECORD_VERSION, accessToken: tokens.accessToken, refreshToken: tokens.refreshToken ?? null,
+        userType: tokens.userType ?? null, account: accountOf(tokens.accessToken),
+      });
+      await removeLegacy().catch(() => {}); // an earlier version's, if any were left: never read once a record exists
     } catch (error) {
       await erase().catch(() => {});
       throw error;
@@ -100,10 +167,10 @@ export function endSession(): Promise<Session> {
   const mine = (generation += 1);
   return inTurn(async () => {
     // Whatever is stored when our turn comes is what ends now, including a renewal that was just being written.
-    const accessToken = await AsyncStorage.getItem(KEYS.TOKEN).catch(() => null);
-    const refreshToken = await AsyncStorage.getItem(KEYS.REFRESH).catch(() => null);
+    const record = await load().catch(() => null);
     await erase();
     stored = mine;
+    const { accessToken = null, refreshToken = null } = record ?? {};
     return { generation: ended, accessToken, refreshToken, account: accountOf(accessToken) };
   });
 }
@@ -113,16 +180,18 @@ export function renewSession(session: Session, tokens: SessionTokens): Promise<b
   return inTurn(async () => {
     if (session.generation !== generation || stored !== generation) return false;
     if (session.account !== null && accountOf(tokens.accessToken) !== session.account) return false;
-    // The server has already cancelled the old refresh token, so the new one goes first.
-    if (tokens.refreshToken) await AsyncStorage.setItem(KEYS.REFRESH, tokens.refreshToken);
-    await AsyncStorage.setItem(KEYS.TOKEN, tokens.accessToken);
+    const record = await load();
+    if (record === null || record.accessToken !== session.accessToken) return false; // not the session it renews
+    // Both tokens in one write. The server has cancelled the old refresh token: if this write is lost, the next
+    // renewal fails and the person signs in again. No mixture, and nothing of anybody else.
+    await write({ ...record, accessToken: tokens.accessToken, refreshToken: tokens.refreshToken ?? record.refreshToken });
     return session.generation === generation; // if not, the sign-out waiting behind us erases them
   });
 }
 
 export const getToken = (): Promise<string | null> => readSession().then((s) => s.accessToken);
 export const getUserType = (): Promise<string | null> =>
-  inTurn(async () => (stored === generation ? AsyncStorage.getItem(KEYS.USER_TYPE) : null));
+  inTurn(async () => (stored === generation ? (await load())?.userType ?? null : null));
 export const isLoggedIn = (): Promise<boolean> => readSession().then((s) => s.accessToken !== null);
 
 /** Who somebody is working for, fixed when their screen opens. It does not change with the session. */
