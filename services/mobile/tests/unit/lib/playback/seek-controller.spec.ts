@@ -423,10 +423,10 @@ describe('seek confirmation', () => {
     t.controller.requestTime(9999);
     expect(t.engine().commands).toEqual([600]);
     await t.clock.advance(10);
-    // The engine stopped at 60, which is not where the user went, so it returned to the start. Nobody
-    // had listened there, so it must not count as progress and overwrite a saved position.
-    expect(t.engine().commands).toEqual([600, 600, 0]);
-    expect(t.snap()).toMatchObject({ seek: 'confirmed', estimate: 0, origin: 'natural_start', eligibility: { eligible: false } });
+    // The engine stopped at 60, which is not where the user went. Nobody had listened yet, so there is nowhere to
+    // return to, and the start is not a substitute (K-2).
+    expect(t.engine().commands).toEqual([600, 600]);
+    expect(t.snap()).toMatchObject({ seek: 'unconfirmed', origin: null, retryTarget: 600, wantsPlay: false, eligibility: { eligible: false } });
     expect(t.offers).toEqual([]);
   });
 
@@ -593,7 +593,6 @@ describe('P-E: mode changes during a pending seek', () => {
     const t = setup({ mode: 'audio-only' });
     t.controller.load('a.mp3', bundle());
     await t.clock.advance(0.1);
-    (t.controller as any).lastLegitimate = null;
     t.controller.requestPhrase(stray);
     t.controller.setMode('hybrid');
     await t.clock.advance(1);
@@ -975,6 +974,7 @@ describe('randomized operations', () => {
         else if (a < 0.58) t.controller.pause();
         else if (a < 0.68) t.controller.load(String(k), bundle(), rnd() < 0.5 ? saved(rnd() * 500) : null);
         else if (a < 0.74) t.engine().emit('error');
+        else if (a < 0.76) t.controller.suspend();
         else if (a < 0.8) t.controller.setMode(rnd() < 0.5 ? 'hybrid' : 'audio-only');
         else if (a < 0.85) t.engine().starved = !t.engine().starved;
         else if (a < 0.88 && !t.engine().released) t.engine().externalSeek(rnd() * 600);

@@ -33,9 +33,10 @@ let current: ReaderPlayback;
 let offers: EligiblePosition[];
 const wait = (ms: number) => act(async () => { await jest.advanceTimersByTimeAsync(ms); });
 
-function Probe({ restore }: { restore: SavedReference | null }) {
+type Mode = 'text-only' | 'hybrid' | 'audio-only';
+function Probe({ restore, mode = 'hybrid' }: { restore: SavedReference | null; mode?: Mode }) {
   current = useReaderPlayback({
-    url: 'a.mp3', bundle, navigator, mode: 'hybrid', rate: 1, skipSeconds: 10, createMedia, restore,
+    url: 'a.mp3', bundle, navigator, mode, rate: 1, skipSeconds: 10, createMedia, restore,
     refreshUrl: async () => 'b.mp3', onEligiblePosition: (p) => offers.push(p),
   });
   return null;
@@ -86,6 +87,58 @@ it('a target that is not in this map is refused, and nothing starts playing from
   await wait(500);
   expect(SimAudio.now.seeks).toEqual([]);
   expect(SimAudio.now.audible).toBe(false);
+});
+
+const change = (mode: Mode) => act(() => root.render(<Probe restore={null} mode={mode} />));
+
+it('a player that stays while the text is read never moves the reading place (I16)', async () => {
+  await mount(null);
+  act(() => current.play());
+  await wait(4000);
+  expect(offers.at(-1)!.streams).toContain('reading');
+  offers.length = 0;
+  change('text-only');
+  await wait(3000);
+  expect(SimAudio.now.audible).toBe(false);
+  expect(offers.length).toBeGreaterThan(0); // where the audio stopped
+  offers.forEach((o) => expect(o.streams).toEqual(['audio']));
+});
+
+it('after giving up, a phrase, a time or the beginning is a new start there', async () => {
+  for (const [choose, seconds] of [
+    [() => current.goTo(target(3), true), 12], [() => { current.scrub(7); current.play(); }, 7], [() => current.playFromStart(), 0],
+  ] as Array<[() => void, number]>) {
+    SimAudio.install();
+    root = createRoot(document.createElement('div'));
+    await mount(null);
+    act(() => current.goTo(target(2), true));
+    await wait(500);
+    SimAudio.faults.failOnLoad = true;
+    act(() => SimAudio.now.fire('error'));
+    await wait(3000);
+    expect(current.snapshot.state).toBe('PLAYBACK_FAILED');
+    SimAudio.faults.failOnLoad = false;
+    act(choose);
+    await wait(600);
+    expect(SimAudio.now.seeks).toEqual([seconds]);
+    expect(SimAudio.now.audible).toBe(true);
+    act(() => root.unmount());
+  }
+  root = createRoot(document.createElement('div'));
+});
+
+it('a place chosen while the source could not be opened is where play begins, never the start of the book', async () => {
+  SimAudio.faults.failOnLoad = true;
+  act(() => root.render(<Probe restore={null} />));
+  act(() => current.goTo(target(3), true));
+  await wait(3000);
+  expect(current.snapshot.state).toBe('PLAYBACK_FAILED');
+  SimAudio.faults.failOnLoad = false;
+  const heard: number[] = [];
+  act(() => current.play());
+  for (let i = 0; i < 20; i += 1) { await wait(50); if (SimAudio.now.audible && !SimAudio.now.seeking) heard.push(SimAudio.now.pos); }
+  expect(heard.length).toBeGreaterThan(0);
+  expect(Math.min(...heard)).toBeGreaterThanOrEqual(12);
 });
 
 it('says nothing before there is a source', () => {

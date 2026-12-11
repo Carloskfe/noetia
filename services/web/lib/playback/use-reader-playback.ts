@@ -75,6 +75,8 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
     const result = c.requestPhrase(target);
     if (!result.accepted) {
       if (result.reason === 'not_ready') waiting.current = { target, play };
+      // Given up where it was. Another place is a new decision of the user, so it is tried there.
+      if (result.reason === 'playback_failed') c.retry(target.startTime, play);
       return; // refused for another reason: nothing moves, and nothing starts playing elsewhere
     }
     waiting.current = null;
@@ -121,6 +123,7 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
   }, [url, bundle, goTo]);
 
   useEffect(() => {
+    if (mode === 'text-only') controller.current?.suspend(); // whatever was on its way is void (I-4)
     controller.current?.setMode(controllerMode(mode));
   }, [mode]);
 
@@ -131,8 +134,11 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
   const commands = useMemo(() => {
     const play = () => {
       const c = controller.current;
-      if (c?.snapshot().state === 'PLAYBACK_FAILED') c.retry();
-      else c?.play();
+      if (c?.snapshot().state !== 'PLAYBACK_FAILED') return void c?.play();
+      // The source never opened: the place chosen meanwhile is where to begin, not the start of the book.
+      const chosen = waiting.current;
+      waiting.current = null;
+      c.retry(chosen ? chosen.target.startTime : null);
     };
     const pause = () => {
       if (waiting.current) waiting.current.play = false;
@@ -142,12 +148,17 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
       play,
       pause,
       toggle: () => (controller.current?.snapshot().wantsPlay ? pause() : play()),
-      scrub: (seconds: number) => void controller.current?.requestTime(seconds),
+      scrub: (seconds: number) => {
+        const c = controller.current;
+        const result = c?.requestTime(seconds);
+        if (result && !result.accepted && result.reason === 'playback_failed') c?.retry(seconds, false);
+      },
       playFromStart: () => {
         const c = controller.current;
         if (!c) return;
         waiting.current = null;
         const s = c.snapshot();
+        if (s.state === 'PLAYBACK_FAILED') return void c.retry(0, true);
         const untouched = s.origin === 'natural_start' && s.estimate === 0 && s.seek === 'none';
         if (s.sourceReady && !untouched) c.requestTime(0);
         play();

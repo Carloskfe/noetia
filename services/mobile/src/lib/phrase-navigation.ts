@@ -105,6 +105,11 @@ export interface PhraseNavigator {
   resolveSelection(position: unknown): SelectionOutcome;
   /** Resolve a persisted `phraseIndex`, only when position and canonical index agree on it. */
   resolveSavedIndex(saved: unknown): SavedIndexOutcome;
+  /**
+   * The canonical index to save when the user is READING at this position, or null. Reading needs a text and a safe
+   * identity; it never needs a time (K-1). A heading or break stands for the text that follows it.
+   */
+  readingIndexAt(position: unknown): number | null;
   stepNarrated(position: unknown, direction: unknown, mode?: unknown): StepOutcome;
   availability(position: unknown, mode?: unknown): NavigationAvailability;
 }
@@ -124,6 +129,11 @@ export function classifyPhrase(p: unknown): PhraseKind {
   const e = ph.endTime;
   const timed = isFiniteNumber(s) && isFiniteNumber(e) && s >= 0 && s < e;
   return timed && ph.exception !== true ? 'narrated' : 'unmatched';
+}
+
+/** Text a person can read, narrated or not. Its times say nothing about that: a book without audio has none. */
+export function isReadable(p: unknown): boolean {
+  return classifyPhrase(p) !== 'structural';
 }
 
 function isMode(m: unknown): m is NavigationMode {
@@ -265,6 +275,13 @@ export function createPhraseNavigator(phrases: readonly unknown[]): PhraseNaviga
     return resolveSelection(saved);
   };
 
+  const readingIndexAt = (position: unknown): number | null => {
+    if (!isPosition(position)) return null;
+    let at = position;
+    while (at < n && kinds[at] === 'structural') at += 1;
+    return at < n && !faults[at] ? (ids[at] as number) : null; // never the position, nor another phrase
+  };
+
   const stepNarrated = (position: unknown, direction: unknown, mode: unknown = 'hybrid'): StepOutcome => {
     if (!isMode(mode)) return { kind: 'invalid', rule: 'invalid-mode' };
     if (!isDirection(direction)) return { kind: 'invalid', rule: 'invalid-direction' };
@@ -318,6 +335,7 @@ export function createPhraseNavigator(phrases: readonly unknown[]): PhraseNaviga
     kindAt: (position: number): PhraseKind | undefined => (isPosition(position) ? kinds[position] : undefined),
     resolveSelection,
     resolveSavedIndex,
+    readingIndexAt,
     stepNarrated,
     availability,
   });

@@ -1,7 +1,7 @@
 # NEM-027 E-1A-R2: final targeted reader corrections
 
-**Status: REVIEW. STOP for independent PA review. One deliverable is incomplete: the mutation check (§4).**
-PR #103, Draft. Built on `f27bab7`. Source and tests: `4872f4b`. This report is the only later change on the branch.
+**Status: REVIEW. STOP for independent PA review. All deliverables are complete.** (Until 2026-12-11 the mutation check was not.)
+PR #103, Draft. Built on `f27bab7`. Source: `4872f4b`. Later commits add only reports and four mobile tests.
 PR #104 takes in exactly this head by merge; its own note is `docs/reports/nem027-e1a-m1-20261209/r2/README.md` there.
 
 The ID "E-1A-R2" was used before, for the model corrections on PR #99 (`38191ec`). This is the reader mission of 2026-12-10.
@@ -27,32 +27,25 @@ stayed at 9. It would probably have affected Safari, which was not tested. Fixed
 | Check | Result |
 |---|---|
 | Web suite | 1059/1059. Types and production build pass. Coverage of functions 78.49% against the 80% gate (R1: 78.13%) |
-| Mobile suite, this PR | 778/778, **simulated**. Global coverage below 80%, as before |
+| Mobile suite, this PR | 782/782, **simulated**. Global coverage below 80%, as before |
 | Reader, production build, real engines | 36/36 scenarios on Chromium 147.0.7727.15, Firefox 148.0.2 and WebKit 26.4 |
 | Seek controller alone | 23/23 on each engine |
 | Files shared by web and mobile | identical |
-| Mutation check | **incomplete, §4** |
+| Mutation check | 145 defects: 144 noticed everywhere, 1 not noticed on mobile (§4) |
 
 One WebKit speed check failed once while another heavy program ran beside it. It passed in five runs alone and in two complete runs.
 
 **Not run:** iPhone, Android, Safari, and where decoded audio really lands. WebKit in a container is not Safari.
 
-## 4. Mutation check: incomplete
+## 4. Mutation check
 
-The check puts small defects into the code and looks whether the tests notice. The run was stopped from outside because the computer was
-low on memory. It was not started again without the Product Owner's agreement.
+The check puts small defects into the code and looks whether the tests notice. All 145 ran, in parts, because the first run was stopped for lack of memory.
 
-| | |
-|---|---|
-| Planned | 145 |
-| Run | 90 |
-| Noticed on every platform they apply to | 89 |
-| Not noticed | 1, on mobile only: I16 |
-| **Not run** | **55, including all 34 written for this mission** (A01–A16, D01–D18, E01–E02), listed in [`evidence/mutation-check.txt`](evidence/mutation-check.txt) |
-
-So for the new corrections the evidence is the tests and the browsers, not yet the proof that those tests would notice a defect.
-I16 ("audio moves the reading place while only reading") was already unnoticed on mobile in both earlier rounds. On this branch the mobile app has no
-text-only view beside a player. Its tests do not cover the case.
+- **All 34 defects written for this mission were noticed** (A01–A16, D01–D18 without D04 and D07, E01–E02).
+- **R24 was not noticed, and now is.** It removes the mobile check that a position is sent only while its own account is signed in. The check was right and in
+  place; its test had been lost in this mission's rewrite. Four tests were added, and the case was run again.
+- **I16 is still not noticed, on mobile only:** "audio moves the reading place while only reading". Same as in both earlier rounds. On this branch the
+  mobile app has no text-only view beside a player.
 
 ## 5. Defects left, limits, decisions
 
@@ -64,7 +57,8 @@ text-only view beside a player. Its tests do not cover the case.
 ## 6. Baseline for user acceptance testing
 
 **Recommended, once PA accepts it:** the head of PR #104 that contains this commit. It holds both readers, and its web source is that of this branch.
-Until then it is **not** UAT-ready. The mutation gap (§4) does not stop a functional demonstration; it does stop calling this correction fully verified.
+Until then it is **not** UAT-ready. The preparation of that demonstration (PR #105) found two reader defects, K-1 and K-2, described there. K-2 is in this PR's
+controller: resuming on a slow connection can fall back to the beginning and overwrite the saved place. They should be decided on in this review.
 
 ## 7. Scope
 

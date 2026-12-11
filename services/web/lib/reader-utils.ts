@@ -1,3 +1,5 @@
+import { isReadable } from './phrase-navigation';
+
 export interface Phrase {
   index: number;
   text: string;
@@ -106,26 +108,26 @@ export function seekToPhrase(phrases: Phrase[], index: number): number {
  *
  * `bottomOf(i)` returns phrase i's viewport-relative bottom edge in px (from
  * getBoundingClientRect), or null when the phrase has no element (paragraph
- * breaks aren't rendered). Returns the topmost timed phrase whose bottom is
+ * breaks aren't rendered). Returns the topmost readable phrase whose bottom is
  * still below `topOffset` (just under the fixed header) — the natural resume
- * point you're reading toward — or the last timed phrase once you've scrolled
- * past everything. Zero-duration markers (headings / paragraph breaks) are
- * skipped so the saved index is always a narratable phrase (audio resume seeks
- * by its startTime); returns -1 when there is no timed phrase on screen.
+ * point you're reading toward — or the last one once you've scrolled past
+ * everything. Headings and breaks are skipped because of their type. Times play
+ * no part: a book without audio has none, and is read all the same (K-1).
+ * Returns the array position, or -1 when there is nothing to read on screen.
  */
 export function resumePhraseIndex(
   phrases: Phrase[],
   bottomOf: (index: number) => number | null,
   topOffset = 64,
+  eligible: (index: number) => boolean = (i) => isReadable(phrases[i]),
 ): number {
   let idx = -1;
   for (let i = 0; i < phrases.length; i++) {
-    const p = phrases[i];
-    if (p.endTime <= p.startTime) continue; // skip headings / paragraph-break markers
+    if (!eligible(i)) continue;
     const bottom = bottomOf(i);
     if (bottom == null) continue;           // not rendered
     idx = i;
-    if (bottom > topOffset) break;          // topmost timed phrase still in view
+    if (bottom > topOffset) break;          // topmost one still in view
   }
   return idx;
 }

@@ -209,6 +209,7 @@ export const es: Translations = {
       twoPhrases: '2 frases',
       positionLost:
         'El audio perdió su lugar en el texto. Puedes seguir escuchando o tocar una frase para sincronizar de nuevo.',
+      seekFailed: 'El audio no pudo llegar a ese punto. Presiona reproducir para intentarlo de nuevo o elige otro lugar.',
       playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
       placeNeedsReview:
         'No podemos confirmar que aquí te quedaste exactamente. Lee la frase antes de empezar ahí.',

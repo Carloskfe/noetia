@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
 import { resumePhraseIndex, formatTimecode, Phrase, Fragment, extractChapters } from '@/lib/reader-utils';
-import { createPhraseNavigator, SavedIndexOutcome } from '@/lib/phrase-navigation';
+import { createPhraseNavigator, isReadable, SavedIndexOutcome } from '@/lib/phrase-navigation';
 import { readingModeFor, TIME_SKIP_SECONDS, ReaderView } from '@/lib/reader-mode';
 import { EligiblePosition } from '@/lib/playback/contracts';
 import {
@@ -224,18 +224,26 @@ function BookReader({ bookId }: { bookId: string }) {
   /** The last confirmed audio position of this visit, apart from the reading place (D-3). The server cannot store it. */
   const heardRef = useRef<number | null>(null);
 
+  /** Reading at this position of the list: its canonical index is saved, whether or not it has audio (K-1). */
+  const saveReadingAt = useCallback((position: number) => {
+    const index = navigator.readingIndexAt(position);
+    if (index !== null) saveReadingPlace(index, 1500); // without a safe identity there is nothing to save
+  }, [navigator, saveReadingPlace]);
+
+  const canBePlace = useCallback(
+    (i: number) => isReadable(phrases[i]) && navigator.readingIndexAt(i) !== null, [phrases, navigator]);
+
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio (text hidden, or no phrase) has nowhere to go.
   const handleEligiblePosition = useCallback((position: EligiblePosition) => {
-    heardRef.current = position.seconds;
     if (position.phraseIndex !== null && position.streams.includes('reading')) saveReadingPlace(position.phraseIndex, 2000);
   }, [saveReadingPlace]);
 
-  // A new view lays the text out again, which is not reading. What was reached in the old one is sent now.
+  // A new view or font lays the text out again, which is not reading. What was reached in the old one is sent now.
   useEffect(() => {
     readerActedRef.current = false;
     progressRef.current?.flush();
-  }, [mode]);
+  }, [mode, fontSize, readingLayout]);
 
   // ── Playback ──────────────────────────────────────────────────────────────
 
@@ -310,11 +318,13 @@ function BookReader({ bookId }: { bookId: string }) {
     let timer: ReturnType<typeof setTimeout> | null = null;
     const save = () => {
       timer = null;
-      const idx = resumePhraseIndex(
+      const at = resumePhraseIndex(
         phrases,
         (i) => phraseRefs.current[i]?.getBoundingClientRect().bottom ?? null,
+        undefined,
+        canBePlace,
       );
-      if (idx >= 0) saveReadingPlace(idx, 1500);
+      if (at >= 0) saveReadingAt(at);
     };
     const onScroll = () => {
       if (!readerActedRef.current) return;
@@ -325,7 +335,7 @@ function BookReader({ bookId }: { bookId: string }) {
       window.removeEventListener('scroll', onScroll);
       if (timer) clearTimeout(timer);
     };
-  }, [mode, phrases, saveReadingPlace]);
+  }, [mode, phrases, canBePlace, saveReadingAt]);
 
   // ── Controls ──────────────────────────────────────────────────────────────
 
@@ -400,8 +410,8 @@ function BookReader({ bookId }: { bookId: string }) {
 
   /** Back to the text alone. The playback hook pauses the audio; a question or tap still open is void. */
   const leaveListening = useCallback(() => {
-    // Positions arrive once per phrase; this is the exact one. An unconfirmed one does not count as heard.
-    if (snapshot.state !== 'ENDED' && snapshot.eligibility.eligible) heardRef.current = snapshot.estimate;
+    // Positions arrive once per phrase; this is the exact one. A jump still under way does not count as heard (I-4).
+    if (snapshot.state !== 'ENDED' && snapshot.legitimate !== null) heardRef.current = snapshot.legitimate;
     setShowPlayConfirm(false);
     setTapToSyncActive(false);
     setPendingJumpIndex(null);
@@ -477,7 +487,7 @@ function BookReader({ bookId }: { bookId: string }) {
   const handlePhraseClick = useCallback((idx: number) => {
     if (mode === 'reading') {
       // The reader is here. The audio keeps its own place.
-      saveReadingPlace(phrases[idx].index, 1500);
+      saveReadingAt(idx);
       return;
     }
     if (asking) { // a tap also answers the question
@@ -493,7 +503,7 @@ function BookReader({ bookId }: { bookId: string }) {
       return;
     }
     goTo(navigator.resolveSelection(idx), false);
-  }, [mode, phrases, saveReadingPlace, asking, handleTapToSync, navigator, playing, goTo]);
+  }, [mode, saveReadingAt, asking, handleTapToSync, navigator, playing, goTo]);
 
   const handleConfirmJump = useCallback(() => {
     if (pendingJumpIndex !== null) {
@@ -570,12 +580,11 @@ function BookReader({ bookId }: { bookId: string }) {
   // Paged mode reports the current page's first phrase — drives the progress
   // indicator and persists the resume position (debounced), same endpoint the
   // scroll and audio paths use.
-  const handlePagePhraseChange = useCallback((idx: number) => {
-    setPagedPhraseIndex(idx);
-    // While listening, handleEligiblePosition owns persistence.
-    if (mode !== 'reading' || !readerActedRef.current) return;
-    saveReadingPlace(idx, 1500);
-  }, [mode, saveReadingPlace]);
+  const handlePagePhraseChange = useCallback((position: number, turned: boolean) => {
+    setPagedPhraseIndex(position);
+    // While listening, handleEligiblePosition owns persistence. A page that only moved in a new layout was not turned.
+    if (mode === 'reading' && turned) saveReadingAt(position);
+  }, [mode, saveReadingAt]);
 
   // ── Span CSS helper ───────────────────────────────────────────────────────
 
@@ -615,7 +624,7 @@ function BookReader({ bookId }: { bookId: string }) {
   const textUnconfirmed = mode === 'reading' && textPlaceUnconfirmed(phrases, place, bundle);
   const notice = noticeFor(snapshot);
   const noticeText = notice && {
-    'no-sync': ta.noSyncWarning, 'position-lost': ta.positionLost, failed: ta.playbackFailed,
+    'no-sync': ta.noSyncWarning, 'position-lost': ta.positionLost, 'seek-failed': ta.seekFailed, failed: ta.playbackFailed,
   }[notice];
 
   // Reading progress for the top-bar indicator: while listening it tracks the
@@ -763,6 +772,7 @@ function BookReader({ bookId }: { bookId: string }) {
             onPhraseContextMenu={handleStartSelection}
             initialPhraseIndex={mode === 'escucha-activa' && activePhraseIndex >= 0 ? activePhraseIndex : savedPhraseIndex}
             onPagePhraseChange={handlePagePhraseChange}
+            canBePlace={canBePlace}
             followActive={mode === 'escucha-activa'}
             activePhraseIndex={activePhraseIndex}
           />

@@ -212,6 +212,13 @@ export interface PlaybackSnapshot {
   synchronization: Synchronization;
   /** The map is usable but the position was lost and recovery failed. Cleared by the next confirmed seek. */
   positionLost: boolean;
+  /**
+   * The first place the user asked for could not be reached, and nothing had been heard yet. Playback is silent, and
+   * the next play asks for exactly this place again. null in every other case.
+   */
+  retryTarget: number | null;
+  /** The last position the user earned in this source: really played, or asked for and confirmed. */
+  legitimate: number | null;
   wantsPlay: boolean;
   /** The engine refused play() (autoplay policy). A user gesture is needed. */
   playBlocked: boolean;

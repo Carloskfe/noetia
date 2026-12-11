@@ -1,0 +1,55 @@
+PASS tests/unit/lib/account.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+PASS tests/unit/lib/playback/expo-av-adapter.spec.ts
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/lib/playback/use-reader-playback.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/lib/playback/first-seek.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/lib/progress-writer.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/offline/progress-sync.spec.ts
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/lib/format-time.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/components/StartListeningSheet.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+PASS tests/unit/components/AudioPlayerBar.spec.ts
+PASS tests/unit/screens/ReaderScreen.navigation.spec.ts (9.543 s)
+
+=============================== Coverage summary ===============================
+Statements   : 69.48% ( 2040/2936 )
+Branches     : 67.37% ( 1043/1548 )
+Functions    : 57.78% ( 397/687 )
+Lines        : 70.33% ( 1757/2498 )
+================================================================================
+Jest: "global" coverage threshold for statements (80%) not met: 69.48%
+Jest: "global" coverage threshold for branches (80%) not met: 67.37%
+Jest: "global" coverage threshold for lines (80%) not met: 70.33%
+Jest: "global" coverage threshold for functions (80%) not met: 57.78%
+
+Test Suites: 38 passed, 38 total
+Tests:       1017 passed, 1017 total
+Snapshots:   0 total
+Time:        13.155 s
+Ran all test suites.

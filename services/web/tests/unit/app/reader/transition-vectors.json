@@ -1,0 +1,11 @@
+{
+  "note": "NEM-027 E-1A-UAT-R1, I-4. Changing between reading and listening, the same on web and mobile. Written from the brief (section 7), not from the code. Byte-identical on both platforms. Book: narrated 12-15 (2), 15-18 (3), 18-21 (5), 21-24 (8), 24-27 (9), 27-30 (10).",
+  "vectors": [
+    { "name": "hybrid, nothing under way", "from": "hybrid", "heard": 3, "jump": null, "arrives": "-", "to": "text-only", "silent": true, "remembered": true, "neverSaved": [] },
+    { "name": "audio only, nothing under way", "from": "audio-only", "heard": 3, "jump": null, "arrives": "-", "to": "text-only", "silent": true, "remembered": true, "neverSaved": [] },
+    { "name": "hybrid, a jump that never arrives", "from": "hybrid", "heard": 3, "jump": 10, "arrives": "never", "to": "text-only", "silent": true, "remembered": true, "neverSaved": [10] },
+    { "name": "hybrid, a jump that arrives late", "from": "hybrid", "heard": 3, "jump": 10, "arrives": "late", "to": "text-only", "silent": true, "remembered": true, "neverSaved": [10] },
+    { "name": "hybrid, the first jump of all", "from": "hybrid", "heard": null, "jump": 10, "arrives": "late", "to": "text-only", "silent": true, "remembered": false, "neverSaved": [2, 10] },
+    { "name": "hybrid to audio only, a jump under way", "from": "hybrid", "heard": 3, "jump": 10, "arrives": "late", "to": "audio-only", "silent": false, "remembered": null, "neverSaved": [10] }
+  ]
+}

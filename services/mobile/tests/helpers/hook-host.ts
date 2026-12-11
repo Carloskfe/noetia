@@ -78,6 +78,12 @@ export class HookHost<P> {
     }
   }
 
+  /** New props, as from a parent that rendered again. */
+  update(over: Partial<P>) {
+    this.props = { ...this.props, ...over };
+    this.flush(true);
+  }
+
   /** Let pending promises settle, re-rendering as state changes arrive. */
   async settle() {
     for (let i = 0; i < 20; i++) { await Promise.resolve(); this.flush(); }
