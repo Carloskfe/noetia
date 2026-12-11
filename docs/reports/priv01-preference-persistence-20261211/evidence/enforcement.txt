@@ -1,0 +1,13 @@
+migrations applied to the empty database: 68
+1. PATCH answers with the stored value: {"allowInsights":false,"id":true}
+1. read again: {"no":false,"yes":true}
+2. users column for the preference: ["allowInsights"]
+2. fragments: column for the person: ["userId"]
+2. reading_stats: column for the person: ["userId"]
+2. events: column for the person: ["user_id"]
+2. reading_progress: column for the person: ["userId"]
+3. nightly job: {"ok":false,"error":"column \"user_id\" does not exist"}
+3. its filter for the preference, alone: {"ok":false,"error":"column u.allow_insights does not exist"}
+4. recompute for the person who opted out: {"ok":false,"error":"column \"user_id\" does not exist"}
+5. stored profiles of a person, before and after opting out: [1,1]
+5. an administrator asks for it: {"ok":false,"error":"column UserPersona.userId does not exist"}

@@ -521,6 +521,13 @@ export const en = {
     insights: 'Contribute to Noetia Insights',
     insightsDesc: 'Noetia uses your reading patterns and fragments to build your reader profile and improve recommendations. Disable to opt out of all analytics.',
     saved: 'Saved',
+    saving: 'Saving…',
+    notSaved: (on: boolean) => `Not saved. It's still ${on ? 'on' : 'off'}. Try again.`,
+    unconfirmed: (on: boolean) => `We couldn't confirm the change. The last we know is that it's ${on ? 'on' : 'off'}. Check it or try again.`,
+    loadFailed: "We couldn't load your privacy preferences.",
+    retry: 'Try again',
+    sessionEnded: 'Your session ended or changed. If you had an unconfirmed change, check it when you sign in again.',
+    signIn: 'Sign in',
   },
   nav: {
     myLibrary: 'My Library',
