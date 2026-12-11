@@ -134,8 +134,11 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
   const commands = useMemo(() => {
     const play = () => {
       const c = controller.current;
-      if (c?.snapshot().state === 'PLAYBACK_FAILED') c.retry();
-      else c?.play();
+      if (c?.snapshot().state !== 'PLAYBACK_FAILED') return void c?.play();
+      // The source never opened: the place chosen meanwhile is where to begin, not the start of the book.
+      const chosen = waiting.current;
+      waiting.current = null;
+      c.retry(chosen ? chosen.target.startTime : null);
     };
     const pause = () => {
       if (waiting.current) waiting.current.play = false;

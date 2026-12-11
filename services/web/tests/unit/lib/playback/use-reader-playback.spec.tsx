@@ -127,6 +127,20 @@ it('after giving up, a phrase, a time or the beginning is a new start there', as
   root = createRoot(document.createElement('div'));
 });
 
+it('a place chosen while the source could not be opened is where play begins, never the start of the book', async () => {
+  SimAudio.faults.failOnLoad = true;
+  act(() => root.render(<Probe restore={null} />));
+  act(() => current.goTo(target(3), true));
+  await wait(3000);
+  expect(current.snapshot.state).toBe('PLAYBACK_FAILED');
+  SimAudio.faults.failOnLoad = false;
+  const heard: number[] = [];
+  act(() => current.play());
+  for (let i = 0; i < 20; i += 1) { await wait(50); if (SimAudio.now.audible && !SimAudio.now.seeking) heard.push(SimAudio.now.pos); }
+  expect(heard.length).toBeGreaterThan(0);
+  expect(Math.min(...heard)).toBeGreaterThanOrEqual(12);
+});
+
 it('says nothing before there is a source', () => {
   expect(noticeFor({ ...({} as any), state: 'IDLE', synchronization: 'unavailable' })).toBeNull();
 });
