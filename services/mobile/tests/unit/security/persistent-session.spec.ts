@@ -39,6 +39,15 @@ describe('signing in', () => {
     await kill('set noetia_session', () => app.signOut().then(() => app.signIn(BEN))); await only(null);
   });
 
+  it.each([[1], [2], [3]])('(2, 12) killed after %i finished storage step(s) of a replacement: never parts of two people', async (n) => {
+    await app.signIn(ANA);
+    phone.hold('noetia_session', n); // whatever comes after the n-th step of the session never happens
+    void app.signIn(BEN).catch(() => {}); await settle(); restart();
+    const now = (await app.readSession()).account;
+    expect([ANA, BEN]).toContain(now);
+    await only(now);
+  });
+
   it('(3) killed right after: the new person, whole', async () => {
     await app.signIn(ANA); await app.signIn(BEN); restart(); await only(BEN);
     expect(await app.isLoggedIn()).toBe(true);

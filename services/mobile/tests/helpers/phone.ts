@@ -33,9 +33,11 @@ export class Phone {
   step: ((name: string) => Promise<void>) | null = null;
 
   /** The next step whose name contains `part` stops there until the gate is opened. Names: `get key`, `set key`, `remove key`, `POST /path` (arrives), `answer POST /path`. */
-  hold(part: string): Gate {
+  /** `skip`: let that many matching steps pass first. */
+  hold(part: string, skip = 0): Gate {
     let open!: () => void;
-    const b: Barrier = { matches: (s) => s.includes(part), wait: new Promise((r) => { open = r; }), used: false, open: () => open(), reached: () => b.used };
+    let left = skip;
+    const b: Barrier = { matches: (s) => s.includes(part) && left-- <= 0, wait: new Promise((r) => { open = r; }), used: false, open: () => open(), reached: () => b.used };
     this.barriers.push(b);
     return b;
   }
