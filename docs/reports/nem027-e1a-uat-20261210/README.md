@@ -1,5 +1,8 @@
 # NEM-027 E-1A-UAT: local reader demonstration, readiness report
 
+> **Superseded by [E-1A-UAT-R2](r2/README.md)** (2026-12-11): the demonstration now shows the corrected reader. K-1 and K-2 below are corrected on PRs #103 and #104
+> ([report](r1/README.md)). This text is kept as it was written.
+
 **Status: REVIEW. STOP.** The demonstration works. **It is not ready for acceptance testing yet:** PA has not reviewed the version it shows,
 and the smoke test found two reader defects that will make tests fail (§3). Nobody has accepted anything.
 

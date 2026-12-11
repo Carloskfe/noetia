@@ -1,0 +1,25 @@
+PASS  the unbroken copy is isolated
+PASS  noticed: another listening address
+PASS  the app cannot even be started without its guard
+PASS  noticed: a guard that lets everything through
+PASS  noticed: a connection that leaves the loopback
+PASS  noticed: a key in the environment
+PASS  noticed: a refused attempt of the app
+PASS  noticed: no browser rule
+PASS  refuses to speak about a demonstration that is not running
+-- stopping
+PASS  stop leaves nothing of it running
+PASS  another program and the containers go on
+PASS  if the program in front dies, the app ends by itself
+PASS  a number that belongs to another program is not stopped
+-- acceptance
+PASS  nothing recorded: preview
+PASS  written but not committed: preview
+PASS  without PA's statement: preview
+PASS  another commit: preview
+PASS  this commit, with the statement, committed: reviewed
+-- records
+PASS  a record of another build is not collected as this one's
+PASS  a new build begins with an empty record
+PASS  the earlier record is kept, whole, beside it
+All checks can fail, and did.

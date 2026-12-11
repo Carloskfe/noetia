@@ -11,7 +11,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const browser = await pw[engine].launch();
 const outside = new Set();
 const T = {
-  es: { go: 'Abrir Modo Escucha Activa', start: 'Desde el principio', close: 'Cerrar panel de audio', fwd: 'Avanzar dos frases', back: 'Retroceder dos frases', play: 'Reproducir', pause: 'Pausar', solo: 'Solo audio — ocultar texto', text: 'Ver texto — Escucha Activa', here: 'Mover aquí', tap: 'Toca donde vas leyendo', f10: 'Avanzar 10 segundos', b10: 'Retroceder 10 segundos', where: '¿Dónde empezamos?', lost: /El audio perdió su lugar/, failed: /La reproducción se detuvo/, nosync: /aún no tiene sincronización/, unsure: /^No podemos confirmar que aquí te quedaste exactamente\.$/, cont: /^Continuar escuchando/, from: (n) => `Continuar desde frase ${n}`, speed: (s) => `Velocidad: ${s}×` },
+  es: { go: 'Abrir Modo Escucha Activa', start: 'Desde el principio', close: 'Cerrar panel de audio', fwd: 'Avanzar dos frases', back: 'Retroceder dos frases', play: 'Reproducir', pause: 'Pausar', solo: 'Solo audio — ocultar texto', text: 'Ver texto — Escucha Activa', here: 'Mover aquí', tap: 'Toca donde vas leyendo', f10: 'Avanzar 10 segundos', b10: 'Retroceder 10 segundos', where: '¿Dónde empezamos?', lost: /El audio perdió su lugar/, stuck: /El audio no pudo llegar a ese punto/, failed: /La reproducción se detuvo/, nosync: /aún no tiene sincronización/, unsure: /^No podemos confirmar que aquí te quedaste exactamente\.$/, cont: /^Continuar escuchando/, from: (n) => `Continuar desde frase ${n}`, speed: (s) => `Velocidad: ${s}×` },
   en: { go: 'Open Active Listening Mode', start: 'From the beginning', close: 'Close audio panel', fwd: 'Forward two phrases', back: 'Back two phrases', play: 'Play', pause: 'Pause', solo: 'Audio only — hide text', text: 'Show text — Active Listening', where: 'Where do we start?', speed: (s) => `Speed: ${s}×` },
 };
 async function visit({ person = '1', lang = 'es' } = {}, context) {
@@ -34,7 +34,7 @@ async function visit({ person = '1', lang = 'es' } = {}, context) {
     const [page] = await Promise.all([context.waitForEvent('page'), home.locator(`#books a[href="/reader/${book}"]`).click()]);
     page.setDefaultTimeout(8000);
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
-    await page.getByRole('button', { name: /Capítulos|Chapters/ }).or(page.getByText(/No hay contenido|No content/)).first().waitFor({ timeout: 20000 });
+    await page.getByRole('button', { name: /Capítulos|Chapters/ }).or(page.getByText(/No hay contenido|No content|^Párrafo 1\./)).first().waitFor({ timeout: 20000 });
     const b = (name) => page.getByRole('button', { name, exact: typeof name === 'string' }).locator('visible=true').first();
     const r = {
       page, b, t, state: () => state(book),
@@ -80,10 +80,21 @@ const S = {
     await v.home.getByRole('button', { name: 'Person 1' }).click(); const other = await v.open('uat-b'); await sleep(800);
     ok('the other person starts at the beginning', /^1 \//.test(await other.pages()) && !(await other.says(other.t.unsure, 500)));
   },
-  async 'R-6 known problem K-1'(ok) {
-    const v = await visit(); await v.home.locator('#reset').click(); const r = await v.open('uat-a'); await sleep(800);
-    for (let i = 0; i < 4; i += 1) { await r.page.keyboard.press('ArrowRight'); await sleep(400); } await sleep(3000);
-    ok('STILL PRESENT: page 5 is not saved', /^5 \//.test(await r.pages()) && (await r.state()).saves === 0, [await r.pages(), await r.state()]);
+  async 'R-6 a book without audio keeps the place (K-1)'(ok) {
+    const v = await visit(); await v.home.locator('#reset').click(); let r = await v.open('uat-a'); await until(async () => Number((await r.pages()).split('/')[1]) > 4); await sleep(500);
+    for (let i = 0; i < 4; i += 1) { await r.page.keyboard.press('ArrowRight'); await sleep(400); } await sleep(2500);
+    const s = await r.state(); ok('page 5 is saved', /^5 \//.test(await r.pages()) && s.number > 30, [await r.pages(), s]);
+    await r.page.close(); r = await v.open('uat-a');
+    ok('and it opens there', await until(async () => /^5 \//.test(await r.pages())) && await r.says(r.t.unsure), await r.pages());
+    await sleep(3000); ok('opening saves nothing', (await r.state()).saves === s.saves);
+    await r.page.keyboard.press('ArrowLeft'); await sleep(2500); ok('a page back is saved', (await r.state()).number < s.number, await r.state());
+    await r.b(/diseño de lectura/).click(); await sleep(800); await r.page.mouse.move(600, 500); for (let i = 0; i < 8; i += 1) { await r.page.mouse.wheel(0, 600); await sleep(120); } await sleep(3000);
+    ok('scrolling is saved', (await r.state()).saves > s.saves + 1, await r.state());
+  },
+  async 'R-7 only a text file'(ok) {
+    const v = await visit(); await v.home.locator('#reset').click(); const r = await v.open('uat-t'); ok('it can be read', await r.says(/Párrafo 3\./));
+    await r.page.mouse.move(600, 500); for (let i = 0; i < 6; i += 1) { await r.page.mouse.wheel(0, 600); await sleep(120); } await sleep(2500);
+    ok('no place is invented', (await r.state()).saves === 0 && await r.page.evaluate(() => window.scrollY) > 300, await r.state()); await r.shot('book-t');
   },
   async 'H-1 H-2 H-4 H-5 H-6 H-7 U-3'(ok) {
     const v = await visit(); const r = await v.open('uat-b');
@@ -148,13 +159,19 @@ const S = {
     ok(engine === 'webkit' ? 'waits there and arrives' : 'returns by itself', engine === 'webkit' ? await until(async () => (await r.audio()).t > 63, 40000) : await until(async () => { const a = await r.audio(); return (await r.seeks()).at(-1) < 15 && !a.paused && a.t < 25 && (await r.lit()).length === 1 && (await r.lit())[0] < 10; }, 25000), [await r.audio(), await r.lit(), await r.seeks()]);
     if (engine !== 'webkit') { await sleep(3000); ok('20 not saved', (await r.state()).number < 10, await r.state()); }
   },
-  async 'F-3 the first jump does not arrive (K-2)'(ok) {
-    const v = await visit(); await v.home.locator('#reset').click(); const r = await v.open('uat-r3'); await r.b(r.t.go).click(); await r.b(r.t.tap).click(); await r.phrase(20); await sleep(1000);
-    const told = await r.says(r.t.lost, 20000); if (told) await r.shot('place-lost'); await sleep(12000); const a = await r.audio();
-    const what = told ? 'told' : a.t > 60 ? 'waited and arrived' : 'K-2: started from the beginning';
-    notes.push([what, a, await r.lit(), await r.state()]);
-    ok('as documented for this engine', what === { firefox: 'told', chromium: 'K-2: started from the beginning', webkit: 'waited and arrived' }[engine], what);
-    if (told) { await r.phrase(3); if (await r.says(r.t.here, 800)) await r.b(r.t.here).click(); ok('choosing a phrase brings it back', await r.on(3, 15000), [await r.lit(), await r.audio()]); }
+  async 'F-3 F-6 the saved place cannot be reached, and trying again (K-2)'(ok) {
+    const v = await visit(); await v.home.locator('#reset').click(); const r = await v.open('uat-r3'); await r.phrase(20); await until(async () => (await r.state()).number === 20);
+    await r.b(r.t.go).click(); await r.b(r.t.from(20)).click(); const heard = []; const lit = [];
+    for (let i = 0; i < 24; i += 1) { await sleep(500); const a = await r.audio(); if (!a.paused) heard.push(a.t); lit.push(...await r.lit()); }
+    ok('never anywhere else', heard.every((t) => t > 60) && lit.every((n) => n === 20), [heard, lit]); ok('the saved place is kept', (await r.state()).number === 20, await r.state());
+    if (engine !== 'webkit') { // WebKit claims to have arrived and waits there, without a notice
+      ok('silence and a notice', await r.says(r.t.stuck, 1000) && (await r.audio()).paused, await r.audio()); await r.shot('place-not-reached');
+      await r.b(r.t.play).click(); ok('too early: the same notice again', await until(async () => (await r.audio()).paused, 12000) && await r.says(r.t.stuck, 1000));
+      await sleep(10000); ok('late audio starts nothing', (await r.audio()).paused && (await r.state()).number === 20);
+      await r.b(r.t.play).click();
+    }
+    ok('then it plays from there', await until(async () => { const a = await r.audio(); return !a.paused && a.t > 62.2; }, 40000) && !(await r.says(r.t.stuck, 100)), await r.audio());
+    await sleep(2500); ok('and goes on being saved', (await r.state()).number >= 20, await r.state());
   },
   async 'F-4 useless synchronization'(ok) {
     const v = await visit(); const r = await v.open('uat-e'); await r.listen(); ok('notice', await r.says(r.t.nosync)); await sleep(5000); ok('no highlight, plays on', same(await r.lit(), []) && (await r.audio()).t > 4, await r.lit()); ok('10 s', await r.b(r.t.f10).isVisible()); await r.shot('book-e');
@@ -164,6 +181,18 @@ const S = {
     const v = await visit(); const r = await v.open('uat-r2'); await r.listen(); ok('stops with a notice', await r.says(r.t.failed, 60000), await r.audio()); await r.shot('playback-stopped');
     const n = (await r.audio()).n; await sleep(4000); ok('bounded, silent, text there', n <= 5 && (await r.audio()).n === n && (await r.audio()).playing === 0 && await r.page.locator('[data-phrase-index="3"]').first().isVisible(), n);
     await r.b(r.t.play).click(); await sleep(500); ok('play ends in the same notice', await r.says(r.t.failed, 60000));
+  },
+  async 'F-7 audio that is slow to load'(ok) {
+    const v = await visit(); await v.home.locator('#reset').click(); const r = await v.open('uat-r4'); await r.b(r.t.go).click(); await r.b(r.t.start).click(); const t0 = Date.now();
+    await sleep(4000); ok('silent at first, nothing lit or saved', (await r.audio()).t === 0 && same(await r.lit(), []) && (await r.state()).saves === 0, [await r.audio(), await r.lit()]);
+    ok('then it starts by itself, at the beginning', await until(async () => { const a = await r.audio(); return a.t > 0.5 && a.t < 4 && same(await r.lit(), [2]); }, 15000), [await r.audio(), Date.now() - t0]); ok('one player', (await r.audio()).n === 1);
+  },
+  async 'M-6 back to reading during a jump'(ok) {
+    const v = await visit(); await v.home.locator('#reset').click(); const r = await v.open('uat-r3'); await r.listen(); await r.on(4, 12000); await sleep(1200); const was = (await r.audio()).t;
+    await r.phrase(20); await r.b(r.t.here).click(); await r.b(r.t.close).click(); await sleep(5000);
+    ok('silent, and the target is not saved', (await r.audio()).playing === 0 && (await r.state()).number < 10, [await r.audio(), await r.state()]);
+    await r.b(r.t.go).click(); const label = await r.b(r.t.cont).innerText(); const s = Number(/0:(\d\d)/.exec(label)?.[1] ?? 99);
+    ok('it offers the time really heard', Math.abs(s - was) < 2, [label, was]); await r.b(r.t.cont).click(); ok('and goes on there', await until(async () => { const a = await r.audio(); return !a.paused && a.t > was - 1 && a.t < was + 5; }, 12000), [was, await r.audio()]);
   },
   async 'U-1 English'(ok) {
     const v = await visit({ lang: 'en' }); const r = await v.open('uat-b'); ok('listens', await r.listen()); ok('labels', await r.b(r.t.fwd).isVisible() && await r.says(/^2 phrases$/) && await r.b(r.t.solo).isVisible()); await r.shot('english');
@@ -177,6 +206,7 @@ const S = {
     await v.home.locator('#tests .card').first().getByRole('textbox').first().fill('SMOKE TEST | not a person'); ok('saved', await until(async () => /^Saved/.test(await v.home.locator('#saved').innerText())));
     const rec = await v.home.evaluate(() => fetch('/demo/record').then((r) => r.json())); ok('in the record', rec.results['R-1'].result === 'fail' && rec.results['R-1'].actual.startsWith('SMOKE'), rec);
     if (engine === 'chromium') await v.home.screenshot({ path: `${out}/demo-page.png` });
+    ok('all 38 tests and 10 books', await v.home.locator('#tests > .card').count() === 38 && await v.home.locator('#books tr').count() === 10);
     const p = await v.context.newPage(); await p.goto('http://localhost:3900/library'); ok('the app’s own library lists the books', await until(() => p.getByText('B · El faro (sincronizado)').first().isVisible(), 10000));
   },
 };

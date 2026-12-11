@@ -13,12 +13,24 @@ const PORT = 3900;
 const APP_PORT = 3901;
 const ORIGIN = `http://localhost:${PORT}`;
 const BLOCKED = process.env.UAT_BLOCKED_LOG;
-const build = JSON.parse(fs.readFileSync(path.join(HOME, 'app/build.json'), 'utf8'));
+// `reviewed` only if ./uat found PA's recorded acceptance of exactly this commit.
+const build = { ...JSON.parse(fs.readFileSync(path.join(HOME, 'app/build.json'), 'utf8')), status: process.env.UAT_STATUS === 'reviewed' ? 'reviewed' : 'preview' };
 const books = JSON.parse(fs.readFileSync(path.join(HOME, 'books/books.json'), 'utf8'));
 const tests = JSON.parse(fs.readFileSync(path.join(HERE, 'scenarios.json'), 'utf8'));
 const byId = new Map(books.map((b) => [b.id, b]));
 const EVIDENCE = path.join(HOME, 'evidence');
 const RECORD = path.join(EVIDENCE, 'uat-record.json');
+// A record belongs to one build and one review status. An older one is put away, whole, and never continued.
+const sameBuild = (r) => r.buildId === build.buildId && r.sha === build.sha && r.status === build.status;
+if (fs.existsSync(RECORD)) {
+  const old = JSON.parse(fs.readFileSync(RECORD, 'utf8'));
+  if (!sameBuild(old)) {
+    const to = path.join(EVIDENCE, 'archive', `${new Date().toISOString().replace(/[:.]/g, '-')}-${String(old.sha).slice(0, 7)}-${old.status}`);
+    fs.mkdirSync(to, { recursive: true, mode: 0o700 });
+    for (const f of fs.readdirSync(EVIDENCE)) if (f !== 'archive') fs.renameSync(path.join(EVIDENCE, f), path.join(to, f));
+    console.log(`an earlier test record was put away in ${to}`);
+  }
+}
 
 // ── two made-up people ── the app reads the account from `sub`, as with the tokens of the real API
 const people = { 1: '00000000-0000-4000-8000-000000000001', 2: '00000000-0000-4000-8000-000000000002' };
@@ -56,7 +68,7 @@ const server = http.createServer((req, res) => {
   if (![`localhost:${PORT}`, `127.0.0.1:${PORT}`].includes(req.headers.host)) return res.writeHead(421).end();
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.headers.origin !== ORIGIN) return res.writeHead(403).end();
   const url = new URL(req.url, ORIGIN);
-  const route = url.pathname.startsWith('/api/') ? api : url.pathname.startsWith('/audio/') ? audio : /^\/(demo(\/|$)|$)/.test(url.pathname) ? demo : app;
+  const route = url.pathname.startsWith('/api/') ? api : url.pathname.startsWith('/audio/') ? audio : url.pathname.startsWith('/text/') ? text : /^\/(demo(\/|$)|$)/.test(url.pathname) ? demo : app;
   Promise.resolve(route(req, res, url)).catch((e) => { if (!res.headersSent) json(res, { message: String(e.message) }, 400); });
 });
 
@@ -95,7 +107,7 @@ async function api(req, res, url) {
   if (!what) {
     // Every answer carries a new audio address, as the signed addresses of the real service do.
     if (book.audio) version.set(id, (version.get(id) ?? 0) + 1);
-    return json(res, { ...listed(book), audioFileUrl: null, textFileUrl: null, audioStreamUrl: book.audio ? `${ORIGIN}/audio/${id}/${version.get(id)}/${book.audio}` : null });
+    return json(res, { ...listed(book), audioFileUrl: null, textFileUrl: book.text ? `${ORIGIN}/text/${id}` : null, audioStreamUrl: book.audio ? `${ORIGIN}/audio/${id}/${version.get(id)}/${book.audio}` : null });
   }
   if (what === 'sync-map') {
     broken.set(id, { armed: true, dead: new Set() }); // the book is being opened: its fault may happen again
@@ -116,7 +128,13 @@ async function api(req, res, url) {
   return json(res, { message: 'Not part of this demonstration' }, 404);
 }
 
-// ── audio, with the faults of R1, R2 and R3 ──
+function text(req, res, url) {
+  const book = byId.get(url.pathname.split('/')[2]);
+  if (!book?.text) return res.writeHead(404, HEADERS).end();
+  res.writeHead(200, { ...HEADERS, 'content-type': 'text/plain; charset=utf-8' }).end(fs.readFileSync(path.join(HOME, 'books', book.text)));
+}
+
+// ── audio, with the faults of R1 to R4 ──
 function audio(req, res, url) {
   const [, , id, address] = url.pathname.split('/');
   const book = byId.get(id);
@@ -163,7 +181,7 @@ function markdown(r) {
   const count = (v) => rows.filter((x) => x.result === v).length;
   const open = rows.filter((x) => !x.result).length;
   return [`# NEM-027 E-1A reader: user acceptance test record`, '',
-    `Source \`${build.sha}\`, build \`${build.buildId}\` (${build.status}). Tester: ${csv(r.tester) || '(not given)'}. Saved ${r.savedAt}.`, '',
+    `Source \`${build.sha}\`, web tree \`${build.webTree}\`, build \`${build.buildId}\` (**${build.status}**), digest \`${build.digest}\`. Tester: ${csv(r.tester) || '(not given)'}. Saved ${r.savedAt}.`, '',
     `Pass ${count('pass')}, fail ${count('fail')}, not applicable ${count('na')}, not done ${open}, of ${rows.length}.`,
     '', `Product Owner's overall observations: ${csv(r.overall) || '–'}`, '',
     'This record holds what the tester entered. It is not an acceptance decision by itself.', '',
@@ -186,7 +204,7 @@ async function demo(req, res, url) {
   if (p === '/demo/reset' && req.method === 'POST') { places = new Map(); fragments = []; return json(res, {}); }
   if (p === '/demo/record') {
     if (req.method !== 'POST') return json(res, fs.existsSync(RECORD) ? JSON.parse(fs.readFileSync(RECORD, 'utf8')) : {});
-    const r = { ...(await bodyOf(req)), savedAt: new Date().toISOString(), sha: build.sha, buildId: build.buildId, status: build.status };
+    const r = { ...(await bodyOf(req)), savedAt: new Date().toISOString(), sha: build.sha, buildId: build.buildId, webTree: build.webTree, digest: build.digest, status: build.status };
     fs.writeFileSync(`${RECORD}.new`, JSON.stringify(r, null, 1), { mode: 0o600 });
     fs.renameSync(`${RECORD}.new`, RECORD);
     fs.writeFileSync(path.join(EVIDENCE, 'uat-record.md'), markdown(r), { mode: 0o600 });
@@ -198,7 +216,7 @@ async function demo(req, res, url) {
 // ── start and stop ── the app gets a clean environment: no key or password of this computer reaches it
 const child = spawn(process.execPath, ['--require', path.join(HERE, 'net-guard.cjs'), 'server.js'], {
   cwd: path.join(HOME, 'app/services/web'), stdio: 'inherit',
-  env: { PATH: '/usr/bin:/bin', HOME: path.join(HOME, 'run'), UAT_BLOCKED_LOG: BLOCKED, PORT: String(APP_PORT), HOSTNAME: '127.0.0.1', NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1', INTERNAL_API_URL: `${ORIGIN}/api` },
+  env: { PATH: '/usr/bin:/bin', HOME: path.join(HOME, 'run'), UAT_BLOCKED_LOG: BLOCKED, UAT_GUARD_LOG: process.env.UAT_GUARD_LOG, UAT_PARENT: String(process.pid), PORT: String(APP_PORT), HOSTNAME: '127.0.0.1', NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1', INTERNAL_API_URL: `${ORIGIN}/api` },
 });
 const stop = () => { child.kill(); server.close(); setTimeout(() => process.exit(0), 300); };
 process.on('SIGTERM', stop).on('SIGINT', stop);

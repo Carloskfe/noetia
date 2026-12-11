@@ -95,7 +95,7 @@ function card(t) {
     el('div', { className: 'row', style: 'justify-content:space-between' }, el('h3', { textContent: `${t.id} · ${t.title}` }), ...(t.book ? [openLink(t.book)] : [])),
     el('div', { className: 'two' }, el('div', {}, el('p', { className: 'soft', textContent: 'What to do' }), el('ol', {}, ...t.steps.map((s) => el('li', { textContent: s })))),
       el('div', {}, el('p', { className: 'soft', textContent: 'What should happen' }), el('ul', {}, ...t.expect.map((s) => el('li', { textContent: s }))))),
-    ...(t.known ? [el('p', { className: 'card note', textContent: `Known problem ${t.known}` })] : []),
+    ...(t.known ? [el('p', { className: 'card note', textContent: t.known })] : []),
     buttons, el('div', { className: 'two' }, field('actual', 'What happened, and your observations'), field('shot', 'Screenshot or recording (file name)', 'input')), onFail);
 }
 async function refresh() {
@@ -112,7 +112,7 @@ async function refresh() {
   const b = setup.build;
   $('which').textContent = `Source ${b.sha} · build ${b.buildId}`;
   $('status').textContent = b.status === 'reviewed' ? 'This is the reviewed version. Passing these tests is your decision alone, and is not a production qualification.'
-    : 'PREVIEW. Product Architecture has not reviewed this version yet, so it is not ready for acceptance testing. You can look around; please record acceptance only on the reviewed version.';
+    : 'PREVIEW. Product Architecture has not recorded its acceptance of this version, so it is not ready for acceptance testing. You can look around. What you enter now is kept, but apart from the record of the accepted version.';
   choice($('person'), 'person', [['1', 'Person 1'], ['2', 'Person 2']]); choice($('lang'), 'lang', [['es', 'Español'], ['en', 'English']]);
   $('books').replaceChildren(...setup.books.map((x) => el('tr', {}, el('td', {}, el('strong', { textContent: x.title }), el('br'), el('span', { className: 'soft', textContent: x.about + (x.seconds ? ` ${Math.floor(x.seconds / 60)} min ${Math.round(x.seconds % 60)} s.` : '') })), el('td', { style: 'text-align:right' }, openLink(x.id)))));
   for (const k of ['tester', 'overall']) { $(k).value = record[k] ?? ''; $(k).oninput = () => { record[k] = $(k).value; save(); }; }

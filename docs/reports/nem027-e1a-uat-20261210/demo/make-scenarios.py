@@ -27,7 +27,10 @@ test('R-5', 'The position belongs to one person', 'uat-a', ['After R-3, choose �
      ['Person 2 starts at the beginning. Person 1 still has their place.'])
 test('R-6', 'Close and reopen a text-only book', 'uat-a', ['Open book A, turn to page 5 and wait 3 seconds.', 'Close the tab and open book A again.'],
      ['The book opens on page 5.'],
-     'K-1: this fails in this version. In a book without audio, turning pages or scrolling saves nothing, so it opens at the beginning. Only clicking a phrase saves the place.')
+     )
+test('R-7', 'A book that is only a text file', 'uat-t', ['Open book T and scroll down.', 'Close the tab and open it again.'],
+     ['The text can be read.', 'It opens at the beginning, and no position is saved for it.'],
+     'Known limit: a plain text file has no phrases, so there is no place that could be saved safely. This belongs to how books are imported.')
 
 group('2. Active Listening (text and audio together)', 'The voice is a computer voice and says each phrase number aloud, so you can hear whether the highlight is right.')
 test('H-1', 'Start from the beginning', 'uat-b', ['Open book B.', HEAD, START],
@@ -71,19 +74,24 @@ test('M-4', 'Each answer is respected', 'uat-b', ['Choose “Continuar escuchand
      ['It goes on exactly where the voice stopped, not at the beginning.', 'Each choice starts where it says.'])
 test('M-5', 'Only one voice', 'uat-b', ['While it plays, change several times and quickly between Active Listening and Audio only.'],
      ['You never hear two voices. The audio does not restart.'])
+test('M-6', 'Back to reading during a jump', 'uat-r3', ['Open book R3 and start from the beginning.', 'After phrase 3 click phrase 20, choose “Mover aquí / Move here”, and press ✕ in the panel at once.', 'Wait 5 seconds. ' + HEAD],
+     ['It is silent, and phrase 20 is not saved.', '“Continuar escuchando / Continue listening” offers the time you really heard, about 10 seconds, not 1:01.'])
 
-group('5. When something goes wrong', 'Books R1 to R3 have a connection that fails on purpose, always in the same place. Open the book again to repeat the fault.')
+group('5. When something goes wrong', 'Books R1 to R4 have a connection that fails on purpose, always in the same place. Open the book again to repeat the fault.')
 test('F-1', 'A short interruption', 'uat-r1', ['Open book R1, start from the beginning, and listen past phrase 6.'],
      ['Around 15 seconds the connection breaks. After at most a short silence the audio goes on by itself from the same place.', 'It does not go back to the beginning.'])
 test('F-2', 'A jump that does not arrive', 'uat-r3', ['Open book R3 and start from the beginning.', 'After phrase 3 click phrase 20 and choose “Mover aquí / Move here”. Wait 15 seconds.'],
      ['The audio cannot get there. It returns by itself to where you were and goes on.', 'The saved position is never phrase 20.'])
-test('F-3', 'The first jump does not arrive', 'uat-r3', ['Close book R3 and open it again. ' + HEAD, 'Choose “Toca donde vas leyendo / Tap where you’re reading” and click phrase 20. Wait 30 seconds.'],
-     ['The reader never starts somewhere you did not choose without telling you.', 'In Firefox, after about 15 seconds a notice says that the audio lost its place in the text.'],
-     'K-2: in Chrome this fails. The reader starts from the beginning by itself, and saves that as your place. Use Firefox for this test.')
+test('F-3', 'The saved place cannot be reached', 'uat-r3', ['Open book R3 again. Click phrase 20 and wait 3 seconds: you are reading there.', HEAD + ' Choose “Continuar desde frase 20 / Continue from phrase 20”. Wait 10 seconds.'],
+     ['It stays silent. It does not play from the beginning.', 'A notice says that the audio couldn’t get to that point, and what you can do.', 'Your saved position is still phrase 20.'])
 test('F-4', 'A book whose synchronization is useless', 'uat-e', ['Open book E. ' + HEAD + ' ' + START, 'Choose “Solo audio / Audio only” and go on listening.', 'Look at “Saved reading positions”.'],
      ['A notice says that phrases will not be highlighted. No phrase is highlighted wrongly.', 'The audio plays, the steps are 10 seconds, and audio only works.', 'Listening saves no reading position for book E.'])
 test('F-5', 'The audio does not come back', 'uat-r2', ['Open book R2, start from the beginning and listen past phrase 6.', 'When it stops, press play.'],
      ['It tries a few times and then stops, with the notice “La reproducción se detuvo… / Playback stopped…”.', 'It does not go on trying for ever. The text can still be read.', 'Pressing play tries again, and ends in the same notice.'])
+test('F-6', 'Trying again', 'uat-r3', ['Right after F-3, wait another 25 seconds. Nothing should start by itself.', 'Press play.'],
+     ['It plays from phrase 20, and the notice disappears.', 'If you press play too early, the same notice comes back. Press play again later.'])
+test('F-7', 'Audio that is slow to load', 'uat-r4', ['Open book R4. ' + HEAD + ' ' + START + ' Wait 12 seconds.'],
+     ['After some seconds of silence it starts by itself, from the beginning, with the right highlight.'])
 
 group('6. Texts and labels', '')
 test('U-1', 'Spanish and English', 'uat-b', ['Choose “English” on this page and open book B. Go through reading, Active Listening and Audio only.', 'Do the same in “Español”.'],
@@ -99,9 +107,9 @@ total = sum(len(g['tests']) for g in G)
 json.dump({'groups': G}, open(os.path.join(HERE, 'scenarios.json'), 'w'), ensure_ascii=False, indent=1)
 with open(os.path.join(HERE, '..', 'uat-checklist.md'), 'w') as f:
     f.write('# NEM-027 E-1A reader: user acceptance checklist\n\nGenerated by `demo/make-scenarios.py`. The same tests, with fields to fill in, are on <http://localhost:3900/demo> while the\n'
-            f'demonstration runs. {total} tests, about 45 minutes. They can be done in any order and in several sittings.\n\nResult: **pass**, **fail** or **not applicable**.\n')
+            f'demonstration runs. {total} tests, about 50 minutes. They can be done in any order and in several sittings.\n\nResult: **pass**, **fail** or **not applicable**.\n')
     for g in G:
         f.write(f"\n## {g['name']}\n\n" + (g['intro'] + '\n\n' if g['intro'] else '') + '| ID | Test | Book | What to do | What should happen |\n|---|---|---|---|---|\n')
         for t in g['tests']:
-            f.write(f"| {t['id']} | {t['title']} | {(t['book'] or '–').replace('uat-', '').upper()} | {' <br>'.join(f'{i + 1}. {s}' for i, s in enumerate(t['steps']))} | {' <br>'.join(t['expect'])}{' <br>**Known problem ' + t['known'] + '**' if t['known'] else ''} |\n")
+            f.write(f"| {t['id']} | {t['title']} | {(t['book'] or '–').replace('uat-', '').upper()} | {' <br>'.join(f'{i + 1}. {s}' for i, s in enumerate(t['steps']))} | {' <br>'.join(t['expect'])}{' <br>**' + t['known'] + '**' if t['known'] else ''} |\n")
 print(total, 'tests')

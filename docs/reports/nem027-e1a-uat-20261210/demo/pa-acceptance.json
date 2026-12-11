@@ -1,0 +1,5 @@
+{
+  "note": "Filled in by the agent only when Product Architecture has recorded its acceptance, and committed. acceptedCommit: the full commit PA accepted. record: the address of PA's own statement on GitHub. While either is null, every build is a preview.",
+  "acceptedCommit": null,
+  "record": null
+}

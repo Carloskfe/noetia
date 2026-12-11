@@ -85,7 +85,21 @@
      "expect": [
       "The book opens on page 5."
      ],
-     "known": "K-1: this fails in this version. In a book without audio, turning pages or scrolling saves nothing, so it opens at the beginning. Only clicking a phrase saves the place."
+     "known": null
+    },
+    {
+     "id": "R-7",
+     "title": "A book that is only a text file",
+     "book": "uat-t",
+     "steps": [
+      "Open book T and scroll down.",
+      "Close the tab and open it again."
+     ],
+     "expect": [
+      "The text can be read.",
+      "It opens at the beginning, and no position is saved for it."
+     ],
+     "known": "Known limit: a plain text file has no phrases, so there is no place that could be saved safely. This belongs to how books are imported."
     }
    ]
   },
@@ -362,12 +376,27 @@
       "You never hear two voices. The audio does not restart."
      ],
      "known": null
+    },
+    {
+     "id": "M-6",
+     "title": "Back to reading during a jump",
+     "book": "uat-r3",
+     "steps": [
+      "Open book R3 and start from the beginning.",
+      "After phrase 3 click phrase 20, choose “Mover aquí / Move here”, and press ✕ in the panel at once.",
+      "Wait 5 seconds. Press the round blue headphones button."
+     ],
+     "expect": [
+      "It is silent, and phrase 20 is not saved.",
+      "“Continuar escuchando / Continue listening” offers the time you really heard, about 10 seconds, not 1:01."
+     ],
+     "known": null
     }
    ]
   },
   {
    "name": "5. When something goes wrong",
-   "intro": "Books R1 to R3 have a connection that fails on purpose, always in the same place. Open the book again to repeat the fault.",
+   "intro": "Books R1 to R4 have a connection that fails on purpose, always in the same place. Open the book again to repeat the fault.",
    "tests": [
     {
      "id": "F-1",
@@ -398,17 +427,18 @@
     },
     {
      "id": "F-3",
-     "title": "The first jump does not arrive",
+     "title": "The saved place cannot be reached",
      "book": "uat-r3",
      "steps": [
-      "Close book R3 and open it again. Press the round blue headphones button.",
-      "Choose “Toca donde vas leyendo / Tap where you’re reading” and click phrase 20. Wait 30 seconds."
+      "Open book R3 again. Click phrase 20 and wait 3 seconds: you are reading there.",
+      "Press the round blue headphones button. Choose “Continuar desde frase 20 / Continue from phrase 20”. Wait 10 seconds."
      ],
      "expect": [
-      "The reader never starts somewhere you did not choose without telling you.",
-      "In Firefox, after about 15 seconds a notice says that the audio lost its place in the text."
+      "It stays silent. It does not play from the beginning.",
+      "A notice says that the audio couldn’t get to that point, and what you can do.",
+      "Your saved position is still phrase 20."
      ],
-     "known": "K-2: in Chrome this fails. The reader starts from the beginning by itself, and saves that as your place. Use Firefox for this test."
+     "known": null
     },
     {
      "id": "F-4",
@@ -438,6 +468,32 @@
       "It tries a few times and then stops, with the notice “La reproducción se detuvo… / Playback stopped…”.",
       "It does not go on trying for ever. The text can still be read.",
       "Pressing play tries again, and ends in the same notice."
+     ],
+     "known": null
+    },
+    {
+     "id": "F-6",
+     "title": "Trying again",
+     "book": "uat-r3",
+     "steps": [
+      "Right after F-3, wait another 25 seconds. Nothing should start by itself.",
+      "Press play."
+     ],
+     "expect": [
+      "It plays from phrase 20, and the notice disappears.",
+      "If you press play too early, the same notice comes back. Press play again later."
+     ],
+     "known": null
+    },
+    {
+     "id": "F-7",
+     "title": "Audio that is slow to load",
+     "book": "uat-r4",
+     "steps": [
+      "Open book R4. Press the round blue headphones button. Choose “Desde el principio / From the beginning”. Wait 12 seconds."
+     ],
+     "expect": [
+      "After some seconds of silence it starts by itself, from the beginning, with the right highlight."
      ],
      "known": null
     }

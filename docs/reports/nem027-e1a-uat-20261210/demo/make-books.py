@@ -179,13 +179,19 @@ for p in e_.phrases:
     p['startTime'], p['endTime'] = p['endTime'], p['startTime']
 publish('uat-e', 'E · Sincronización inservible', 'Text and audio, but every time in the synchronization map is wrong.', e_, e_.save('e', True))
 
-# R1..R3. The same story with a network that fails in one exact way. WAV: the byte says the second.
+# T. Only a text file: no phrases, so no identity and no reading place.
+with open(os.path.join(OUT, 't.txt'), 'w') as f:
+    f.write('\n\n'.join(f'Párrafo {i + 1}. ' + FARO[i // 10 % 3][1][i % 10] + ' ' + FARO[(i // 10 + 1) % 3][1][(i * 3) % 10] for i in range(90)))
+publish('uat-t', 'T · Archivo de texto', 'Only a text file, without phrases. 90 paragraphs, no audio.', text='t.txt')
+
+# R1..R4. The same story with a network that fails in one exact way. WAV: the byte says the second.
 r = faro(FARO[:2])
 wav = r.save('r', False)
 for id, title, about, fault in [
     ('uat-r1', 'R1 · Corte breve', 'The audio connection breaks once at 15 s. A new address works.', {'kind': 'cut-once', 'at': 15}),
     ('uat-r2', 'R2 · Corte definitivo', 'The audio connection breaks at 15 s and never comes back.', {'kind': 'cut-always', 'at': 15}),
-    ('uat-r3', 'R3 · Saltos que no llegan', 'Jumping beyond 40 s: the data arrives 25 s late.', {'kind': 'late', 'at': 40, 'delay': 25})]:
+    ('uat-r3', 'R3 · Saltos que no llegan', 'Jumping beyond 40 s: the data arrives 25 s late.', {'kind': 'late', 'at': 40, 'delay': 25}),
+    ('uat-r4', 'R4 · Audio lento', 'The audio needs 8 s before it begins to arrive.', {'kind': 'late', 'at': 0, 'delay': 8})]:
     publish(id, title, about, r, wav, fault=fault)
 
 with open(os.path.join(OUT, 'books.json'), 'w') as f:
