@@ -103,6 +103,15 @@ it('a fragment saved from A’s reader after B signed in is A’s, and is not se
   expect(await app.loadFragments(BEN)).toEqual([]);
 });
 
+it('(H-1) a reader opened while the session names nobody keeps its fragment apart, for no one', async () => {
+  await app.startSession({ accessToken: 'opaque' }, app.sessionGeneration()); const h = await openReader();
+  await saveFragment(h, 3);
+  expect(phone.store.noetia_unowned_fragments).toContain('p3');
+  await signOut(h); await app.signIn(BEN); await app.sync();
+  expect(await app.loadFragments(BEN)).toEqual([]);
+  expect(fragmentsSent().filter(([as]) => as === BEN)).toEqual([]);
+});
+
 it('signing out while A listens: the player is released, nothing plays for B, and no later position of A is sent as anybody', async () => {
   await app.signIn(ANA); const h = await openReader();
   await listen(h); await wait(4000, h);
