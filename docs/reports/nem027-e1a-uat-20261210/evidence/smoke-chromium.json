@@ -1,0 +1,490 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "setup": {
+  "sha": "f58a307ae13bc92170a9d16039d107960b340a98",
+  "webTree": "f18cb28e9f61b057459e659e81ba1cc70a60ded0",
+  "buildId": "49POgg0ezDuGHz6kuR2d0",
+  "digest": "dbcbba4ee7d7daf9655dfce455bef5cbdbd647d3f834f7df1b124653d2910c71",
+  "status": "preview",
+  "builtAt": "2026-12-11T12:09:19+00:00"
+ },
+ "scenarios": [
+  {
+   "name": "R-1 R-2",
+   "pass": true,
+   "seconds": 2,
+   "checks": [
+    {
+     "what": "no headphones",
+     "ok": true
+    },
+    {
+     "what": "several pages, one at a time",
+     "ok": true
+    },
+    {
+     "what": "scrolls",
+     "ok": true
+    },
+    {
+     "what": "and back to pages",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "R-3 R-4 R-5",
+   "pass": true,
+   "seconds": 14,
+   "checks": [
+    {
+     "what": "the page is saved",
+     "ok": true
+    },
+    {
+     "what": "opens there, and says so",
+     "ok": true
+    },
+    {
+     "what": "opening saved nothing",
+     "ok": true
+    },
+    {
+     "what": "the other person starts at the beginning",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "R-6 known problem K-1",
+   "pass": true,
+   "seconds": 6,
+   "checks": [
+    {
+     "what": "STILL PRESENT: page 5 is not saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "H-1 H-2 H-4 H-5 H-6 H-7 U-3",
+   "pass": true,
+   "seconds": 11,
+   "checks": [
+    {
+     "what": "H-1 starts",
+     "ok": true
+    },
+    {
+     "what": "H-2 paused, 8",
+     "ok": true
+    },
+    {
+     "what": "H-2 playing, 4",
+     "ok": true
+    },
+    {
+     "what": "H-4 title → 14",
+     "ok": true
+    },
+    {
+     "what": "H-5 4 → 6",
+     "ok": true
+    },
+    {
+     "what": "H-5 → 4",
+     "ok": true
+    },
+    {
+     "what": "H-6 11 → 15",
+     "ok": true
+    },
+    {
+     "what": "H-6 → 11",
+     "ok": true
+    },
+    {
+     "what": "U-3 back disabled",
+     "ok": true
+    },
+    {
+     "what": "H-7 three presses → 8",
+     "ok": true
+    },
+    {
+     "what": "U-3 forward disabled",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "H-3 unmatched, wrong time, wrong identity",
+   "pass": true,
+   "seconds": 16,
+   "checks": [
+    {
+     "what": "an untold introduction has no highlight",
+     "ok": true
+    },
+    {
+     "what": "then phrase 4",
+     "ok": true
+    },
+    {
+     "what": "8 → 6",
+     "ok": true
+    },
+    {
+     "what": "1 and 15 move nothing",
+     "ok": true
+    },
+    {
+     "what": "10 (wrong time) → 9",
+     "ok": true
+    },
+    {
+     "what": "15 is highlighted when heard",
+     "ok": true
+    },
+    {
+     "what": "15 is never saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "H-8 H-9 H-10",
+   "pass": true,
+   "seconds": 18,
+   "checks": [
+    {
+     "what": "H-8 still",
+     "ok": true
+    },
+    {
+     "what": "H-8 goes on",
+     "ok": true
+    },
+    {
+     "what": "H-9 0.75×",
+     "ok": true
+    },
+    {
+     "what": "H-9 1×",
+     "ok": true
+    },
+    {
+     "what": "H-9 1.25×",
+     "ok": true
+    },
+    {
+     "what": "H-9 1.5×",
+     "ok": true
+    },
+    {
+     "what": "H-9 2×",
+     "ok": true
+    },
+    {
+     "what": "H-10 ends by itself",
+     "ok": true
+    },
+    {
+     "what": "H-10 stays there",
+     "ok": true
+    },
+    {
+     "what": "H-10 starts again",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "A-1 A-2 A-3",
+   "pass": true,
+   "seconds": 1,
+   "checks": [
+    {
+     "what": "A-1 no text",
+     "ok": true
+    },
+    {
+     "what": "A-1 plays",
+     "ok": true
+    },
+    {
+     "what": "A-1 notice",
+     "ok": true
+    },
+    {
+     "what": "A-2 +10 s",
+     "ok": true
+    },
+    {
+     "what": "A-3",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "A-4 M-5",
+   "pass": true,
+   "seconds": 21,
+   "checks": [
+    {
+     "what": "goes on",
+     "ok": true
+    },
+    {
+     "what": "A-4 position and saves unchanged",
+     "ok": true
+    },
+    {
+     "what": "M-5 one voice, no restart",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "M-1 M-2 M-3 M-4",
+   "pass": true,
+   "seconds": 10,
+   "checks": [
+    {
+     "what": "M-1 silent",
+     "ok": true
+    },
+    {
+     "what": "M-1 stays silent, no highlight",
+     "ok": true
+    },
+    {
+     "what": "M-3 asks in silence, four answers",
+     "ok": true
+    },
+    {
+     "what": "M-4 goes on where it stopped",
+     "ok": true
+    },
+    {
+     "what": "M-2 silent",
+     "ok": true
+    },
+    {
+     "what": "M-2 text is back",
+     "ok": true
+    },
+    {
+     "what": "M-4 from phrase 9",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "F-1 short interruption",
+   "pass": true,
+   "seconds": 22,
+   "checks": [
+    {
+     "what": "goes on past the break",
+     "ok": true
+    },
+    {
+     "what": "through a new player, one voice, never from the beginning",
+     "ok": true
+    },
+    {
+     "what": "no notice",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "F-2 a jump that does not arrive",
+   "pass": true,
+   "seconds": 17,
+   "checks": [
+    {
+     "what": "returns by itself",
+     "ok": true
+    },
+    {
+     "what": "20 not saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "F-3 the first jump does not arrive (K-2)",
+   "pass": true,
+   "seconds": 34,
+   "checks": [
+    {
+     "what": "as documented for this engine",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": [
+    [
+     "K-2: started from the beginning",
+     {
+      "n": 1,
+      "t": 26.800339,
+      "paused": false,
+      "playing": 1,
+      "rate": 1
+     },
+     [
+      9
+     ],
+     {
+      "person": "1",
+      "book": "uat-r3",
+      "title": "R3 · Saltos que no llegan",
+      "number": 8,
+      "text": "8. Sobre la mesa había un cuaderno sin nombre. ",
+      "saves": 7,
+      "at": "2026-12-11T12:44:08.839Z"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "F-4 useless synchronization",
+   "pass": true,
+   "seconds": 7,
+   "checks": [
+    {
+     "what": "notice",
+     "ok": true
+    },
+    {
+     "what": "no highlight, plays on",
+     "ok": true
+    },
+    {
+     "what": "10 s",
+     "ok": true
+    },
+    {
+     "what": "audio only",
+     "ok": true
+    },
+    {
+     "what": "nothing saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "F-5 it does not come back",
+   "pass": true,
+   "seconds": 17,
+   "checks": [
+    {
+     "what": "stops with a notice",
+     "ok": true
+    },
+    {
+     "what": "bounded, silent, text there",
+     "ok": true
+    },
+    {
+     "what": "play ends in the same notice",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "U-1 English",
+   "pass": true,
+   "seconds": 1,
+   "checks": [
+    {
+     "what": "listens",
+     "ok": true
+    },
+    {
+     "what": "labels",
+     "ok": true
+    },
+    {
+     "what": "audio only",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  },
+  {
+   "name": "form and library",
+   "pass": true,
+   "seconds": 1,
+   "checks": [
+    {
+     "what": "severity asked",
+     "ok": true
+    },
+    {
+     "what": "saved",
+     "ok": true
+    },
+    {
+     "what": "in the record",
+     "ok": true
+    },
+    {
+     "what": "the app’s own library lists the books",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": [],
+   "notes": []
+  }
+ ],
+ "requestsOutside": []
+}

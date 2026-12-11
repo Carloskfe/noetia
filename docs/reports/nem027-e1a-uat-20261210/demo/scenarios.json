@@ -1,0 +1,504 @@
+{
+ "groups": [
+  {
+   "name": "1. Reading",
+   "intro": "Each phrase starts with the number the app uses for it. Titles and breaks use up numbers too, so some numbers are missing.",
+   "tests": [
+    {
+     "id": "R-1",
+     "title": "Open a text-only book",
+     "book": "uat-a",
+     "steps": [
+      "Open book A."
+     ],
+     "expect": [
+      "The text appears in pages.",
+      "There is no headphones button."
+     ],
+     "known": null
+    },
+    {
+     "id": "R-2",
+     "title": "Pages and scrolling",
+     "book": "uat-a",
+     "steps": [
+      "Turn a few pages with the arrow keys, or by clicking the page edges.",
+      "Switch to scrolling with the layout button in the top bar, and scroll.",
+      "Switch back to pages."
+     ],
+     "expect": [
+      "Pages turn one at a time, with no cut-off lines.",
+      "Scrolling is smooth."
+     ],
+     "known": null
+    },
+    {
+     "id": "R-3",
+     "title": "Close and reopen",
+     "book": "uat-b",
+     "steps": [
+      "Open book B, without starting the audio. Turn to the last page. Wait 3 seconds.",
+      "Note the first phrase number. Look at “Saved reading positions” on this page.",
+      "Close the book’s tab and open book B again."
+     ],
+     "expect": [
+      "The saved position is the first phrase of that page.",
+      "The book opens on the page with that phrase.",
+      "A note says “No podemos confirmar que aquí te quedaste exactamente / We can’t confirm that this is exactly where you left off”. This caution is intended for now."
+     ],
+     "known": null
+    },
+    {
+     "id": "R-4",
+     "title": "Automatic movement is not reading",
+     "book": "uat-a",
+     "steps": [
+      "Right after R-3, look at the number of saves for book B.",
+      "Open the book again, touch nothing for 10 seconds, and look again."
+     ],
+     "expect": [
+      "The number of saves did not change."
+     ],
+     "known": null
+    },
+    {
+     "id": "R-5",
+     "title": "The position belongs to one person",
+     "book": "uat-a",
+     "steps": [
+      "After R-3, choose “Person 2” on this page and open book B.",
+      "Afterwards choose “Person 1” again and open it once more."
+     ],
+     "expect": [
+      "Person 2 starts at the beginning. Person 1 still has their place."
+     ],
+     "known": null
+    },
+    {
+     "id": "R-6",
+     "title": "Close and reopen a text-only book",
+     "book": "uat-a",
+     "steps": [
+      "Open book A, turn to page 5 and wait 3 seconds.",
+      "Close the tab and open book A again."
+     ],
+     "expect": [
+      "The book opens on page 5."
+     ],
+     "known": "K-1: this fails in this version. In a book without audio, turning pages or scrolling saves nothing, so it opens at the beginning. Only clicking a phrase saves the place."
+    }
+   ]
+  },
+  {
+   "name": "2. Active Listening (text and audio together)",
+   "intro": "The voice is a computer voice and says each phrase number aloud, so you can hear whether the highlight is right.",
+   "tests": [
+    {
+     "id": "H-1",
+     "title": "Start from the beginning",
+     "book": "uat-b",
+     "steps": [
+      "Open book B.",
+      "Press the round blue headphones button.",
+      "Choose “Desde el principio / From the beginning”."
+     ],
+     "expect": [
+      "The voice starts at phrase 2.",
+      "The highlighted number is the number you hear."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-2",
+     "title": "Choose a narrated phrase",
+     "book": "uat-b",
+     "steps": [
+      "Pause. Click phrase 8. Press play.",
+      "While it plays, click phrase 4 and choose “Mover aquí / Move here”."
+     ],
+     "expect": [
+      "It plays from phrase 8.",
+      "While playing it first asks. Then it plays from phrase 4."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-3",
+     "title": "Choose a phrase without audio",
+     "book": "uat-d",
+     "steps": [
+      "Open book D. Press the round blue headphones button. Choose “Desde el principio / From the beginning”.",
+      "Pause. Click phrase 8.",
+      "Then click phrase 1."
+     ],
+     "expect": [
+      "Phrase 8 is not in the audio: the highlight goes to phrase 6, the last narrated one before it.",
+      "Phrase 1 has nothing narrated before it: nothing happens."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-4",
+     "title": "Choose a chapter title",
+     "book": "uat-b",
+     "steps": [
+      "Open book B, start listening, pause.",
+      "Click the title “Capítulo dos. La cueva”."
+     ],
+     "expect": [
+      "The highlight goes to phrase 14, the first of that chapter."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-5",
+     "title": "Two phrases forward and back",
+     "book": "uat-b",
+     "steps": [
+      "Paused, click phrase 4.",
+      "Press “Avanzar dos frases / Forward two phrases” (the right arrow) once.",
+      "Press “Retroceder dos frases / Back two phrases” (the left arrow) once."
+     ],
+     "expect": [
+      "4 → 6 → 4."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-6",
+     "title": "Across a chapter",
+     "book": "uat-b",
+     "steps": [
+      "Paused, click phrase 11.",
+      "Press “Avanzar dos frases / Forward two phrases” (the right arrow) once.",
+      "Press “Retroceder dos frases / Back two phrases” (the left arrow) once."
+     ],
+     "expect": [
+      "11 → 15 → 11. Phrases 12 and 13 are the break and the title."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-7",
+     "title": "Press quickly",
+     "book": "uat-b",
+     "steps": [
+      "Paused, click phrase 2.",
+      "Press “Avanzar dos frases / Forward two phrases” (the right arrow) three times, quickly."
+     ],
+     "expect": [
+      "It ends on phrase 8. No press is lost."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-8",
+     "title": "Pause and resume",
+     "book": "uat-b",
+     "steps": [
+      "Play, pause in the middle of a phrase, wait 5 seconds, play."
+     ],
+     "expect": [
+      "It goes on from the same word. Nothing is repeated or skipped."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-9",
+     "title": "Five speeds",
+     "book": "uat-b",
+     "steps": [
+      "While it plays, press 0.75×, 1×, 1.25×, 1.5× and 2×."
+     ],
+     "expect": [
+      "The voice changes speed each time, without jumping.",
+      "The highlight stays with the voice.",
+      "The chosen speed is marked."
+     ],
+     "known": null
+    },
+    {
+     "id": "H-10",
+     "title": "End of the book",
+     "book": "uat-b",
+     "steps": [
+      "Drag the time bar close to the end, and let it play to the end.",
+      "Press play again."
+     ],
+     "expect": [
+      "It stops at the end by itself. It does not start again alone.",
+      "Pressing play starts from the beginning."
+     ],
+     "known": null
+    }
+   ]
+  },
+  {
+   "name": "3. Audio only",
+   "intro": "",
+   "tests": [
+    {
+     "id": "A-1",
+     "title": "A book that is only audio",
+     "book": "uat-c",
+     "steps": [
+      "Open book C. Press the round blue headphones button. Choose “Desde el principio / From the beginning”."
+     ],
+     "expect": [
+      "The book says that it has no text.",
+      "A notice says that this book has no synchronization yet, and that phrases will not be highlighted.",
+      "The audio plays."
+     ],
+     "known": null
+    },
+    {
+     "id": "A-2",
+     "title": "Ten seconds",
+     "book": "uat-c",
+     "steps": [
+      "Use the two arrows beside play. They say “10s”.",
+      "Drag the time bar."
+     ],
+     "expect": [
+      "The audio moves 10 seconds each time, or to the chosen time."
+     ],
+     "known": null
+    },
+    {
+     "id": "A-3",
+     "title": "Speed",
+     "book": "uat-c",
+     "steps": [
+      "Change the speed twice."
+     ],
+     "expect": [
+      "The voice changes speed without jumping."
+     ],
+     "known": null
+    },
+    {
+     "id": "A-4",
+     "title": "Listening only does not move the reading place",
+     "book": "uat-b",
+     "steps": [
+      "Open book B and start listening. After about 15 seconds choose “Solo audio — ocultar texto / Audio only — hide text”.",
+      "Wait 3 seconds. Note the saved position of book B and its number of saves, on this page.",
+      "Listen for 20 seconds more and look again."
+     ],
+     "expect": [
+      "The text disappears and the audio goes on without a pause.",
+      "The saved position and the number of saves stay the same."
+     ],
+     "known": null
+    }
+   ]
+  },
+  {
+   "name": "4. Changing between modes",
+   "intro": "",
+   "tests": [
+    {
+     "id": "M-1",
+     "title": "Active Listening → reading",
+     "book": "uat-b",
+     "steps": [
+      "Start listening. After a few phrases press ✕ in the panel. Wait 10 seconds."
+     ],
+     "expect": [
+      "The audio stops and stays silent.",
+      "The text stays, without a highlight."
+     ],
+     "known": null
+    },
+    {
+     "id": "M-2",
+     "title": "Audio only → reading",
+     "book": "uat-b",
+     "steps": [
+      "Start listening, choose “Solo audio / Audio only”.",
+      "Press the headphones button in the top bar."
+     ],
+     "expect": [
+      "The audio stops. The text is back."
+     ],
+     "known": null
+    },
+    {
+     "id": "M-3",
+     "title": "Reading → listening: where to start",
+     "book": "uat-b",
+     "steps": [
+      "After M-1 or M-2, click a phrase further on (you are now reading there).",
+      "Press the round blue headphones button."
+     ],
+     "expect": [
+      "Nothing plays yet. It asks “¿Dónde empezamos? / Where do we start?”.",
+      "It offers: continue listening at the time where the audio stopped, pick a phrase, continue from the phrase you clicked, or the beginning."
+     ],
+     "known": null
+    },
+    {
+     "id": "M-4",
+     "title": "Each answer is respected",
+     "book": "uat-b",
+     "steps": [
+      "Choose “Continuar escuchando / Continue listening”.",
+      "Go back to reading and press the headphones again. Choose another answer."
+     ],
+     "expect": [
+      "It goes on exactly where the voice stopped, not at the beginning.",
+      "Each choice starts where it says."
+     ],
+     "known": null
+    },
+    {
+     "id": "M-5",
+     "title": "Only one voice",
+     "book": "uat-b",
+     "steps": [
+      "While it plays, change several times and quickly between Active Listening and Audio only."
+     ],
+     "expect": [
+      "You never hear two voices. The audio does not restart."
+     ],
+     "known": null
+    }
+   ]
+  },
+  {
+   "name": "5. When something goes wrong",
+   "intro": "Books R1 to R3 have a connection that fails on purpose, always in the same place. Open the book again to repeat the fault.",
+   "tests": [
+    {
+     "id": "F-1",
+     "title": "A short interruption",
+     "book": "uat-r1",
+     "steps": [
+      "Open book R1, start from the beginning, and listen past phrase 6."
+     ],
+     "expect": [
+      "Around 15 seconds the connection breaks. After at most a short silence the audio goes on by itself from the same place.",
+      "It does not go back to the beginning."
+     ],
+     "known": null
+    },
+    {
+     "id": "F-2",
+     "title": "A jump that does not arrive",
+     "book": "uat-r3",
+     "steps": [
+      "Open book R3 and start from the beginning.",
+      "After phrase 3 click phrase 20 and choose “Mover aquí / Move here”. Wait 15 seconds."
+     ],
+     "expect": [
+      "The audio cannot get there. It returns by itself to where you were and goes on.",
+      "The saved position is never phrase 20."
+     ],
+     "known": null
+    },
+    {
+     "id": "F-3",
+     "title": "The first jump does not arrive",
+     "book": "uat-r3",
+     "steps": [
+      "Close book R3 and open it again. Press the round blue headphones button.",
+      "Choose “Toca donde vas leyendo / Tap where you’re reading” and click phrase 20. Wait 30 seconds."
+     ],
+     "expect": [
+      "The reader never starts somewhere you did not choose without telling you.",
+      "In Firefox, after about 15 seconds a notice says that the audio lost its place in the text."
+     ],
+     "known": "K-2: in Chrome this fails. The reader starts from the beginning by itself, and saves that as your place. Use Firefox for this test."
+    },
+    {
+     "id": "F-4",
+     "title": "A book whose synchronization is useless",
+     "book": "uat-e",
+     "steps": [
+      "Open book E. Press the round blue headphones button. Choose “Desde el principio / From the beginning”.",
+      "Choose “Solo audio / Audio only” and go on listening.",
+      "Look at “Saved reading positions”."
+     ],
+     "expect": [
+      "A notice says that phrases will not be highlighted. No phrase is highlighted wrongly.",
+      "The audio plays, the steps are 10 seconds, and audio only works.",
+      "Listening saves no reading position for book E."
+     ],
+     "known": null
+    },
+    {
+     "id": "F-5",
+     "title": "The audio does not come back",
+     "book": "uat-r2",
+     "steps": [
+      "Open book R2, start from the beginning and listen past phrase 6.",
+      "When it stops, press play."
+     ],
+     "expect": [
+      "It tries a few times and then stops, with the notice “La reproducción se detuvo… / Playback stopped…”.",
+      "It does not go on trying for ever. The text can still be read.",
+      "Pressing play tries again, and ends in the same notice."
+     ],
+     "known": null
+    }
+   ]
+  },
+  {
+   "name": "6. Texts and labels",
+   "intro": "",
+   "tests": [
+    {
+     "id": "U-1",
+     "title": "Spanish and English",
+     "book": "uat-b",
+     "steps": [
+      "Choose “English” on this page and open book B. Go through reading, Active Listening and Audio only.",
+      "Do the same in “Español”."
+     ],
+     "expect": [
+      "Every label and message of the reader is in the chosen language."
+     ],
+     "known": null
+    },
+    {
+     "id": "U-2",
+     "title": "Labels of the controls",
+     "book": "uat-b",
+     "steps": [
+      "Rest the pointer on the buttons and read the panels."
+     ],
+     "expect": [
+      "The names of the modes and of the controls are clear to you.",
+      "The step buttons say “2 frases / 2 phrases” with text, and “10s” without."
+     ],
+     "known": null
+    },
+    {
+     "id": "U-3",
+     "title": "Buttons that cannot be used",
+     "book": "uat-b",
+     "steps": [
+      "Paused, click phrase 2.",
+      "Turn to the last page with the right arrow key and click phrase 35."
+     ],
+     "expect": [
+      "On phrase 2 the back arrow is grey. On phrase 35 the forward arrow is grey."
+     ],
+     "known": null
+    },
+    {
+     "id": "U-4",
+     "title": "Messages",
+     "book": null,
+     "steps": [
+      "Think back to the messages of R-3, M-3, A-1, F-3, F-4 and F-5."
+     ],
+     "expect": [
+      "You understood each one, and knew what to do next."
+     ],
+     "known": null
+    }
+   ]
+  }
+ ]
+}

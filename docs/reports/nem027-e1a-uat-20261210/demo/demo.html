@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noetia reader: local demonstration</title>
+<style>
+  :root { --ink:#1d2733; --soft:#5b6876; --line:#d9dfe5; --bg:#f5f7f9; --card:#fff; --blue:#2257c5; --pass:#1c7c45; --fail:#b3261e; --warn:#8a5200; --warnbg:#fff4dd; }
+  * { box-sizing:border-box } body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  main { max-width:900px; margin:0 auto; padding:24px 16px 80px } h1 { font-size:26px; margin:0 0 4px } h2 { font-size:20px; margin:36px 0 8px } h3 { font-size:16px; margin:0 }
+  p { margin:4px 0 } .soft { color:var(--soft); font-size:14px } .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:10px 0 }
+  .note { background:var(--warnbg); border-color:#eed29b; color:var(--warn) } .row { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center }
+  button, a.open { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; cursor:pointer; color:var(--ink); text-decoration:none }
+  button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:#fff } a.open { color:var(--blue); border-color:var(--blue); white-space:nowrap }
+  :focus-visible { outline:3px solid #8fb0f2; outline-offset:1px }
+  table { border-collapse:collapse; width:100%; font-size:14px } td,th { text-align:left; padding:6px 8px; border-top:1px solid var(--line); vertical-align:top } th { border:0; color:var(--soft); font-weight:600 }
+  ol,ul { margin:6px 0; padding-left:22px } textarea,input,select { font:inherit; width:100%; border:1px solid var(--line); border-radius:8px; padding:6px 8px; background:#fff }
+  label { display:block; font-size:14px; margin-top:8px } .pass[aria-pressed=true] { background:var(--pass); border-color:var(--pass) } .fail[aria-pressed=true] { background:var(--fail); border-color:var(--fail) }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:0 24px } #bar { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:8px 0; z-index:2 }
+</style>
+<main>
+  <h1>Noetia reader: local demonstration</h1>
+  <p class="soft" id="which"></p>
+  <div class="card note" id="status"></div>
+  <div class="card">
+    <div class="row"><strong>Who is reading</strong><span id="person" class="row"></span></div>
+    <div class="row" style="margin-top:8px"><strong>Language of the app</strong><span id="lang" class="row"></span></div>
+    <p class="soft">Both people are made up. A change applies to the books you open afterwards.</p>
+  </div>
+
+  <h2>Books</h2>
+  <div class="card"><table id="books"></table></div>
+
+  <h2>Saved reading positions</h2>
+  <div class="card"><table id="places"></table>
+    <div class="row" style="margin-top:10px"><button id="reset">Delete all saved positions</button><span class="soft" id="net"></span></div>
+  </div>
+
+  <h2>Acceptance tests</h2>
+  <p>Keep this page open and do each test in the book’s own tab. Everything you enter is saved on this computer as you go.</p>
+  <div id="bar" class="row"><strong id="count"></strong><span class="soft" id="saved" role="status"></span></div>
+  <div class="card two"><label>Your name or initials<input id="tester" autocomplete="off"></label><label>Overall observations<textarea id="overall" rows="2"></textarea></label></div>
+  <div id="tests"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const get = (p) => fetch(p).then((r) => r.json());
+const post = (p, body) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const state = JSON.parse(localStorage.getItem('uat') || '{"person":"1","lang":"es"}');
+let setup; let record = { tester: '', overall: '', results: {} };
+
+function signIn() { // what the app's own sign-in page would leave behind
+  localStorage.setItem('uat', JSON.stringify(state));
+  const seen = ['noetia_reader_tutorial_seen', 'noetia_audio_tutorial_seen', 'noetia_welcome_seen', 'noetia_fragments_tutorial_seen', 'noetia_clubs_tutorial_seen'];
+  for (const k of seen) localStorage.setItem(k, '1');
+  localStorage.setItem('access_token', setup.tokens[state.person]);
+  localStorage.setItem('user_type', 'personal');
+  localStorage.setItem('noetia_lang', state.lang);
+  localStorage.setItem('noetia_consent', JSON.stringify({ version: '1.0', analytics: false, marketing: false, timestamp: 0 }));
+}
+function choice(box, key, options) {
+  const draw = () => box.replaceChildren(...options.map(([v, name]) => {
+    const b = el('button', { textContent: name, onclick: () => { state[key] = v; signIn(); draw(); } });
+    b.setAttribute('aria-pressed', String(state[key] === v)); return b;
+  }));
+  draw();
+}
+const openLink = (id) => { const b = setup.books.find((x) => x.id === id); return el('a', { className: 'open', href: `/reader/${id}`, target: '_blank', rel: 'noopener', textContent: `Open ${b.title.split(' · ')[0]}`, onclick: signIn }); };
+
+let timer;
+function save() {
+  count(); $('saved').textContent = 'Saving…'; clearTimeout(timer);
+  timer = setTimeout(() => post('/demo/record', record).then((r) => { $('saved').textContent = `Saved ${new Date(r.savedAt).toLocaleTimeString()}`; }, () => { $('saved').textContent = 'NOT SAVED. Is the demonstration still running?'; }), 500);
+}
+function count() {
+  const all = setup.tests.groups.flatMap((g) => g.tests); const is = (v) => all.filter((t) => record.results[t.id]?.result === v).length;
+  $('count').textContent = `${is('pass')} pass · ${is('fail')} fail · ${is('na')} not applicable · ${all.filter((t) => !record.results[t.id]?.result).length} to do`;
+}
+function card(t) {
+  const r = () => (record.results[t.id] ??= {});
+  const field = (key, name, tag = 'textarea') => { const i = el(tag, { value: r()[key] ?? '', oninput: () => { r()[key] = i.value; save(); } }); if (tag === 'textarea') i.rows = 2; return el('label', { textContent: name }, i); };
+  const severity = el('select', { onchange: () => { r().severity = severity.value; save(); } }, ...[['', '–'], ['blocking', 'Blocking: I cannot accept the reader with this'], ['important', 'Important: should be fixed soon'], ['minor', 'Minor']].map(([v, n]) => el('option', { value: v, textContent: n })));
+  severity.value = r().severity ?? '';
+  const onFail = el('div', { className: 'two' }, el('label', { textContent: 'Severity' }, severity), field('steps', 'Steps to reproduce, if different from above'));
+  const buttons = el('span', { className: 'row' });
+  const draw = () => {
+    buttons.replaceChildren(...[['pass', 'Pass'], ['fail', 'Fail'], ['na', 'Not applicable']].map(([v, n]) => {
+      const b = el('button', { textContent: n, className: v, onclick: () => { r().result = r().result === v ? undefined : v; draw(); save(); } });
+      b.setAttribute('aria-pressed', String(r().result === v)); return b;
+    }));
+    onFail.hidden = r().result !== 'fail'; onFail.style.display = onFail.hidden ? 'none' : '';
+  };
+  draw();
+  return el('div', { className: 'card' },
+    el('div', { className: 'row', style: 'justify-content:space-between' }, el('h3', { textContent: `${t.id} · ${t.title}` }), ...(t.book ? [openLink(t.book)] : [])),
+    el('div', { className: 'two' }, el('div', {}, el('p', { className: 'soft', textContent: 'What to do' }), el('ol', {}, ...t.steps.map((s) => el('li', { textContent: s })))),
+      el('div', {}, el('p', { className: 'soft', textContent: 'What should happen' }), el('ul', {}, ...t.expect.map((s) => el('li', { textContent: s }))))),
+    ...(t.known ? [el('p', { className: 'card note', textContent: `Known problem ${t.known}` })] : []),
+    buttons, el('div', { className: 'two' }, field('actual', 'What happened, and your observations'), field('shot', 'Screenshot or recording (file name)', 'input')), onFail);
+}
+async function refresh() {
+  try {
+    const s = await get('/demo/state');
+    $('places').replaceChildren(el('tr', {}, ...['Person', 'Book', 'Phrase', 'Text', 'Saves'].map((h) => el('th', { textContent: h }))),
+      ...(s.places.length ? s.places.map((p) => el('tr', {}, ...[p.person, p.title, p.number, p.text, p.saves].map((v) => el('td', { textContent: v })))) : [el('tr', {}, el('td', { colSpan: 5, textContent: 'Nothing saved yet.' }))]));
+    $('net').textContent = s.blocked ? `⚠ ${s.blocked} attempts to connect elsewhere were refused. Please report this.` : 'No attempt to connect to anything outside this demonstration.';
+  } catch { $('net').textContent = '⚠ The demonstration is not running.'; }
+}
+(async () => {
+  setup = await get('/demo/setup'); signIn();
+  record = { ...record, ...(await get('/demo/record')) }; record.results ??= {};
+  const b = setup.build;
+  $('which').textContent = `Source ${b.sha} · build ${b.buildId}`;
+  $('status').textContent = b.status === 'reviewed' ? 'This is the reviewed version. Passing these tests is your decision alone, and is not a production qualification.'
+    : 'PREVIEW. Product Architecture has not reviewed this version yet, so it is not ready for acceptance testing. You can look around; please record acceptance only on the reviewed version.';
+  choice($('person'), 'person', [['1', 'Person 1'], ['2', 'Person 2']]); choice($('lang'), 'lang', [['es', 'Español'], ['en', 'English']]);
+  $('books').replaceChildren(...setup.books.map((x) => el('tr', {}, el('td', {}, el('strong', { textContent: x.title }), el('br'), el('span', { className: 'soft', textContent: x.about + (x.seconds ? ` ${Math.floor(x.seconds / 60)} min ${Math.round(x.seconds % 60)} s.` : '') })), el('td', { style: 'text-align:right' }, openLink(x.id)))));
+  for (const k of ['tester', 'overall']) { $(k).value = record[k] ?? ''; $(k).oninput = () => { record[k] = $(k).value; save(); }; }
+  $('tests').replaceChildren(...setup.tests.groups.flatMap((g) => [el('h2', { textContent: g.name }), ...(g.intro ? [el('p', { className: 'soft', textContent: g.intro })] : []), ...g.tests.map(card)]));
+  $('reset').onclick = async () => { await post('/demo/reset', {}); refresh(); };
+  count(); refresh(); setInterval(refresh, 2000);
+})();
+</script>
+</html>

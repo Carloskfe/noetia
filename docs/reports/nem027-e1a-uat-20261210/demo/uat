@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# NEM-027 E-1A-UAT: the local reader demonstration. Run ./uat without arguments for help.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+H="${NOETIA_UAT_HOME:-$HOME/noetia-uat}"; RUN="$H/run"; PIDFILE="$RUN/server.pid"; LOG="$RUN/server.log"; BLOCKED="$RUN/blocked.log"
+URL=http://localhost:3900/demo
+say() { printf '%s\n' "$*"; }
+ok() { printf '  OK    %s\n' "$*"; }
+bad() { printf '  STOP  %s\n' "$*"; FAILED=1; }
+FAILED=0
+# Only a process that is really this demonstration counts, never a number another program took over.
+pid() { local p; p="$(cat "$PIDFILE" 2>/dev/null)" || return 1; [ -r "/proc/$p/cmdline" ] && tr '\0' ' ' < "/proc/$p/cmdline" | grep -qF "$HERE/server.mjs" && echo "$p"; }
+pids() { local p; p="$(pid)" || return 1; echo "$p"; pgrep -P "$p" || true; }
+field() { python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$H/app/build.json" "$1"; }
+digest() { (cd "$H/app" && find . -type f ! -name build.json ! -path './services/web/.next/cache/*' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1); }
+listening() { ss -Hltn | awk '{print $4}' | grep -E ':(3900|3901)$' || true; }
+
+case "${1:-help}" in
+check) # before starting
+  say "Checking this computer"
+  node -e 'process.exit(+process.versions.node.split(".")[0]>=20?0:1)' 2>/dev/null && ok "Node.js $(node -v)" || bad "Node.js 20 is needed"
+  [ -f "$H/app/build.json" ] && ok "the app is there: source $(field sha)" || bad "the app has not been prepared (./uat build)"
+  [ -f "$H/books/books.json" ] && ok "the test books are there" || bad "the test books are missing (./uat books)"
+  if [ -f "$H/app/build.json" ]; then
+    [ "$(field digest)" = "$(digest)" ] && ok "the app is unchanged since it was prepared" || bad "the files of the app were changed"
+    [ "$(field status)" = reviewed ] && ok "this version was reviewed by PA" || say "  NOTE  this version has NOT been reviewed by PA yet: look around, but do not record acceptance"
+  fi
+  if pid >/dev/null; then say "  NOTE  the demonstration is already running"; elif [ -z "$(listening)" ]; then ok "ports 3900 and 3901 are free"; else bad "another program uses port 3900 or 3901"; fi
+  FREE=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo); [ "$FREE" -ge 600 ] && ok "$FREE MB of memory available" || bad "only $FREE MB of memory available; close some programs (600 needed)"
+  [ $FAILED = 0 ] && say "Ready. Next: ~/noetia-uat/uat start" || exit 1 ;;
+start)
+  if pid >/dev/null; then say "It is already running: $URL"; exit 0; fi
+  "$0" check || exit 1
+  mkdir -p "$RUN" "$H/evidence"; chmod 700 "$H" "$RUN" "$H/evidence"; : > "$BLOCKED"
+  env -i PATH="$(dirname "$(command -v node)"):/usr/bin:/bin" HOME="$RUN" UAT_BLOCKED_LOG="$BLOCKED" \
+    setsid nohup node --require "$HERE/net-guard.cjs" "$HERE/server.mjs" "$H" > "$LOG" 2>&1 < /dev/null & echo $! > "$PIDFILE"
+  for _ in $(seq 60); do sleep 0.5; curl -fsS --max-time 5 -o /dev/null http://localhost:3900/login 2>/dev/null && { say "Started. Next: ~/noetia-uat/uat open"; exit 0; }; done
+  say "It did not start:"; tail -5 "$LOG"; "$0" stop; exit 1 ;;
+open) pid >/dev/null || { say "Start it first: ~/noetia-uat/uat start"; exit 1; }
+  say "Opening a private Firefox window. If nothing opens, open one yourself and go to: $URL"
+  (setsid firefox --private-window "$URL" >/dev/null 2>&1 &) ;;
+isolation) # while running
+  P="$(pids)" || { say "Start it first: ~/noetia-uat/uat start"; exit 1; }
+  say "Checking that the demonstration is on its own"
+  L="$(listening)"; [ "$(sort <<<"$L" | xargs)" = "127.0.0.1:3900 127.0.0.1:3901" ] && ok "it listens on this computer only ($(xargs <<<"$L"))" || bad "unexpected addresses: $L"
+  for a in $(hostname -I); do case "$a" in *:*) a="[$a]";; esac; if curl -s --max-time 2 -o /dev/null "http://$a:3900/demo"; then bad "it answers on $a"; else ok "it does not answer on $a"; fi; done
+  OUT=""; for p in $P; do OUT+="$(ss -Htnp state established 2>/dev/null | grep "pid=$p," | awk '{print $4}' | grep -vE '^(127\.0\.0\.1|\[::1\]|\[::ffff:127\.0\.0\.1\]):' || true)"; done
+  [ -z "$OUT" ] && ok "no connection to another computer" || bad "connections: $OUT"
+  [ ! -s "$BLOCKED" ] && ok "it never tried to connect elsewhere" || bad "refused attempts: $(cat "$BLOCKED")"
+  for p in $P; do N="$(tr '\0' '\n' < "/proc/$p/environ" | grep -iE '(SECRET|PASS|TOKEN|STRIPE|AWS|MINIO|DATABASE|SMTP|_KEY)' | cut -d= -f1 || true)"; [ -z "$N" ] && ok "process $p holds no key or password" || bad "process $p holds: $N"; done
+  [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3900/api/library)" = 401 ] && ok "the interface is the demonstration's own (it knows nobody without its made-up people)" || bad "unexpected answer from the interface"
+  curl -sI http://localhost:3900/login | grep -qi "content-security-policy: default-src 'self'" && ok "the browser is told to refuse every other address" || bad "the browser rule is missing"
+  W="$(grep -rlE "https?://(localhost:(3000|4000)|api\.noetia|staging\.noetia)" "$H/app/services/web/.next/static" || true)"; [ -z "$W" ] && ok "the app in the browser knows no production, staging or development interface" || bad "other addresses in: $W"
+  [ $FAILED = 0 ] && say "Isolated." || exit 1 ;;
+status) if P="$(pids)"; then say "Running: $URL"; ps -o pid,rss,etime,args -p "$(paste -sd, <<<"$P")" | cut -c1-110; else say "Not running."; fi; [ -d "$H" ] && du -sh "$H" ;;
+collect) # a single file, on this computer
+  [ -f "$H/evidence/uat-record.json" ] || { say "Nothing has been recorded yet."; exit 1; }
+  F="$H/uat-evidence-$(date +%Y%m%d-%H%M%S).tar.gz"
+  cp "$H/app/build.json" "$H/evidence/build.json"; ! pid >/dev/null || "$0" isolation > "$H/evidence/isolation.txt" || true
+  tar -czf "$F" -C "$H" evidence; chmod 600 "$F"
+  say "Your record:  $H/evidence/uat-record.md"; say "One file:     $F"; say "Nothing was sent anywhere." ;;
+stop)
+  if P="$(pid)"; then kill "$P"; for _ in $(seq 20); do pid >/dev/null || break; sleep 0.25; done; fi; rm -f "$PIDFILE"; "$0" confirm ;;
+confirm) if pid >/dev/null; then bad "still running"; elif [ -n "$(listening)" ]; then bad "something else uses port 3900 or 3901: $(listening | xargs)"; else ok "nothing of the demonstration is running"; fi; exit $FAILED ;;
+books) mkdir -p "$H"; chmod 700 "$H"; python3 -I "$HERE/make-books.py" "$H/books" ;;
+build) # ./uat build <worktree with its dependencies> <full commit id> <preview|reviewed>   (agent only)
+  W="$(cd "$2" && pwd)"; SHA="$3"; STATUS="$4"; cd "$W"
+  [ "$STATUS" = preview ] || [ "$STATUS" = reviewed ] || { say "preview or reviewed?"; exit 1; }
+  pid >/dev/null && { say "Stop it first"; exit 1; }
+  [ "$(git rev-parse HEAD)" = "$SHA" ] || { say "the worktree is not at $SHA"; exit 1; }
+  [ -z "$(git status --porcelain -- services/web)" ] || { say "services/web has local changes"; exit 1; }
+  ! ls services/web/.env* >/dev/null 2>&1 || { say "there is an .env file in services/web"; exit 1; }
+  cd services/web; rm -rf .next
+  env -i PATH="$PATH" HOME="$HOME" NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_API_URL=http://localhost:3900/api NEXT_PUBLIC_OAUTH_URL=http://localhost:3900/demo/not-available \
+    INTERNAL_API_URL=http://localhost:3900/api WEB_URL=http://localhost:3900 ./node_modules/.bin/next build
+  rm -rf "$H/app"; mkdir -p "$H"; cp -a .next/standalone "$H/app"; cp -a .next/static "$H/app/services/web/.next/static"; cp -a public "$H/app/services/web/public"
+  SHA="$SHA" STATUS="$STATUS" TREE="$(git rev-parse HEAD:services/web)" ID="$(cat .next/BUILD_ID)" DIGEST="$(digest)" python3 -I - "$H/app/build.json" <<'P'
+import json, os, sys, datetime
+e = os.environ
+json.dump({'sha': e['SHA'], 'webTree': e['TREE'], 'buildId': e['ID'], 'digest': e['DIGEST'], 'status': e['STATUS'], 'builtAt': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}, open(sys.argv[1], 'w'), indent=1)
+P
+  cat "$H/app/build.json"; echo ;;
+*) cat <<T
+The local demonstration of the Noetia reader
+
+  ~/noetia-uat/uat check       is this computer ready?
+  ~/noetia-uat/uat start       start it
+  ~/noetia-uat/uat open        open it in a private Firefox window ($URL)
+  ~/noetia-uat/uat isolation   is it separate from production and from everything else?
+  ~/noetia-uat/uat status      is it running, and how much memory does it use?
+  ~/noetia-uat/uat collect     put your test record into one file, on this computer
+  ~/noetia-uat/uat stop        stop it, and confirm that nothing is left running
+  ~/noetia-uat/uat confirm     only confirm that nothing is left running
+T
+;; esac
