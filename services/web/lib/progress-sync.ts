@@ -3,7 +3,8 @@
  * book for the whole page, so a reader that was just left and the one opened after it share one order.
  */
 import { apiFetch } from './api';
-import { accountOf, ProgressWriter } from './progress-writer';
+import { accountOf } from './account';
+import { ProgressWriter } from './progress-writer';
 
 const writers = new Map<string, ProgressWriter>();
 
@@ -30,7 +31,7 @@ function writerFor(account: string, bookId: string): ProgressWriter {
 }
 
 export interface ProgressSession {
-  /** False: nobody is signed in, or this reader has been closed. */
+  /** False: the account cannot be established, is no longer the one that opened this reader, or the reader is closed. */
   record: (phraseIndex: number, delayMs: number) => boolean;
   flush: () => void;
   flushBeforeExit: () => void;
@@ -38,6 +39,7 @@ export interface ProgressSession {
   close: () => void;
 }
 
+/** For the account signed in now. Another account gets nothing from this reader, and this reader nothing from it. */
 export function openProgress(bookId: string): ProgressSession {
   const account = currentAccount();
   const writer = account ? writerFor(account, bookId) : null;
@@ -46,7 +48,7 @@ export function openProgress(bookId: string): ProgressSession {
   if (open) window.addEventListener('online', retry);
   return {
     record: (phraseIndex, delayMs) => {
-      if (!open) return false;
+      if (!open || currentAccount() !== account) return false;
       writer?.record(phraseIndex, delayMs);
       return true;
     },

@@ -10,6 +10,9 @@ import type { CreateMedia, EligiblePosition, PlaybackBundle, PlaybackSnapshot, S
 import { effectiveMode, stepPosition } from './reader-playback';
 import { SeekController } from './seek-controller';
 
+/** What something outside the page may command. Refused while reading the text alone or on hold. */
+export type ExternalControls = Pick<SeekController, 'play' | 'pause' | 'requestTime' | 'skipTime'>;
+
 export interface ReaderPlaybackOptions {
   /** null: no audio, or audio not wanted yet. Nothing is created. */
   url: string | null;
@@ -25,8 +28,10 @@ export interface ReaderPlaybackOptions {
   onEligiblePosition: (position: EligiblePosition) => void;
   /** Qualification fixtures only: the production API cannot supply a reference with an identity. */
   restore?: SavedReference | null;
+  /** The user is being asked where to start. Until then nothing may begin to play. */
+  hold?: boolean;
   /** Platform extras, such as media keys. Returns its own cleanup. */
-  attach?: (controller: SeekController) => () => void;
+  attach?: (controls: ExternalControls) => () => void;
 }
 
 export interface ReaderPlayback {
@@ -48,7 +53,7 @@ const IDLE: PlaybackSnapshot = new SeekController({
   },
 }).snapshot();
 
-/** Reading with the text alone while audio goes on behind it: the audio must not move the reading place. */
+/** Whatever is confirmed while reading the text alone, such as a seek still landing, must not move the reading place. */
 const controllerMode = (mode: ReadingMode) => (mode === 'hybrid' ? 'hybrid' : 'audio-only');
 
 export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlayback {
@@ -59,6 +64,10 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
   /** The latest request made before the source was ready. Only one: a newer one replaces it. */
   const waiting = useRef<{ target: NavigationTarget; play: boolean } | null>(null);
   const [snapshot, setSnapshot] = useState<PlaybackSnapshot>(IDLE);
+  /** Reading the text alone pauses the audio (Q-I1-2), and it does not start again by itself. */
+  const silent = mode === 'text-only' || options.hold === true;
+  const silentNow = useRef(silent);
+  silentNow.current = silent;
 
   const goTo = useCallback((target: NavigationTarget, play: boolean) => {
     const c = controller.current;
@@ -95,7 +104,13 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
     controller.current = c;
     c.setRate(latest.current.rate);
     c.load(url, bundle, latest.current.restore ?? null);
-    const detach = latest.current.attach?.(c);
+    const refused = { accepted: false, reason: 'not_ready' } as const;
+    const detach = latest.current.attach?.({
+      play: () => { if (!silentNow.current) c.play(); },
+      pause: () => c.pause(),
+      requestTime: (...a) => (silentNow.current ? refused : c.requestTime(...a)),
+      skipTime: (...a) => (silentNow.current ? refused : c.skipTime(...a)),
+    });
     return () => {
       controller.current = null;
       waiting.current = null;
@@ -148,6 +163,15 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
       },
     };
   }, [goTo]);
+
+  useEffect(() => {
+    if (mode === 'text-only') waiting.current = null; // chosen before the audio was ready, and left behind
+  }, [mode]);
+
+  // Also when the system starts the engine by itself.
+  useEffect(() => {
+    if (silent && snapshot.wantsPlay) commands.pause();
+  }, [silent, snapshot.wantsPlay, commands]);
 
   return useMemo(() => ({ snapshot, goTo, ...commands }), [snapshot, goTo, commands]);
 }

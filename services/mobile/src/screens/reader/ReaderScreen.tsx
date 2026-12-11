@@ -21,7 +21,7 @@ import type { ReadingMode } from '../../lib/reader-navigation';
 import type { EligiblePosition } from '../../lib/playback/contracts';
 import { createExpoMedia, SoundLike } from '../../lib/playback/expo-av-adapter';
 import {
-  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPosition,
+  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPlaceUnconfirmed, textPosition,
 } from '../../lib/playback/reader-playback';
 import { useReaderPlayback } from '../../lib/playback/use-reader-playback';
 import { openProgress, ProgressSession } from '../../offline/progress-sync';
@@ -105,6 +105,8 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   const followStep = useRef(false);
   /** Where the user is reading: what the server has, then whatever is reached during this visit. */
   const place = useRef<ReadingPlace | null>(null);
+  /** A place was reached during this visit, so the one the text opened at no longer matters. */
+  const [reached, setReached] = useState(false);
 
   const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
   const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
@@ -127,6 +129,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   /** The one way to save a reading position. The order of the calls is the order of the user's intents. */
   const trackProgress = useCallback((phraseIndex: number) => {
     place.current = { index: phraseIndex, source: bundle };
+    setReached(true);
     progress.current?.record(phraseIndex, PROGRESS_DEBOUNCE);
   }, [bundle]);
 
@@ -544,6 +547,11 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
           </TouchableOpacity>
         </View>
       )}
+      {mode === 'text-only' && !entering && !reached && textPlaceUnconfirmed(phrases, place.current, bundle) && (
+        <View style={[styles.selectionBanner, styles.unconfirmed]}>
+          <Text style={[styles.selectionBannerText, styles.unconfirmedText]} accessibilityLiveRegion="polite">{t.reader.textPlaceUnconfirmed}</Text>
+        </View>
+      )}
       {selectionMode && (
         <View style={styles.selectionBanner}>
           <Text style={styles.selectionBannerText}>✎  {t.reader.selectionModeHint}</Text>
@@ -764,6 +772,8 @@ const styles = StyleSheet.create({
   headerBtnText:     { fontSize: 18, color: '#374151' },
   headerBtnTextActive: { color: '#fff' },
   selectionBanner:   { backgroundColor: '#EEF2FF', paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#C7D2FE' },
+  unconfirmed:       { backgroundColor: '#FEF3C7', borderBottomColor: '#FDE68A' },
+  unconfirmedText:   { color: '#92400E' },
   selectionBannerText: { fontSize: 13, color: '#4338CA', textAlign: 'center' },
   overlay:           { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
   sheet:             { backgroundColor: '#fff', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 24, paddingBottom: 40 },

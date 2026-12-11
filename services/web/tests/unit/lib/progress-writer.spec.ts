@@ -4,9 +4,9 @@
  */
 import * as fs from 'fs';
 import * as path from 'path';
-import { accountOf, ProgressIntent, ProgressWriter, SEND_LIMIT_MS } from '../../../lib/progress-writer';
+import { ProgressIntent, ProgressWriter, SEND_LIMIT_MS } from '../../../lib/progress-writer';
 import { createPhraseNavigator } from '../../../lib/phrase-navigation';
-import { assessPlace, historicalPlace, playbackBundle, textPosition } from '../../../lib/playback/reader-playback';
+import { assessPlace, historicalPlace, playbackBundle, textPlaceUnconfirmed, textPosition } from '../../../lib/playback/reader-playback';
 
 /** The legacy endpoint: last write wins, no order, no condition. */
 class LegacyServer {
@@ -224,21 +224,6 @@ describe('ProgressWriter', () => {
   });
 });
 
-describe('accountOf', () => {
-  const jwt = (payload: object) => `h.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.s`;
-  it('names the account, whatever token it has at the moment', () => {
-    expect(accountOf(jwt({ sub: 'user-1', iat: 1 }))).toBe('user-1');
-    expect(accountOf(jwt({ sub: 'user-1', iat: 2, email: 'ñandú@ejemplo.es' }))).toBe('user-1');
-    expect(accountOf(jwt({ sub: 'user-2' }))).toBe('user-2');
-  });
-  it.each([null, undefined, ''])('nobody: %s', (t) => expect(accountOf(t)).toBeNull());
-  it.each(['opaque', 'a.b.c', jwt({}), jwt({ sub: 7 })])('a token naming nobody stands for itself, without being shown', (t) => {
-    expect(accountOf(t)).toMatch(/^token-[a-z0-9]+$/);
-    expect(accountOf(t)).toBe(accountOf(t));
-    expect(accountOf(t)).not.toBe(accountOf(`${t}x`));
-  });
-});
-
 describe('what a saved place may be used for (PA-I1-01)', () => {
   const p = (index: number, startTime: number) => ({ index, type: 'text', startTime, endTime: startTime + 3 });
   const MAP = [p(0, 0), p(1, 3), { index: 2, type: 'heading', startTime: 0, endTime: 0 }];
@@ -265,6 +250,21 @@ describe('what a saved place may be used for (PA-I1-01)', () => {
     const place = historicalPlace({ id: 'r', phraseIndex: index });
     expect(assessPlace(nav, place, loaded)).toBe('invalid');
     expect(place?.index).toBe(index);
+  });
+
+  it.each([
+    ['an earlier place further on', { index: 1, identity: null }, true],
+    ['an earlier place with the identity of another list', { index: 1, identity: { ...D, phraseSet: 'OLD' } }, true],
+    ['an earlier place at the beginning', { index: 0, identity: null }, false],
+    ['an earlier place that names no phrase', { index: 9, identity: null }, false],
+    ['a place of this visit', { index: 1, source: loaded }, false],
+    ['no place', null, false],
+  ])('the text says it is unconfirmed (Q-R1-1): %s', (_n, place, said) => {
+    expect(textPlaceUnconfirmed(MAP, place as any, loaded)).toBe(said);
+  });
+
+  it('a place with the identity of this very list is confirmed', () => {
+    expect(textPlaceUnconfirmed(MAP, { index: 1, identity: { ...D } }, playbackBundle(nav, MAP, D))).toBe(false);
   });
 
   it('a place of this visit is trusted only in the very map it was reached in', () => {

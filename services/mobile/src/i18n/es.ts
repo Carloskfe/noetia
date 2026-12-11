@@ -101,6 +101,7 @@ export const es: MobileTranslations = {
     positionLost: 'El audio perdió su lugar en el texto. Puedes seguir escuchando o tocar una frase para sincronizar de nuevo.',
     playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
     placeNeedsReview: 'No podemos confirmar que aquí te quedaste exactamente. Revísalo o elige otra frase.',
+    textPlaceUnconfirmed: 'No podemos confirmar que aquí te quedaste exactamente.',
     playBlocked: 'Otra aplicación está usando el audio. Presiona reproducir cuando quieras seguir.',
   },
   fragments: {

@@ -8,6 +8,8 @@ export interface SimFaults {
   /** Seeks to these targets never complete. */
   stuckAt?: (target: number) => boolean;
   refusePlay?: boolean;
+  /** Play works, but the engine never says `playing`. */
+  silentResume?: boolean;
 }
 
 const STEP_MS = 50;
@@ -40,7 +42,7 @@ export class SimAudio {
     this.el.play = () => {
       if (SimAudio.faults.refusePlay) return Promise.reject(Object.assign(new Error('x'), { name: 'NotAllowedError' }));
       this.paused = false;
-      setTimeout(() => !this.paused && this.fire('playing'), 10);
+      setTimeout(() => !this.paused && !SimAudio.faults.silentResume && this.fire('playing'), 10);
       return Promise.resolve();
     };
     this.el.pause = () => {

@@ -24,8 +24,25 @@ const HAVE_FUTURE_DATA = 3;
 export function createWebMedia(createElement: () => HTMLAudioElement = () => new Audio()): CreateMedia {
   return (url, emit): MediaAdapter => {
     const el = createElement();
-    const listeners = EVENTS.map(([name, type]) => [name, () => emit(type)] as const);
     let released = false;
+    // WebKit may resume without a `playing` event, ever. Then movement says it, or nothing would be saved.
+    let announced = false;
+    let last: number | null = null;
+    const noticeMovement = () => {
+      if (announced || el.paused || el.seeking) return;
+      const moved = last !== null && el.currentTime > last;
+      last = el.currentTime;
+      if (!moved) return;
+      announced = true;
+      emit('playing');
+    };
+    const listeners = EVENTS.map(([name, type]) => [name, () => {
+      if (type === 'playing') announced = true;
+      if (type === 'paused' || type === 'ended') announced = false;
+      if (type === 'paused' || type === 'ended' || type === 'seeking') last = null;
+      if (type === 'observed') noticeMovement();
+      emit(type);
+    }] as const);
     return {
       start() {
         for (const [name, listener] of listeners) el.addEventListener(name, listener);

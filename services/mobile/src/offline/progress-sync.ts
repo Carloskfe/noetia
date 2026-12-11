@@ -1,12 +1,14 @@
 /**
  * Where the mobile reader and the reconnection replay send reading positions (NEM-027 E-1A-I1-R1).
- * One writer per account and book for the whole app, so both follow one order. A position is stored
- * before it is sent, and leaves the store only when the server has confirmed exactly that one.
+ * One writer per account and book for the whole app, so both go through one queue. A position is stored
+ * before it is sent, and leaves the store only when the server has confirmed exactly that one. What the
+ * server keeps in the end is not guaranteed: see ProgressWriter.
  */
 import { apiClient } from '../api/client';
-import { getToken } from '../auth/token-storage';
-import { accountOf, ProgressWriter } from '../lib/progress-writer';
-import { markProgressSynced, ReadingProgress, saveProgress } from './progress-storage';
+import { getToken, sessionGeneration } from '../auth/token-storage';
+import { accountOf } from '../lib/account';
+import { ProgressWriter } from '../lib/progress-writer';
+import { keepUnresolvedProgress, markProgressSynced, ReadingProgress, saveProgress } from './progress-storage';
 
 const writers = new Map<string, ProgressWriter>();
 
@@ -40,20 +42,30 @@ export interface ProgressSession {
   close: () => void;
 }
 
-/** For whoever is signed in now. A later change of account does not redirect this reader's positions. */
+let readers = 0;
+
+/**
+ * For the account signed in now. Once it signs out or is replaced, this reader records nothing more; what
+ * it had recorded stays with its account. Without an established account nothing is sent, and the latest
+ * position is kept apart.
+ */
 export function openProgress(bookId: string): ProgressSession {
-  const writer = getToken().then((token) => {
-    const account = accountOf(token);
-    return account ? writerFor(account, bookId) : null;
-  }).catch(() => null);
+  const generation = sessionGeneration();
+  const readerId = `${Date.now().toString(36)}-${(readers += 1)}`;
+  const mine = () => generation === sessionGeneration();
+  const account = getToken().then((token) => (mine() ? accountOf(token) : null)).catch(() => null);
   let open = true;
   return {
     record: (phraseIndex, delayMs) => {
-      if (open) void writer.then((w) => w?.record(phraseIndex, delayMs));
+      if (!open || !mine()) return;
+      void account.then((id) => {
+        if (id) writerFor(id, bookId).record(phraseIndex, delayMs);
+        else keepUnresolvedProgress({ readerId, bookId, phraseIndex, updatedAt: Date.now() }).catch(() => {});
+      });
     },
     close: () => {
       open = false;
-      void writer.then((w) => w?.flush());
+      void account.then((id) => (id ? writerFor(id, bookId).flush() : undefined));
     },
   };
 }

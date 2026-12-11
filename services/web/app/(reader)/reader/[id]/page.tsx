@@ -8,7 +8,7 @@ import { createPhraseNavigator, SavedIndexOutcome } from '@/lib/phrase-navigatio
 import { readingModeFor, TIME_SKIP_SECONDS, ReaderView } from '@/lib/reader-mode';
 import { EligiblePosition } from '@/lib/playback/contracts';
 import {
-  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPosition,
+  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPlaceUnconfirmed, textPosition,
 } from '@/lib/playback/reader-playback';
 import { useReaderPlayback } from '@/lib/playback/use-reader-playback';
 import { bindMediaSession, createWebMedia } from '@/lib/playback/web-media-adapter';
@@ -55,8 +55,6 @@ type Book = {
 
 type AudioBookmark = {
   phraseIndex: number;
-  /** False when narration had not begun, so there is no phrase to seek back to. */
-  narrated: boolean;
 };
 
 const createMedia = createWebMedia();
@@ -223,9 +221,13 @@ function BookReader({ bookId }: { bookId: string }) {
     if (progressRef.current?.record(phraseIndex, delayMs)) setPlace({ index: phraseIndex, source: bundle });
   }, [bundle]);
 
+  /** The last confirmed audio position of this visit, apart from the reading place (D-3). The server cannot store it. */
+  const heardRef = useRef<number | null>(null);
+
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio (text hidden, or no phrase) has nowhere to go.
   const handleEligiblePosition = useCallback((position: EligiblePosition) => {
+    heardRef.current = position.seconds;
     if (position.phraseIndex !== null && position.streams.includes('reading')) saveReadingPlace(position.phraseIndex, 2000);
   }, [saveReadingPlace]);
 
@@ -242,6 +244,8 @@ function BookReader({ bookId }: { bookId: string }) {
     const fresh: Book = await apiFetch(`/books/${bookId}`); // presigned URLs expire
     return (fresh.audioStreamUrl ?? fresh.audioFileUrl) as string;
   }, [bookId]);
+  // Coming from reading, the user says where to go on before anything plays (D-3, Q-M1-1).
+  const asking = showPlayConfirm || showAudioTutorial || tapToSyncActive;
   const playback = useReaderPlayback({
     url: audioUrl,
     bundle,
@@ -251,15 +255,21 @@ function BookReader({ bookId }: { bookId: string }) {
     skipSeconds: TIME_SKIP_SECONDS,
     createMedia,
     refreshUrl,
+    hold: asking,
     onEligiblePosition: handleEligiblePosition,
     attach: useCallback((c: Parameters<typeof bindMediaSession>[0]) => bindMediaSession(c, TIME_SKIP_SECONDS), []),
   });
   const { snapshot } = playback;
   const playing = snapshot.wantsPlay;
-  const activePhraseIndex = snapshot.highlight?.position ?? -1;
+  const narratedIndex = snapshot.highlight?.position ?? -1;
+  const activePhraseIndex = mode === 'reading' ? -1 : narratedIndex; // the text alone carries no highlight
   const currentTime = snapshot.pendingTarget ?? snapshot.enginePosition ?? 0;
 
-  useReadingHeartbeat(bookId ?? null, activePhraseIndex);
+  useReadingHeartbeat(bookId ?? null, narratedIndex);
+
+  useEffect(() => {
+    if (snapshot.state === 'ENDED') heardRef.current = null; // heard to the end: nothing to continue
+  }, [snapshot.state]);
 
   // ── Auto-scroll in Escucha Activa mode ────────────────────────────────────
 
@@ -326,6 +336,14 @@ function BookReader({ bookId }: { bookId: string }) {
     return true;
   }, [playback]);
 
+  /** The one way from reading to listening: the text stays, and the user is asked where to start. */
+  const openListening = useCallback(() => {
+    setPlayConfirmTargetMode('escucha-activa');
+    setMode('escucha-activa');
+    if (!hasSeenAudioTutorial()) setShowAudioTutorial(true);
+    else setShowPlayConfirm(true);
+  }, []);
+
   // FAB: dedicated to Modo Escucha Activa (text visible + audio highlighted).
   // In audio mode it brings the text back. In escucha-activa it toggles play/pause.
   const handleFabClick = useCallback(() => {
@@ -338,16 +356,17 @@ function BookReader({ bookId }: { bookId: string }) {
       setMode('escucha-activa');
       return;
     }
-    // Reading mode → open Escucha Activa + ask where to start
-    playback.pause();
-    setPlayConfirmTargetMode('escucha-activa');
-    setMode('escucha-activa');
-    if (!hasSeenAudioTutorial()) {
-      setShowAudioTutorial(true);
-    } else {
-      setShowPlayConfirm(true);
-    }
-  }, [mode, playback]);
+    openListening();
+  }, [mode, playback, openListening]);
+
+  const handleContinueListening = useCallback(() => {
+    setShowPlayConfirm(false);
+    const heard = heardRef.current;
+    // Usually the player still stands there: no need to move it.
+    const there = heard !== null && snapshot.eligibility.eligible && Math.abs((snapshot.estimate ?? -1) - heard) < 1;
+    if (heard !== null && !there) playback.scrub(heard);
+    playback.play();
+  }, [playback, snapshot]);
 
   const handlePlayFromProgress = useCallback(() => {
     setShowPlayConfirm(false);
@@ -370,6 +389,7 @@ function BookReader({ bookId }: { bookId: string }) {
   const handleTapToSync = useCallback((idx: number) => {
     // Nothing narrated to start from here: keep waiting for another tap (or Cancel).
     if (!goTo(navigator.resolveSelection(idx), true)) return;
+    setShowPlayConfirm(false);
     setTapToSyncActive(false);
     setMode('escucha-activa');
   }, [navigator, goTo]);
@@ -378,42 +398,42 @@ function BookReader({ bookId }: { bookId: string }) {
     playback.scrub(Number(e.target.value));
   }, [playback]);
 
+  /** Back to the text alone. The playback hook pauses the audio; a question or tap still open is void. */
+  const leaveListening = useCallback(() => {
+    // Positions arrive once per phrase; this is the exact one. An unconfirmed one does not count as heard.
+    if (snapshot.state !== 'ENDED' && snapshot.eligibility.eligible) heardRef.current = snapshot.estimate;
+    setShowPlayConfirm(false);
+    setTapToSyncActive(false);
+    setPendingJumpIndex(null);
+    setMode('reading');
+  }, [snapshot]);
+
   // Nav bar button: opens the audio experience. Defaults to Escucha Activa
   // (full text + moving highlight) — readers reported the old text-hidden
   // "Now Playing" default was disorienting ("shows only the active part, can't
   // come back"). The text-hidden player is still available via the "Solo audio"
   // toggle inside the Escucha Activa panel. From any audio mode → back to reading.
   const handleNavAudioButton = useCallback(() => {
-    if (mode === 'reading') {
-      playback.pause();
-      setPlayConfirmTargetMode('escucha-activa');
-      setMode('escucha-activa');
-      if (!hasSeenAudioTutorial()) {
-        setShowAudioTutorial(true);
-      } else {
-        setShowPlayConfirm(true);
-      }
-    } else {
-      setMode('reading');
-    }
-  }, [mode, playback]);
+    if (mode === 'reading') openListening();
+    else leaveListening();
+  }, [mode, openListening, leaveListening]);
 
   // ── Quote from audio ──────────────────────────────────────────────────────
 
   const handleQuoteFromAudio = useCallback(() => {
     playback.pause();
-    setAudioBookmark({ phraseIndex: Math.max(0, activePhraseIndex), narrated: activePhraseIndex >= 0 });
+    setAudioBookmark({ phraseIndex: Math.max(0, activePhraseIndex) });
     setShowQuoteChoice(true);
   }, [activePhraseIndex, playback]);
 
   const handleOpenInReading = useCallback(() => {
     setShowQuoteChoice(false);
-    setMode('reading'); // always go to reading so user can select text
+    leaveListening(); // always go to reading so user can select text
     const idx = audioBookmark?.phraseIndex ?? 0;
     setTimeout(() => {
       phraseRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 100);
-  }, [audioBookmark]);
+  }, [audioBookmark, leaveListening]);
 
   const handleBookmarkAndContinue = useCallback(() => {
     setShowQuoteChoice(false);
@@ -421,13 +441,9 @@ function BookReader({ bookId }: { bookId: string }) {
   }, [playback]);
 
   const handleResumeAudio = useCallback(() => {
-    if (!audioBookmark || !phrases.length) return;
-    setMode('escucha-activa');
     setAudioBookmark(null);
-    const moved = audioBookmark.narrated
-      && goTo(navigator.resolveSelection(audioBookmark.phraseIndex), true);
-    if (!moved) playback.play(); // resume where the audio was paused
-  }, [audioBookmark, phrases, navigator, goTo, playback]);
+    openListening(); // this too is a return from reading. Continuing is offered first
+  }, [openListening]);
 
   // ── Text selection handler ────────────────────────────────────────────────
 
@@ -459,7 +475,12 @@ function BookReader({ bookId }: { bookId: string }) {
   }, []);
 
   const handlePhraseClick = useCallback((idx: number) => {
-    if (tapToSyncActive) {
+    if (mode === 'reading') {
+      // The reader is here. The audio keeps its own place.
+      saveReadingPlace(phrases[idx].index, 1500);
+      return;
+    }
+    if (asking) { // a tap also answers the question
       handleTapToSync(idx);
       return;
     }
@@ -472,7 +493,7 @@ function BookReader({ bookId }: { bookId: string }) {
       return;
     }
     goTo(navigator.resolveSelection(idx), false);
-  }, [tapToSyncActive, handleTapToSync, navigator, playing, goTo]);
+  }, [mode, phrases, saveReadingPlace, asking, handleTapToSync, navigator, playing, goTo]);
 
   const handleConfirmJump = useCallback(() => {
     if (pendingJumpIndex !== null) {
@@ -485,8 +506,8 @@ function BookReader({ bookId }: { bookId: string }) {
 
   const handleStartSelection = useCallback((idx: number, e: React.MouseEvent) => {
     e.preventDefault();
-    goTo(navigator.resolveSelection(idx), false);
-  }, [navigator, goTo]);
+    if (mode !== 'reading' && !asking) goTo(navigator.resolveSelection(idx), false);
+  }, [mode, asking, navigator, goTo]);
 
   // ── Fragment CRUD callbacks ───────────────────────────────────────────────
 
@@ -591,8 +612,7 @@ function BookReader({ bookId }: { bookId: string }) {
   const placeOutcome = navigator.resolveSavedIndex(place?.index);
   const placeTarget = placeOutcome.kind === 'target' ? placeOutcome.target.position : null;
   const placeUnverified = placeStanding === 'unverified';
-  // With a place to check, playing must be a decision: from 0:00 it would soon replace that place.
-  const playAwaitsChoice = showPlayConfirm && placeUnverified;
+  const textUnconfirmed = mode === 'reading' && textPlaceUnconfirmed(phrases, place, bundle);
   const notice = noticeFor(snapshot);
   const noticeText = notice && {
     'no-sync': ta.noSyncWarning, 'position-lost': ta.positionLost, failed: ta.playbackFailed,
@@ -647,6 +667,13 @@ function BookReader({ bookId }: { bookId: string }) {
         onLayoutToggle={hasSync && mode === 'reading' ? () => setReadingLayout((l) => (l === 'paged' ? 'scroll' : 'paged')) : undefined}
       />
 
+      {/* The text stands at a place from an earlier visit. Gone once the user reaches a place in this one. */}
+      {textUnconfirmed && (
+        <p role="status" className="pointer-events-none fixed bottom-16 left-4 right-24 z-30 max-w-sm rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700 shadow-md">
+          {ta.textPlaceUnconfirmed}
+        </p>
+      )}
+
       {/* ── Tap-to-sync overlay instruction ─────────────────────────────── */}
       {tapToSyncActive && (
         <div className="fixed top-14 left-0 right-0 z-40 bg-blue-600 text-white px-4 py-2.5 flex items-center justify-between shadow-md">
@@ -655,7 +682,7 @@ function BookReader({ bookId }: { bookId: string }) {
             {ta.tapToSyncBanner}
           </span>
           <button
-            onClick={() => { setTapToSyncActive(false); setMode('reading'); }}
+            onClick={leaveListening}
             className="text-blue-200 hover:text-white text-xs underline ml-4"
           >
             {ta.cancel}
@@ -679,20 +706,20 @@ function BookReader({ bookId }: { bookId: string }) {
             {noticeText && <PlaybackNoticeBox text={noticeText} />}
             <div className="mb-5"><SpeedSelector speed={speed} onChange={setSpeed} /></div>
             <div className="flex items-center justify-center gap-5 mb-5">
-              <button onClick={() => playback.step(-1)}
+              <button onClick={() => playback.step(-1)} disabled={asking}
                 aria-label={ta.rewind10} className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition">
                 <ReplayIcon /><span className="text-[10px]">10s</span>
               </button>
-              <button onClick={playback.toggle} className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition" aria-label={playing ? ta.pause : ta.play}>
+              <button onClick={playback.toggle} disabled={asking} className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition" aria-label={playing ? ta.pause : ta.play}>
                 {playing ? <PauseIcon /> : <PlayIcon />}
               </button>
-              <button onClick={() => playback.step(1)}
+              <button onClick={() => playback.step(1)} disabled={asking}
                 aria-label={ta.forward10} className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition">
                 <ForwardIcon /><span className="text-[10px]">10s</span>
               </button>
             </div>
             <div className="mb-5">
-              <input type="range" min={0} max={effDuration || 0} value={currentTime} step={0.1} onChange={handleScrub} className="w-full accent-blue-600" />
+              <input type="range" min={0} max={effDuration || 0} value={currentTime} step={0.1} disabled={asking} onChange={handleScrub} className="w-full accent-blue-600" />
               <div className="flex justify-between text-xs text-gray-400 mt-1">
                 <span>{formatTimecode(currentTime, showHours)}</span><span>{formatTimecode(effDuration, showHours)}</span>
               </div>
@@ -808,6 +835,14 @@ function BookReader({ bookId }: { bookId: string }) {
                 {ta.whereToStartSub}
               </p>
               <div className="flex flex-col gap-2">
+                {heardRef.current !== null && (
+                  <button
+                    onClick={handleContinueListening}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white px-3 py-2.5 rounded-xl text-sm font-medium transition"
+                  >
+                    {ta.continueListening(formatTimecode(heardRef.current, showHours))}
+                  </button>
+                )}
                 {navigator.narratedPositions.length > 0 && playConfirmTargetMode === 'escucha-activa' && (
                   <button
                     onClick={handlePlayFromTap}
@@ -840,7 +875,7 @@ function BookReader({ bookId }: { bookId: string }) {
                   {ta.fromStart}
                 </button>
                 <button
-                  onClick={() => { setShowPlayConfirm(false); setMode('reading'); setTapToSyncActive(false); }}
+                  onClick={leaveListening}
                   className="text-gray-400 hover:text-gray-600 text-xs py-1 transition"
                 >
                   {ta.cancel}
@@ -899,7 +934,7 @@ function BookReader({ bookId }: { bookId: string }) {
                   <p className="text-xs text-gray-500 truncate">{book.author}</p>
                 </div>
                 <button
-                  onClick={() => setMode('reading')}
+                  onClick={leaveListening}
                   aria-label={ta.closePanel}
                   className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-200 transition ml-2"
                 >
@@ -916,7 +951,7 @@ function BookReader({ bookId }: { bookId: string }) {
               <div className="flex items-center justify-center gap-4 mb-4">
                 <button
                   onClick={() => playback.step(-1)}
-                  disabled={!transport.backward}
+                  disabled={asking || !transport.backward}
                   aria-label={transport.kind === 'phrase' ? ta.backTwoPhrases : ta.rewind10}
                   className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition disabled:opacity-30 disabled:pointer-events-none"
                 >
@@ -926,7 +961,7 @@ function BookReader({ bookId }: { bookId: string }) {
 
                 <button
                   onClick={playback.toggle}
-                  disabled={playAwaitsChoice}
+                  disabled={asking}
                   className="w-16 h-16 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-md transition disabled:opacity-30"
                   aria-label={playing ? ta.pause : ta.play}
                 >
@@ -935,7 +970,7 @@ function BookReader({ bookId }: { bookId: string }) {
 
                 <button
                   onClick={() => playback.step(1)}
-                  disabled={!transport.forward}
+                  disabled={asking || !transport.forward}
                   aria-label={transport.kind === 'phrase' ? ta.forwardTwoPhrases : ta.forward10}
                   className="flex flex-col items-center gap-0.5 text-gray-500 hover:text-blue-600 transition disabled:opacity-30 disabled:pointer-events-none"
                 >
@@ -951,7 +986,7 @@ function BookReader({ bookId }: { bookId: string }) {
                   max={effDuration || 0}
                   value={currentTime}
                   step={0.1}
-                  onChange={handleScrub}
+                  disabled={asking} onChange={handleScrub}
                   className="w-full accent-blue-600"
                 />
                 <div className="flex justify-between text-xs text-gray-400 mt-1">

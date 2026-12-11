@@ -99,6 +99,7 @@ export const en = {
     positionLost: 'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
     playbackFailed: 'Playback stopped. Press play to try again.',
     placeNeedsReview: "We can't confirm that this is exactly where you left off. Check it, or choose another phrase.",
+    textPlaceUnconfirmed: "We can't confirm that this is exactly where you left off.",
     playBlocked: "Another app is using the audio. Press play when you're ready.",
   },
   fragments: {

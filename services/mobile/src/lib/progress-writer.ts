@@ -5,12 +5,14 @@
  *   services/web/lib/progress-writer.ts
  *   services/mobile/src/lib/progress-writer.ts
  *
- * The endpoint keeps whatever reaches it last. So only one request is under way at a time, and the
- * latest intent of the user is sent next. "Latest" means recorded last: moving backward is as
+ * The endpoint keeps whatever it processes last. So a newer position waits for the request before it,
+ * and the latest intent of the user is sent next. "Latest" means recorded last: moving backward is as
  * legitimate as moving forward, and neither the phrase index nor a clock is compared.
  *
- * This orders what one running app sends. It cannot order other devices, other tabs, or a request
- * that failed here but reaches the server later.
+ * THIS IS BEST EFFORT, NOT A GUARANTEE OF THE FINAL VALUE (E-1A-R2, PA-R1-02). Two requests can be at the
+ * server together: after SEND_LIMIT_MS without an answer, and when the page closes during a request. A
+ * request that timed out or failed here may still be processed, also after a newer one, and nobody is
+ * told. Other tabs and devices are not coordinated at all. Only protocol 2 (E-1B) can settle the order.
  */
 
 export interface ProgressIntent {
@@ -28,7 +30,7 @@ export interface ProgressWriterOptions {
   onConfirmed?: (intent: ProgressIntent) => void;
 }
 
-/** A request that never answers must not hold back newer positions for ever. */
+/** After this long the next request may start, although the server may still process this one. */
 export const SEND_LIMIT_MS = 15000;
 
 interface Entry extends ProgressIntent {
@@ -116,7 +118,7 @@ export class ProgressWriter {
 
   private onSent(entry: Entry): void {
     if (entry.order < this.confirmed) {
-      // Finished after a newer one, which it may have overwritten. Say the newer one again.
+      // Seen to finish after a newer one, which it may have overwritten. Say the newer one again: best effort.
       const latest = this.latest as Entry;
       this.confirmed = latest.order - 1;
       this.options.onPending?.(latest);
@@ -131,40 +133,4 @@ export class ProgressWriter {
     if (this.timer !== null) clearTimeout(this.timer);
     this.timer = null;
   }
-}
-
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-
-function decodeBase64Url(text: string): string {
-  let bits = 0;
-  let held = 0;
-  let out = '';
-  for (const c of text.replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '')) {
-    const v = ALPHABET.indexOf(c);
-    if (v < 0) throw new Error('not base64');
-    held = ((held << 6) | v) & 0xffff;
-    bits += 6;
-    if (bits >= 8) {
-      bits -= 8;
-      out += String.fromCharCode((held >> bits) & 0xff);
-    }
-  }
-  return out;
-}
-
-/**
- * Whose token this is. It survives token renewal. Not an authorization check: the server does that.
- * A token that names nobody stands for itself, as a digest, so the token is never stored in a key.
- */
-export function accountOf(token: string | null | undefined): string | null {
-  if (!token) return null;
-  try {
-    const { sub } = JSON.parse(decodeBase64Url(token.split('.')[1]));
-    if (typeof sub === 'string' && sub) return sub;
-  } catch {
-    // not a JWT
-  }
-  let digest = 5381;
-  for (let i = 0; i < token.length; i += 1) digest = ((digest * 33) ^ token.charCodeAt(i)) >>> 0;
-  return `token-${digest.toString(36)}`;
 }

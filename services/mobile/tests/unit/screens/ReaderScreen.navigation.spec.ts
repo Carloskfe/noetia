@@ -32,7 +32,7 @@ const mockSaveProgress = jest.fn().mockResolvedValue(undefined);
 const mockMarkSynced = jest.fn().mockResolvedValue(undefined);
 jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (p: any) => mockMarkSynced(p) }));
 let mockToken = '';
-jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken }));
+jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken, sessionGeneration: () => 0 }));
 const mockLoadChapter = jest.fn();
 jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: (...a: any[]) => mockLoadChapter(...a) }));
 
@@ -62,7 +62,7 @@ let ticking: ReturnType<typeof setInterval> | null = null;
 
 beforeEach(() => {
   jest.useFakeTimers();
-  mockToken = `visitor-${(visit += 1)}`; // writers outlive a reader: no test may inherit one
+  mockToken = `h.${Buffer.from(JSON.stringify({ sub: `00000000-0000-4000-8000-${String((visit += 1)).padStart(12, '0')}` })).toString('base64url')}.s`; // writers outlive a reader: no test may inherit one
   mockNative = new FakeNative(platform);
   mockNative.durationMillis = 30000;
   [mockScrollToIndex, mockPost, mockSaveProgress, mockMarkSynced].forEach((m) => m.mockClear());
@@ -441,6 +441,40 @@ describe('starting where the user was reading (PA-I1-01)', () => {
     expect(sheet().readingExcerpt).toBe('n9');
     expect(sheetText()).toContain(es.reader.placeNeedsReview);
   });
+
+  const said = () => textOf(host.tree).includes(es.reader.textPlaceUnconfirmed);
+
+  it.each(['a tap', 'scrolling by hand'])('the text says its place is not confirmed, until %s (Q-R1-1)', async (act) => {
+    await open(BOOK, { saved: 5 });
+    await wait(700);
+    expect(mockScrollToIndex.mock.calls.map(([a]) => a.index)).toEqual([5]);
+    list().props.onViewableItemsChanged({ viewableItems: [{ item: list().props.data[5] }] }); // scrolled there by itself
+    host.flush();
+    await wait(4000);
+    expect(said()).toBe(true);
+    expect(loads()).toHaveLength(0);
+    expect(posted()).toEqual([]);
+    select('hybrid');
+    expect(said()).toBe(false); // the question says it there
+    sheet().onCancel();
+    host.flush();
+    expect(said()).toBe(true);
+    if (act === 'a tap') tap(8);
+    else {
+      list().props.onScrollBeginDrag();
+      list().props.onViewableItemsChanged({ viewableItems: [{ item: list().props.data[8] }] });
+      host.flush();
+    }
+    expect(said()).toBe(false);
+    await wait(3100);
+    expect(posted()).toEqual([8]);
+  });
+
+  it.each([['at the beginning', { saved: 0 }], ['of a book never opened', { progress: { phraseIndex: 0 } }], ['that names no phrase here', { saved: 99 }]])(
+    'and says nothing for a place %s', async (_n, over) => {
+      await open(BOOK, over);
+      expect(said()).toBe(false);
+    });
 
   it('another book is another reader', () => {
     const { tree } = new HookHost(ReaderScreen as any, {});
@@ -956,7 +990,7 @@ it.each([0, 150, 300, 800])('a phone that is busy for %s ms when the audio lands
 });
 
 it('every new message exists in both languages and differs', () => {
-  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'playBlocked', 'seekFailed', 'downloadOutdated'] as const).forEach((k) => {
+  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'textPlaceUnconfirmed', 'playBlocked', 'seekFailed', 'downloadOutdated'] as const).forEach((k) => {
     expect(en.reader[k]).toBeTruthy();
     expect(es.reader[k]).toBeTruthy();
     expect(es.reader[k]).not.toBe(en.reader[k]);

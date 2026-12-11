@@ -178,6 +178,7 @@ export const en = {
       whereToStart: 'Where do we start?',
       whereToStartSub: 'Choose where to begin the audio.',
       tapWhereReading: "Tap where you're reading",
+      continueListening: (time: string) => `Continue listening · ${time}`,
       continueFromPhrase: (n: number) => `Continue from phrase ${n}`,
       startAtPhrase: (n: number) => `Start at phrase ${n}`,
       fromStart: 'From the beginning',
@@ -209,6 +210,7 @@ export const en = {
       playbackFailed: 'Playback stopped. Press play to try again.',
       placeNeedsReview:
         "We can't confirm that this is exactly where you left off. Read the phrase before you start there.",
+      textPlaceUnconfirmed: "We can't confirm that this is exactly where you left off.",
       play: 'Play',
       pause: 'Pause',
       closePanel: 'Close audio panel',

@@ -180,6 +180,7 @@ export const es: Translations = {
       whereToStart: '¿Dónde empezamos?',
       whereToStartSub: 'Elige desde dónde iniciar el audio.',
       tapWhereReading: 'Toca donde vas leyendo',
+      continueListening: (time: string) => `Continuar escuchando · ${time}`,
       continueFromPhrase: (n: number) => `Continuar desde frase ${n}`,
       startAtPhrase: (n: number) => `Empezar en la frase ${n}`,
       fromStart: 'Desde el principio',
@@ -211,6 +212,7 @@ export const es: Translations = {
       playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
       placeNeedsReview:
         'No podemos confirmar que aquí te quedaste exactamente. Lee la frase antes de empezar ahí.',
+      textPlaceUnconfirmed: 'No podemos confirmar que aquí te quedaste exactamente.',
       play: 'Reproducir',
       pause: 'Pausar',
       closePanel: 'Cerrar panel de audio',
