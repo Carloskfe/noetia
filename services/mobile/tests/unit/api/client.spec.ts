@@ -130,6 +130,28 @@ describe('apiClient silent token refresh on 401', () => {
   });
 });
 
+describe('a request that belongs to one account (NEM-027 PA-I1-03)', () => {
+  const jwt = (sub: string) => `h.${Buffer.from(JSON.stringify({ sub })).toString('base64url')}.s`;
+  const ANA = 'a0000000-0000-4000-8000-00000000000a';
+  const BEN = 'b0000000-0000-4000-8000-00000000000b';
+  beforeEach(async () => { await clearToken(); });
+
+  it('is sent while that account is signed in', async () => {
+    await saveToken(jwt(ANA));
+    mockOk({});
+    await apiClient.post('/books/b1/progress', { phraseIndex: 4 }, { account: ANA });
+    expect((global.fetch as jest.Mock).mock.calls[0][1].headers.Authorization).toBe(`Bearer ${jwt(ANA)}`);
+  });
+
+  it.each([['another account', jwt(BEN)], ['nobody', null], ['an unreadable session', 'not-a-token']])(
+    'is not sent at all when %s is signed in', async (_who, token) => {
+      if (token) await saveToken(token);
+      mockOk({});
+      await expect(apiClient.post('/books/b1/progress', { phraseIndex: 4 }, { account: ANA })).rejects.toThrow('account changed');
+      expect(global.fetch).not.toHaveBeenCalled();
+    });
+});
+
 describe('a renewal and the account it was for (NEM-027 E-1A-R2)', () => {
   const jwt = (sub: string, iat = 0) => `h.${Buffer.from(JSON.stringify({ sub, iat })).toString('base64url')}.s`;
   const ANA = 'a0000000-0000-4000-8000-00000000000a';
