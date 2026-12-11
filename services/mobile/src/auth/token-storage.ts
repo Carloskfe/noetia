@@ -19,6 +19,12 @@ import { accountOf } from '../lib/account';
 const SESSION_KEY = 'noetia_session';
 const RECORD_VERSION = 1;
 
+/**
+ * What the key holds when nobody is signed in (SEC-01-R2). The key is written, never removed, once this version has used it:
+ * an empty key means only that this version never ran here, and only then are an earlier version's keys read (PA-SEC-R1-02).
+ */
+const SIGNED_OUT = JSON.stringify({ v: RECORD_VERSION, state: 'signed-out' });
+
 /** Where earlier versions kept the session, in three keys. Read once to carry a coherent session over, then removed. */
 const LEGACY = {
   TOKEN: 'noetia_access_token',
@@ -38,6 +44,16 @@ interface SessionRecord {
 export interface SessionTokens {
   accessToken: string;
   refreshToken?: string;
+  /** The account as the server's answer names it, when it does. */
+  user?: object | null;
+}
+
+/** The server's answer names more than one account, or none. Nothing was stored, and the session before is unchanged. */
+export class InconsistentSessionError extends Error {
+  constructor() {
+    super('inconsistent session');
+    this.name = 'InconsistentSessionError';
+  }
 }
 
 /** A session as it was at one moment. It keeps its generation, so it can be told when it is over. */
@@ -70,35 +86,53 @@ const NOBODY = { accessToken: null, refreshToken: null, account: null };
 
 const text = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
 
-/** The stored record, if it is whole and says one thing. Anything else is no session. */
-function parse(raw: string | null): SessionRecord | null {
-  if (raw === null) return null;
+/**
+ * The ownership rule of a session (SEC-01-R2, PA-SEC-R1-01), the same at sign-in, renewal, in the stored record and when an
+ * earlier version's keys are carried over. The access token must name an account (its `sub`, a UUID); the server issues the
+ * refresh token as `<account>:<id>` (auth.controller.ts) and it must name the same one, or be absent; and if the server's
+ * answer names the account (`user.id`), that too. The account, or null: then it does not become a session.
+ * A consistency check of what the server issued, not authentication: the server decides who may do what.
+ */
+function ownerOf(accessToken: unknown, refreshToken: unknown, ...named: unknown[]): string | null {
+  const account = accountOf(typeof accessToken === 'string' ? accessToken : null);
+  if (account === null) return null;
+  if (refreshToken !== null && refreshToken !== undefined) {
+    const parts = typeof refreshToken === 'string' ? refreshToken.split(':') : [];
+    if (parts.length !== 2 || parts[0] !== account || !parts[1]) return null;
+  }
+  return named.every((n) => n === undefined || n === account) ? account : null;
+}
+
+type Stored = { kind: 'session'; record: SessionRecord } | { kind: 'signed-out' } | { kind: 'invalid' };
+
+/** What the key holds: a whole session that keeps the ownership rule, an explicit "nobody", or anything else. */
+function parse(raw: string): Stored {
   try {
-    const r = JSON.parse(raw) as Partial<SessionRecord>;
-    const ok = r !== null && typeof r === 'object' && r.v === RECORD_VERSION && text(r.accessToken)
-      && (r.refreshToken === null || text(r.refreshToken)) && (r.userType === null || text(r.userType))
-      && (r.account ?? null) === accountOf(r.accessToken);
-    return ok ? (r as SessionRecord) : null;
+    const r = JSON.parse(raw) as Partial<SessionRecord> & { state?: unknown };
+    if (r === null || typeof r !== 'object' || r.v !== RECORD_VERSION) return { kind: 'invalid' };
+    if (r.state === 'signed-out' && Object.keys(r).length === 2) return { kind: 'signed-out' };
+    const ok = text(r.accessToken) && (r.refreshToken === null || text(r.refreshToken)) && (r.userType === null || text(r.userType))
+      && text(r.account) && ownerOf(r.accessToken, r.refreshToken, r.account) === r.account;
+    return ok ? { kind: 'session', record: r as SessionRecord } : { kind: 'invalid' };
   } catch {
-    return null;
+    return { kind: 'invalid' };
   }
 }
 
 /**
- * A session kept by an earlier version, in three keys that may have been left half written. It is carried over only if
- * the refresh token belongs to the account of the access token: the server issues them as `<account>:<id>`. This is a
- * consistency check, nothing more. Otherwise there is no session, and the person signs in again.
+ * The first start of this version on a phone: a session kept by an earlier version, in three keys that may have been left half
+ * written, is carried over only if it keeps the ownership rule. Either way the key is then written (the session, or "nobody"):
+ * from that moment the earlier keys are never read again, whatever happens to them. If that write fails, nothing was carried
+ * over, and the next start tries again: the migration did not happen.
  */
 async function adoptLegacy(): Promise<SessionRecord | null> {
   const [accessToken, refreshToken, userType] = await Promise.all(Object.values(LEGACY).map((k) => AsyncStorage.getItem(k)));
-  if (accessToken === null && refreshToken === null && userType === null) return null;
-  const account = accountOf(accessToken);
-  const coherent = text(accessToken) && account !== null && (refreshToken === null || refreshToken.split(':')[0] === account);
-  const record: SessionRecord | null = coherent
-    ? { v: RECORD_VERSION, accessToken, refreshToken, userType: text(userType) ? userType : null, account }
+  const account = ownerOf(accessToken, refreshToken);
+  const record: SessionRecord | null = account !== null && text(accessToken)
+    ? { v: RECORD_VERSION, accessToken, refreshToken: refreshToken ?? null, userType: text(userType) ? userType : null, account }
     : null;
-  if (record) await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(record)); // the record first: a crash now leaves it
-  await removeLegacy();
+  await AsyncStorage.setItem(SESSION_KEY, record ? JSON.stringify(record) : SIGNED_OUT);
+  await removeLegacy().catch(() => {}); // left over: never read again
   return record;
 }
 
@@ -107,10 +141,12 @@ const removeLegacy = () => Promise.all(Object.values(LEGACY).map((k) => AsyncSto
 async function load(): Promise<SessionRecord | null> {
   const raw = await AsyncStorage.getItem(SESSION_KEY);
   if (raw === null) return adoptLegacy();
-  const record = parse(raw);
-  // Unreadable, or a token of one account beside the name of another: not used, and not kept. It holds credentials and nothing of the person's work.
-  if (record === null) await AsyncStorage.removeItem(SESSION_KEY).catch(() => {});
-  return record;
+  const stored = parse(raw);
+  if (stored.kind === 'session') return stored.record;
+  // Unreadable, or not one owner: not used, and replaced by "nobody". Never removed, so that no earlier session comes back.
+  // It holds credentials and nothing of the person's work. If the replacement fails it stays, unused.
+  if (stored.kind === 'invalid') await AsyncStorage.setItem(SESSION_KEY, SIGNED_OUT).catch(() => {});
+  return null;
 }
 
 async function read(): Promise<Session> {
@@ -124,12 +160,28 @@ async function read(): Promise<Session> {
 
 export const readSession = (): Promise<Session> => inTurn(read);
 
-/** Removes the session, all of it, also an earlier version's keys. A second try, after a failure, has less to do. */
+/**
+ * Forgets the session: the key says "nobody" (one write). If that write fails, the earlier version's keys are removed and then
+ * the key itself, in that order, so that an empty key never finds an earlier session to carry over. Rejects if neither way
+ * succeeded: the session may still be stored.
+ */
 async function erase(): Promise<void> {
-  const results = await Promise.allSettled([AsyncStorage.removeItem(SESSION_KEY), removeLegacy()]);
-  const failed = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
-  if (failed) throw failed.reason;
+  try {
+    await AsyncStorage.setItem(SESSION_KEY, SIGNED_OUT);
+  } catch (error) {
+    try {
+      await removeLegacy();
+      await AsyncStorage.removeItem(SESSION_KEY);
+    } catch {
+      throw error;
+    }
+    return;
+  }
+  await removeLegacy().catch(() => {}); // never read again once the key is written
 }
+
+/** The account the server's answer names: undefined if it names none, so that only a different one is a contradiction. */
+const userIdOf = (tokens: SessionTokens): unknown => (tokens.user && 'id' in tokens.user ? (tokens.user as { id: unknown }).id : undefined);
 
 const write = (record: SessionRecord) => AsyncStorage.setItem(SESSION_KEY, JSON.stringify(record));
 
@@ -140,12 +192,14 @@ const write = (record: SessionRecord) => AsyncStorage.setItem(SESSION_KEY, JSON.
 export function startSession(tokens: SessionTokens & { userType?: string | null }, attempt: number): Promise<boolean> {
   return inTurn(async () => {
     if (attempt !== generation) return false;
+    const account = ownerOf(tokens.accessToken, tokens.refreshToken, userIdOf(tokens));
+    if (account === null) throw new InconsistentSessionError(); // before anything changes: the session before stays as it was
     const mine = (generation += 1);
     // One write replaces the person before, whole. If it fails, the record before is still whole: it is removed.
     try {
       await write({
         v: RECORD_VERSION, accessToken: tokens.accessToken, refreshToken: tokens.refreshToken ?? null,
-        userType: tokens.userType ?? null, account: accountOf(tokens.accessToken),
+        userType: tokens.userType ?? null, account,
       });
       await removeLegacy().catch(() => {}); // an earlier version's, if any were left: never read once a record exists
     } catch (error) {
@@ -179,9 +233,10 @@ export function endSession(): Promise<Session> {
 export function renewSession(session: Session, tokens: SessionTokens): Promise<boolean> {
   return inTurn(async () => {
     if (session.generation !== generation || stored !== generation) return false;
-    if (session.account !== null && accountOf(tokens.accessToken) !== session.account) return false;
     const record = await load();
     if (record === null || record.accessToken !== session.accessToken) return false; // not the session it renews
+    // The renewed tokens keep the ownership rule, and belong to the account of the session they renew.
+    if (ownerOf(tokens.accessToken, tokens.refreshToken ?? record.refreshToken, userIdOf(tokens), record.account) === null) return false;
     // Both tokens in one write. The server has cancelled the old refresh token: if this write is lost, the next
     // renewal fails and the person signs in again. No mixture, and nothing of anybody else.
     await write({ ...record, accessToken: tokens.accessToken, refreshToken: tokens.refreshToken ?? record.refreshToken });

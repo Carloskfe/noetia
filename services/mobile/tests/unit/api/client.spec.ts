@@ -1,5 +1,8 @@
 import { apiClient } from '../../../src/api/client';
 import { endSession, readSession, sessionGeneration, startSession } from '../../../src/auth/token-storage';
+const jwt = (sub: string, n = 0) => `h.${Buffer.from(JSON.stringify({ sub, n })).toString('base64url')}.s`;
+const A = 'a0000000-0000-4000-8000-00000000000a';
+
 
 const mockOk = (body: unknown) => {
   global.fetch = jest.fn().mockResolvedValue({
@@ -97,16 +100,16 @@ describe('apiClient silent token refresh on 401', () => {
   beforeEach(async () => { await endSession(); });
 
   it('refreshes once and retries, de-duping concurrent 401s, and stores the rotated token', async () => {
-    await startSession({ accessToken: 'expired', refreshToken: 'refresh-1' }, sessionGeneration());
+    await startSession({ accessToken: jwt(A, 1), refreshToken: `${A}:1` }, sessionGeneration());
 
     let refreshCalls = 0;
     global.fetch = jest.fn((url: string, init?: any) => {
       if (typeof url === 'string' && url.includes('/auth/refresh')) {
         refreshCalls++;
-        return Promise.resolve({ ok: true, json: () => Promise.resolve({ accessToken: 'fresh', refreshToken: 'refresh-2' }) });
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ accessToken: jwt(A, 2), refreshToken: `${A}:2` }) });
       }
       // Protected endpoint: 401 with the stale token, 200 once refreshed.
-      if (init?.headers?.Authorization === 'Bearer fresh') {
+      if (init?.headers?.Authorization === `Bearer ${jwt(A, 2)}`) {
         return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: 1 }) });
       }
       return Promise.resolve({ ok: false, status: 401, json: () => Promise.resolve({}) });
@@ -116,11 +119,11 @@ describe('apiClient silent token refresh on 401', () => {
 
     expect(refreshCalls).toBe(1);                        // one shared refresh
     results.forEach((r) => expect(r).toEqual({ ok: 1 })); // all retried OK
-    expect((await readSession()).refreshToken).toBe('refresh-2');    // rotated token persisted
+    expect((await readSession()).refreshToken).toBe(`${A}:2`);    // rotated token persisted
   });
 
   it('rejects with 401 when there is no stored refresh token (no retry)', async () => {
-    await startSession({ accessToken: 'expired' }, sessionGeneration()); // no refresh token
+    await startSession({ accessToken: jwt(A, 1) }, sessionGeneration()); // no refresh token
     global.fetch = jest.fn().mockResolvedValue({
       ok: false, status: 401, json: () => Promise.resolve({ message: 'nope' }),
     } as unknown as Response);

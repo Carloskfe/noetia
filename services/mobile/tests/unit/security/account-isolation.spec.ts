@@ -182,8 +182,9 @@ describe('what has no owner (SEC-01-A)', () => {
   });
 
   it.each([['opaque', 'opaque'], ['without a subject', jwt(undefined)], ['with a name for a subject', jwt('ana')]])(
-    '(11) a session whose token is %s owns nothing, and no name is derived from it', async (_n, accessToken) => {
-      expect(await app.startSession({ accessToken, refreshToken: 'r' }, app.sessionGeneration())).toBe(true);
+    '(11, SEC-01-R2) a sign-in whose token is %s does not become a session; what is kept meanwhile owns nothing', async (_n, accessToken) => {
+      await expect(app.startSession({ accessToken, refreshToken: 'r' }, app.sessionGeneration())).rejects.toThrow('inconsistent session');
+      expect(String(phone.store.noetia_session ?? '')).not.toContain(accessToken);
       const owner = app.openOwner();
       expect(await owner.account).toBeNull();
       await app.keepUnownedFragment(note('de nadie'));

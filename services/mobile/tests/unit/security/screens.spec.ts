@@ -118,7 +118,7 @@ describe('signing out', () => {
     const account = mount(load('screens/account/AccountScreen').AccountScreen, {}); await until(account);
     const { es } = load('i18n/es');
     elements(account.tree).find((e) => e.props.accessibilityLabel === es.account.logout)!.props.onPress();
-    phone.failing = (s) => s.startsWith('remove');
+    phone.failing = (s) => s === 'set noetia_session' || s.startsWith('remove');
     mockAlert.mock.calls[0][2][1].onPress(); await until(account);
     expect(left).not.toHaveBeenCalled();
     expect(mockAlert).toHaveBeenLastCalledWith(es.account.logout, es.account.logoutFailed);
@@ -245,7 +245,9 @@ describe('the reader', () => {
   });
 
   it('(11) without an account: kept apart, sent by nobody later', async () => {
-    await app.startSession({ accessToken: 'opaque' }, app.sessionGeneration());
+    // SEC-01-R2: a token that names no account is no session any more; reading while nobody is signed in is the case left.
+    const real = (phone as any).answer.bind(phone); // the book itself, as a public page would give it
+    (phone as any).answer = (m: string, p: string, t: string, b: any, reply: any) => (m === 'GET' && p === '/books/b1' ? reply(200, { audioStreamUrl: null }) : real(m, p, t, b, reply));
     const h = await open(); await choose(h, 1); save(h); await until(h);
     jest.useFakeTimers(); row(h, 0).onPress(); await jest.advanceTimersByTimeAsync(3000); await settle();
     expect(phone.store.noetia_unowned_fragments).toContain('dos');

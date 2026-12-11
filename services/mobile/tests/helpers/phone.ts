@@ -120,7 +120,7 @@ export class Phone {
 
   /** The session as stored: one record (SEC-01-R1). */
   record(): { accessToken: string; refreshToken: string | null; userType: string | null; account: string | null } | null {
-    try { return JSON.parse(this.store.noetia_session ?? 'null'); } catch { return null; }
+    try { const r = JSON.parse(this.store.noetia_session ?? 'null'); return r && 'accessToken' in r ? r : null; } catch { return null; } // "nobody" is no record
   }
   tokens() { const r = this.record(); return { access: r?.accessToken ?? null, refresh: r?.refreshToken ?? null }; }
   /** Everything stored, as one text: to prove that something is nowhere. */

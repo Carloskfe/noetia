@@ -28,7 +28,7 @@ async function exchange(refreshToken: string): Promise<SessionTokens | null> {
   });
   if (!res.ok) return null;
   const data = (await res.json().catch(() => null)) as Partial<SessionTokens> | null;
-  return data?.accessToken ? { accessToken: data.accessToken, refreshToken: data.refreshToken } : null;
+  return data?.accessToken ? { accessToken: data.accessToken, refreshToken: data.refreshToken, user: data.user } : null;
 }
 
 /**

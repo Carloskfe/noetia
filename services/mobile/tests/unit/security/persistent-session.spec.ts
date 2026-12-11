@@ -4,6 +4,8 @@
  */
 import { ANA, BEN, jwt, note, Phone, settle, who } from '../../helpers/phone';
 
+const SIGNED_OUT = '{"v":1,"state":"signed-out"}';
+
 let phone: Phone;
 let app: ReturnType<Phone['start']>;
 beforeEach(() => { phone = new Phone(); app = phone.start(); });
@@ -36,7 +38,9 @@ describe('signing in', () => {
 
   it('(2) killed while the one record is written: storage keeps its old value or its new one', async () => {
     await app.signIn(ANA);
-    await kill('set noetia_session', () => app.signOut().then(() => app.signIn(BEN))); await only(null);
+    await kill('set noetia_session', () => app.signOut().then(() => app.signIn(BEN))); // the sign-out's write of "nobody"
+    const now = (await app.readSession()).account;
+    expect([null, ANA]).toContain(now); await only(now);
   });
 
   it.each([[1], [2], [3]])('(2, 12) killed after %i finished storage step(s) of a replacement: never parts of two people', async (n) => {
@@ -62,7 +66,7 @@ describe('signing in', () => {
 
   it('(12) a replacement killed half way never leaves parts of two people', async () => {
     await app.signIn(ANA);
-    for (const step of ['POST /auth/login', 'answer POST /auth/login', 'set noetia_session', 'remove noetia_session']) {
+    for (const step of ['POST /auth/login', 'answer POST /auth/login', 'set noetia_session']) {
       await kill(step, () => app.signOut().then(() => app.signIn(BEN)));
       const now = (await app.readSession()).account;
       expect([null, ANA]).toContain(now); // A only if her sign-out had not been stored yet
@@ -75,7 +79,7 @@ describe('signing in', () => {
 describe('signing out', () => {
   it('(4) killed before the record was removed: still signed in, whole. The server was not told, and nothing was claimed', async () => {
     await app.signIn(ANA); const { refresh } = phone.tokens();
-    await kill('remove noetia_session', () => app.signOut());
+    await kill('set noetia_session', () => app.signOut());
     await only(ANA);
     expect(phone.refresh.has(refresh!)).toBe(true);
   });
@@ -91,7 +95,7 @@ describe('signing out', () => {
 
   it('(9) the removal fails: the person is told, the session stays whole, and a later try ends it', async () => {
     await app.signIn(ANA);
-    phone.failing = (s) => s === 'remove noetia_session';
+    phone.failing = (s) => s === 'set noetia_session' || s === 'remove noetia_session'; // neither way of forgetting works
     await expect(app.signOut()).rejects.toThrow('storage failed');
     restart(); await only(ANA); // after a restart: as before the failed sign-out, not half of it
     phone.failing = () => false;
@@ -135,10 +139,10 @@ describe('(10, 14) what is found after a restart', () => {
     ['no access token', record({ accessToken: '' })], ['a token of one account and the name of another', record({ account: BEN })],
     ['a token of another account than its name', record({ accessToken: jwt(BEN) })], ['a refresh token that is no text', record({ refreshToken: 7 })],
     ['a kind of user that is no text', record({ userType: {} })],
-  ])('%s: nobody is signed in, and the record is removed', async (_n, raw) => {
+  ])('%s: nobody is signed in, and the record is replaced by "nobody" (SEC-01-R2: never removed)', async (_n, raw) => {
     phone.store.noetia_session = raw; restart();
     await only(null);
-    expect(phone.store.noetia_session).toBeUndefined();
+    expect(phone.store.noetia_session).toBe(SIGNED_OUT);
   });
 });
 

@@ -72,7 +72,7 @@ describe('a renewal and a sign-out', () => {
 
   it('a phone that cannot forget the session says so, and the next try finishes it', async () => {
     await app.signIn(ANA);
-    phone.failing = (s) => s === 'remove noetia_session';
+    phone.failing = (s) => s === 'set noetia_session' || s === 'remove noetia_session';
     await expect(app.signOut()).rejects.toThrow('storage failed');
     expect(await signedIn()).toBeNull(); // nothing works with it any more
     await expect(app.api.post('/fragments', { text: 'x' }, { account: ANA })).rejects.toMatchObject({ code: 'SESSION_CHANGED' });
