@@ -236,7 +236,6 @@ function BookReader({ bookId }: { bookId: string }) {
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio (text hidden, or no phrase) has nowhere to go.
   const handleEligiblePosition = useCallback((position: EligiblePosition) => {
-    heardRef.current = position.seconds;
     if (position.phraseIndex !== null && position.streams.includes('reading')) saveReadingPlace(position.phraseIndex, 2000);
   }, [saveReadingPlace]);
 

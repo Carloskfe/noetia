@@ -121,6 +121,9 @@ describe('which phrase a page stands for (K-1)', () => {
     const { calls } = await at(plain);
     expect(calls.length).toBeGreaterThan(0);
     expect(calls.every(([, turned]) => !turned)).toBe(true);
+    await turn('ArrowRight', 0);
+    await turn('ArrowLeft', 0);
+    expect(calls.at(-1)).toEqual([0, true]);
     calls.length = 0;
     await turn('ArrowLeft', 0); // already on the first page
     Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => 500 });
