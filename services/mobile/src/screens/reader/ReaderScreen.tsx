@@ -143,7 +143,6 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio has nowhere to go.
   const handleEligiblePosition = useCallback((position: EligiblePosition) => {
-    heard.current = position.seconds;
     if (position.phraseIndex !== null && position.streams.includes('reading')) trackProgress(position.phraseIndex);
   }, [trackProgress]);
 
@@ -352,7 +351,6 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     // The last position really heard, or asked for and reached. A jump still under way is void (I-4).
     if (snapshot.state === 'ENDED') heard.current = null;
     else if (snapshot.legitimate !== null) heard.current = snapshot.legitimate;
-    start.current = null;
     followStep.current = false;
     setMode('text-only');
     // Back to the phrase being narrated. Audio alone has not moved the text.
