@@ -20,9 +20,11 @@ import { isModeAvailable, isSameText, StartChoice, startChoices, TIME_SKIP_SECON
 import type { ReadingMode } from '../../lib/reader-navigation';
 import type { EligiblePosition } from '../../lib/playback/contracts';
 import { createExpoMedia, SoundLike } from '../../lib/playback/expo-av-adapter';
-import { assessSavedPlace, controlsFor, noticeFor, playbackBundle } from '../../lib/playback/reader-playback';
+import {
+  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPosition,
+} from '../../lib/playback/reader-playback';
 import { useReaderPlayback } from '../../lib/playback/use-reader-playback';
-import { markProgressSynced, saveProgress } from '../../offline/progress-storage';
+import { openProgress, ProgressSession } from '../../offline/progress-sync';
 import { loadChapter } from '../../offline/book-storage';
 import type { LibraryStackParamList } from '../../navigation/types';
 
@@ -52,11 +54,6 @@ interface BookData {
 
 const audioAddress = (book: BookData | null) => book?.audioStreamUrl ?? book?.audioFileUrl ?? null;
 
-interface SavedProgress {
-  phraseIndex?: number;
-  updatedAt?: string;
-}
-
 const PROGRESS_DEBOUNCE = 3000;
 const VIEWABILITY = { itemVisiblePercentThreshold: 50 };
 /** Attempts to reach a phrase the list has not laid out yet. */
@@ -68,10 +65,14 @@ type Start = { target: NavigationTarget } | { seconds: number } | 'beginning';
 // The local expo-av typings cover only part of the installed class.
 const createMedia = createExpoMedia(() => new Audio.Sound() as unknown as SoundLike);
 
+/** Another book is another reader: nothing of the previous one, text, place or player, carries over. */
 export function ReaderScreen() {
-  const route = useRoute<Route>();
+  const { bookId, bookTitle } = useRoute<Route>().params;
+  return <BookReader key={bookId} bookId={bookId} bookTitle={bookTitle} />;
+}
+
+export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: string }) {
   const navigation = useNavigation<Nav>();
-  const { bookId, bookTitle } = route.params;
 
   const [phrases, setPhrases] = useState<SyncPhrase[]>([]);
   const [rawParagraphs, setRawParagraphs] = useState<string[]>([]);
@@ -84,7 +85,6 @@ export function ReaderScreen() {
   const picking = entering?.step === 'pick';
   const [downloadOutdated, setDownloadOutdated] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const [mapUpdatedAt, setMapUpdatedAt] = useState<string | null>(null);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [savedIndex, setSavedIndex] = useState(0);
@@ -98,14 +98,16 @@ export function ReaderScreen() {
   const [postingClub, setPostingClub]          = useState(false);
 
   const listRef = useRef<FlatList>(null);
-  const progressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savedPhraseIds = useRef<Set<number>>(new Set());
   const lastScrolledIndex = useRef(-1);
 
   // Set by a phrase step so the list follows it even while paused.
   const followStep = useRef(false);
-  /** Where the user is reading: the saved place, then whatever is saved during this visit. */
-  const place = useRef<{ index: number; savedAt: string | null }>({ index: 0, savedAt: null });
+  /** Where the user is reading: what the server has, then whatever is reached during this visit. */
+  const place = useRef<ReadingPlace | null>(null);
+
+  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
+  const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
 
   /**
    * The last confirmed audio position, apart from the reading place (D-3). It lasts for this visit
@@ -115,23 +117,18 @@ export function ReaderScreen() {
   const start = useRef<Start | null>(null);
 
   // ── Progress ──────────────────────────────────────────────────────────────
-  const latestWrite = useRef(0);
-  const trackProgress = useCallback((phraseIndex: number) => {
-    place.current = { index: phraseIndex, savedAt: 'this-visit' };
-    if (progressTimer.current) return; // it will save the latest place; short phrases must not postpone it for ever
-    progressTimer.current = setTimeout(() => {
-      progressTimer.current = null;
-      const { index } = place.current;
-      const write = ++latestWrite.current;
-      const stored = saveProgress({ bookId, chapterIndex: 0, phraseIndex: index, updatedAt: Date.now(), synced: false }).catch(() => {});
-      // Once the server has it, the offline queue must not send it again: after a later reconnection
-      // it would overwrite newer progress made on another device.
-      apiClient.post(`/books/${bookId}/progress`, { phraseIndex: index })
-        .then(() => stored)
-        .then(() => (write === latestWrite.current ? markProgressSynced(bookId) : undefined))
-        .catch(() => {});
-    }, PROGRESS_DEBOUNCE);
+  const progress = useRef<ProgressSession | null>(null);
+  useEffect(() => {
+    const session = openProgress(bookId);
+    progress.current = session;
+    return session.close;
   }, [bookId]);
+
+  /** The one way to save a reading position. The order of the calls is the order of the user's intents. */
+  const trackProgress = useCallback((phraseIndex: number) => {
+    place.current = { index: phraseIndex, source: bundle };
+    progress.current?.record(phraseIndex, PROGRESS_DEBOUNCE);
+  }, [bundle]);
 
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio has nowhere to go.
@@ -141,8 +138,6 @@ export function ReaderScreen() {
   }, [trackProgress]);
 
   // ── Playback ──────────────────────────────────────────────────────────────
-  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
-  const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
   const book = {
     hasText: phrases.length > 0 || rawParagraphs.length > 0,
     hasAudio: audioUrl !== null,
@@ -209,10 +204,13 @@ export function ReaderScreen() {
     scroll.current = { index: -1, viewPosition: 0, retries: 0 }; // the user's scroll wins
     scrolledByHand.current = followsReading.current;
   }).current;
+  // The list accepts one handler for its whole life, while the map a place belongs to may still arrive.
+  const track = useRef(trackProgress);
+  track.current = trackProgress;
   const handleViewable = useRef(({ viewableItems }: { viewableItems: Array<{ item: SyncPhrase }> }) => {
     if (!scrolledByHand.current || !followsReading.current) return;
     const first = viewableItems.find(({ item }) => item.type !== 'paragraph-break');
-    if (first) trackProgress(first.item.index);
+    if (first) track.current(first.item.index);
   }).current;
 
   // Auto-scroll to active phrase when audio is playing, or once after a phrase step
@@ -249,7 +247,7 @@ export function ReaderScreen() {
     async function loadAudioForCopy(copy: SyncPhrase[]) {
       const [data, map] = await Promise.all([
         apiClient.get<BookData>(`/books/${bookId}`).catch(() => null),
-        apiClient.get<{ phrases?: SyncPhrase[]; updatedAt?: string }>(`/books/${bookId}/sync-map`).catch(() => null),
+        apiClient.get<{ phrases?: SyncPhrase[] }>(`/books/${bookId}/sync-map`).catch(() => null),
       ]);
       const url = audioAddress(data);
       if (!url) return;
@@ -258,8 +256,13 @@ export function ReaderScreen() {
       // Other text: its times belong to other phrases. Without times there is no synchronization.
       setPhrases(same ? current : copy.map((p) => ({ ...p, startTime: 0, endTime: 0 })));
       setDownloadOutdated(current !== null && !same);
-      setMapUpdatedAt(map?.updatedAt ?? null);
       setAudioUrl(url);
+    }
+
+    // Opens the text at the saved place. The audio never goes there by itself, and nothing is written.
+    function showSavedPlace(list: SyncPhrase[], response: unknown) {
+      place.current = historicalPlace(response);
+      setSavedIndex(textPosition(list, place.current) ?? 0);
     }
 
     async function loadContent() {
@@ -269,25 +272,22 @@ export function ReaderScreen() {
         const copy = cached.phrases as SyncPhrase[];
         setPhrases(copy);
         void loadAudioForCopy(copy);
-        const progress = await apiClient.get<SavedProgress>(`/books/${bookId}/progress`).catch(() => null);
+        const saved = await apiClient.get(`/books/${bookId}/progress`).catch(() => null);
         const frags = await apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []);
-        setSavedIndex(progress?.phraseIndex ?? 0);
-        place.current = { index: progress?.phraseIndex ?? 0, savedAt: progress?.updatedAt ?? null };
+        showSavedPlace(copy, saved);
         savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
         return;
       }
 
       // Fetch from API
-      const [book, syncMap, progress, frags] = await Promise.all([
+      const [book, syncMap, saved, frags] = await Promise.all([
         apiClient.get<BookData>(`/books/${bookId}`),
-        apiClient.get<{ phrases?: SyncPhrase[]; updatedAt?: string }>(`/books/${bookId}/sync-map`).catch(() => null),
-        apiClient.get<SavedProgress>(`/books/${bookId}/progress`).catch(() => null),
+        apiClient.get<{ phrases?: SyncPhrase[] }>(`/books/${bookId}/sync-map`).catch(() => null),
+        apiClient.get(`/books/${bookId}/progress`).catch(() => null),
         apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []),
       ]);
 
-      setSavedIndex(progress?.phraseIndex ?? 0);
-      place.current = { index: progress?.phraseIndex ?? 0, savedAt: progress?.updatedAt ?? null };
-      setMapUpdatedAt(syncMap?.updatedAt ?? null);
+      showSavedPlace(syncMap?.phrases ?? [], saved);
       savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
 
       const url = audioAddress(book);
@@ -315,13 +315,14 @@ export function ReaderScreen() {
   // Opening a book shows the saved place.
   useEffect(() => {
     if (savedIndex <= 0 || phrases.length === 0 || scrolledByHand.current) return undefined;
-    const timer = setTimeout(() => scrollToPhrase(Math.min(savedIndex, phrases.length - 1), 0), 600);
+    const timer = setTimeout(() => scrollToPhrase(savedIndex, 0), 600);
     return () => clearTimeout(timer);
   }, [savedIndex, phrases, scrollToPhrase]);
 
   // ── Reading modes ─────────────────────────────────────────────────────────
-  const readingPlace = navigator.resolveSavedIndex(place.current.index);
-  const readingState = assessSavedPlace(navigator, place.current.index, place.current.savedAt, mapUpdatedAt);
+  const readingPlace = navigator.resolveSavedIndex(place.current?.index);
+  // A place from an earlier visit may mean another phrase by now: the question says so (PA-I1-01).
+  const readingState = assessPlace(navigator, place.current, bundle);
 
   const listen = useCallback((next: ReadingMode, from: Start | null) => {
     start.current = from;
@@ -592,7 +593,7 @@ export function ReaderScreen() {
         choices={startChoices(heard.current, readingState, book)}
         heardSeconds={heard.current}
         readingExcerpt={excerpt}
-        needsReview={readingState === 'review'}
+        needsReview={readingState === 'unverified'}
         onChoose={handleChooseStart}
         onCancel={() => setEntering(null)}
       />

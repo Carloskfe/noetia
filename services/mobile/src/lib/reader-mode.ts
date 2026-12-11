@@ -1,4 +1,4 @@
-import type { SavedPlace } from './playback/reader-playback';
+import type { PlaceStanding } from './playback/reader-playback';
 import type { ReadingMode } from './reader-navigation';
 
 /** Mobile time-skip interval. Web uses 10 s; the two are deliberately not unified. */
@@ -30,13 +30,13 @@ export type StartChoice = 'heard' | 'reading' | 'pick' | 'beginning';
 
 export function startChoices(
   heard: number | null,
-  /** 'none' and 'lost' also cover a place from which nothing narrated can be reached. */
-  reading: SavedPlace,
+  /** 'none' and 'invalid' also cover a place from which nothing narrated can be reached. */
+  reading: PlaceStanding,
   book: BookCapabilities,
 ): StartChoice[] {
   const choices: StartChoice[] = [];
   if (heard !== null) choices.push('heard');
-  if (book.hasSync && (reading === 'ready' || reading === 'review')) choices.push('reading');
+  if (book.hasSync && reading !== 'none' && reading !== 'invalid') choices.push('reading');
   if (book.hasSync && book.hasText) choices.push('pick');
   choices.push('beginning');
   return choices;

@@ -18,12 +18,11 @@ describe('mobile reading modes', () => {
 describe('startChoices', () => {
   const sync = book(true, true, true);
   it('always allows the beginning', () => expect(startChoices(null, 'none', book(true, true, false))).toEqual(['beginning']));
-  it('puts the last heard position first, also at 0', () => expect(startChoices(0, 'ready', sync)).toEqual(['heard', 'reading', 'pick', 'beginning']));
-  it('a place to review is offered, a lost one is not', () => {
-    expect(startChoices(null, 'review', sync)).toContain('reading');
-    expect(startChoices(null, 'lost', sync)).not.toContain('reading');
+  it('puts the last heard position first, also at 0', () => expect(startChoices(0, 'current', sync)).toEqual(['heard', 'reading', 'pick', 'beginning']));
+  it.each([['current', true], ['verified', true], ['unverified', true], ['invalid', false], ['none', false]] as const)('a place that is %s: offered = %s', (standing, offered) => {
+    expect(startChoices(null, standing, sync).includes('reading')).toBe(offered);
   });
-  it('phrases cannot be a start without synchronization', () => expect(startChoices(5, 'ready', book(true, true, false))).toEqual(['heard', 'beginning']));
+  it('phrases cannot be a start without synchronization', () => expect(startChoices(5, 'current', book(true, true, false))).toEqual(['heard', 'beginning']));
 });
 
 describe('isSameText', () => {

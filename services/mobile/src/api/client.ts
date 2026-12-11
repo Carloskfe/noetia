@@ -1,10 +1,17 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { saveToken, saveRefreshToken, getRefreshToken } from '../auth/token-storage';
+import { accountOf } from '../lib/progress-writer';
 
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000';
 
-async function buildHeaders(withBody = false): Promise<Record<string, string>> {
+interface RequestOptions {
+  /** Send only while this account is signed in. Checked on the very token that is sent, also after a renewal. */
+  account?: string;
+}
+
+async function buildHeaders(withBody = false, { account }: RequestOptions = {}): Promise<Record<string, string>> {
   const token = await AsyncStorage.getItem('noetia_access_token');
+  if (account !== undefined && accountOf(token) !== account) throw new Error('account changed');
   return {
     // Identifies this as a native client so the API returns the (rotating)
     // refresh token in the body instead of an httpOnly cookie.
@@ -53,11 +60,11 @@ async function handle<T>(res: Response): Promise<T> {
   return data as T;
 }
 
-async function request<T>(path: string, method: string, body?: unknown, withBody = false): Promise<T> {
+async function request<T>(path: string, method: string, body?: unknown, withBody = false, options?: RequestOptions): Promise<T> {
   const doFetch = async () =>
     fetch(`${BASE_URL}${path}`, {
       method,
-      headers: await buildHeaders(withBody),
+      headers: await buildHeaders(withBody, options),
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
 
@@ -75,8 +82,8 @@ export const apiClient = {
     return request<T>(path, 'GET');
   },
 
-  post<T = unknown>(path: string, body?: unknown): Promise<T> {
-    return request<T>(path, 'POST', body, true);
+  post<T = unknown>(path: string, body?: unknown, options?: RequestOptions): Promise<T> {
+    return request<T>(path, 'POST', body, true, options);
   },
 
   patch<T = unknown>(path: string, body: unknown): Promise<T> {

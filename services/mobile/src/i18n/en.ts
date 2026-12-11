@@ -98,7 +98,7 @@ export const en = {
     noSyncWarning: "This book doesn't have text-audio sync yet. The audio plays but phrases won't be highlighted.",
     positionLost: 'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
     playbackFailed: 'Playback stopped. Press play to try again.',
-    placeNeedsReview: 'This book changed since your last visit. Tap the phrase where you want to continue.',
+    placeNeedsReview: "We can't confirm that this is exactly where you left off. Check it, or choose another phrase.",
     playBlocked: "Another app is using the audio. Press play when you're ready.",
   },
   fragments: {

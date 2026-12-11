@@ -10,7 +10,7 @@ interface Props {
   heardSeconds: number | null;
   /** The phrase where the user is reading, so the choice names an actual place. */
   readingExcerpt: string | null;
-  /** The book changed since the reading place was saved. */
+  /** The reading place is from an earlier visit, or from another map: nobody can confirm it is this phrase. */
   needsReview: boolean;
   onChoose: (choice: StartChoice) => void;
   onCancel: () => void;

@@ -1,0 +1,7 @@
+Local only, one heavy job at a time. Nothing downloaded; existing dependencies, browser images and fixtures. Containers ran with --network none and 2 GiB.
+Whole reader: 2.3 to 3.1 min per engine. Four production builds of about 40 s. Controller: about 2 min per engine.
+Mutation check: about 75 min in all, of which 20 were lost to the endless loop named in mutation-check.txt.
+full jest suite: wall 32.61 s maxrss 1136292 KiB
+full jest suite: PASS tests/unit/screens/PaywallScreen.spec.ts
+full jest suite:   PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                                                                                                       
+full jest suite: wall 17.36 s maxrss 651684 KiB

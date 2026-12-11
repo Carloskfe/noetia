@@ -1,5 +1,5 @@
 /**
- * NEM-027 E-1A-I1 and E-1A-M1, SIMULATED mobile qualification: the real ReaderScreen, playback hook,
+ * NEM-027 E-1A-I1, I1-R1 and E-1A-M1, SIMULATED mobile qualification: the real ReaderScreen, playback hook,
  * controller, expo-av adapter, mode tabs, start sheet and player bar, over the installed expo-av Sound
  * class and a fake native module (expo-sound.ts). No device or emulator is involved.
  */
@@ -30,11 +30,13 @@ const mockPost = jest.fn();
 jest.mock('../../../src/api/client', () => ({ apiClient: { get: (u: string) => mockGet(u), post: (...a: any[]) => mockPost(...a), patch: jest.fn() } }));
 const mockSaveProgress = jest.fn().mockResolvedValue(undefined);
 const mockMarkSynced = jest.fn().mockResolvedValue(undefined);
-jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (id: string) => mockMarkSynced(id) }));
+jest.mock('../../../src/offline/progress-storage', () => ({ saveProgress: (p: any) => mockSaveProgress(p), markProgressSynced: (p: any) => mockMarkSynced(p) }));
+let mockToken = '';
+jest.mock('../../../src/auth/token-storage', () => ({ getToken: async () => mockToken }));
 const mockLoadChapter = jest.fn();
 jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: (...a: any[]) => mockLoadChapter(...a) }));
 
-import { ReaderScreen } from '../../../src/screens/reader/ReaderScreen';
+import { BookReader, ReaderScreen } from '../../../src/screens/reader/ReaderScreen';
 import { AudioPlayerBar } from '../../../src/components/AudioPlayerBar';
 import { ReadingModeTabs } from '../../../src/components/ReadingModeTabs';
 import { StartListeningSheet } from '../../../src/components/StartListeningSheet';
@@ -52,6 +54,7 @@ const br = (index: number) => ({ index, text: '', type: 'paragraph-break', start
 const BOOK = [u(0), h(1), n(2, 12, 15), n(3, 15, 18), u(4), n(5, 18, 21), br(6), h(7), n(8, 21, 24), n(9, 24, 27), n(10, 27, 30), h(11), u(12)];
 const ZERO = [h(0), n(1, 0, 3), n(2, 3, 6), n(3, 6, 9)];
 
+let visit = 0;
 describe.each(['android', 'ios'] as const)('simulated %s', (platform) => {
 let host: HookHost<any>;
 let mounted = false;
@@ -59,6 +62,7 @@ let ticking: ReturnType<typeof setInterval> | null = null;
 
 beforeEach(() => {
   jest.useFakeTimers();
+  mockToken = `visitor-${(visit += 1)}`; // writers outlive a reader: no test may inherit one
   mockNative = new FakeNative(platform);
   mockNative.durationMillis = 30000;
   [mockScrollToIndex, mockPost, mockSaveProgress, mockMarkSynced].forEach((m) => m.mockClear());
@@ -80,16 +84,17 @@ async function wait(ms: number) {
   }
 }
 
-interface Open { saved?: number; audio?: string | null; mapAt?: string; book?: object }
-async function open(phrases: any[] | null, { saved = 0, audio = 'https://x/a.mp3', mapAt = '2026-12-01T00:00:00Z', book = {} }: Open = {}) {
+interface Open { saved?: unknown; savedAt?: string | null; progress?: object; audio?: string | null; mapAt?: string; book?: object; late?: Promise<unknown> }
+async function open(phrases: any[] | null, { saved = 0, audio = 'https://x/a.mp3', mapAt = '2026-12-01T00:00:00Z', savedAt = '2026-12-02T00:00:00Z', book = {}, progress, late }: Open = {}) {
   mockGet.mockImplementation((url: string) => {
+    if (late && url.endsWith('/sync-map')) return late;
     if (url.endsWith('/sync-map')) return phrases ? Promise.resolve({ phrases, updatedAt: mapAt }) : Promise.reject(new Error('404'));
-    if (url.endsWith('/progress')) return Promise.resolve({ phraseIndex: saved, updatedAt: '2026-12-02T00:00:00Z' });
+    if (url.endsWith('/progress')) return Promise.resolve(progress ?? { id: 'p1', phraseIndex: saved, updatedAt: savedAt });
     if (url.endsWith('/fragments')) return Promise.resolve([]);
     return Promise.resolve({ audioStreamKey: 'books/raw-key.mp3', audioStreamUrl: audio, textFileUrl: 't.txt', ...book });
   });
   (global as any).fetch = jest.fn().mockResolvedValue({ text: () => Promise.resolve('one\n\ntwo') });
-  host = new HookHost(ReaderScreen as any, {});
+  host = new HookHost(BookReader as any, { bookId: 'b1', bookTitle: 'T' });
   mounted = true;
   await host.settle();
   if (list().ref) list().ref.current = { scrollToIndex: mockScrollToIndex, scrollToOffset: mockScrollToOffset };
@@ -337,34 +342,111 @@ describe('highlight', () => {
   });
 });
 
-describe('starting where the user is reading', () => {
+describe('starting where the user was reading (PA-I1-01)', () => {
   it.each([
-    ['narrated', BOOK, 5, [18]],
-    ['unmatched', BOOK, 4, [15]],
-    ['heading', BOOK, 7, [21]],
-    ['zero-second phrase reached from an unmatched one', [n(0, 0, 3), u(1), n(2, 3, 6)], 1, [0]],
-  ])('saved position: %s', async (_n, map, saved, want) => {
+    ['newer than the map, as a late write from an old map is', {}],
+    ['older than the map', { mapAt: '2026-12-03T00:00:00Z' }],
+    ['exactly as old as the map', { mapAt: '2026-12-02T00:00:00Z' }],
+    ['undated', { savedAt: null }],
+    ['with dates that are no dates', { savedAt: 'x', mapAt: 'y' }],
+  ])('a place from an earlier visit, %s, has to be checked by the user', async (_n, over) => {
+    await open(BOOK, { saved: 5, ...over });
+    select('hybrid');
+    await wait(5000);
+    expect(sheet().visible).toBe(true);
+    expect(sheetText()).toContain(es.reader.placeNeedsReview);
+    expect(sheetText()).toContain('n5'); // the phrase itself, to be read
+    expect(loads()).toHaveLength(0); // nothing can play: from 0:00 it would soon replace the place
+    expect(posted()).toEqual([]);
+  });
+
+  it.each([
+    ['narrated', BOOK, 5, 'n5', [18]],
+    ['unmatched', BOOK, 4, 'n3', [15]],
+    ['heading', BOOK, 7, 'n8', [21]],
+    ['zero-second phrase reached from an unmatched one', [n(0, 0, 3), u(1), n(2, 3, 6)], 1, 'n0', [0]],
+    ['phrase 0 itself', [n(0, 0, 3), n(1, 3, 6)], 0, 'n0', [0]],
+  ])('confirming a saved place starts at the phrase that was shown: %s', async (_n, map, saved, text, want) => {
     await open(map, { saved });
-    await listenFrom('reading');
+    select('hybrid');
+    expect(sheet().readingExcerpt).toBe(text);
+    choose('reading');
+    await wait(400);
     expect(seeks()).toEqual(want);
     expect(playing()).toBe(true);
   });
 
-  it.each([['past the end of the map', 99], ['with nothing narrated after it', 11], ['nothing saved', 0]])(
-    'is not offered: %s', async (_n, saved) => {
-      await open(BOOK, { saved });
-      select('hybrid');
-      expect(sheet().choices).toEqual(['pick', 'beginning']);
-    });
-
-  it('warns when the map changed after the place was saved, and moves nothing by itself', async () => {
-    await open(BOOK, { saved: 5, mapAt: '2026-12-03T00:00:00Z' });
+  it.each([
+    ['past the end of the map', BOOK, { saved: 99 }],
+    ['with nothing narrated after it', BOOK, { saved: 11 }],
+    ['not a number', BOOK, { saved: '5' }],
+    ['never saved', [n(0, 0, 3), n(1, 3, 6)], { progress: { phraseIndex: 0 } }],
+  ])('a place that is %s is not offered, and moves nothing', async (_n, map, over) => {
+    await open(map, over);
     select('hybrid');
-    await wait(5000);
-    expect(sheetText()).toContain(es.reader.placeNeedsReview);
-    expect(sheetText()).toContain('n5'); // the phrase itself, so the user can check it
-    expect(loads()).toHaveLength(0);
+    expect(sheet().choices).toEqual(['pick', 'beginning']);
+    expect(sheetText()).not.toContain(es.reader.placeNeedsReview);
+    await wait(700);
+    expect(mockScrollToIndex.mock.calls.every(([a]) => a.index === 11)).toBe(true); // never the nearest phrase
     expect(posted()).toEqual([]);
+  });
+
+  it('declining: by closing the question, by another phrase, or from the beginning', async () => {
+    await open(BOOK, { saved: 5 });
+    select('hybrid');
+    sheet().onCancel();
+    host.flush();
+    await wait(4000);
+    expect(posted()).toEqual([]);
+    select('hybrid');
+    expect(sheetText()).toContain(es.reader.placeNeedsReview); // still not confirmed
+    choose('pick');
+    tap(9);
+    await wait(400);
+    expect(seeks()).toEqual([24]);
+    leave();
+    mockNative.calls = [];
+    await open(BOOK, { saved: 5 });
+    await listenFrom('beginning');
+    expect(seeks()).toEqual([]);
+    expect(playing()).toBe(true);
+  });
+
+  it('a place of this visit is offered without a warning, whether tapped or reached by scrolling', async () => {
+    await open(BOOK, { saved: 3 });
+    tap(9);
+    select('hybrid');
+    expect(sheet().readingExcerpt).toBe('n9');
+    expect(sheetText()).not.toContain(es.reader.placeNeedsReview);
+    sheet().onCancel();
+    host.flush();
+    list().props.onScrollBeginDrag();
+    list().props.onViewableItemsChanged({ viewableItems: [{ item: list().props.data[5] }] });
+    select('hybrid');
+    expect(sheet().readingExcerpt).toBe('n5');
+    expect(sheetText()).not.toContain(es.reader.placeNeedsReview);
+    choose('reading');
+    await wait(400);
+    expect(seeks()).toEqual([18]);
+  });
+
+  it('a place reached in a map that was replaced since has to be checked', async () => {
+    let arrive: (m: unknown) => void = () => {};
+    mockLoadChapter.mockResolvedValue({ bookId: 'b1', chapterIndex: 0, phrases: BOOK });
+    await open(BOOK, { late: new Promise((r) => { arrive = r; }) });
+    tap(9); // while only the downloaded copy is there
+    arrive({ phrases: BOOK.map((p) => ({ ...p })) }); // equal, but another map
+    await wait(100);
+    select('hybrid');
+    expect(sheet().readingExcerpt).toBe('n9');
+    expect(sheetText()).toContain(es.reader.placeNeedsReview);
+  });
+
+  it('another book is another reader', () => {
+    const { tree } = new HookHost(ReaderScreen as any, {});
+    expect(tree.type).toBe(BookReader);
+    expect(tree.key).toBe('b1');
+    expect(tree.props).toEqual({ bookId: 'b1', bookTitle: 'T' });
   });
 });
 
@@ -401,7 +483,7 @@ describe('progress writes', () => {
     tap(3);
     await wait(3100);
     expect(mockSaveProgress).toHaveBeenCalledWith(expect.objectContaining({ phraseIndex: 3, synced: false }));
-    expect(mockMarkSynced).toHaveBeenCalledWith('b1');
+    expect(mockMarkSynced).toHaveBeenCalledWith({ account: expect.any(String), bookId: 'b1', intentId: mockSaveProgress.mock.calls[0][0].intentId });
   });
 
   it('a place the server did not get stays queued', async () => {
@@ -421,10 +503,35 @@ describe('progress writes', () => {
     await wait(3100);
     tap(5);
     await wait(3100);
+    expect(posted()).toEqual([3]); // one at a time
     answer();
     await wait(100);
-    expect(mockMarkSynced).not.toHaveBeenCalled();
+    const [first, second] = mockSaveProgress.mock.calls.map(([p]) => p);
+    expect(second.phraseIndex).toBe(5);
+    expect(mockMarkSynced.mock.calls.map(([p]) => p.intentId)).toEqual([first.intentId]);
   });
+
+  it('leaving sends the last confirmed place at once, and nothing later', async () => {
+    await open(BOOK);
+    await startAudio();
+    tap(9);
+    await wait(500);
+    expect(posted()).toEqual([]);
+    leave();
+    await jest.advanceTimersByTimeAsync(0);
+    expect(posted()).toEqual([9]);
+    await jest.advanceTimersByTimeAsync(20000);
+    expect(posted()).toEqual([9]);
+  });
+});
+
+it('the speed button names the rate', async () => {
+  await open(BOOK);
+  await startAudio();
+  const names = [];
+  for (let i = 0; i < 5; i++) { names.push(controls().speed.props.accessibilityLabel); press('speed'); await wait(50); }
+  expect(names).toEqual([1, 1.25, 1.5, 2, 0.75].map(es.reader.speed));
+  expect(seeks()).toEqual([]);
 });
 
 describe('reading modes (E-1A-M1)', () => {
@@ -772,7 +879,7 @@ describe('downloaded books', () => {
 describe('restrictions and interruptions', () => {
   it('a book the server refuses shows no text, no modes and no player', async () => {
     mockGet.mockRejectedValue(Object.assign(new Error('403'), { status: 403 }));
-    host = new HookHost(ReaderScreen as any, {});
+    host = new HookHost(BookReader as any, { bookId: 'b1', bookTitle: 'T' });
     mounted = true;
     await host.settle();
     expect(textOf(host.tree)).toContain(es.reader.errorBook);
@@ -783,7 +890,7 @@ describe('restrictions and interruptions', () => {
   it('a downloaded book the server now refuses offers no audio', async () => {
     mockLoadChapter.mockResolvedValue({ phrases: BOOK });
     mockGet.mockRejectedValue(Object.assign(new Error('403'), { status: 403 }));
-    host = new HookHost(ReaderScreen as any, {});
+    host = new HookHost(BookReader as any, { bookId: 'b1', bookTitle: 'T' });
     mounted = true;
     await host.settle();
     expect(list().props.data).toHaveLength(BOOK.length);

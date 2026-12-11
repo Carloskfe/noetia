@@ -100,7 +100,7 @@ export const es: MobileTranslations = {
     noSyncWarning: 'Este libro aún no tiene sincronización texto-audio. El audio se reproduce pero las frases no se resaltarán.',
     positionLost: 'El audio perdió su lugar en el texto. Puedes seguir escuchando o tocar una frase para sincronizar de nuevo.',
     playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
-    placeNeedsReview: 'Este libro cambió desde tu última visita. Toca la frase donde quieres continuar.',
+    placeNeedsReview: 'No podemos confirmar que aquí te quedaste exactamente. Revísalo o elige otra frase.',
     playBlocked: 'Otra aplicación está usando el audio. Presiona reproducir cuando quieras seguir.',
   },
   fragments: {

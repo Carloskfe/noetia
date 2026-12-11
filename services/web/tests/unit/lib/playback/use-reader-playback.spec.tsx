@@ -7,7 +7,7 @@ import { createRoot, Root } from 'react-dom/client';
 import { SimAudio } from '../../app/reader/sim-audio';
 import { createPhraseNavigator } from '../../../../lib/phrase-navigation';
 import type { BundleDescriptor, EligiblePosition, SavedReference } from '../../../../lib/playback/contracts';
-import { assessSavedPlace, noticeFor, playbackBundle } from '../../../../lib/playback/reader-playback';
+import { noticeFor, playbackBundle } from '../../../../lib/playback/reader-playback';
 import { ReaderPlayback, useReaderPlayback } from '../../../../lib/playback/use-reader-playback';
 import { createWebMedia } from '../../../../lib/playback/web-media-adapter';
 
@@ -86,18 +86,6 @@ it('a target that is not in this map is refused, and nothing starts playing from
   await wait(500);
   expect(SimAudio.now.seeks).toEqual([]);
   expect(SimAudio.now.audible).toBe(false);
-});
-
-it('assesses saved places', () => {
-  const at = (saved: number, savedAt: any, map: any) => assessSavedPlace(navigator, saved, savedAt, map);
-  expect(at(0, 'x', 'x')).toBe('none');
-  expect(at(2, '2026-01-02', '2026-01-01')).toBe('ready');
-  expect(at(2, '2026-01-01', '2026-01-01')).toBe('ready');
-  expect(at(2, '2026-01-01', '2026-01-02')).toBe('review');
-  expect(at(2, undefined, '2026-01-02')).toBe('review');
-  expect(at(2, '2026-01-01', null)).toBe('review');
-  expect(at(2, 'this-visit', null)).toBe('ready');
-  expect(at(9, '2026-01-02', '2026-01-01')).toBe('lost');
 });
 
 it('says nothing before there is a source', () => {

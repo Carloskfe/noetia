@@ -1,6 +1,7 @@
 import NetInfo from '@react-native-community/netinfo';
 import { useEffect, useRef } from 'react';
 import { apiClient } from '../api/client';
+import { replayProgress } from '../offline/progress-sync';
 import { syncOfflineData, SyncClient } from '../offline/sync';
 
 function buildSyncClient(): SyncClient {
@@ -9,11 +10,7 @@ function buildSyncClient(): SyncClient {
       apiClient.post('/fragments', payload),
     deleteFragment: (serverId) =>
       apiClient.delete(`/fragments/${serverId}`),
-    updateProgress: (payload) =>
-      apiClient.post(`/books/${payload.bookId}/progress`, {
-        chapterIndex: payload.chapterIndex,
-        phraseIndex: payload.phraseIndex,
-      }),
+    updateProgress: replayProgress,
   };
 }
 
