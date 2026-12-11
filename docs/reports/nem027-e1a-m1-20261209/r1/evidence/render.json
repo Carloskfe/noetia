@@ -1,0 +1,201 @@
+{
+ "kind": "browser approximation of the mobile screen; no device",
+ "engine": "chromium 147.0.7727.15",
+ "scenarios": [
+  {
+   "name": "three modes of a synchronized book",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "opens in reading, at the saved place",
+     "pass": true
+    },
+    {
+     "name": "no player",
+     "pass": true
+    },
+    {
+     "name": "warns about a place from an earlier visit",
+     "pass": true
+    },
+    {
+     "name": "asks, and creates no player",
+     "pass": true
+    },
+    {
+     "name": "plays from the reading place",
+     "pass": true
+    },
+    {
+     "name": "two quick steps add up, over the unmatched phrase and the break",
+     "pass": true
+    },
+    {
+     "name": "same player",
+     "pass": true
+    },
+    {
+     "name": "text is not reachable",
+     "pass": true
+    },
+    {
+     "name": "15 s",
+     "pass": true
+    },
+    {
+     "name": "five rates",
+     "pass": true
+    },
+    {
+     "name": "full length in hours",
+     "pass": true
+    },
+    {
+     "name": "audio only saves nothing",
+     "pass": true
+    },
+    {
+     "name": "text did not move",
+     "pass": true
+    },
+    {
+     "name": "reading releases the player and keeps the place",
+     "pass": true
+    },
+    {
+     "name": "a place of this visit needs no warning",
+     "pass": true
+    },
+    {
+     "name": "offers the heard place",
+     "pass": true
+    },
+    {
+     "name": "cancel stays in reading",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "choosing a phrase",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "an unmatched phrase starts at the one before",
+     "pass": true
+    },
+    {
+     "name": "banner gone",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "audio without synchronization",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "Active Listening disabled",
+     "pass": true
+    },
+    {
+     "name": "stays in reading",
+     "pass": true
+    },
+    {
+     "name": "plays at once and says why",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "narrow phone (320)",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "no label is cut",
+     "pass": true
+    },
+    {
+     "name": "targets of 44 and more",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "text only book",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "no selector, text readable",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "audio book without text",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "opens as audio only, silent",
+     "pass": true
+    },
+    {
+     "name": "plays",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "a place from an earlier visit, English",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "warns, and shows the phrase",
+     "pass": true
+    },
+    {
+     "name": "nothing lit before narration",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "degraded synchronization",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "notice, no highlight, 15 s skips",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "name": "leaving and coming back",
+   "pass": true,
+   "error": null,
+   "checks": [
+    {
+     "name": "leaving releases the player",
+     "pass": true
+    },
+    {
+     "name": "opens in reading again",
+     "pass": true
+    },
+    {
+     "name": "scrolling by hand saves the reading place once",
+     "pass": true
+    }
+   ]
+  }
+ ]
+}
