@@ -1,0 +1,146 @@
+S01-confirm-without-settle => web: killed (2); mobile: killed (2)
+S02-confirm-without-own-seeking => web: killed (1); mobile: killed (1)
+S03-landing-not-checked => web: killed (2); mobile: killed (2)
+S04-observation-confirms-estimate => web: killed (1); mobile: killed (3)
+S05-unbounded-reissue => web: killed (9); mobile: killed (7)
+S06-unbounded-recovery => web: killed (53); mobile: killed (4)
+S07-restore-resets-recovery-count => web: killed (1); mobile: killed (1)
+S08-stale-events-accepted => web: killed (4); mobile: killed (4)
+S09-old-media-not-released => web: killed (4); mobile: killed (5)
+S10-new-source-does-not-wait => web: killed (2); mobile: killed (3)
+S11-external-seek-trusted => web: killed (2); mobile: killed (1)
+S12-jump-trusted => web: killed (2); mobile: killed (2)
+S13-cancel-keeps-trust => web: killed (1); mobile: killed (1)
+S14-cancel-without-recovery => web: killed (3); mobile: killed (3)
+S16-incompatible-intent-kept => web: killed (4); mobile: killed (4)
+S18-invalid-target-becomes-zero => web: killed (5); mobile: killed (5)
+S19-eligible-while-pending => web: killed (1); mobile: killed (1)
+S21-eligible-when-unverified => web: killed (5); mobile: killed (4)
+S22-audio-only-moves-reading => web: killed (9); mobile: killed (2)
+S23-pre-narration-highlight => web: killed (5); mobile: killed (6)
+S24-hidden-offset => web: killed (100); mobile: killed (75)
+S26-restore-plays-early => web: killed (1); mobile: killed (1)
+S28-late-pause-obeyed => web: killed (1); mobile: killed (1)
+S31-phrase-from-other-map-accepted => web: killed (2); mobile: killed (2)
+C01-descriptor-field-ignored => web: killed (6); mobile: killed (6)
+C02-approval-not-checked => web: killed (2); mobile: killed (2)
+C03-timeline-not-checked => web: killed (1); mobile: killed (1)
+C04-range-not-checked => web: killed (3); mobile: killed (3)
+W01-release-keeps-source => web: killed (2)
+W02-release-keeps-listeners => web: killed (1)
+W03-session-zero-fallback => web: killed (1)
+X01-acceptance-is-landing => mobile: killed (2)
+X02-silent-death-unnoticed => mobile: killed (2)
+X03-call-is-fatal => mobile: killed (2)
+X04-leak-when-released-loading => mobile: killed (2)
+X05-interrupted-seek-fatal => mobile: killed (1)
+X06-default-tolerance => mobile: killed (2)
+X07-unload-unbounded => mobile: killed (1)
+X08-seek-status-dropped => mobile: killed (6)
+S15-distrusted-highlight-kept => web: killed (5); mobile: killed (4)
+S17-clamp-to-engine-duration => web: killed (2); mobile: killed (2)
+S20-eligible-while-buffering => web: killed (2); mobile: killed (4)
+S27-saved-position-lost-on-load-error => web: killed (2); mobile: killed (2)
+S29-replay-at-end-missing => web: killed (3); mobile: killed (2)
+S30-burst-rebased => web: killed (1); mobile: killed (1)
+S32-landing-phrase-ignored => web: killed (1); mobile: killed (1)
+I01-engine-claim-believed (WebKit) => web: killed (3); mobile: killed (2)
+I02-claim-of-data-believed (Firefox) => web: killed (1); mobile: killed (1)
+I03-failed-seek-does-not-return => web: killed (6); mobile: killed (3)
+I04-return-is-unbounded => web: killed (5); mobile: killed (5)
+I05-unearned-start-counts-as-progress => web: killed (3); mobile: killed (2)
+I06-lost-position-not-reported => web: killed (2); mobile: killed (2)
+I07-landing-without-data-offered => web: killed (1); mobile: killed (1)
+I08-play-past-a-wrong-length-restarts => web: killed (1); mobile: killed (1)
+I09-unsafe-identity-saved => web: killed (1); mobile: killed (1)
+I10-steps-ignore-the-request-in-flight (SC-2) => web: killed (3); mobile: killed (1)
+I11-degraded-keeps-phrase-steps => web: killed (1); mobile: killed (1)
+I13-refused-target-still-plays => web: killed (2); mobile: killed (1)
+I14-choice-before-ready-forgotten => web: killed (1); mobile: killed (1)
+I15-player-not-destroyed => web: killed (2); mobile: killed (2)
+I16-text-only-audio-moves-reading => web: killed (7); mobile: SURVIVED
+I17-web-saves-without-reading-stream (R1) => web: killed (7)
+I22-mobile-plays-the-storage-key => mobile: killed (2)
+I27-mobile-highlight-by-canonical-index => mobile: killed (1)
+I12-changed-map-trusted (R1) => web: killed (1); mobile: killed (1)
+I18-web-opening-saves (R1) => web: killed (4)
+I19-save-postponed-for-ever (R1) => web: killed (2); mobile: killed (1)
+I20-web-place-lost-on-close (R1) => web: killed (1)
+I21-web-resume-from-loading-place (R1) => web: killed (9)
+I23-mobile-tap-saves-the-request (R1) => mobile: killed (2)
+I24-mobile-accepted-place-stays-queued (R1) => mobile: killed (5)
+I25-stale-acknowledgement (R1) => mobile: killed (3)
+I26-automatic-unverified-restore-mobile (R1) => mobile: killed (14)
+R01-dates-make-it-trusted => web: killed (16); mobile: killed (13)
+R02-automatic-unverified-restore-web => web: killed (100)
+R03-unverified-shown-as-certain-web => web: killed (12)
+R04-play-does-not-wait-web => web: killed (29)
+R05-play-does-not-wait-mobile => mobile: killed (5)
+R06-phrase-not-quoted-web => web: killed (9)
+R07-bare-zero-is-a-place => web: killed (3); mobile: killed (3)
+R08-phrase-zero-is-nothing => web: killed (2); mobile: killed (2)
+R09-nearest-phrase-opened => web: killed (5); mobile: killed (3)
+R10-other-identity-accepted => web: killed (1); mobile: killed (1)
+R11-no-2x-button => web: killed (3)
+R12-chosen-speed-not-marked => web: killed (2)
+R13-two-requests-at-once => web: killed (8); mobile: killed (8)
+R14-stale-ack-covers-newer => web: killed (7); mobile: killed (5)
+R15-stored-position-replaces-newer => web: killed (1); mobile: killed (2)
+R16-furthest-wins => web: killed (4); mobile: killed (3)
+R17-failed-position-forgotten => web: killed (3); mobile: killed (6)
+INCOMPLETE: the run was stopped from outside (computer low on memory) after 90 of 145 cases. Not killed so far: I16 (mobile). Not run:
+R18-failed-position-loops
+R19-hung-request-blocks
+R20-late-old-request-not-repaired
+R21-closing-waits-for-its-turn
+R22-web-other-account-written
+R23-web-renewed-token-of-other
+R24-mobile-other-account-written
+R25-queue-shared-by-accounts
+R26-sent-position-replayed
+R27-storage-changes-overlap
+R28-sent-before-stored
+R29-replay-runs-twice
+R30-left-web-reader-still-records
+R31-left-mobile-reader-still-records
+R32-book-change-keeps-reader
+R33-mobile-book-change-keeps-reader
+R34-new-layout-counts-as-reading
+R35-buttons-count-as-reading
+R36-outgoing-page-reported
+R37-page-drift
+R39-controller-claims-reading-in-audio-only
+A01-any-subject-is-an-account
+A02-unreadable-token-gets-a-name
+A03-mobile-replaced-reader-records
+A04-mobile-owner-read-after-the-change
+A05-unowned-position-dropped
+A06-sign-out-unnoticed
+A07-renewal-taken-for-a-change
+A08-replacement-unnoticed
+A09-web-late-renewal-restores-old-session
+A10-web-renewal-for-somebody-else
+A11-mobile-late-renewal-restores-old-session
+A12-mobile-renewal-for-somebody-else
+A13-web-replaced-reader-records
+A14-entry-of-another-account-sent
+A15-unowned-positions-pile-up
+A16-web-other-account-after-replacement-trusted
+D01-reading-does-not-pause
+D02-plays-while-asking
+D03-earlier-choice-survives-reading
+D05-media-key-seeks-while-reading
+D06-media-key-skips-while-reading
+D08-heard-position-not-kept
+D09-finished-book-offers-to-continue
+D10-continues-from-the-phrase-start
+D11-needless-seek-on-continue
+D12-continues-from-wherever-the-player-is
+D13-does-not-ask
+D14-tap-while-reading-moves-audio
+D15-highlight-while-reading
+D16-unconfirmed-text-not-said
+D17-said-at-the-beginning-too
+E01-silent-resume-unnoticed (WebKit)
+E02-a-jump-counts-as-movement
+D18-context-menu-moves-audio

@@ -1,0 +1,121 @@
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+PASS tests/unit/lib/playback/expo-av-adapter.spec.ts
+PASS tests/unit/screens/ReaderScreen.navigation.spec.ts (6.576 s)
+PASS tests/unit/lib/progress-writer.spec.ts
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/lib/playback/use-reader-playback.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/offline/progress-sync.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/lib/account.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+--------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------
+File                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                           
+--------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------
+All files                 |   66.61 |       63 |   54.25 |   67.83 |                                                                                                             
+ src                      |       0 |      100 |       0 |       0 |                                                                                                             
+  index.tsx               |       0 |      100 |       0 |       0 | 1-19                                                                                                        
+ src/api                  |      80 |    87.17 |   69.44 |   84.05 |                                                                                                             
+  client.ts               |      90 |       90 |   78.57 |    97.5 | 51                                                                                                          
+  clubs.ts                |   68.18 |      100 |      65 |   71.42 | 80,89-90,100,106,112                                                                                        
+  subscriptions.ts        |      50 |       60 |      50 |      50 | 16-20                                                                                                       
+ src/auth                 |   37.79 |    17.94 |   39.13 |   41.28 |                                                                                                             
+  AuthContext.tsx         |   46.15 |        0 |       0 |   46.15 | 18-26,30                                                                                                    
+  SocialAuthButtons.tsx   |   14.45 |    11.76 |       0 |   17.39 | 27-155                                                                                                      
+  token-storage.ts        |   96.77 |      100 |      90 |     100 |                                                                                                             
+ src/components           |   30.76 |     30.1 |    7.14 |    33.1 |                                                                                                             
+  AudioPlayerBar.tsx      |      80 |    82.35 |      60 |   83.33 | 106-110                                                                                                     
+  DownloadButton.tsx      |      28 |        0 |       0 |   29.16 | 14-57                                                                                                       
+  OnboardingTour.tsx      |   24.24 |        0 |       0 |   26.66 | 17-73                                                                                                       
+  ShareSheet.tsx          |   14.81 |        0 |       0 |      16 | 25-202                                                                                                      
+  TourContext.tsx         |   26.31 |        0 |       0 |   29.41 | 17,21-41                                                                                                    
+ src/hooks                |   17.24 |    41.66 |    12.5 |   21.42 |                                                                                                             
+  useClubSession.ts       |       0 |        0 |       0 |       0 | 1-67                                                                                                        
+  useNetworkSync.ts       |   88.23 |      100 |   57.14 |   88.23 | 10-12                                                                                                       
+  usePushNotifications.ts |       0 |        0 |       0 |       0 | 1-34                                                                                                        
+ src/i18n                 |    42.1 |        0 |   18.18 |   43.24 |                                                                                                             
+  en.ts                   |      50 |      100 |       0 |      50 | 81                                                                                                          
+  es.ts                   |     100 |      100 |     100 |     100 |                                                                                                             
+  index.tsx               |   38.23 |        0 |   11.11 |   39.39 | 26-53,65-66,70-71                                                                                           
+ src/lib                  |     100 |     99.4 |     100 |     100 |                                                                                                             
+  account.ts              |     100 |      100 |     100 |     100 |                                                                                                             
+  fragment-selection.ts   |     100 |    88.88 |     100 |     100 | 45                                                                                                          
+  phrase-navigation.ts    |     100 |      100 |     100 |     100 |                                                                                                             
+  progress-writer.ts      |     100 |      100 |     100 |     100 |                                                                                                             
+  reader-mode.ts          |     100 |      100 |     100 |     100 |                                                                                                             
+  reader-navigation.ts    |     100 |      100 |     100 |     100 |                                                                                                             
+  share-backgrounds.ts    |     100 |      100 |     100 |     100 |                                                                                                             
+ src/lib/playback         |   97.01 |    92.38 |    94.9 |   98.78 |                                                                                                             
+  compatibility.ts        |     100 |      100 |     100 |     100 |                                                                                                             
+  contracts.ts            |     100 |      100 |     100 |     100 |                                                                                                             
+  expo-av-adapter.ts      |    97.6 |    87.03 |   96.96 |     100 | 57-82,142-143,158,189                                                                                       
+  reader-playback.ts      |     100 |    96.36 |     100 |     100 | 31,78                                                                                                       
+  seek-controller.ts      |   98.16 |    94.47 |     100 |   99.57 | 644-645                                                                                                     
+  use-reader-playback.ts  |    87.5 |    69.76 |   73.07 |   91.86 | 52,109-112,144-145                                                                                          
+ src/offline              |   91.35 |    90.19 |   87.67 |   91.26 |                                                                                                             
+  book-download.ts        |   14.28 |        0 |       0 |      15 | 16-20,27-58                                                                                                 
+  book-storage.ts         |   95.74 |      100 |      90 |   95.12 | 92-93                                                                                                       
+  consent-storage.ts      |     100 |      100 |     100 |     100 |                                                                                                             
+  fragment-storage.ts     |   97.95 |      100 |     100 |    97.5 | 22                                                                                                          
+  progress-storage.ts     |     100 |      100 |     100 |     100 |                                                                                                             
+  progress-sync.ts        |   95.12 |     90.9 |    87.5 |     100 | 76                                                                                                          
+  sync.ts                 |     100 |      100 |     100 |     100 |                                                                                                             
+  tour-storage.ts         |     100 |      100 |     100 |     100 |                                                                                                             
+ src/screens              |   41.81 |    17.24 |   29.41 |   41.81 |                                                                                                             
+  ConsentScreen.tsx       |   83.33 |      100 |    62.5 |   83.33 | 70-93                                                                                                       
+  LanguageScreen.tsx      |       0 |        0 |       0 |       0 | 1-56                                                                                                        
+  PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                                                                                                       
+ src/screens/account      |   33.33 |        0 |       0 |      36 |                                                                                                             
+  AccountScreen.tsx       |   33.33 |        0 |       0 |      36 | 21-74                                                                                                       
+ src/screens/auth         |   23.52 |        0 |       0 |   27.58 |                                                                                                             
+  LoginScreen.tsx         |      25 |        0 |       0 |   28.57 | 17-69                                                                                                       
+  RegisterScreen.tsx      |   22.22 |        0 |       0 |   26.66 | 17-76                                                                                                       
+ src/screens/clubs        |       0 |        0 |       0 |       0 |                                                                                                             
+  ClubScreen.tsx          |       0 |        0 |       0 |       0 | 1-378                                                                                                       
+  ClubsScreen.tsx         |       0 |        0 |       0 |       0 | 1-138                                                                                                       
+  LiveSessionScreen.tsx   |       0 |        0 |       0 |       0 | 1-179                                                                                                       
+ src/screens/fragments    |   17.39 |        0 |       0 |   19.51 |                                                                                                             
+  FragmentsScreen.tsx     |   17.39 |        0 |       0 |   19.51 | 19-122                                                                                                      
+ src/screens/library      |      16 |        0 |       0 |   18.18 |                                                                                                             
+  LibraryScreen.tsx       |      16 |        0 |       0 |   18.18 | 25-32,46-109                                                                                                
+ src/screens/reader       |   63.15 |    62.22 |   46.05 |   65.48 |                                                                                                             
+  ReaderScreen.tsx        |   63.15 |    62.22 |   46.05 |   65.48 | 157-159,182-187,194-195,209-211,240-243,248-257,262-278,283-301,334-339,349,358-372,383-386,404-413,510-589 
+ src/types                |       0 |        0 |       0 |       0 |                                                                                                             
+  expo-av.d.ts            |       0 |        0 |       0 |       0 |                                                                                                             
+  expo-notifications.d.ts |       0 |        0 |       0 |       0 |                                                                                                             
+  netinfo.d.ts            |       0 |        0 |       0 |       0 |                                                                                                             
+--------------------------|---------|----------|---------|---------|-------------------------------------------------------------------------------------------------------------
+Jest: "global" coverage threshold for statements (80%) not met: 66.61%
+Jest: "global" coverage threshold for branches (80%) not met: 63%
+Jest: "global" coverage threshold for lines (80%) not met: 67.83%
+Jest: "global" coverage threshold for functions (80%) not met: 54.25%
+Test Suites: 34 passed, 34 total
+Tests:       778 passed, 778 total
+Snapshots:   0 total
+Time:        12.941 s
+Ran all test suites.
+Command exited with non-zero status 1
+wall 13.50 s maxrss 794296 KiB
