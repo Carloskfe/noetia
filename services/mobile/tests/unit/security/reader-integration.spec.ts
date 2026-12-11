@@ -91,6 +91,18 @@ it('A keeps a fragment on the phone, which only she sees and sends (F-1: the ser
   expect(phone.fragments.map((f) => [f.owner, f.text])).toEqual([[ANA, 'p2']]);
 });
 
+it('a fragment saved from A’s reader after B signed in is A’s, and is not sent as B', async () => {
+  await app.signIn(ANA); const h = await openReader();
+  row(h, 5).onLongPress(); h.flush(); // A chose the passage
+  await app.signOut(); await app.signIn(BEN); phone.sent.length = 0;
+  const { es } = require('../../../src/i18n/es'); const { textOf } = require('../../helpers/hook-host');
+  elements(h.tree).filter((e) => e.type === 'TouchableOpacity' && textOf(e).includes(es.reader.saveFragment)).at(-1)!.props.onPress();
+  await wait(200, h);
+  expect(phone.sent.filter((s) => s.method !== 'GET')).toEqual([]);
+  expect((await app.getUnsyncedFragments(ANA)).map((f) => f.text)).toEqual(['p5']);
+  expect(await app.loadFragments(BEN)).toEqual([]);
+});
+
 it('signing out while A listens: the player is released, nothing plays for B, and no later position of A is sent as anybody', async () => {
   await app.signIn(ANA); const h = await openReader();
   await listen(h); await wait(4000, h);
