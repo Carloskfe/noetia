@@ -1,13 +1,13 @@
 {
  "engine": "firefox",
  "version": "148.0.2",
- "build": "Ulhodniu5IZwT95iQCyvw",
+ "build": "menaKf5FOAIsmyXbSIhKt",
  "autoplay": "browser default",
  "scenarios": [
   {
    "name": "01 text-only reading without audio",
    "pass": true,
-   "wallMs": 1536,
+   "wallMs": 1555,
    "checks": [
     {
      "what": "no player",
@@ -24,7 +24,7 @@
   {
    "name": "02+22 hybrid from the beginning",
    "pass": true,
-   "wallMs": 7011,
+   "wallMs": 6839,
    "checks": [
     {
      "what": "plays from a real click",
@@ -57,7 +57,7 @@
   {
    "name": "03+24 audio-only listening",
    "pass": true,
-   "wallMs": 9262,
+   "wallMs": 9259,
    "checks": [
     {
      "what": "skipped 10 s and plays on",
@@ -78,7 +78,7 @@
   {
    "name": "04+05 phrase and heading selection",
    "pass": true,
-   "wallMs": 1647,
+   "wallMs": 1677,
    "checks": [
     {
      "what": "phrase 3 goes to 7 s",
@@ -107,7 +107,7 @@
   {
    "name": "06+11+12 steps across chapters and at the ends",
    "pass": true,
-   "wallMs": 1894,
+   "wallMs": 1751,
    "checks": [
     {
      "what": "listening",
@@ -136,7 +136,7 @@
   {
    "name": "07 rapid repeated steps",
    "pass": true,
-   "wallMs": 1542,
+   "wallMs": 1436,
    "checks": [
     {
      "what": "three presses in one task: 10, 16, 22 s",
@@ -157,7 +157,7 @@
   {
    "name": "08+09 superseded and near-identical seeks",
    "pass": true,
-   "wallMs": 1959,
+   "wallMs": 2065,
    "checks": [
     {
      "what": "only the last counts",
@@ -178,7 +178,7 @@
   {
    "name": "10 mode change during a pending seek",
    "pass": true,
-   "wallMs": 3268,
+   "wallMs": 3287,
    "checks": [
     {
      "what": "the compatible request survives",
@@ -199,7 +199,7 @@
   {
    "name": "13 playback rates",
    "pass": true,
-   "wallMs": 9412,
+   "wallMs": 9445,
    "checks": [
     {
      "what": "2x marked",
@@ -252,7 +252,7 @@
   {
    "name": "14 pause and resume",
    "pass": true,
-   "wallMs": 3313,
+   "wallMs": 3358,
    "checks": [
     {
      "what": "still",
@@ -269,7 +269,7 @@
   {
    "name": "15 buffering",
    "pass": true,
-   "wallMs": 13991,
+   "wallMs": 13176,
    "checks": [
     {
      "what": "stops for lack of data",
@@ -294,7 +294,7 @@
   {
    "name": "16 source replaced during a pending seek",
    "pass": true,
-   "wallMs": 987,
+   "wallMs": 1006,
    "checks": [
     {
      "what": "a new player goes to the latest intent",
@@ -319,7 +319,7 @@
   {
    "name": "17 leaving the reader",
    "pass": true,
-   "wallMs": 971,
+   "wallMs": 902,
    "checks": [
     {
      "what": "silent and released",
@@ -336,7 +336,7 @@
   {
    "name": "17b closing the page",
    "pass": true,
-   "wallMs": 1376,
+   "wallMs": 1386,
    "checks": [
     {
      "what": "not saved yet",
@@ -353,7 +353,7 @@
   {
    "name": "18 end of the book and restart",
    "pass": true,
-   "wallMs": 3881,
+   "wallMs": 3906,
    "checks": [
     {
      "what": "ends",
@@ -374,7 +374,7 @@
   {
    "name": "19 invalid canonical identities",
    "pass": true,
-   "wallMs": 6948,
+   "wallMs": 6954,
    "checks": [
     {
      "what": "not sought",
@@ -395,7 +395,7 @@
   {
    "name": "20 external seek",
    "pass": true,
-   "wallMs": 8122,
+   "wallMs": 8085,
    "checks": [
     {
      "what": "highlight removed",
@@ -416,7 +416,7 @@
   {
    "name": "21 no fabricated zero",
    "pass": true,
-   "wallMs": 971,
+   "wallMs": 996,
    "checks": [
     {
      "what": "an unresolvable place is not offered",
@@ -433,7 +433,7 @@
   {
    "name": "23+25 a seek that cannot land",
    "pass": true,
-   "wallMs": 8847,
+   "wallMs": 8905,
    "checks": [
     {
      "what": "the target is not saved",
@@ -458,7 +458,7 @@
   {
    "name": "25 recovery exhausted",
    "pass": true,
-   "wallMs": 1051,
+   "wallMs": 1157,
    "checks": [
     {
      "what": "says so",
@@ -479,7 +479,7 @@
   {
    "name": "26 saved places",
    "pass": true,
-   "wallMs": 7498,
+   "wallMs": 7562,
    "checks": [
     {
      "what": "opening saves and seeks nothing",
@@ -512,7 +512,7 @@
   {
    "name": "27 both languages",
    "pass": true,
-   "wallMs": 2596,
+   "wallMs": 2573,
    "checks": [
     {
      "what": "es: notice without a map, time controls",
@@ -533,7 +533,7 @@
   {
    "name": "R1 speeds in the audio-only view, English",
    "pass": true,
-   "wallMs": 1808,
+   "wallMs": 1803,
    "checks": [
     {
      "what": "2x",
@@ -570,7 +570,7 @@
   {
    "name": "R2 a slow server gets one write at a time, and the newest last",
    "pass": true,
-   "wallMs": 6298,
+   "wallMs": 6262,
    "checks": [
     {
      "what": "waits",
@@ -587,7 +587,7 @@
   {
    "name": "R3 listening to reading keeps the narrated place",
    "pass": true,
-   "wallMs": 4904,
+   "wallMs": 4817,
    "checks": [
     {
      "what": "the new layout saves nothing",
@@ -600,7 +600,7 @@
   {
    "name": "R4 turning a page, then listening elsewhere",
    "pass": true,
-   "wallMs": 10451,
+   "wallMs": 10445,
    "checks": [
     {
      "what": "pages do not drift sideways",
@@ -629,7 +629,7 @@
   {
    "name": "R8 a larger font on a book just opened",
    "pass": true,
-   "wallMs": 3919,
+   "wallMs": 3952,
    "checks": [
     {
      "what": "a larger font saves nothing",
@@ -642,7 +642,7 @@
   {
    "name": "R5 another book during a write",
    "pass": true,
-   "wallMs": 5066,
+   "wallMs": 4874,
    "checks": [
     {
      "what": "the old player is released",
@@ -663,7 +663,7 @@
   {
    "name": "R6 another account signs in",
    "pass": true,
-   "wallMs": 7364,
+   "wallMs": 7403,
    "checks": [
     {
      "what": "it receives nothing",
@@ -680,7 +680,7 @@
   {
    "name": "R7 closing during a write",
    "pass": true,
-   "wallMs": 3731,
+   "wallMs": 3793,
    "checks": [
     {
      "what": "the newer place still leaves the page",
@@ -693,7 +693,7 @@
   {
    "name": "D1 reading the text alone pauses the audio",
    "pass": true,
-   "wallMs": 14962,
+   "wallMs": 15000,
    "checks": [
     {
      "what": "escucha: silent",
@@ -742,7 +742,7 @@
   {
    "name": "D2 two places, one question",
    "pass": true,
-   "wallMs": 3945,
+   "wallMs": 4000,
    "checks": [
     {
      "what": "a tap while reading saves the reading place and moves no audio",
@@ -767,7 +767,7 @@
   {
    "name": "D3 the unconfirmed text place",
    "pass": true,
-   "wallMs": 4634,
+   "wallMs": 4561,
    "checks": [
     {
      "what": "said, with nothing saved or sought",
@@ -784,7 +784,7 @@
   {
    "name": "D4 a renewed session keeps its account",
    "pass": true,
-   "wallMs": 1929,
+   "wallMs": 1935,
    "checks": [
     {
      "what": "still written, for the same account",
@@ -797,7 +797,7 @@
   {
    "name": "D5 reading progress goes on being saved after a pause",
    "pass": true,
-   "wallMs": 18521,
+   "wallMs": 18360,
    "checks": [
     {
      "what": "after 300 ms",
@@ -814,7 +814,7 @@
   {
    "name": "K1a a book without audio keeps the reading place, in pages",
    "pass": true,
-   "wallMs": 15054,
+   "wallMs": 15073,
    "checks": [
     {
      "what": "the page turned to is saved",
@@ -839,7 +839,7 @@
   {
    "name": "K1b a book without audio keeps the reading place, scrolling",
    "pass": true,
-   "wallMs": 14038,
+   "wallMs": 14075,
    "checks": [
     {
      "what": "opening saves nothing",
@@ -864,7 +864,7 @@
   {
    "name": "K1c text without audio inside a synchronized book",
    "pass": true,
-   "wallMs": 5228,
+   "wallMs": 5315,
    "checks": [
     {
      "what": "its place is saved, not the next narrated one",
@@ -885,7 +885,7 @@
   {
    "name": "K1d phrases whose identity cannot be trusted",
    "pass": true,
-   "wallMs": 12809,
+   "wallMs": 12817,
    "checks": [
     {
      "what": "only real canonical numbers are sent",
@@ -898,7 +898,7 @@
   {
    "name": "K1e a book that is only a text file",
    "pass": true,
-   "wallMs": 3852,
+   "wallMs": 4031,
    "checks": [
     {
      "what": "it can be read, and no invented number is sent",
@@ -911,7 +911,7 @@
   {
    "name": "K2a the first jump arrives too late",
    "pass": true,
-   "wallMs": 17464,
+   "wallMs": 17438,
    "checks": [
     {
      "what": "never anywhere but at the place asked for",
@@ -948,7 +948,7 @@
   {
    "name": "K2b the first jump never arrives",
    "pass": true,
-   "wallMs": 21146,
+   "wallMs": 21121,
    "checks": [
     {
      "what": "attempt 1 ends in silence with a notice",
@@ -977,7 +977,7 @@
   {
    "name": "K2c the beginning, when it is asked for",
    "pass": true,
-   "wallMs": 3296,
+   "wallMs": 3362,
    "checks": [
     {
      "what": "plays from zero, highlights and saves it",
@@ -994,7 +994,7 @@
   {
    "name": "K2d the source fails during the first jump",
    "pass": true,
-   "wallMs": 1818,
+   "wallMs": 1809,
    "checks": [
     {
      "what": "the new player goes to the place asked for",
@@ -1007,7 +1007,7 @@
   {
    "name": "I4 going back to reading ends a jump under way",
    "pass": true,
-   "wallMs": 7387,
+   "wallMs": 7370,
    "checks": [
     {
      "what": "silent, also when the data arrives",
@@ -1028,7 +1028,7 @@
   {
    "name": "S scroll layout behaves the same",
    "pass": true,
-   "wallMs": 958,
+   "wallMs": 1044,
    "checks": [
     {
      "what": "listens",
