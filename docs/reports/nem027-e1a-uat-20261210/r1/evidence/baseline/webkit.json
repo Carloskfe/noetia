@@ -1,0 +1,253 @@
+{
+ "engine": "webkit",
+ "version": "26.4",
+ "build": "XNiLuk9mFbPnFq9UHL4jk",
+ "autoplay": "browser default",
+ "scenarios": [
+  {
+   "name": "K1a a book without audio keeps the reading place, in pages",
+   "pass": false,
+   "wallMs": 15506,
+   "checks": [
+    {
+     "what": "the page turned to is saved",
+     "ok": false,
+     "got": [
+      [
+       97
+      ],
+      []
+     ]
+    },
+    {
+     "what": "a larger font saves nothing, also after reading",
+     "ok": true
+    },
+    {
+     "what": "a page back is saved",
+     "ok": false,
+     "got": []
+    },
+    {
+     "what": "it opens there, says that it is unconfirmed, and saves nothing",
+     "ok": false,
+     "got": [
+      null,
+      1,
+      []
+     ]
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K1b a book without audio keeps the reading place, scrolling",
+   "pass": false,
+   "wallMs": 14274,
+   "checks": [
+    {
+     "what": "opening saves nothing",
+     "ok": true
+    },
+    {
+     "what": "scrolling by hand is saved, deep in the book",
+     "ok": false,
+     "got": []
+    },
+    {
+     "what": "and back",
+     "ok": false,
+     "got": [
+      null,
+      []
+     ]
+    },
+    {
+     "what": "reopening scrolls there by itself and saves nothing",
+     "ok": false,
+     "got": []
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K1c text without audio inside a synchronized book",
+   "pass": false,
+   "wallMs": 11231,
+   "checks": [
+    {
+     "what": "its place is saved, not the next narrated one",
+     "ok": false,
+     "got": []
+    },
+    {
+     "what": "listening from there goes to the narrated phrase before it",
+     "ok": false,
+     "got": null
+    }
+   ],
+   "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Continuar desde frase 3' })\n",
+   "pageErrors": []
+  },
+  {
+   "name": "K1d phrases whose identity cannot be trusted",
+   "pass": false,
+   "wallMs": 12860,
+   "checks": [
+    {
+     "what": "only real canonical numbers are sent",
+     "ok": false,
+     "got": [
+      "{\"phraseIndex\":\"97\"}"
+     ]
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K1e a book that is only a text file",
+   "pass": true,
+   "wallMs": 4005,
+   "checks": [
+    {
+     "what": "it can be read, and no invented number is sent",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K2a the first jump arrives too late",
+   "pass": false,
+   "wallMs": 15765,
+   "checks": [
+    {
+     "what": "never anywhere but at the place asked for",
+     "ok": true
+    },
+    {
+     "what": "no highlight from elsewhere",
+     "ok": true
+    },
+    {
+     "what": "the saved place is not touched",
+     "ok": false,
+     "got": [
+      9
+     ]
+    },
+    {
+     "what": "then it plays from the place asked for",
+     "ok": true
+    },
+    {
+     "what": "and the notice is gone",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K2b the first jump never arrives",
+   "pass": false,
+   "wallMs": 12288,
+   "checks": [
+    {
+     "what": "nothing saved, one player",
+     "ok": false,
+     "got": [
+      [
+       9
+      ],
+      {
+       "n": 1,
+       "t": 16,
+       "paused": false,
+       "src": true,
+       "rate": 1,
+       "audible": 1
+      }
+     ]
+    },
+    {
+     "what": "another phrase works at once",
+     "ok": true
+    },
+    {
+     "what": "and only that one is saved",
+     "ok": false,
+     "got": [
+      9
+     ]
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K2c the beginning, when it is asked for",
+   "pass": true,
+   "wallMs": 3737,
+   "checks": [
+    {
+     "what": "plays from zero, highlights and saves it",
+     "ok": true
+    },
+    {
+     "what": "a phrase at second zero is an ordinary target",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K2d the source fails during the first jump",
+   "pass": true,
+   "wallMs": 2230,
+   "checks": [
+    {
+     "what": "the new player goes to the place asked for",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "I4 going back to reading ends a jump under way",
+   "pass": false,
+   "wallMs": 23094,
+   "checks": [
+    {
+     "what": "silent, also when the data arrives",
+     "ok": true
+    },
+    {
+     "what": "what is offered is the place last heard, not the jump",
+     "ok": false,
+     "got": "Continuar escuchando · 0:50"
+    },
+    {
+     "what": "and it goes on there",
+     "ok": false,
+     "got": {
+      "n": 1,
+      "t": 58.043577284,
+      "paused": false,
+      "src": true,
+      "rate": 1,
+      "audible": 1
+     }
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  }
+ ]
+}

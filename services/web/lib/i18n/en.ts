@@ -178,8 +178,12 @@ export const en = {
       whereToStart: 'Where do we start?',
       whereToStartSub: 'Choose where to begin the audio.',
       tapWhereReading: "Tap where you're reading",
+      continueListening: (time: string) => `Continue listening · ${time}`,
       continueFromPhrase: (n: number) => `Continue from phrase ${n}`,
+      startAtPhrase: (n: number) => `Start at phrase ${n}`,
       fromStart: 'From the beginning',
+      speedGroup: 'Playback speed',
+      speed: (rate: number) => `Speed: ${rate}×`,
       moveNarrationHere: 'Move the narration here?',
       moveNarrationSub: (current: number, target: number) =>
         `You're on phrase ${current}. You'll jump to phrase ${target}.`,
@@ -198,6 +202,16 @@ export const en = {
       markAndContinue: 'Mark position and continue',
       rewind10: 'Rewind 10 seconds',
       forward10: 'Forward 10 seconds',
+      backTwoPhrases: 'Back two phrases',
+      forwardTwoPhrases: 'Forward two phrases',
+      twoPhrases: '2 phrases',
+      positionLost:
+        'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
+      seekFailed: "The audio couldn't get to that point. Press play to try again, or choose another place.",
+      playbackFailed: 'Playback stopped. Press play to try again.',
+      placeNeedsReview:
+        "We can't confirm that this is exactly where you left off. Read the phrase before you start there.",
+      textPlaceUnconfirmed: "We can't confirm that this is exactly where you left off.",
       play: 'Play',
       pause: 'Pause',
       closePanel: 'Close audio panel',
@@ -453,7 +467,7 @@ export const en = {
       items: [
         { title: 'Phrase by phrase', body: 'The active phrase is highlighted in blue as the audio advances. You never lose the thread.' },
         { title: 'Tap to jump', body: 'Tap any phrase and the audio jumps directly to that point.' },
-        { title: 'Control the speed', body: 'Adjust the playback speed — 0.75×, 1×, 1.25× or 1.5× — to match your pace.' },
+        { title: 'Control the speed', body: 'Adjust the playback speed — 0.75×, 1×, 1.25×, 1.5× or 2× — to match your pace.' },
       ],
     },
     clubs: {

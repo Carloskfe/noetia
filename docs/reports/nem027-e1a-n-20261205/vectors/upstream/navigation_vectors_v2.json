@@ -1,0 +1,55 @@
+{
+ "note": "E-1A-R1 hand-authored known-answer vectors for the APPROVED decisions (D-1, D-2, U-1..U-4, UX-8). Written from the decision text, independently of navigation_v2.py. expect = [target or null, rule].",
+ "fixtures": {
+  "M1": [
+   {"index": 0, "type": "text", "text": "u0 (before any narration)", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 1, "type": "heading", "text": "Capítulo 1", "startTime": 0, "endTime": 0},
+   {"index": 2, "type": "text", "text": "A", "startTime": 2.0, "endTime": 4.0},
+   {"index": 3, "type": "paragraph-break", "text": "", "startTime": 0, "endTime": 0},
+   {"index": 4, "type": "text", "text": "B", "startTime": 4.5, "endTime": 7.0},
+   {"index": 5, "type": "text", "text": "u1", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 6, "type": "text", "text": "u2", "startTime": 0, "endTime": 0, "exception": true},
+   {"index": 7, "type": "text", "text": "C", "startTime": 9.0, "endTime": 12.0},
+   {"index": 8, "type": "heading", "text": "Capítulo 2", "startTime": 0, "endTime": 0},
+   {"index": 9, "type": "text", "text": "D", "startTime": 15.0, "endTime": 18.0},
+   {"index": 10, "type": "text", "text": "E", "startTime": 18.0, "endTime": 21.0},
+   {"index": 11, "type": "heading", "text": "Apéndice (no narrado)", "startTime": 0, "endTime": 0},
+   {"index": 12, "type": "text", "text": "u3", "startTime": 0, "endTime": 0, "exception": true}
+  ],
+  "M2_single": [
+   {"index": 0, "type": "heading", "text": "Capítulo 1", "startTime": 0, "endTime": 0},
+   {"index": 1, "type": "text", "text": "solo", "startTime": 1.0, "endTime": 3.0}
+  ],
+  "M3_none": [
+   {"index": 0, "type": "heading", "text": "Capítulo 1", "startTime": 0, "endTime": 0},
+   {"index": 1, "type": "text", "text": "u", "startTime": 0, "endTime": 0, "exception": true}
+  ]
+ },
+ "select": [
+  {"f": "M1", "i": 2, "expect": [2, "self"], "why": "narrated selects itself"},
+  {"f": "M1", "i": 6, "expect": [4, "D-1"], "why": "consecutive unmatched -> preceding narrated B"},
+  {"f": "M1", "i": 12, "expect": [10, "D-1"], "why": "unmatched after a non-narrated heading -> E (crosses the heading)"},
+  {"f": "M1", "i": 0, "expect": [null, "U-1:no-seek"], "why": "U-1: unmatched before the first narrated phrase -> no seek, never 0"},
+  {"f": "M1", "i": 1, "expect": [2, "U-4"], "why": "U-4: heading -> next narrated"},
+  {"f": "M1", "i": 3, "expect": [4, "U-4"], "why": "U-4: separator -> next narrated"},
+  {"f": "M1", "i": 8, "expect": [9, "U-4"], "why": "U-4: chapter heading -> first narrated of the chapter"},
+  {"f": "M1", "i": 11, "expect": [null, "U-4:none-available"], "why": "U-4: heading with no later narrated phrase -> no seek"},
+  {"f": "M3_none", "i": 1, "expect": [null, "PROPOSAL:P-D"], "why": "no narrated phrase in the map: undefined"}
+ ],
+ "step": [
+  {"f": "M1", "cur": 2, "dir": 1, "expect": [7, "D-2"], "why": "A -> (B) -> C, skipping separator and two unmatched"},
+  {"f": "M1", "cur": 4, "dir": 1, "expect": [9, "D-2"], "why": "B -> C -> D across the chapter heading"},
+  {"f": "M1", "cur": 9, "dir": -1, "expect": [4, "D-2"], "why": "backward across the chapter boundary"},
+  {"f": "M1", "cur": 9, "dir": 1, "expect": [10, "D-2+U-2"], "why": "U-2: only one narrated ahead -> the last narrated (E)"},
+  {"f": "M1", "cur": 4, "dir": -1, "expect": [2, "D-2+U-2"], "why": "U-2: only one narrated behind -> the first narrated (A)"},
+  {"f": "M1", "cur": 6, "dir": 1, "expect": [9, "U-3"], "why": "U-3: unmatched u2 -> resolve to B, then +2 -> D"},
+  {"f": "M1", "cur": 5, "dir": -1, "expect": [2, "U-3+U-2"], "why": "U-3 then U-2: u1 -> B, -2 not available -> first narrated A"},
+  {"f": "M1", "cur": 12, "dir": -1, "expect": [7, "U-3"], "why": "U-3: u3 -> E, -2 -> C"},
+  {"f": "M1", "cur": 0, "dir": 1, "expect": [null, "PROPOSAL:P-A"], "why": "U-3 needs a preceding narrated phrase; none exists (U-1 interaction): undefined, never 0"},
+  {"f": "M1", "cur": 10, "dir": 1, "expect": [null, "PROPOSAL:P-B"], "why": "already at the last narrated phrase: U-2 target equals the current phrase: undefined"},
+  {"f": "M1", "cur": 2, "dir": -1, "expect": [null, "PROPOSAL:P-B"], "why": "already at the first narrated phrase backward"},
+  {"f": "M1", "cur": 8, "dir": 1, "expect": [null, "PROPOSAL:P-C"], "why": "start on a heading: U-3 covers unmatched only: undefined"},
+  {"f": "M2_single", "cur": 1, "dir": 1, "expect": [null, "PROPOSAL:P-B"], "why": "single narrated phrase"},
+  {"f": "M1", "cur": 2, "dir": 1, "mode": "audio-only", "expect": [null, "UX-8:time-skip-mode"], "why": "UX-8: audio-only uses time skipping, not phrase steps"}
+ ]
+}

@@ -1,0 +1,235 @@
+PASS tests/unit/lib/phrase-navigation.spec.ts
+  provenance
+    ✓ upstream/navigation_vectors.json is the verbatim PR #99 (95e1c8d) file
+    ✓ upstream/navigation_vectors_v2.json is the verbatim PR #99 (95e1c8d) file
+    ✓ web and mobile copies of the module are byte-identical
+    ✓ every one of the 14 mission categories has at least one hand-authored vector or test
+  E-1A-N vectors: selection
+    ✓ Q i=0
+    ✓ Q i=1
+    ✓ Q i=3
+    ✓ Q i=4
+    ✓ Q i=6
+    ✓ Q i=8
+    ✓ Q i=9
+    ✓ Q i=12
+    ✓ R i=0
+    ✓ R i=1
+    ✓ R i=2
+    ✓ Tail i=2
+    ✓ Tail i=4
+    ✓ Tail i=3
+    ✓ ZeroSingle i=0
+    ✓ Empty i=0
+    ✓ AllStructural i=0
+    ✓ AllUnmatched i=2
+    ✓ X i=0
+    ✓ X i=1
+    ✓ X i=2
+    ✓ X i=3
+    ✓ X i=4
+    ✓ X i=5
+    ✓ X i=6
+    ✓ X i=7
+    ✓ X i=8
+    ✓ X i=9
+    ✓ X i=10
+    ✓ X i=11
+    ✓ X i=12
+    ✓ X i=13
+    ✓ Q i=-1
+    ✓ Q i=13
+    ✓ Q i=1.5
+    ✓ Q i=NaN
+    ✓ Q i=Infinity
+    ✓ Q i=null
+    ✓ Q i=2
+  E-1A-N vectors: step
+    ✓ Q cur=1 dir=1 mode=undefined
+    ✓ Q cur=7 dir=1 mode=undefined
+    ✓ Q cur=11 dir=-1 mode=undefined
+    ✓ Q cur=7 dir=-1 mode=undefined
+    ✓ Q cur=12 dir=-1 mode=undefined
+    ✓ Q cur=10 dir=-1 mode=undefined
+    ✓ Q cur=2 dir=1 mode=undefined
+    ✓ Q cur=10 dir=1 mode=undefined
+    ✓ Q cur=5 dir=1 mode=undefined
+    ✓ Q cur=4 dir=1 mode=undefined
+    ✓ Q cur=6 dir=-1 mode=undefined
+    ✓ Q cur=3 dir=1 mode=undefined
+    ✓ Q cur=3 dir=-1 mode=undefined
+    ✓ Q cur=8 dir=-1 mode=undefined
+    ✓ Q cur=8 dir=1 mode=undefined
+    ✓ Q cur=9 dir=1 mode=undefined
+    ✓ Q cur=0 dir=1 mode=undefined
+    ✓ Q cur=0 dir=-1 mode=undefined
+    ✓ Q cur=1 dir=-1 mode=undefined
+    ✓ Q cur=12 dir=1 mode=undefined
+    ✓ Q cur=11 dir=1 mode=undefined
+    ✓ Q cur=2 dir=-1 mode=undefined
+    ✓ R cur=0 dir=1 mode=undefined
+    ✓ R cur=0 dir=-1 mode=undefined
+    ✓ R cur=1 dir=-1 mode=undefined
+    ✓ R cur=2 dir=1 mode=undefined
+    ✓ R cur=2 dir=-1 mode=undefined
+    ✓ R cur=5 dir=1 mode=undefined
+    ✓ R cur=3 dir=-1 mode=undefined
+    ✓ R cur=4 dir=1 mode=undefined
+    ✓ R cur=4 dir=-1 mode=undefined
+    ✓ R cur=3 dir=1 mode=undefined
+    ✓ R cur=5 dir=-1 mode=undefined
+    ✓ Tail cur=3 dir=1 mode=undefined
+    ✓ Tail cur=3 dir=-1 mode=undefined
+    ✓ Tail cur=2 dir=1 mode=undefined
+    ✓ Tail cur=2 dir=-1 mode=undefined
+    ✓ Tail cur=4 dir=-1 mode=undefined
+    ✓ Tail cur=0 dir=1 mode=undefined
+    ✓ Tail cur=1 dir=-1 mode=undefined
+    ✓ ZeroSingle cur=0 dir=1 mode=undefined
+    ✓ ZeroSingle cur=0 dir=-1 mode=undefined
+    ✓ Empty cur=0 dir=1 mode=undefined
+    ✓ AllStructural cur=1 dir=-1 mode=undefined
+    ✓ AllUnmatched cur=0 dir=1 mode=undefined
+    ✓ Empty cur=0 dir=-1 mode=audio-only
+    ✓ X cur=0 dir=1 mode=undefined
+    ✓ X cur=1 dir=1 mode=undefined
+    ✓ X cur=6 dir=-1 mode=undefined
+    ✓ X cur=6 dir=1 mode=undefined
+    ✓ X cur=1 dir=-1 mode=undefined
+    ✓ X cur=3 dir=1 mode=undefined
+    ✓ X cur=12 dir=-1 mode=undefined
+    ✓ X cur=11 dir=1 mode=undefined
+    ✓ X cur=11 dir=-1 mode=undefined
+    ✓ X cur=13 dir=1 mode=undefined
+    ✓ X cur=10 dir=1 mode=undefined
+    ✓ Q cur=1 dir=1 mode=audio-only
+    ✓ Q cur=7 dir=-1 mode=audio-only
+    ✓ Q cur=-5 dir=1 mode=audio-only
+    ✓ Q cur=1 dir=0 mode=audio-only
+    ✓ Q cur=-1 dir=1 mode=undefined
+    ✓ Q cur=13 dir=-1 mode=undefined
+    ✓ Q cur=1.5 dir=1 mode=undefined
+    ✓ Q cur=NaN dir=1 mode=undefined
+    ✓ Q cur=Infinity dir=1 mode=undefined
+    ✓ Q cur=null dir=1 mode=undefined
+    ✓ Q cur=2 dir=1 mode=undefined
+    ✓ Q cur=1 dir=0 mode=undefined
+    ✓ Q cur=1 dir=2 mode=undefined
+    ✓ Q cur=1 dir=-2 mode=undefined
+    ✓ Q cur=1 dir=1 mode=undefined
+    ✓ Q cur=1 dir=null mode=undefined
+    ✓ Q cur=1 dir=1 mode=reading
+    ✓ Q cur=1 dir=1 mode=audio
+    ✓ Q cur=1 dir=1 mode=
+    ✓ Q cur=1 dir=1 mode=null
+    ✓ Empty cur=0 dir=1 mode=reading
+  E-1A-N vectors: availability
+    ✓ Q cur=1 mode=undefined
+    ✓ Q cur=12 mode=undefined
+    ✓ Q cur=7 mode=undefined
+    ✓ Q cur=0 mode=undefined
+    ✓ R cur=0 mode=undefined
+    ✓ Tail cur=2 mode=undefined
+    ✓ Tail cur=3 mode=undefined
+    ✓ ZeroSingle cur=0 mode=undefined
+    ✓ Empty cur=0 mode=undefined
+    ✓ AllUnmatched cur=0 mode=undefined
+    ✓ Q cur=1 mode=audio-only
+    ✓ Q cur=-1 mode=undefined
+    ✓ Q cur=1 mode=reading
+  upstream v1 select
+    ✓ N1 N1|1 self
+    ✓ N1 N1|4 D-1
+    ✓ N1 N1|5 D-1
+    ✓ N1 N1|8 D-1
+    ✓ N1 N1|0 UNDECIDED:U-4
+    ✓ N1 N1|2 UNDECIDED:U-4
+    ✓ N2 N2|0 UNDECIDED:U-1
+    ✓ N2 N2|3 D-1
+  upstream v1 step
+    ✓ N1 N1|1|1 D-2
+    ✓ N1 N1|3|1 D-2
+    ✓ N1 N1|9|-1 D-2
+    ✓ N1 N1|12|-1 D-2
+    ✓ N1 N1|10|1 UNDECIDED:U-2
+    ✓ N1 N1|1|-1 UNDECIDED:U-2
+    ✓ N1 N1|4|1 UNDECIDED:U-3
+    ✓ N1 N1|7|-1 UNDECIDED:U-3
+    ✓ N2 N2|2|1 UNDECIDED:U-2
+  upstream v2 select
+    ✓ M1 M1|2 self
+    ✓ M1 M1|6 D-1
+    ✓ M1 M1|12 D-1
+    ✓ M1 M1|0 U-1:no-seek
+    ✓ M1 M1|1 U-4
+    ✓ M1 M1|3 U-4
+    ✓ M1 M1|8 U-4
+    ✓ M1 M1|11 U-4:none-available
+    ✓ M3_none M3_none|1 PROPOSAL:P-D
+  upstream v2 step
+    ✓ M1 M1|2|1 D-2
+    ✓ M1 M1|4|1 D-2
+    ✓ M1 M1|9|-1 D-2
+    ✓ M1 M1|9|1 D-2+U-2
+    ✓ M1 M1|4|-1 D-2+U-2
+    ✓ M1 M1|6|1 U-3
+    ✓ M1 M1|5|-1 U-3+U-2
+    ✓ M1 M1|12|-1 U-3
+    ✓ M1 M1|0|1 PROPOSAL:P-A
+    ✓ M1 M1|10|1 PROPOSAL:P-B
+    ✓ M1 M1|2|-1 PROPOSAL:P-B
+    ✓ M1 M1|8|1 PROPOSAL:P-C
+    ✓ M2_single M2_single|1|1 PROPOSAL:P-B
+    ✓ M1 M1|2|1 UX-8:time-skip-mode
+  agreement with an independent linear oracle (seeded random maps)
+    ✓ matches for every position and direction on 300 maps
+  determinism
+    ✓ repeated execution gives identical outcomes and never mutates input
+    ✓ a navigator is a snapshot: mutating the source afterwards does not change answers
+    ✓ navigator object and its narrated order are frozen
+  no accidental seek-to-zero
+    ✓ e1an:Q: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:R: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:Tail: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:ZeroSingle: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:Empty: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:AllStructural: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:AllUnmatched: every target is a narrated phrase carrying its own startTime
+    ✓ e1an:X: every target is a narrated phrase carrying its own startTime
+    ✓ v1:N1: every target is a narrated phrase carrying its own startTime
+    ✓ v1:N2: every target is a narrated phrase carrying its own startTime
+    ✓ v2:M1: every target is a narrated phrase carrying its own startTime
+    ✓ v2:M2_single: every target is a narrated phrase carrying its own startTime
+    ✓ v2:M3_none: every target is a narrated phrase carrying its own startTime
+    ✓ a map whose only zero-time phrases are unmatched or structural never yields a 0 target
+  classifyPhrase
+    ✓ {"type":"text","startTime":0,"endTime":1} -> narrated
+    ✓ {"startTime":0,"endTime":1} -> narrated
+    ✓ {"type":"text","startTime":0,"endTime":0} -> unmatched
+    ✓ {"type":"text","startTime":1,"endTime":2,"exception":true} -> unmatched
+    ✓ {"type":"text","startTime":1,"endTime":2,"exception":"true"} -> narrated
+    ✓ {"type":"text","startTime":true,"endTime":2} -> unmatched
+    ✓ {"type":"heading","startTime":1,"endTime":2} -> structural
+    ✓ {"type":"paragraph-break"} -> structural
+    ✓ null -> structural
+    ✓ 42 -> structural
+    ✓ "text" -> structural
+  robustness
+    ✓ treats a non-array input as an empty map (P-D)
+    ✓ non-object entries are structural and are never targets
+    ✓ the default mode is hybrid
+    ✓ wrappers agree with the navigator
+    ✓ step size is the approved two narrated phrases
+    ✓ handles a 100k-phrase map at both edges
+
+----------------------|---------|----------|---------|---------|-------------------
+File                  | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------|---------|----------|---------|---------|-------------------
+All files             |     100 |      100 |     100 |     100 |                   
+ phrase-navigation.ts |     100 |      100 |     100 |     100 |                   
+----------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       209 passed, 209 total
+Snapshots:   0 total
+Time:        3.854 s, estimated 4 s
+Ran all test suites matching /tests\/unit\/lib\/phrase-navigation.spec.ts/i.

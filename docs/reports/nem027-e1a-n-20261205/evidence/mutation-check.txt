@@ -1,0 +1,9 @@
+Mutation check, NEM-027 E-1A-N. Each mutant applied to BOTH mirrored copies (so the parity test cannot kill it alone); web spec run; module restored afterwards (sha256 6a01e94e00136c65… unchanged).
+M1-nonzero-start-required => Tests:       19 failed, 190 passed, 209 total
+M2-step-one => Tests:       57 failed, 152 passed, 209 total
+M3-U1-seek-to-zero => Tests:       8 failed, 201 passed, 209 total
+M4-PC-resolves-backward => Tests:       20 failed, 189 passed, 209 total
+M5-PB-restarts-current => Tests:       22 failed, 187 passed, 209 total
+M6-exception-ignored => Tests:       10 failed, 199 passed, 209 total
+M7-time-order-not-map-order => Tests:       11 failed, 198 passed, 209 total
+Result: 7/7 mutants killed.

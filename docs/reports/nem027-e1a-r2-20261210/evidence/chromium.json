@@ -1,0 +1,832 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "build": "XNiLuk9mFbPnFq9UHL4jk",
+ "autoplay": "browser default",
+ "scenarios": [
+  {
+   "name": "01 text-only reading without audio",
+   "pass": true,
+   "wallMs": 700,
+   "checks": [
+    {
+     "what": "no player",
+     "ok": true
+    },
+    {
+     "what": "reads on, nothing sought",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "02+22 hybrid from the beginning",
+   "pass": true,
+   "wallMs": 6588,
+   "checks": [
+    {
+     "what": "plays from a real click",
+     "ok": true
+    },
+    {
+     "what": "no synthetic seek",
+     "ok": true
+    },
+    {
+     "what": "no highlight before narration, steps disabled",
+     "ok": true
+    },
+    {
+     "what": "then the first phrase",
+     "ok": true
+    },
+    {
+     "what": "one player",
+     "ok": true
+    },
+    {
+     "what": "its place is saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "03+24 audio-only listening",
+   "pass": true,
+   "wallMs": 9005,
+   "checks": [
+    {
+     "what": "skipped 10 s and plays on",
+     "ok": true
+    },
+    {
+     "what": "reading place untouched",
+     "ok": true
+    },
+    {
+     "what": "text and highlight return",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "04+05 phrase and heading selection",
+   "pass": true,
+   "wallMs": 1166,
+   "checks": [
+    {
+     "what": "phrase 3 goes to 7 s",
+     "ok": true
+    },
+    {
+     "what": "phrase 5 goes to 10 s",
+     "ok": true
+    },
+    {
+     "what": "phrase 8 goes to 16 s",
+     "ok": true
+    },
+    {
+     "what": "phrase 24 goes to 55 s",
+     "ok": true
+    },
+    {
+     "what": "no target, no seek",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "06+11+12 steps across chapters and at the ends",
+   "pass": true,
+   "wallMs": 1490,
+   "checks": [
+    {
+     "what": "listening",
+     "ok": true
+    },
+    {
+     "what": "4 -> (6) -> 9, over the chapter heading",
+     "ok": true
+    },
+    {
+     "what": "and back",
+     "ok": true
+    },
+    {
+     "what": "first phrase; back disabled",
+     "ok": true
+    },
+    {
+     "what": "last phrase; forward disabled",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "07 rapid repeated steps",
+   "pass": true,
+   "wallMs": 1131,
+   "checks": [
+    {
+     "what": "three presses in one task: 10, 16, 22 s",
+     "ok": true
+    },
+    {
+     "what": "arrives at the last one",
+     "ok": true
+    },
+    {
+     "what": "fast real clicks add up too",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "08+09 superseded and near-identical seeks",
+   "pass": true,
+   "wallMs": 1719,
+   "checks": [
+    {
+     "what": "only the last counts",
+     "ok": true
+    },
+    {
+     "what": "still in place and playing",
+     "ok": true
+    },
+    {
+     "what": "places passed over are not saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "10 mode change during a pending seek",
+   "pass": true,
+   "wallMs": 3004,
+   "checks": [
+    {
+     "what": "the compatible request survives",
+     "ok": true
+    },
+    {
+     "what": "one seek only",
+     "ok": true
+    },
+    {
+     "what": "not saved as reading",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "13 playback rates",
+   "pass": true,
+   "wallMs": 8990,
+   "checks": [
+    {
+     "what": "2x marked",
+     "ok": true
+    },
+    {
+     "what": "2x",
+     "ok": true
+    },
+    {
+     "what": "0.75x marked",
+     "ok": true
+    },
+    {
+     "what": "0.75x",
+     "ok": true
+    },
+    {
+     "what": "1x marked",
+     "ok": true
+    },
+    {
+     "what": "1x",
+     "ok": true
+    },
+    {
+     "what": "1.25x marked",
+     "ok": true
+    },
+    {
+     "what": "1.25x",
+     "ok": true
+    },
+    {
+     "what": "1.5x marked",
+     "ok": true
+    },
+    {
+     "what": "1.5x",
+     "ok": true
+    },
+    {
+     "what": "one seek in all, never lost",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "14 pause and resume",
+   "pass": true,
+   "wallMs": 3007,
+   "checks": [
+    {
+     "what": "still",
+     "ok": true
+    },
+    {
+     "what": "goes on from there",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "15 buffering",
+   "pass": true,
+   "wallMs": 13058,
+   "checks": [
+    {
+     "what": "stops for lack of data",
+     "ok": true
+    },
+    {
+     "what": "highlight kept, nothing saved",
+     "ok": true
+    },
+    {
+     "what": "goes on",
+     "ok": true
+    },
+    {
+     "what": "never lost its place",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "16 source replaced during a pending seek",
+   "pass": true,
+   "wallMs": 774,
+   "checks": [
+    {
+     "what": "a new player goes to the latest intent",
+     "ok": true
+    },
+    {
+     "what": "one audible at most; the old one released",
+     "ok": true
+    },
+    {
+     "what": "with a fresh address",
+     "ok": true
+    },
+    {
+     "what": "still playing under default autoplay rules",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "17 leaving the reader",
+   "pass": true,
+   "wallMs": 551,
+   "checks": [
+    {
+     "what": "silent and released",
+     "ok": true
+    },
+    {
+     "what": "the confirmed place was saved on the way out",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "17b closing the page",
+   "pass": true,
+   "wallMs": 1193,
+   "checks": [
+    {
+     "what": "not saved yet",
+     "ok": true
+    },
+    {
+     "what": "the confirmed place still reaches the server",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "18 end of the book and restart",
+   "pass": true,
+   "wallMs": 3557,
+   "checks": [
+    {
+     "what": "ends",
+     "ok": true
+    },
+    {
+     "what": "does not loop",
+     "ok": true
+    },
+    {
+     "what": "play restarts with one explicit request to 0",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "19 invalid canonical identities",
+   "pass": true,
+   "wallMs": 6589,
+   "checks": [
+    {
+     "what": "not sought",
+     "ok": true
+    },
+    {
+     "what": "highlighted when narrated",
+     "ok": true
+    },
+    {
+     "what": "never saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "20 external seek",
+   "pass": true,
+   "wallMs": 7799,
+   "checks": [
+    {
+     "what": "highlight removed",
+     "ok": true
+    },
+    {
+     "what": "audio goes on, nothing saved",
+     "ok": true
+    },
+    {
+     "what": "the next reader action restores it",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "21 no fabricated zero",
+   "pass": true,
+   "wallMs": 705,
+   "checks": [
+    {
+     "what": "an unresolvable place is not offered",
+     "ok": true
+    },
+    {
+     "what": "0 was never requested",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "23+25 a seek that cannot land",
+   "pass": true,
+   "wallMs": 8592,
+   "checks": [
+    {
+     "what": "the target is not saved",
+     "ok": true
+    },
+    {
+     "what": "returns by itself, or stands still where the engine claims to be",
+     "ok": true
+    },
+    {
+     "what": "settles: in place again, or degraded with a notice",
+     "ok": true
+    },
+    {
+     "what": "the target was never saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "25 recovery exhausted",
+   "pass": true,
+   "wallMs": 758,
+   "checks": [
+    {
+     "what": "says so",
+     "ok": true
+    },
+    {
+     "what": "bounded, all released, text still there",
+     "ok": true
+    },
+    {
+     "what": "play tries again from the same place",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "26 saved places",
+   "pass": true,
+   "wallMs": 7131,
+   "checks": [
+    {
+     "what": "opening saves and seeks nothing",
+     "ok": true
+    },
+    {
+     "what": "the text says the place is not confirmed",
+     "ok": true
+    },
+    {
+     "what": "however new it is, it has to be checked, with its phrase",
+     "ok": true
+    },
+    {
+     "what": "play waits for the decision",
+     "ok": true
+    },
+    {
+     "what": "on the decision it starts there, with sound",
+     "ok": true
+    },
+    {
+     "what": "declining moves and saves nothing, though the text is laid out again",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "27 both languages",
+   "pass": true,
+   "wallMs": 1936,
+   "checks": [
+    {
+     "what": "es: notice without a map, time controls",
+     "ok": true
+    },
+    {
+     "what": "en: notice without a map, time controls",
+     "ok": true
+    },
+    {
+     "what": "en: phrase controls",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R1 speeds in the audio-only view, English",
+   "pass": true,
+   "wallMs": 1127,
+   "checks": [
+    {
+     "what": "2x",
+     "ok": true
+    },
+    {
+     "what": "0.75x",
+     "ok": true
+    },
+    {
+     "what": "1x",
+     "ok": true
+    },
+    {
+     "what": "1.25x",
+     "ok": true
+    },
+    {
+     "what": "1.5x",
+     "ok": true
+    },
+    {
+     "what": "no seek of its own",
+     "ok": true
+    },
+    {
+     "what": "the choice is remembered",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R2 a slow server gets one write at a time, and the newest last",
+   "pass": true,
+   "wallMs": 6143,
+   "checks": [
+    {
+     "what": "waits",
+     "ok": true
+    },
+    {
+     "what": "then the newest",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R3 listening to reading keeps the narrated place",
+   "pass": true,
+   "wallMs": 4553,
+   "checks": [
+    {
+     "what": "the new layout saves nothing",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R4 turning a page, then listening elsewhere",
+   "pass": true,
+   "wallMs": 10176,
+   "checks": [
+    {
+     "what": "pages do not drift sideways",
+     "ok": true
+    },
+    {
+     "what": "the page read is saved",
+     "ok": true
+    },
+    {
+     "what": "going back a page is saved too",
+     "ok": true
+    },
+    {
+     "what": "the place just read is offered without a check",
+     "ok": true
+    },
+    {
+     "what": "no older page after the newer listening place",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R8 a larger font on a book just opened",
+   "pass": true,
+   "wallMs": 3731,
+   "checks": [
+    {
+     "what": "a larger font saves nothing",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R5 another book during a write",
+   "pass": true,
+   "wallMs": 4597,
+   "checks": [
+    {
+     "what": "the old player is released",
+     "ok": true
+    },
+    {
+     "what": "written to its own book, once",
+     "ok": true
+    },
+    {
+     "what": "the new book does not know the place",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R6 another account signs in",
+   "pass": true,
+   "wallMs": 7003,
+   "checks": [
+    {
+     "what": "it receives nothing",
+     "ok": true
+    },
+    {
+     "what": "and its own reader works, for its own account",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "R7 closing during a write",
+   "pass": true,
+   "wallMs": 3423,
+   "checks": [
+    {
+     "what": "the newer place still leaves the page",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "D1 reading the text alone pauses the audio",
+   "pass": true,
+   "wallMs": 14471,
+   "checks": [
+    {
+     "what": "escucha: silent",
+     "ok": true
+    },
+    {
+     "what": "escucha: same player, same place, no highlight, nothing saved",
+     "ok": true
+    },
+    {
+     "what": "escucha: and it stays silent",
+     "ok": true
+    },
+    {
+     "what": "escucha: continuing is offered",
+     "ok": true
+    },
+    {
+     "what": "escucha: goes on from there, without a seek",
+     "ok": true
+    },
+    {
+     "what": "audio: silent",
+     "ok": true
+    },
+    {
+     "what": "audio: same player, same place, no highlight, nothing saved",
+     "ok": true
+    },
+    {
+     "what": "audio: and it stays silent",
+     "ok": true
+    },
+    {
+     "what": "audio: continuing is offered",
+     "ok": true
+    },
+    {
+     "what": "audio: goes on from there, without a seek",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "D2 two places, one question",
+   "pass": true,
+   "wallMs": 3544,
+   "checks": [
+    {
+     "what": "a tap while reading saves the reading place and moves no audio",
+     "ok": true
+    },
+    {
+     "what": "all four choices",
+     "ok": true
+    },
+    {
+     "what": "silent until the answer",
+     "ok": true
+    },
+    {
+     "what": "from the reading place",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "D3 the unconfirmed text place",
+   "pass": true,
+   "wallMs": 4202,
+   "checks": [
+    {
+     "what": "said, with nothing saved or sought",
+     "ok": true
+    },
+    {
+     "what": "gone once the reader turns a page, which is saved",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "D4 a renewed session keeps its account",
+   "pass": true,
+   "wallMs": 1763,
+   "checks": [
+    {
+     "what": "still written, for the same account",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "D5 reading progress goes on being saved after a pause",
+   "pass": true,
+   "wallMs": 17968,
+   "checks": [
+    {
+     "what": "after 300 ms",
+     "ok": true
+    },
+    {
+     "what": "after 6000 ms",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "S scroll layout behaves the same",
+   "pass": true,
+   "wallMs": 726,
+   "checks": [
+    {
+     "what": "listens",
+     "ok": true
+    },
+    {
+     "what": "steps",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  }
+ ]
+}

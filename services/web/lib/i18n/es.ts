@@ -180,8 +180,12 @@ export const es: Translations = {
       whereToStart: '¿Dónde empezamos?',
       whereToStartSub: 'Elige desde dónde iniciar el audio.',
       tapWhereReading: 'Toca donde vas leyendo',
+      continueListening: (time: string) => `Continuar escuchando · ${time}`,
       continueFromPhrase: (n: number) => `Continuar desde frase ${n}`,
+      startAtPhrase: (n: number) => `Empezar en la frase ${n}`,
       fromStart: 'Desde el principio',
+      speedGroup: 'Velocidad de reproducción',
+      speed: (rate: number) => `Velocidad: ${rate}×`,
       moveNarrationHere: '¿Mover la narración aquí?',
       moveNarrationSub: (current: number, target: number) =>
         `Vas por la frase ${current}. Saltarás a la frase ${target}.`,
@@ -200,6 +204,16 @@ export const es: Translations = {
       markAndContinue: 'Marcar posición y continuar',
       rewind10: 'Retroceder 10 segundos',
       forward10: 'Avanzar 10 segundos',
+      backTwoPhrases: 'Retroceder dos frases',
+      forwardTwoPhrases: 'Avanzar dos frases',
+      twoPhrases: '2 frases',
+      positionLost:
+        'El audio perdió su lugar en el texto. Puedes seguir escuchando o tocar una frase para sincronizar de nuevo.',
+      seekFailed: 'El audio no pudo llegar a ese punto. Presiona reproducir para intentarlo de nuevo o elige otro lugar.',
+      playbackFailed: 'La reproducción se detuvo. Presiona reproducir para intentarlo de nuevo.',
+      placeNeedsReview:
+        'No podemos confirmar que aquí te quedaste exactamente. Lee la frase antes de empezar ahí.',
+      textPlaceUnconfirmed: 'No podemos confirmar que aquí te quedaste exactamente.',
       play: 'Reproducir',
       pause: 'Pausar',
       closePanel: 'Cerrar panel de audio',
@@ -455,7 +469,7 @@ export const es: Translations = {
       items: [
         { title: 'Frase a frase', body: 'La frase activa se resalta en azul mientras el audio avanza. Nunca pierdes el hilo.' },
         { title: 'Toca para saltar', body: 'Toca cualquier frase y el audio salta directamente a ese punto.' },
-        { title: 'Controla la velocidad', body: 'Ajusta la velocidad de reproducción — 0.75×, 1×, 1.25× o 1.5× — según tu ritmo.' },
+        { title: 'Controla la velocidad', body: 'Ajusta la velocidad de reproducción — 0.75×, 1×, 1.25×, 1.5× o 2× — según tu ritmo.' },
       ],
     },
     clubs: {

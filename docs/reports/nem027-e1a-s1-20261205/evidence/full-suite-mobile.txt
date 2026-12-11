@@ -1,0 +1,42 @@
+# mobile: full suite with coverage on the committed code. Non-zero exit comes only from the global coverage thresholds, already unmet on main.
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/hooks/useAudioPlayer.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/lib/playback/expo-av-adapter.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+All files                 |   50.63 |    42.77 |   36.86 |   51.87 |                           
+ src/lib/playback         |   97.65 |    93.75 |   96.42 |   99.14 |                           
+  compatibility.ts        |     100 |      100 |     100 |     100 |                           
+  contracts.ts            |     100 |      100 |     100 |     100 |                           
+  expo-av-adapter.ts      |    96.8 |    85.18 |   96.96 |     100 | 57-82,142-143,158-175,189 
+  seek-controller.ts      |   97.64 |    94.38 |   95.58 |   98.86 | 90-92,580-581             
+  PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                     
+Jest: "global" coverage threshold for statements (80%) not met: 50.63%
+Jest: "global" coverage threshold for branches (80%) not met: 42.77%
+Jest: "global" coverage threshold for lines (80%) not met: 51.87%
+Jest: "global" coverage threshold for functions (80%) not met: 36.86%
+Test Suites: 27 passed, 27 total
+Tests:       318 passed, 318 total
+wall 11.95 s maxrss 622200 KiB

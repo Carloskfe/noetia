@@ -1,0 +1,56 @@
+# web: full suite with coverage. A non-zero exit comes only from global coverage thresholds that are unmet on main too.
+PASS tests/unit/lib/api.spec.ts (7.046 s)
+PASS tests/unit/lib/progress-writer.spec.ts
+PASS tests/unit/lib/playback/seek-controller.spec.ts
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/app/billing/pricing.spec.tsx
+PASS tests/unit/lib/playback/use-reader-playback.spec.tsx
+PASS tests/unit/app/LandingContent.spec.tsx
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/app/corporate-causas-copy.spec.tsx
+PASS tests/unit/components/PagedReader.spec.tsx
+PASS tests/unit/app/causas.spec.tsx
+PASS tests/unit/components/CauseSelector.spec.tsx
+PASS tests/unit/components/StatsTab.spec.tsx
+PASS tests/unit/reader/reader-utils.spec.ts
+PASS tests/unit/components/onboarding/OnboardingTour.spec.tsx
+PASS tests/unit/components/ShareModal.spec.ts
+PASS tests/unit/lib/progress-sync.spec.ts
+PASS tests/unit/components/ReaderTopBar.spec.tsx
+PASS tests/unit/lib/onboarding.spec.ts
+PASS tests/unit/components/Footer.spec.tsx
+PASS tests/unit/lib/reader-tutorial.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/app/billing/gift.spec.tsx
+PASS tests/unit/lib/playback/web-media-adapter.spec.ts
+PASS tests/unit/lib/i18n.spec.ts
+PASS tests/unit/app/billing/success.spec.ts
+PASS tests/unit/lib/reader-preferences.spec.ts
+PASS tests/unit/components/SharePicker.spec.ts
+PASS tests/unit/components/PlanCard.spec.ts
+PASS tests/unit/lib/consent-utils.spec.ts
+PASS tests/unit/lib/reader-utils.spec.ts
+PASS tests/unit/lib/tutorial-flags.spec.ts
+PASS tests/unit/lib/purchase-availability.spec.ts
+PASS tests/unit/app/causas-terms-absent.spec.ts
+PASS tests/unit/lib/onboarding-stepper.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/lib/share-utils.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/app/reader/reader-navigation.spec.tsx (25.653 s)
+      at Object.setSnapshot [as onChange] (lib/playback/use-reader-playback.ts:85:9)
+      at SeekController.call [as changed] (lib/playback/seek-controller.ts:886:26)
+      at changed (lib/playback/seek-controller.ts:378:14)
+      at SeekController.run [as whenOwned] (lib/playback/seek-controller.ts:240:61)
+      at whenOwned (lib/playback/seek-controller.ts:376:18)
+All files                  |   91.27 |    89.76 |   78.13 |   91.44 |                             
+  api.ts                   |   94.23 |    85.71 |   86.66 |   97.67 | 38                          
+  progress-sync.ts         |     100 |     91.3 |     100 |     100 | 50,59                       
+  progress-writer.ts       |   98.83 |    95.12 |     100 |     100 | 122,144                     
+ lib/playback              |    98.2 |     94.1 |    99.3 |   99.54 |                             
+  reader-playback.ts       |     100 |    96.82 |     100 |     100 | 31,78                       
+  use-reader-playback.ts   |   94.38 |    87.14 |      95 |   98.64 | 47                          
+Jest: "global" coverage threshold for functions (80%) not met: 78.13%
+Test Suites: 39 passed, 39 total
+Tests:       1010 passed, 1010 total
+wall 32.61 s maxrss 1136292 KiB

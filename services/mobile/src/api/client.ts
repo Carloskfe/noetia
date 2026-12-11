@@ -1,10 +1,17 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { saveToken, saveRefreshToken, getRefreshToken } from '../auth/token-storage';
+import { saveToken, saveRefreshToken, getRefreshToken, getToken } from '../auth/token-storage';
+import { accountOf } from '../lib/account';
 
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000';
 
-async function buildHeaders(withBody = false): Promise<Record<string, string>> {
+interface RequestOptions {
+  /** Send only while this account is signed in. Checked on the very token that is sent, also after a renewal. */
+  account?: string;
+}
+
+async function buildHeaders(withBody = false, { account }: RequestOptions = {}): Promise<Record<string, string>> {
   const token = await AsyncStorage.getItem('noetia_access_token');
+  if (account !== undefined && accountOf(token) !== account) throw new Error('account changed');
   return {
     // Identifies this as a native client so the API returns the (rotating)
     // refresh token in the body instead of an httpOnly cookie.
@@ -24,6 +31,7 @@ async function tryRefresh(): Promise<boolean> {
     refreshInFlight = (async () => {
       const refreshToken = await getRefreshToken();
       if (!refreshToken) return false;
+      const owner = accountOf(await getToken());
       const res = await fetch(`${BASE_URL}/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Client-Type': 'mobile' },
@@ -32,6 +40,10 @@ async function tryRefresh(): Promise<boolean> {
       if (!res.ok) return false;
       const data = (await res.json().catch(() => null)) as { accessToken?: string; refreshToken?: string } | null;
       if (!data?.accessToken) return false;
+      // Renewed for somebody else: what the app was doing is not theirs.
+      if (owner !== null && accountOf(data.accessToken) !== owner) return false;
+      // Signed out, or signed in again, while this was under way: a late answer must not undo that.
+      if ((await getRefreshToken()) !== refreshToken) return false;
       await saveToken(data.accessToken);
       if (data.refreshToken) await saveRefreshToken(data.refreshToken);
       return true;
@@ -53,11 +65,11 @@ async function handle<T>(res: Response): Promise<T> {
   return data as T;
 }
 
-async function request<T>(path: string, method: string, body?: unknown, withBody = false): Promise<T> {
+async function request<T>(path: string, method: string, body?: unknown, withBody = false, options?: RequestOptions): Promise<T> {
   const doFetch = async () =>
     fetch(`${BASE_URL}${path}`, {
       method,
-      headers: await buildHeaders(withBody),
+      headers: await buildHeaders(withBody, options),
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
 
@@ -75,8 +87,8 @@ export const apiClient = {
     return request<T>(path, 'GET');
   },
 
-  post<T = unknown>(path: string, body?: unknown): Promise<T> {
-    return request<T>(path, 'POST', body, true);
+  post<T = unknown>(path: string, body?: unknown, options?: RequestOptions): Promise<T> {
+    return request<T>(path, 'POST', body, true, options);
   },
 
   patch<T = unknown>(path: string, body: unknown): Promise<T> {

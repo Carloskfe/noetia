@@ -1,0 +1,11 @@
+Local only, one heavy job at a time. Nothing downloaded; no EAS build, paid service or external network. Engine containers ran with --network none.
+pnpm install (offline, hard links)     4.1 s
+engine run, final: Chromium 90 s, Firefox 97 s, WebKit 121 s (container limit 2 GiB; existing image mcr.microsoft.com/playwright:v1.59.1-noble)
+full engine runs in total: 5 Chromium, 5 Firefox, 4 WebKit, plus short Firefox probes; about 30 min
+mutation check (47 mutants, 83 platform runs): 7 min 57 s, run twice
+web full suite + coverage, mobile full suite + coverage, next build 39.6 s
+Firefox only: private PipeWire from this machine's installed packages, stopped after each run
+jest full suite: PASS tests/unit/screens/PaywallScreen.spec.ts
+jest full suite:   PaywallScreen.tsx       |   33.33 |        0 |       0 |   33.33 | 17-60                     
+jest full suite: wall 11.95 s maxrss 622200 KiB
+jest full suite: wall 15.73 s maxrss 931824 KiB

@@ -1,19 +1,27 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator, FlatList, Modal, SafeAreaView,
   StyleSheet, Text, TextInput, TouchableOpacity, View,
 } from 'react-native';
 import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { Audio } from 'expo-av';
 import { apiClient } from '../../api/client';
 import { clubsApi, ClubMember } from '../../api/clubs';
 import { AudioPlayerBar } from '../../components/AudioPlayerBar';
 import { DownloadButton } from '../../components/DownloadButton';
-import { useAudioPlayer } from '../../hooks/useAudioPlayer';
 import { useTranslation } from '../../i18n';
 import { saveFragment } from '../../offline/fragment-storage';
 import { toggleSelection, buildFragmentFromSelection } from '../../lib/fragment-selection';
-import { saveProgress } from '../../offline/progress-storage';
+import { createPhraseNavigator, NavigationDirection, NavigationTarget } from '../../lib/phrase-navigation';
+import { readingModeFor, TIME_SKIP_SECONDS } from '../../lib/reader-mode';
+import type { EligiblePosition } from '../../lib/playback/contracts';
+import { createExpoMedia, SoundLike } from '../../lib/playback/expo-av-adapter';
+import {
+  assessPlace, controlsFor, historicalPlace, noticeFor, playbackBundle, ReadingPlace, textPosition,
+} from '../../lib/playback/reader-playback';
+import { useReaderPlayback } from '../../lib/playback/use-reader-playback';
+import { openProgress, ProgressSession } from '../../offline/progress-sync';
 import { loadChapter } from '../../offline/book-storage';
 import type { LibraryStackParamList } from '../../navigation/types';
 
@@ -36,21 +44,33 @@ interface ApiFragment {
 
 interface BookData {
   textFileUrl?: string;
-  audioStreamKey?: string;
+  /** Signed, playable addresses. `audioStreamKey` is only the storage key. */
+  audioStreamUrl?: string | null;
+  audioFileUrl?: string | null;
 }
+
+const audioAddress = (book: BookData | null) => book?.audioStreamUrl ?? book?.audioFileUrl ?? null;
 
 const PROGRESS_DEBOUNCE = 3000;
 
+// The local expo-av typings cover only part of the installed class.
+const createMedia = createExpoMedia(() => new Audio.Sound() as unknown as SoundLike);
+
+/** Another book is another reader: nothing of the previous one, text, place or player, carries over. */
 export function ReaderScreen() {
-  const route = useRoute<Route>();
+  const { bookId, bookTitle } = useRoute<Route>().params;
+  return <BookReader key={bookId} bookId={bookId} bookTitle={bookTitle} />;
+}
+
+export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: string }) {
   const navigation = useNavigation<Nav>();
-  const { bookId, bookTitle } = route.params;
 
   const [phrases, setPhrases] = useState<SyncPhrase[]>([]);
   const [rawParagraphs, setRawParagraphs] = useState<string[]>([]);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const { t } = useTranslation();
   const [audioMode, setAudioMode] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIndices, setSelectedIndices] = useState<number[]>([]);
   const [savedIndex, setSavedIndex] = useState(0);
@@ -64,20 +84,70 @@ export function ReaderScreen() {
   const [postingClub, setPostingClub]          = useState(false);
 
   const listRef = useRef<FlatList>(null);
-  const progressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savedPhraseIds = useRef<Set<number>>(new Set());
   const lastScrolledIndex = useRef(-1);
 
-  const audio = useAudioPlayer(audioMode ? audioUrl : null, phrases);
+  // Set by a phrase step so the list follows it even while paused.
+  const followStep = useRef(false);
+  /** Where the user is reading: what the server has, then whatever is reached during this visit. */
+  const place = useRef<ReadingPlace | null>(null);
 
-  // Auto-scroll to active phrase when audio is playing
+  const navigator = useMemo(() => createPhraseNavigator(phrases), [phrases]);
+  const bundle = useMemo(() => playbackBundle(navigator, phrases), [navigator, phrases]);
+
+  // ── Progress ──────────────────────────────────────────────────────────────
+  const progress = useRef<ProgressSession | null>(null);
   useEffect(() => {
-    if (!audioMode || !audio.isPlaying) return;
-    if (audio.activePhraseIndex === lastScrolledIndex.current) return;
-    if (audio.activePhraseIndex < 0 || audio.activePhraseIndex >= phrases.length) return;
-    lastScrolledIndex.current = audio.activePhraseIndex;
-    listRef.current?.scrollToIndex({ index: audio.activePhraseIndex, animated: true, viewPosition: 0.4 });
-  }, [audioMode, audio.isPlaying, audio.activePhraseIndex, phrases.length]);
+    const session = openProgress(bookId);
+    progress.current = session;
+    return session.close;
+  }, [bookId]);
+
+  /** The one way to save a reading position. The order of the calls is the order of the user's intents. */
+  const trackProgress = useCallback((phraseIndex: number) => {
+    place.current = { index: phraseIndex, source: bundle };
+    progress.current?.record(phraseIndex, PROGRESS_DEBOUNCE);
+  }, [bundle]);
+
+  // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
+  // so a position that may move only the audio has nowhere to go.
+  const handleEligiblePosition = useCallback((position: EligiblePosition) => {
+    if (position.phraseIndex !== null && position.streams.includes('reading')) trackProgress(position.phraseIndex);
+  }, [trackProgress]);
+
+  // ── Playback ──────────────────────────────────────────────────────────────
+  const readingMode = readingModeFor(audioMode);
+  const playback = useReaderPlayback({
+    url: audioMode ? audioUrl : null,
+    bundle,
+    navigator,
+    mode: readingMode,
+    rate: speed,
+    skipSeconds: TIME_SKIP_SECONDS,
+    createMedia,
+    refreshUrl: async () => {
+      const book = await apiClient.get<BookData>(`/books/${bookId}`);
+      return audioAddress(book) as string;
+    },
+    onEligiblePosition: handleEligiblePosition,
+  });
+  const { snapshot } = playback;
+  const activePhraseIndex = snapshot.highlight?.position ?? -1;
+  const notice = noticeFor(snapshot);
+
+  useEffect(() => {
+    if (!audioMode) return;
+    Audio.setAudioModeAsync({ playsInSilentModeIOS: true, staysActiveInBackground: true }).catch(() => {});
+  }, [audioMode]);
+
+  // Auto-scroll to active phrase when audio is playing, or once after a phrase step
+  useEffect(() => {
+    if (!audioMode || !(snapshot.wantsPlay || followStep.current)) return;
+    if (activePhraseIndex === lastScrolledIndex.current || activePhraseIndex < 0) return;
+    followStep.current = false;
+    lastScrolledIndex.current = activePhraseIndex;
+    listRef.current?.scrollToIndex({ index: activePhraseIndex, animated: true, viewPosition: 0.4 });
+  }, [audioMode, snapshot.wantsPlay, activePhraseIndex]);
 
   // Header options — re-runs whenever selectionMode toggles
   useEffect(() => {
@@ -99,30 +169,36 @@ export function ReaderScreen() {
   }, [bookId, bookTitle, navigation, selectionMode, t]);
 
   useEffect(() => {
+    // Opens the text at the saved place. The audio never goes there by itself, and nothing is written.
+    function showSavedPlace(list: SyncPhrase[], response: unknown) {
+      place.current = historicalPlace(response);
+      setSavedIndex(textPosition(list, place.current) ?? 0);
+    }
+
     async function loadContent() {
       // Check offline cache first
       const cached = await loadChapter(bookId, 0);
       if (cached?.phrases?.length) {
         setPhrases(cached.phrases as SyncPhrase[]);
-        const progress = await apiClient.get<{ phraseIndex?: number }>(`/books/${bookId}/progress`).catch(() => null);
+        const saved = await apiClient.get(`/books/${bookId}/progress`).catch(() => null);
         const frags = await apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []);
-        setSavedIndex(progress?.phraseIndex ?? 0);
+        showSavedPlace(cached.phrases as SyncPhrase[], saved);
         savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
         return;
       }
 
       // Fetch from API
-      const [book, syncMap, progress, frags] = await Promise.all([
+      const [book, syncMap, saved, frags] = await Promise.all([
         apiClient.get<BookData>(`/books/${bookId}`),
         apiClient.get<{ phrases?: SyncPhrase[] }>(`/books/${bookId}/sync-map`).catch(() => null),
-        apiClient.get<{ phraseIndex?: number }>(`/books/${bookId}/progress`).catch(() => null),
+        apiClient.get(`/books/${bookId}/progress`).catch(() => null),
         apiClient.get<ApiFragment[]>(`/books/${bookId}/fragments`).catch(() => []),
       ]);
 
-      setSavedIndex(progress?.phraseIndex ?? 0);
+      showSavedPlace(syncMap?.phrases ?? [], saved);
       savedPhraseIds.current = new Set((frags ?? []).map((f) => f.startPhraseIndex));
 
-      if (book?.audioStreamKey) setAudioUrl(book.audioStreamKey);
+      setAudioUrl(audioAddress(book));
 
       if (syncMap?.phrases?.length) {
         setPhrases(syncMap.phrases);
@@ -141,38 +217,24 @@ export function ReaderScreen() {
 
   useEffect(() => {
     if (savedIndex > 0 && phrases.length > 0 && !audioMode) {
-      const idx = Math.min(savedIndex, phrases.length - 1);
-      setTimeout(() => listRef.current?.scrollToIndex({ index: idx, animated: true }), 600);
+      setTimeout(() => listRef.current?.scrollToIndex({ index: savedIndex, animated: true }), 600);
     }
   }, [savedIndex, phrases, audioMode]);
 
-  // When audio first loads, seek to the user's current reading position so playback
-  // begins at the phrase they were reading, not at the start of the file.
-  const audioSeekOnLoadDone = useRef(false);
+  // Opening the player starts where the user was reading during this visit. A place from an earlier
+  // visit may mean another phrase by now, so the user decides first (PA-I1-01).
+  const [placeToCheck, setPlaceToCheck] = useState<NavigationTarget | null>(null);
   useEffect(() => {
-    if (!audio.isLoaded || audioSeekOnLoadDone.current) return;
-    if (savedIndex > 0 && phrases.length > 0) {
-      const idx = Math.min(savedIndex, phrases.length - 1);
-      const phrase = phrases[idx];
-      if (phrase?.startTime) {
-        audioSeekOnLoadDone.current = true;
-        audio.seekToPhrase(phrase);
-      }
-    }
-  }, [audio.isLoaded, savedIndex, phrases]);
-
-  // Reset the one-shot guard when audio mode is closed so the next session seeks correctly.
-  useEffect(() => {
-    if (!audioMode) audioSeekOnLoadDone.current = false;
+    followStep.current = false;
+    setPlaceToCheck(null);
+    if (!audioMode || !place.current) return;
+    const standing = assessPlace(navigator, place.current, bundle);
+    const outcome = navigator.resolveSavedIndex(place.current.index);
+    if (outcome.kind !== 'target') return;
+    if (standing === 'unverified') setPlaceToCheck(outcome.target);
+    else if (standing !== 'invalid') playback.goTo(outcome.target, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per opening
   }, [audioMode]);
-
-  const trackProgress = useCallback((phraseIndex: number) => {
-    if (progressTimer.current) clearTimeout(progressTimer.current);
-    progressTimer.current = setTimeout(() => {
-      saveProgress({ bookId, chapterIndex: 0, phraseIndex, updatedAt: Date.now(), synced: false }).catch(() => {});
-      apiClient.post(`/books/${bookId}/progress`, { phraseIndex }).catch(() => {});
-    }, PROGRESS_DEBOUNCE);
-  }, [bookId]);
 
   const handleOpenClubComment = useCallback(async () => {
     try {
@@ -240,20 +302,29 @@ export function ReaderScreen() {
     }
   }, [bookId, phrases, rawParagraphs, selectedIndices]);
 
-  const handlePhrasePress = useCallback((item: SyncPhrase) => {
-    if (audioMode && audio.isLoaded) {
-      audio.seekToPhrase(item);
-      trackProgress(item.index);
-    } else {
-      trackProgress(item.index);
+  const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
+    if (!audioMode) {
+      const index = navigator.readingIndexAt(position);
+      if (index !== null) trackProgress(index); // without a safe identity there is nothing to save
+      return;
     }
-  }, [audioMode, audio, trackProgress]);
+    // Here reading follows the audio: the place is saved once the audio has really got there.
+    const outcome = navigator.resolveSelection(position);
+    if (outcome.kind !== 'target') return;
+    setPlaceToCheck(null);
+    playback.goTo(outcome.target, false);
+  }, [audioMode, playback, navigator, trackProgress]);
 
-  const renderPhrase = useCallback(({ item }: { item: SyncPhrase }) => {
+  const handleStep = useCallback((direction: NavigationDirection) => {
+    followStep.current = true;
+    playback.step(direction);
+  }, [playback]);
+
+  const renderPhrase = useCallback(({ item, index }: { item: SyncPhrase; index: number }) => {
     if (item.type === 'paragraph-break') return <View style={styles.gap} />;
     const isHeading = item.type === 'heading';
     const isSaved = savedPhraseIds.current.has(item.index);
-    const isActive = audioMode && audio.activePhraseIndex === item.index;
+    const isActive = audioMode && activePhraseIndex === index; // array position, not item.index
     const textStyle = [
       styles.phrase,
       isHeading && styles.heading,
@@ -275,14 +346,14 @@ export function ReaderScreen() {
     return (
       <TouchableOpacity
         activeOpacity={0.7}
-        onPress={() => handlePhrasePress(item)}
+        onPress={() => handlePhrasePress(item, index)}
         onLongPress={() => { if (!isHeading) setSelectedPhrase(item); }}
         delayLongPress={400}
       >
         <Text style={textStyle}>{item.text}</Text>
       </TouchableOpacity>
     );
-  }, [audioMode, audio.activePhraseIndex, audio.isLoaded, handlePhrasePress, selectionMode, selectedIndices]);
+  }, [audioMode, activePhraseIndex, handlePhrasePress, selectionMode, selectedIndices]);
 
   const renderParagraph = useCallback(({ item, index }: { item: string; index: number }) => {
     if (selectionMode) {
@@ -333,7 +404,7 @@ export function ReaderScreen() {
           data={phrases}
           keyExtractor={(item) => String(item.index)}
           renderItem={renderPhrase}
-          extraData={[audioMode, audio.isLoaded, audio.activePhraseIndex, selectionMode]}
+          extraData={[audioMode, activePhraseIndex, selectionMode]}
           contentContainerStyle={[styles.content, audioMode && styles.contentWithPlayer]}
           onScrollToIndexFailed={() => {}}
         />
@@ -357,29 +428,60 @@ export function ReaderScreen() {
         </TouchableOpacity>
       )}
 
+      {/* A place from an earlier visit: the user reads the phrase and decides. Until then nothing plays. */}
+      {audioMode && placeToCheck && (
+        <View style={styles.checkPlace}>
+          <Text style={styles.checkPlaceText}>{t.reader.placeNeedsReview}</Text>
+          <Text style={styles.checkPlaceExcerpt} numberOfLines={2}>{phrases[placeToCheck.position].text}</Text>
+          <View style={styles.checkPlaceActions}>
+            <TouchableOpacity
+              style={styles.checkPlaceBtn}
+              onPress={() => { setPlaceToCheck(null); playback.goTo(placeToCheck, true); }}
+              accessibilityRole="button"
+            >
+              <Text style={styles.checkPlaceBtnText}>{t.reader.startHere}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.checkPlaceBtn}
+              onPress={() => { setPlaceToCheck(null); playback.playFromStart(); }}
+              accessibilityRole="button"
+            >
+              <Text style={styles.checkPlaceBtnText}>{t.reader.fromStart}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+
       {/* Audio player bar */}
       {audioMode && (
         <AudioPlayerBar
-          isLoaded={audio.isLoaded}
-          isLoading={audio.isLoading}
-          isPlaying={audio.isPlaying}
-          position={audio.position}
-          duration={audio.duration}
-          speed={audio.speed}
-          error={audio.error}
-          onPlay={audio.play}
-          onPause={audio.pause}
-          onSkipBack={audio.skipBack}
-          onSkipForward={audio.skipForward}
-          onSeek={audio.seekTo}
-          onSetSpeed={audio.setSpeed}
+          isLoaded={!placeToCheck && (snapshot.sourceReady || snapshot.state === 'PLAYBACK_FAILED')}
+          isLoading={snapshot.state === 'LOADING'}
+          isPlaying={snapshot.wantsPlay}
+          position={snapshot.pendingTarget ?? snapshot.enginePosition ?? 0}
+          duration={snapshot.durationSeconds}
+          speed={speed}
+          message={
+            notice === 'failed' ? t.reader.playbackFailed
+            : notice === 'seek-failed' ? t.reader.startFailed
+            : notice === 'position-lost' ? t.reader.positionLost
+            : notice === 'no-sync' ? t.reader.noSyncWarning
+            : snapshot.playBlocked ? t.reader.playBlocked
+            : null
+          }
+          transport={controlsFor(navigator, readingMode, snapshot)}
+          onPlay={playback.play}
+          onPause={playback.pause}
+          onSkipBack={() => handleStep(-1)}
+          onSkipForward={() => handleStep(1)}
+          onSeek={playback.scrub}
+          onSetSpeed={setSpeed}
           onClose={() => {
             // Capture where narration is BEFORE tearing down the audio hook, then
             // return the reader to that phrase — otherwise the list stays wherever
             // it happened to be (paused, manually scrolled, or reflowed when the
             // player bar's padding is removed).
-            const idx = audio.activePhraseIndex;
-            audio.pause();
+            const idx = activePhraseIndex;
             setAudioMode(false);
             if (idx > 0 && idx < phrases.length) {
               lastScrolledIndex.current = -1; // let the next audio session re-scroll
@@ -523,6 +625,12 @@ const styles = StyleSheet.create({
   headerBtnActive:   { backgroundColor: '#4F46E5' },
   headerBtnText:     { fontSize: 18, color: '#374151' },
   headerBtnTextActive: { color: '#fff' },
+  checkPlace:        { backgroundColor: '#FEF3C7', paddingHorizontal: 16, paddingVertical: 12 },
+  checkPlaceText:    { fontSize: 13, color: '#92400E' },
+  checkPlaceExcerpt: { fontSize: 14, color: '#374151', fontStyle: 'italic', marginTop: 6 },
+  checkPlaceActions: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  checkPlaceBtn:     { flex: 1, minHeight: 44, borderRadius: 10, backgroundColor: '#4F46E5', alignItems: 'center', justifyContent: 'center' },
+  checkPlaceBtnText: { color: '#fff', fontSize: 14, fontWeight: '600' },
   selectionBanner:   { backgroundColor: '#EEF2FF', paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#C7D2FE' },
   selectionBannerText: { fontSize: 13, color: '#4338CA', textAlign: 'center' },
   overlay:           { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },

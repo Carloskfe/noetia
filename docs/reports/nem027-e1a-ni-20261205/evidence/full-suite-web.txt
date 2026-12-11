@@ -1,0 +1,43 @@
+# web: full suite with coverage, 2026-12-09. Exit is non-zero only because of the pre-existing global coverage thresholds.
+PASS tests/unit/app/billing/pricing.spec.tsx (5.767 s)
+PASS tests/unit/components/ShareModal.spec.ts
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/app/reader/reader-navigation.spec.tsx (6.193 s)
+PASS tests/unit/app/LandingContent.spec.tsx
+PASS tests/unit/components/CauseSelector.spec.tsx
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/components/onboarding/OnboardingTour.spec.tsx
+PASS tests/unit/app/causas.spec.tsx
+PASS tests/unit/app/corporate-causas-copy.spec.tsx
+PASS tests/unit/app/billing/gift.spec.tsx
+PASS tests/unit/components/StatsTab.spec.tsx
+PASS tests/unit/lib/api.spec.ts
+PASS tests/unit/components/ReaderTopBar.spec.tsx
+PASS tests/unit/components/Footer.spec.tsx
+PASS tests/unit/app/causas-terms-absent.spec.ts
+PASS tests/unit/lib/i18n.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/lib/onboarding.spec.ts
+PASS tests/unit/components/SharePicker.spec.ts
+PASS tests/unit/components/PlanCard.spec.ts
+PASS tests/unit/app/billing/success.spec.ts
+PASS tests/unit/lib/consent-utils.spec.ts
+PASS tests/unit/lib/tutorial-flags.spec.ts
+PASS tests/unit/lib/purchase-availability.spec.ts
+PASS tests/unit/reader/reader-utils.spec.ts
+PASS tests/unit/lib/onboarding-stepper.spec.ts
+PASS tests/unit/lib/share-utils.spec.ts
+PASS tests/unit/lib/reader-preferences.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/lib/reader-tutorial.spec.ts
+PASS tests/unit/lib/reader-utils.spec.ts
+All files                  |   81.17 |    81.33 |   59.29 |   79.96 |                             
+  phrase-navigation.ts     |     100 |      100 |     100 |     100 |                             
+  reader-mode.ts           |     100 |      100 |     100 |     100 |                             
+  reader-navigation.ts     |     100 |      100 |     100 |     100 |                             
+  reader-utils.ts          |     100 |      100 |     100 |     100 |                             
+Jest: "global" coverage threshold for lines (80%) not met: 79.96%
+Jest: "global" coverage threshold for functions (80%) not met: 59.29%
+Test Suites: 32 passed, 32 total
+Tests:       774 passed, 774 total
+wall 14.01 s maxrss 839744 KiB

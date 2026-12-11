@@ -3,6 +3,9 @@ import {
   ActivityIndicator, StyleSheet, Text,
   TouchableOpacity, View,
 } from 'react-native';
+import { useTranslation } from '../i18n';
+import type { TransportControls } from '../lib/reader-navigation';
+import { TIME_SKIP_SECONDS } from '../lib/reader-mode';
 
 const SPEEDS = [0.75, 1.0, 1.25, 1.5, 2.0];
 
@@ -19,7 +22,10 @@ interface Props {
   position: number;
   duration: number;
   speed: number;
-  error: string | null;
+  /** A notice or an error for the user, already translated. */
+  message: string | null;
+  /** What the two skip buttons do, and which are enabled. */
+  transport: TransportControls;
   onPlay: () => void;
   onPause: () => void;
   onSkipBack: () => void;
@@ -31,7 +37,7 @@ interface Props {
 
 export function AudioPlayerBar({
   isLoaded, isLoading, isPlaying,
-  position, duration, speed, error,
+  position, duration, speed, message, transport,
   onPlay, onPause, onSkipBack, onSkipForward,
   onSeek, onSetSpeed, onClose,
 }: Props) {
@@ -39,13 +45,22 @@ export function AudioPlayerBar({
   const progress = duration > 0 ? Math.min(position / duration, 1) : 0;
   const speedIndex = SPEEDS.indexOf(speed);
   const nextSpeed = SPEEDS[(speedIndex + 1) % SPEEDS.length];
+  const { t } = useTranslation();
+  const byPhrase = transport.kind === 'phrase';
+  const canBack = isLoaded && transport.backward;
+  const canForward = isLoaded && transport.forward;
 
   return (
     <View style={styles.container}>
       {/* Controls row */}
       <View style={styles.controls}>
-        <TouchableOpacity onPress={onSkipBack} style={styles.skipBtn} disabled={!isLoaded}>
-          <Text style={[styles.skipText, !isLoaded && styles.disabled]}>◀15</Text>
+        <TouchableOpacity
+          onPress={onSkipBack}
+          style={styles.skipBtn}
+          disabled={!canBack}
+          accessibilityLabel={byPhrase ? t.reader.backTwoPhrases : undefined}
+        >
+          <Text style={[styles.skipText, !canBack && styles.disabled]}>{byPhrase ? '◀◀' : `◀${TIME_SKIP_SECONDS}`}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -58,14 +73,22 @@ export function AudioPlayerBar({
             : <Text style={styles.playBtnText}>{isPlaying ? '⏸' : '▶'}</Text>}
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={onSkipForward} style={styles.skipBtn} disabled={!isLoaded}>
-          <Text style={[styles.skipText, !isLoaded && styles.disabled]}>15▶</Text>
+        <TouchableOpacity
+          onPress={onSkipForward}
+          style={styles.skipBtn}
+          disabled={!canForward}
+          accessibilityLabel={byPhrase ? t.reader.forwardTwoPhrases : undefined}
+        >
+          <Text style={[styles.skipText, !canForward && styles.disabled]}>{byPhrase ? '▶▶' : `${TIME_SKIP_SECONDS}▶`}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           onPress={() => onSetSpeed(nextSpeed)}
           style={styles.speedBtn}
           disabled={!isLoaded}
+          accessibilityRole="button"
+          accessibilityLabel={t.reader.speed(speed)}
+          accessibilityState={{ disabled: !isLoaded }}
         >
           <Text style={[styles.speedText, !isLoaded && styles.disabled]}>
             {speed.toFixed(2).replace('.00', '').replace('.75', '.75')}x
@@ -95,13 +118,10 @@ export function AudioPlayerBar({
       {/* Time row */}
       <View style={styles.timeRow}>
         <Text style={styles.timeText}>{formatTime(position)}</Text>
-        {error
-          ? <Text style={styles.errorText}>{error}</Text>
-          : isLoading
-          ? <Text style={styles.timeText}>Cargando…</Text>
-          : null}
+        {!message && isLoading && <Text style={styles.timeText}>{t.reader.audioLoading}</Text>}
         <Text style={styles.timeText}>{formatTime(duration)}</Text>
       </View>
+      {message && <Text style={styles.message} accessibilityRole="alert">{message}</Text>}
     </View>
   );
 }
@@ -123,5 +143,5 @@ const styles = StyleSheet.create({
   progressThumb:  { width: 12, height: 12, borderRadius: 6, backgroundColor: '#fff', position: 'absolute', marginLeft: -6, top: -4 },
   timeRow:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   timeText:       { color: '#64748B', fontSize: 11 },
-  errorText:      { color: '#EF4444', fontSize: 11 },
+  message:        { color: '#FBBF24', fontSize: 12, textAlign: 'center', marginTop: 6 },
 });

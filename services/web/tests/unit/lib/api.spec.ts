@@ -1,4 +1,4 @@
-import { saveToken, clearToken, saveUserType, getUserType, saveEmailConfirmed, getEmailConfirmed, postAuthRedirect } from '../../../lib/api';
+import { saveToken, clearToken, saveUserType, getUserType, saveEmailConfirmed, getEmailConfirmed, postAuthRedirect, apiFetch } from '../../../lib/api';
 
 const mockStorage: Record<string, string> = {};
 const localStorageMock = {
@@ -225,5 +225,76 @@ describe('apiFetch', () => {
       global.fetch = jest.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.reject(new SyntaxError('Unexpected end of JSON input')) })) as unknown as typeof fetch;
       await expect(apiFetch('/causes/preferences')).resolves.toEqual({});
     });
+  });
+});
+
+describe('apiFetch for one account only (NEM-027 E-1A-I1-R1)', () => {
+  const ANA = 'a0000000-0000-4000-8000-00000000000a';
+  const BEN = 'b0000000-0000-4000-8000-00000000000b';
+  const jwt = (sub: string, iat = 0) => `h.${Buffer.from(JSON.stringify({ sub, iat })).toString('base64url')}.s`;
+  const where = window.location;
+  beforeEach(() => { delete (window as any).location; (window as any).location = { href: '/reader/b' }; localStorageMock.getItem.mockImplementation((k: string) => mockStorage[k] ?? null); });
+  afterEach(() => { (window as any).location = where; });
+  const answer = (status: number, body: object = {}) => ({ ok: status < 400, status, json: async () => body });
+  const send = () => apiFetch('/books/b/progress', { method: 'POST', body: '{}' }, { account: ANA });
+
+  it('sends while that account is signed in', async () => {
+    mockStorage.access_token = jwt(ANA);
+    global.fetch = jest.fn().mockResolvedValue(answer(201));
+    await send();
+    expect((global.fetch as jest.Mock).mock.calls[0][1].headers.Authorization).toBe(`Bearer ${jwt(ANA)}`);
+  });
+
+  it.each([['another account', () => { mockStorage.access_token = jwt(BEN); }], ['nobody', () => {}]])('sends nothing for %s', async (_n, sign) => {
+    sign();
+    global.fetch = jest.fn();
+    await expect(send()).rejects.toThrow('account changed');
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it('does not repeat the request with a token renewed for somebody else', async () => {
+    mockStorage.access_token = jwt(ANA);
+    global.fetch = jest.fn().mockResolvedValueOnce(answer(401)).mockResolvedValueOnce(answer(200, { accessToken: jwt(BEN) }));
+    await expect(send()).rejects.toThrow('Session expired');
+    expect(mockStorage.access_token).toBe(jwt(ANA));
+    expect((global.fetch as jest.Mock).mock.calls.map(([url]) => url.split('4000')[1])).toEqual(['/books/b/progress', '/auth/refresh']);
+  });
+
+  /** A 401, then a renewal during which `meanwhile` happens. */
+  function renewal(meanwhile: () => void, renewed: string) {
+    global.fetch = jest.fn(async (url: string, init: any) => {
+      if (url.includes('/auth/refresh')) { meanwhile(); return answer(200, { accessToken: renewed }); }
+      return init.headers.Authorization === `Bearer ${jwt(ANA)}` ? answer(401) : answer(201);
+    }) as any;
+    return () => (global.fetch as jest.Mock).mock.calls.filter(([url]) => url.includes('/progress')).map(([, i]) => i.headers.Authorization.slice(7));
+  }
+
+  it('a renewed token of the same account goes on with the request', async () => {
+    mockStorage.access_token = jwt(ANA);
+    const tokens = renewal(() => {}, jwt(ANA, 2));
+    await send();
+    expect(tokens()).toEqual([jwt(ANA), jwt(ANA, 2)]);
+  });
+
+  it('a renewal that answers late does not put the old account back over a new one', async () => {
+    mockStorage.access_token = jwt(ANA);
+    const tokens = renewal(() => { mockStorage.access_token = jwt(BEN); }, jwt(ANA, 2));
+    await expect(send()).rejects.toThrow('Session expired');
+    expect(mockStorage.access_token).toBe(jwt(BEN));
+    expect(tokens()).toEqual([jwt(ANA)]);
+  });
+
+  it('nor does it sign in again whoever has just signed out', async () => {
+    mockStorage.access_token = jwt(ANA);
+    renewal(() => { delete mockStorage.access_token; }, jwt(ANA, 2));
+    await expect(send()).rejects.toThrow('Session expired');
+    expect(mockStorage.access_token).toBeUndefined();
+  });
+
+  it('another tab that renewed the same account first is not a change of account', async () => {
+    mockStorage.access_token = jwt(ANA);
+    const tokens = renewal(() => { mockStorage.access_token = jwt(ANA, 3); }, jwt(ANA, 2));
+    await send();
+    expect(tokens()).toEqual([jwt(ANA), jwt(ANA, 3)]);
   });
 });

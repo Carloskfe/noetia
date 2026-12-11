@@ -1,0 +1,59 @@
+# web: full suite with coverage. A non-zero exit comes only from global coverage thresholds that are unmet on main too.
+PASS tests/unit/lib/playback/seek-controller.spec.ts (6.721 s)
+PASS tests/unit/lib/playback/use-reader-playback.spec.tsx
+PASS tests/unit/app/billing/pricing.spec.tsx
+PASS tests/unit/app/LandingContent.spec.tsx
+PASS tests/unit/lib/phrase-navigation.spec.ts
+PASS tests/unit/app/corporate-causas-copy.spec.tsx
+PASS tests/unit/app/causas.spec.tsx
+PASS tests/unit/components/CauseSelector.spec.tsx
+PASS tests/unit/components/StatsTab.spec.tsx
+PASS tests/unit/app/billing/gift.spec.tsx
+PASS tests/unit/components/Footer.spec.tsx
+PASS tests/unit/lib/reader-navigation.spec.ts
+PASS tests/unit/components/ReaderTopBar.spec.tsx
+PASS tests/unit/components/onboarding/OnboardingTour.spec.tsx
+PASS tests/unit/components/ShareModal.spec.ts
+PASS tests/unit/lib/playback/web-media-adapter.spec.ts
+PASS tests/unit/lib/i18n.spec.ts
+PASS tests/unit/lib/playback/compatibility.spec.ts
+PASS tests/unit/lib/api.spec.ts
+PASS tests/unit/reader/reader-utils.spec.ts
+PASS tests/unit/components/SharePicker.spec.ts
+PASS tests/unit/app/billing/success.spec.ts
+PASS tests/unit/lib/onboarding.spec.ts
+PASS tests/unit/components/PlanCard.spec.ts
+PASS tests/unit/lib/reader-preferences.spec.ts
+PASS tests/unit/lib/tutorial-flags.spec.ts
+PASS tests/unit/lib/consent-utils.spec.ts
+PASS tests/unit/lib/reader-mode.spec.ts
+PASS tests/unit/lib/onboarding-stepper.spec.ts
+PASS tests/unit/app/causas-terms-absent.spec.ts
+PASS tests/unit/lib/reader-utils.spec.ts
+PASS tests/unit/lib/reader-tutorial.spec.ts
+PASS tests/unit/lib/share-utils.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/lib/purchase-availability.spec.ts
+PASS tests/unit/app/reader/reader-navigation.spec.tsx (19.114 s)
+      at Object.setSnapshot [as onChange] (lib/playback/use-reader-playback.ts:85:9)
+      at SeekController.call [as changed] (lib/playback/seek-controller.ts:886:26)
+      at changed (lib/playback/seek-controller.ts:378:14)
+      at SeekController.run [as whenOwned] (lib/playback/seek-controller.ts:240:61)
+      at whenOwned (lib/playback/seek-controller.ts:376:18)
+All files                  |   90.47 |    89.35 |   75.88 |   90.64 |                             
+  phrase-navigation.ts     |     100 |      100 |     100 |     100 |                             
+  reader-mode.ts           |     100 |      100 |     100 |     100 |                             
+  reader-navigation.ts     |     100 |      100 |     100 |     100 |                             
+  reader-preferences.ts    |      96 |      100 |     100 |   95.65 | 35                          
+  reader-tutorial.ts       |     100 |      100 |     100 |     100 |                             
+  reader-utils.ts          |     100 |      100 |     100 |     100 |                             
+ lib/playback              |   98.17 |    94.06 |   99.29 |   99.53 |                             
+  compatibility.ts         |     100 |      100 |     100 |     100 |                             
+  reader-playback.ts       |     100 |    97.56 |     100 |     100 | 30                          
+  seek-controller.ts       |   98.35 |    94.49 |     100 |   99.57 | 644-645                     
+  use-reader-playback.ts   |   94.38 |    87.14 |      95 |   98.64 | 47                          
+  web-media-adapter.ts     |     100 |    86.36 |     100 |     100 | 70,77-78                    
+Jest: "global" coverage threshold for functions (80%) not met: 75.88%
+Test Suites: 36 passed, 36 total
+Tests:       938 passed, 938 total
+wall 25.04 s maxrss 1049320 KiB
