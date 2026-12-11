@@ -95,8 +95,9 @@ export class Phone {
     return reply(200, {});
   }
 
-  /** Starts the app: fresh program memory, the same storage. */
+  /** Starts the app: fresh program memory, the same storage. Barriers nothing reached are gone; what waits at one waits for ever. */
   start() {
+    this.barriers = this.barriers.filter((b) => b.used);
     jest.resetModules();
     jest.doMock('react', () => React); // the one the hook host drives
     jest.doMock('@react-native-async-storage/async-storage', () => ({ __esModule: true, default: this.storage }));
