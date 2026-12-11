@@ -95,3 +95,20 @@ it('a player that stays while the text is read never moves the reading place (I1
   expect(offers.length).toBeGreaterThan(0); // where the audio stopped
   offers.forEach((o) => expect(o.streams).toEqual(['audio']));
 });
+
+it('a phrase chosen before the source is ready is carried out once it is (shared hook, I14)', async () => {
+  let open!: () => void;
+  native.loadGate = new Promise<void>((r) => { open = r; });
+  const createMedia = createExpoMedia(createSoundFactory(native));
+  host = new HookHost((p: any) => useReaderPlayback(p), {
+    url: 'a.mp3', bundle, navigator, mode: 'hybrid', rate: 1, skipSeconds: 15, createMedia, restore: null, refreshUrl: async () => 'b.mp3',
+    onEligiblePosition: (p: EligiblePosition) => offers.push(p),
+  });
+  await wait(100);
+  host.tree.goTo(target(2), false);
+  await wait(100);
+  expect(seeks()).toEqual([]);
+  open(); await wait(600);
+  expect(seeks()).toEqual([6]);
+});
+
