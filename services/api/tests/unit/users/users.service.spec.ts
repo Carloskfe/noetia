@@ -13,7 +13,8 @@ const mockRepo = {
   delete: jest.fn(),
 };
 
-const mockDataSource = { manager: { query: jest.fn() } };
+const mockTx = { update: jest.fn(), query: jest.fn() };
+const mockDataSource = { manager: { query: jest.fn() }, transaction: jest.fn() };
 const mockEmailService = { sendFarewell: jest.fn().mockResolvedValue(undefined) };
 
 describe('UsersService', () => {
@@ -104,6 +105,46 @@ describe('UsersService', () => {
       expect(mockRepo.update).toHaveBeenCalledWith('1', { name: 'Bob' });
       expect(mockRepo.findOneBy).toHaveBeenCalledWith({ id: '1' });
       expect(result).toEqual(updated);
+    });
+  });
+
+  describe('update: Noetia Insights (PRIV-02)', () => {
+    beforeEach(() => {
+      mockDataSource.transaction.mockImplementation(async (fn: (m: typeof mockTx) => unknown) => fn(mockTx));
+      mockRepo.findOneBy.mockResolvedValue({ id: 'u-1' });
+    });
+
+    it('switching Insights off deletes the computed profile, in the same transaction', async () => {
+      await service.update('u-1', { allowInsights: false });
+      expect(mockTx.update).toHaveBeenCalledWith(User, 'u-1', { allowInsights: false });
+      expect(mockTx.query).toHaveBeenCalledWith('DELETE FROM user_personas WHERE user_id = $1', ['u-1']);
+      expect(mockTx.update.mock.invocationCallOrder[0]).toBeLessThan(mockTx.query.mock.invocationCallOrder[0]);
+      expect(mockRepo.update).not.toHaveBeenCalled();
+    });
+
+    it('switching it off together with other preferences saves them all, and deletes the profile', async () => {
+      await service.update('u-1', { allowInsights: false, shareLibrary: true });
+      expect(mockTx.update).toHaveBeenCalledWith(User, 'u-1', { allowInsights: false, shareLibrary: true });
+      expect(mockTx.query).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([['switching it on', { allowInsights: true }], ['another preference', { shareFragments: true }], ['the name', { name: 'Synthetic' }]])(
+      '%s deletes nothing', async (_n, data) => {
+        await service.update('u-1', data as any);
+        expect(mockRepo.update).toHaveBeenCalledWith('u-1', data);
+        expect(mockDataSource.transaction).not.toHaveBeenCalled();
+      });
+
+    it('a failed deletion fails the switch-off: the request is not reported as saved', async () => {
+      mockTx.query.mockRejectedValueOnce(new Error('db'));
+      await expect(service.update('u-1', { allowInsights: false })).rejects.toThrow('db');
+      expect(mockRepo.findOneBy).not.toHaveBeenCalled();
+    });
+
+    it('repeated switch-offs each delete, and stay harmless', async () => {
+      await service.update('u-1', { allowInsights: false });
+      await service.update('u-1', { allowInsights: false });
+      expect(mockTx.query).toHaveBeenCalledTimes(2);
     });
   });
 

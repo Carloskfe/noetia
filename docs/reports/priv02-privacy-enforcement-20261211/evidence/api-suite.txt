@@ -1,0 +1,13 @@
+PASS tests/unit/personas/personas.controller.spec.ts (5.028 s)
+      4 | import { UsersService } from '../users/users.service';
+PASS tests/unit/users/users.service.spec.ts
+PASS tests/unit/personas/persona-computer.service.spec.ts
+Statements   : 90.98% ( 2171/2386 )
+Branches     : 69.4% ( 753/1085 )
+Functions    : 87.94% ( 343/390 )
+Lines        : 92.28% ( 1877/2034 )
+  persona-computer.service.ts   |   98.87 |    77.08 |     100 |   98.61 | 71                                      
+  users.service.ts              |     100 |    82.35 |     100 |     100 | 83                                      
+      4 | import { UsersService } from '../users/users.service';
+Test Suites: 1 failed, 75 passed, 76 total
+Tests:       1308 passed, 1308 total

@@ -30,7 +30,16 @@ export class UsersService {
   }
 
   async update(id: string, data: Partial<User>) {
-    await this.repo.update(id, data);
+    if (data.allowInsights === false) {
+      // PRIV-02. Privacy policy §5: the computed reader profile "is deleted when you … disable Noetia Insights". Both in one
+      // transaction: the switch-off is not saved without the deletion, nor the deletion without it.
+      await this.dataSource.transaction(async (m) => {
+        await m.update(User, id, data);
+        await m.query(`DELETE FROM user_personas WHERE user_id = $1`, [id]);
+      });
+    } else {
+      await this.repo.update(id, data);
+    }
     return this.findById(id);
   }
 

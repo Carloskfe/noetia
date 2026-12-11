@@ -1,4 +1,5 @@
 import {
+  ConflictException,
   Controller,
   ForbiddenException,
   Get,
@@ -12,7 +13,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserPersona } from './user-persona.entity';
-import { PersonaComputerService } from './persona-computer.service';
+import { InsightsOptOutError, PersonaComputerService } from './persona-computer.service';
 
 @Controller('admin/personas')
 @UseGuards(JwtAuthGuard)
@@ -38,8 +39,13 @@ export class PersonasController {
     @Request() req: { user: { isAdmin: boolean } },
   ) {
     if (!req.user.isAdmin) throw new ForbiddenException();
-    const persona = await this.computer.computeForUser(userId);
-    return persona;
+    // An administrator cannot override an opt-out (PRIV-02): there is no such authorisation.
+    try {
+      return await this.computer.computeForUser(userId);
+    } catch (err: unknown) {
+      if (err instanceof InsightsOptOutError) throw new ConflictException('This person does not take part in Noetia Insights');
+      throw err;
+    }
   }
 
   /** Fetch the current persona for a user. Admin only. */
@@ -49,7 +55,8 @@ export class PersonasController {
     @Request() req: { user: { isAdmin: boolean } },
   ) {
     if (!req.user.isAdmin) throw new ForbiddenException();
-    const persona = await this.personaRepo.findOneBy({ userId });
+    // The profile of a person who switched Insights off is deleted (privacy policy §5); one left from before is not shown either.
+    const persona = (await this.computer.takesPart(userId)) ? await this.personaRepo.findOneBy({ userId }) : null;
     if (!persona) throw new NotFoundException(`No persona computed yet for user ${userId}`);
     return persona;
   }
