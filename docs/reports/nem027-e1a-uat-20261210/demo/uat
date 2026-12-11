@@ -12,17 +12,35 @@ FAILED=0
 pid() { local p; p="$(cat "$PIDFILE" 2>/dev/null)" || return 1; [ -r "/proc/$p/cmdline" ] && tr '\0' ' ' < "/proc/$p/cmdline" | grep -qF "$HERE/server.mjs" && echo "$p"; }
 # Everything the demonstration started carries this mark, also if the program in front has died. Nothing else on this computer does.
 pids() { { grep -lzxF "UAT_GUARD_LOG=$GUARD" /proc/[0-9]*/environ 2>/dev/null || true; } | cut -d/ -f3 | sort -n; }
-# Reviewed means: PA's acceptance of exactly this commit is recorded in the repository, with the address of PA's statement,
-# and the recording is committed. It cannot be given as an argument.
-status_of() { python3 -I - "$HERE/pa-acceptance.json" "$1" <<'P'
-import json, re, subprocess, sys, os
-f, sha = sys.argv[1:]
-a = json.load(open(f))
-run = lambda *c: subprocess.run(['git', '-C', os.path.dirname(f), *c], capture_output=True, text=True)
-ok = (re.fullmatch('[0-9a-f]{40}', sha) and a.get('acceptedCommit') == sha
-      and re.fullmatch(r'https://github\.com/Carloskfe/noetia/(pull|issues)/\d+#(issuecomment-|pullrequestreview-|discussion_r)\d+', a.get('record') or '')
-      and run('ls-files', '--error-unmatch', f).returncode == 0 and run('diff', '--quiet', 'HEAD', '--', f).returncode == 0)
-print('reviewed' if ok else 'preview')
+# Reviewed means: a decision of Product Architecture on exactly this app is recorded in the repository and committed: either PA's
+# own statement on GitHub, or (UAT-ACT-R1) a committed record of the decision relayed by the Product Owner. Source commit, web tree,
+# build and files digest must all be the ones accepted, and the app's files must still have that digest. It cannot be an argument.
+status_of() { python3 -I - "$HERE/pa-acceptance.json" "$H/app/build.json" "$(digest)" <<'P'
+import json, os, re, subprocess, sys
+f, bf, now = sys.argv[1:]
+here = os.path.dirname(f)
+run = lambda *c: subprocess.run(['git', '-C', here, *c], capture_output=True, text=True)
+committed = lambda p: run('ls-files', '--error-unmatch', p).returncode == 0 and run('diff', '--quiet', 'HEAD', '--', p).returncode == 0
+def ok():
+    a, b = json.load(open(f)), json.load(open(bf))
+    full = lambda v: isinstance(v, str) and re.fullmatch('[0-9a-f]{40}', v)
+    if not (a.get('version') == 2 and a.get('decisionAuthor') == 'Product Architecture'): return False
+    if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(a.get('decisionDate'))) and full(a.get('acceptedCommit'))): return False
+    if (a['acceptedCommit'], a.get('acceptedWebTree'), a.get('acceptedBuildId'), a.get('acceptedDigest')) != (b.get('sha'), b.get('webTree'), b.get('buildId'), b.get('digest')): return False
+    if now != a['acceptedDigest']: return False
+    if not (isinstance(a.get('scope'), list) and a['scope'] and isinstance(a.get('exclusions'), list) and a['exclusions']): return False
+    if not committed(f): return False
+    r = a.get('relay') or {}
+    if r.get('kind') == 'github-statement':
+        return bool(re.fullmatch(r'https://github\.com/Carloskfe/noetia/(pull|issues)/\d+#(issuecomment-|pullrequestreview-|discussion_r)\d+', r.get('url') or ''))
+    if r.get('kind') == 'po-relayed-record' and a.get('relayAuthority') == 'Product Owner':
+        d = r.get('document') or ''
+        if not re.fullmatch(r'acceptance/[A-Za-z0-9._-]+\.md', d) or not os.path.isfile(os.path.join(here, d)) or not committed(d): return False
+        text = open(os.path.join(here, d)).read()
+        return all(v in text for v in (a['acceptedCommit'], a['acceptedWebTree'], a['acceptedBuildId'], a['acceptedDigest'], 'Product Architecture', 'Product Owner'))
+    return False
+try: print('reviewed' if ok() else 'preview')
+except Exception: print('preview')
 P
 }
 field() { python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$H/app/build.json" "$1"; }
@@ -37,7 +55,7 @@ check) # before starting
   [ -f "$H/books/books.json" ] && ok "the test books are there" || bad "the test books are missing (./uat books)"
   if [ -f "$H/app/build.json" ]; then
     [ "$(field digest)" = "$(digest)" ] && ok "the app is unchanged since it was prepared" || bad "the files of the app were changed"
-    [ "$(status_of "$(field sha)")" = reviewed ] && ok "PA's acceptance of this version is recorded" || say "  NOTE  this version has NOT been accepted by PA yet: look around, but do not record acceptance"
+    [ "$(status_of)" = reviewed ] && ok "PA's acceptance of this version is recorded" || say "  NOTE  this version has NOT been accepted by PA yet: look around, but do not record acceptance"
   fi
   if pid >/dev/null; then say "  NOTE  the demonstration is already running"; elif [ -z "$(listening)" ]; then ok "ports 3900 and 3901 are free"; else bad "another program uses port 3900 or 3901"; fi
   FREE=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo); [ "$FREE" -ge 600 ] && ok "$FREE MB of memory available" || bad "only $FREE MB of memory available; close some programs (600 needed)"
@@ -47,7 +65,7 @@ start)
   if pid >/dev/null; then say "It is already running: $URL"; exit 0; fi
   "$0" check || exit 1
   mkdir -p "$RUN" "$H/evidence"; chmod 700 "$H" "$RUN" "$H/evidence"; : > "$BLOCKED"; : > "$GUARD"
-  env -i PATH="$(dirname "$(command -v node)"):/usr/bin:/bin" HOME="$RUN" UAT_BLOCKED_LOG="$BLOCKED" UAT_GUARD_LOG="$GUARD" UAT_STATUS="$(status_of "$(field sha)")" \
+  env -i PATH="$(dirname "$(command -v node)"):/usr/bin:/bin" HOME="$RUN" UAT_BLOCKED_LOG="$BLOCKED" UAT_GUARD_LOG="$GUARD" UAT_STATUS="$(status_of)" \
     setsid nohup node --require "$HERE/net-guard.cjs" "$HERE/server.mjs" "$H" > "$LOG" 2>&1 < /dev/null & echo $! > "$PIDFILE"
   for _ in $(seq 60); do sleep 0.5; curl -fsS --max-time 5 -o /dev/null http://localhost:3900/login 2>/dev/null && { say "Started. Next: ~/noetia-uat/uat open"; exit 0; }; done
   say "It did not start:"; tail -5 "$LOG"; "$0" stop; exit 1 ;;
@@ -99,7 +117,7 @@ import json, sys
 r, b = (json.load(open(f)) for f in sys.argv[1:]); sys.exit(0 if (r['sha'], r['buildId']) == (b['sha'], b['buildId']) else 1)
 P
   F="$H/uat-evidence-$(field sha | cut -c1-7)-$(date +%Y%m%d-%H%M%S).tar.gz"
-  cp "$H/app/build.json" "$HERE/pa-acceptance.json" "$H/evidence/"; ! pid >/dev/null || "$0" isolation > "$H/evidence/isolation.txt" || true
+  cp "$H/app/build.json" "$HERE/pa-acceptance.json" "$H/evidence/"; cp -r "$HERE/acceptance" "$H/evidence/"; ! pid >/dev/null || "$0" isolation > "$H/evidence/isolation.txt" || true
   tar -czf "$F" -C "$H" evidence; chmod 600 "$F"
   say "Your record:  $H/evidence/uat-record.md"; say "One file:     $F"; say "Nothing was sent anywhere." ;;
 stop)
@@ -122,7 +140,7 @@ import json, os, sys, datetime
 e = os.environ
 json.dump({'sha': e['SHA'], 'webTree': e['TREE'], 'buildId': e['ID'], 'digest': e['DIGEST'], 'builtAt': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}, open(sys.argv[1], 'w'), indent=1)
 P
-  cat "$H/app/build.json"; echo; say "Status: $(status_of "$SHA")" ;;
+  cat "$H/app/build.json"; echo; say "Status: $(status_of)" ;;
 *) cat <<T
 The local demonstration of the Noetia reader
 

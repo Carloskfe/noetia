@@ -36,15 +36,47 @@ kill -0 $D 2>/dev/null && [ "$BEFORE" = "$(docker ps -q | sort | xargs)" ]; verd
 fresh; "$T/demo/uat" start > /dev/null 2>&1; kill -9 "$(cat "$T/home/run/server.pid")"; sleep 2.5; "$T/demo/uat" confirm > /dev/null 2>&1; verdict $? "if the program in front dies, the app ends by itself"
 fresh; mkdir -p "$T/home/run"; sleep 300 & D=$!; echo $D > "$T/home/run/server.pid"; "$T/demo/uat" stop > /dev/null 2>&1; kill -0 $D 2>/dev/null; verdict $? "a number that belongs to another program is not stopped"; kill $D; D=""
 
-echo "-- acceptance"
-fresh; SHA="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["sha"])' "$REAL/app/build.json")"; g() { git -C "$T/demo" -c user.name=t -c user.email=t@example.invalid "$@" >/dev/null 2>&1; }; g init; g add -A; g commit -m 1
-accept() { printf '{"acceptedCommit": %s, "record": %s}' "$1" "$2" > "$T/demo/pa-acceptance.json"; [ "$3" = commit ] && g commit -am x; "$T/demo/uat" check > "$T/o" 2>&1; grep -q "acceptance of this version is recorded" "$T/o"; }
-REC='"https://github.com/Carloskfe/noetia/pull/104#issuecomment-1"'
-accept null null commit; [ $? != 0 ]; verdict $? "nothing recorded: preview"
-accept "\"$SHA\"" "$REC" no; [ $? != 0 ]; verdict $? "written but not committed: preview"
-accept "\"$SHA\"" null commit; [ $? != 0 ]; verdict $? "without PA's statement: preview"
-accept "\"${SHA/d/e}\"" "$REC" commit; [ $? != 0 ]; verdict $? "another commit: preview"
-accept "\"$SHA\"" "$REC" commit; verdict $? "this commit, with the statement, committed: reviewed"
+echo "-- acceptance (UAT-ACT-R1). A small made-up app of its own, so that the real one is never touched."
+fresh; rm -f "$T/home/app"; mkdir -p "$T/home/app/x"; echo one > "$T/home/app/x/page.js"
+FD="$(cd "$T/home/app" && find . -type f ! -name build.json -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+FS=1111111111111111111111111111111111111111; FT=2222222222222222222222222222222222222222; FB=fakeBuild1
+printf '{"sha":"%s","webTree":"%s","buildId":"%s","digest":"%s"}' $FS $FT $FB "$FD" > "$T/home/app/build.json"
+g() { git -C "$T/demo" -c user.name=t -c user.email=t@example.invalid "$@" >/dev/null 2>&1; }; g init; g add -A; g commit -m 1
+DOC=acceptance/2026-12-11-pa-acceptance-po-relayed.md
+# record [python changes to the valid record] [commit|no] [text for the relay document]
+record() { cp "$HERE/pa-acceptance.json" "$T/demo/pa-acceptance.json"; python3 -I - "$T/demo/pa-acceptance.json" "$FS" "$FT" "$FB" "$FD" "$1" <<'P'
+import json, sys
+f, s, t, b, d, change = sys.argv[1:]
+a = json.load(open(f)); a.update(acceptedCommit=s, acceptedWebTree=t, acceptedBuildId=b, acceptedDigest=d)
+exec(change); json.dump(a, open(f, 'w'))
+P
+  printf '%s\n' "${3:-Product Architecture, relayed by the Product Owner: $FS $FT $FB $FD}" > "$T/demo/$DOC"
+  [ "$2" = commit ] && g commit -am x; "$T/demo/uat" check > "$T/o" 2>&1; grep -q "acceptance of this version is recorded" "$T/o"; }
+reviewed() { record "$@"; verdict $? "${MSG}: reviewed"; }
+preview() { record "$@"; [ $? != 0 ]; verdict $? "${MSG}: preview"; }
+MSG="valid PO-relayed record of PA's decision, committed" reviewed "" commit
+MSG="the same, written but not committed" preview "a['scope'] = a['scope'] + ['x']" no
+g checkout -- .; MSG="relay document changed after it was committed" ; record "" commit; printf 'changed\n' >> "$T/demo/$DOC"; "$T/demo/uat" check > "$T/o" 2>&1; ! grep -q "is recorded" "$T/o"; verdict $? "$MSG: preview"
+g checkout -- .; MSG="relay document that does not name this build" preview "" commit "Product Architecture, relayed by the Product Owner: $FS"
+MSG="relay document outside acceptance/" preview "a['relay']['document'] = '../uat'" commit
+MSG="incorrect source commit" preview "a['acceptedCommit'] = '3' * 40" commit
+MSG="a short source commit" preview "a['acceptedCommit'] = a['acceptedCommit'][:7]" commit
+MSG="incorrect build identity" preview "a['acceptedBuildId'] = 'otherBuild'" commit
+MSG="incorrect web tree" preview "a['acceptedWebTree'] = '4' * 40" commit
+MSG="incorrect files digest" preview "a['acceptedDigest'] = '5' * 64" commit
+MSG="missing decision author" preview "del a['decisionAuthor']" commit
+MSG="the PO named as decision author" preview "a['decisionAuthor'] = 'Product Owner'" commit
+MSG="missing relay authority" preview "del a['relayAuthority']" commit
+MSG="relay by somebody else" preview "a['relayAuthority'] = 'Claude Code'" commit
+MSG="missing scope" preview "del a['scope']" commit
+MSG="empty exclusions" preview "a['exclusions'] = []" commit
+MSG="missing decision date" preview "del a['decisionDate']" commit
+MSG="an unknown kind of record" preview "a['relay'] = {'kind': 'operator'}" commit
+MSG="a bare reviewed flag" preview "a.clear(); a['status'] = 'reviewed'; a['reviewed'] = True" commit
+MSG="PA's own GitHub statement" reviewed "a['relay'] = {'kind': 'github-statement', 'url': 'https://github.com/Carloskfe/noetia/pull/105#issuecomment-1'}; del a['relayAuthority']" commit
+MSG="a GitHub address that is not a statement" preview "a['relay'] = {'kind': 'github-statement', 'url': 'https://example.invalid/x'}" commit
+record "" commit; echo two > "$T/home/app/x/page.js"; "$T/demo/uat" check > "$T/o" 2>&1; ! grep -q "is recorded" "$T/o" && grep -q "files of the app were changed" "$T/o"; verdict $? "modified application files: preview, and said"
+echo one > "$T/home/app/x/page.js"; record "a['acceptedBuildId'] = 'otherBuild'" commit; UAT_STATUS=reviewed "$T/demo/uat" check > "$T/o" 2>&1; ! grep -q "is recorded" "$T/o"; verdict $? "a status given from outside changes nothing"
 
 echo "-- records"
 fresh; mkdir -p "$T/home/evidence"; echo '{"sha":"aaaaaaaaaa","buildId":"old","status":"preview","results":{"R-1":{"result":"pass"}}}' > "$T/home/evidence/uat-record.json"; echo old > "$T/home/evidence/uat-record.md"
