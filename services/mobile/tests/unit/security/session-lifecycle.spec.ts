@@ -203,6 +203,7 @@ describe('signing in', () => {
       await expect(app.signIn(BEN)).rejects.toThrow('storage failed');
       expect(await signedIn()).toBeNull();
       phone.failing = () => false;
+      expect(phone.tokens()).toEqual(NOTHING); // so it is nobody after a restart too
       expect(await app.signIn(BEN)).toBe(true);
       await expectSession(BEN);
     });
@@ -226,6 +227,17 @@ describe('what a request belongs to', () => {
     await app.signOut(); phone.sent.length = 0;
     await expect(app.api.delete('/fragments/s1', { account: ANA })).rejects.toMatchObject({ code: 'SESSION_CHANGED' });
     expect(phone.sent.filter((s) => s.path.startsWith('/fragments'))).toEqual([]);
+  });
+
+  it('a request that was reading its session when that ended is not sent any more', async () => {
+    await app.signIn(ANA); phone.sent.length = 0;
+    const gate = phone.hold('get noetia_refresh_token');
+    const request = app.api.post('/fragments', { text: 'de Ana' }); const result = request.then(() => 'sent', (e) => e.code); await settle();
+    expect(gate.reached()).toBe(true);
+    const out = app.signOut(); gate.open();
+    expect(await result).toBe('SESSION_CHANGED');
+    await out;
+    expect(phone.sent.filter((s) => s.path === '/fragments')).toEqual([]);
   });
 
   it('nobody sees half a session: a read waits for the change before it', async () => {

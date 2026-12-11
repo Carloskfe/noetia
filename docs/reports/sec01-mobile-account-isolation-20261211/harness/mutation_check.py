@@ -16,7 +16,7 @@ M=[
 ('A10-fragment-sent-for-whoever-is-signed-in',N,"{ bookId, text, chapterIndex, createdAt }, { account })","{ bookId, text, chapterIndex, createdAt })"),
 ('A11-deletion-sent-for-whoever-is-signed-in',N,"apiClient.delete(`/fragments/${serverId}`, { account })","apiClient.delete(`/fragments/${serverId}`)"),
 ('A12-position-sent-for-whoever-is-signed-in',N,"{ chapterIndex, phraseIndex }, { account })","{ chapterIndex, phraseIndex })"),
-('A13-changed-fragment-sent-twice',S,"        if (fragment.serverId) await client.deleteFragment(fragment.serverId, account);\n      ","      "),
+('A13-changed-fragment-sent-twice',S,"this one takes its place.\n        if (fragment.serverId) await","this one takes its place.\n        if (fragment.serverId && account === '') await"),
 ('A14-reader-asks-again-whose-it-is',R,"    const account = await owner.account;\n    const entry = { ...fragment,","    const account = await openOwner().account;\n    const entry = { ...fragment,"),
 ('A15-reader-creates-for-whoever-is-signed-in',R,"body, account ? { account } : undefined);","body);"),
 ('A16-position-asks-again-whose-it-is',R,"    progressTimer.current = setTimeout(async () => {\n      const account = await owner.account;","    progressTimer.current = setTimeout(async () => {\n      const account = await openOwner().account;"),

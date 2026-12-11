@@ -98,6 +98,19 @@ describe('answers that come late (SEC-01-A)', () => {
     expect((await app.getUnsyncedFragments(ANA)).map((f) => f.text)).toEqual(['dos', 'tres']);
   });
 
+  it('(3, 5, 17) the same for positions, when the change comes between two of them', async () => {
+    await app.sync();
+    await app.saveProgress(position(ANA)); await app.saveProgress({ ...position(ANA, 8), bookId: 'b2' });
+    const gate = phone.hold('answer POST /books/b1/progress');
+    const replay = app.sync(); await settle();
+    expect(gate.reached()).toBe(true);
+    await app.signOut(); await app.signIn(BEN); phone.sent.length = 0;
+    gate.open(); await replay;
+    expect(phone.sent).toEqual([]);
+    expect(await app.loadProgress(ANA, 'b1')).toMatchObject({ synced: true });
+    expect(await app.loadProgress(ANA, 'b2')).toMatchObject({ synced: false });
+  });
+
   it('(8) a fragment changed while the old version is being sent stays pending, with its server id', async () => {
     const gate = phone.hold('answer POST /fragments');
     const replay = app.sync(); await settle();
