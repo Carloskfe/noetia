@@ -1,0 +1,4 @@
+O13-record-version-not-checked => killed (1)
+L11-damaged-record-kept => killed (15)
+L12-sign-out-leaves-the-record => killed (29)
+Result: 3 mutants; not killed: none

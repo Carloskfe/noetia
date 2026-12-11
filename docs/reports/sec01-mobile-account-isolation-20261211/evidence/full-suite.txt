@@ -1,0 +1,45 @@
+PASS tests/unit/security/account-isolation.spec.ts
+PASS tests/unit/security/session-lifecycle.spec.ts
+PASS tests/unit/security/screens.spec.ts
+PASS tests/unit/screens/ReaderScreen.spec.ts
+PASS tests/unit/screens/ConsentScreen.spec.ts
+PASS tests/unit/offline/progress-storage.spec.ts
+PASS tests/unit/screens/LibraryScreen.spec.ts
+PASS tests/unit/offline/sync.spec.ts
+PASS tests/unit/screens/PaywallScreen.spec.ts
+PASS tests/unit/api/client.spec.ts
+PASS tests/unit/components/OnboardingTour.spec.ts
+PASS tests/unit/hooks/useAudioPlayer.spec.ts
+PASS tests/unit/clubs/clubs-api.spec.ts
+PASS tests/unit/screens/RegisterScreen.spec.ts
+PASS tests/unit/offline/fragment-storage.spec.ts
+PASS tests/unit/offline/book-storage.spec.ts
+PASS tests/unit/auth/token-storage.spec.ts
+PASS tests/unit/lib/account.spec.ts
+PASS tests/unit/offline/consent-storage.spec.ts
+PASS tests/unit/offline/tour-storage.spec.ts
+PASS tests/unit/hooks/useNetworkSync.spec.ts
+PASS tests/unit/screens/LoginScreen.spec.ts
+PASS tests/unit/screens/AccountScreen.spec.ts
+PASS tests/unit/lib/share-backgrounds.spec.ts
+PASS tests/unit/lib/fragment-selection.spec.ts
+PASS tests/unit/screens/FragmentsScreen.spec.ts
+PASS tests/unit/components/TourContext.spec.ts
+PASS tests/unit/components/ShareSheet.spec.ts
+
+=============================== Coverage summary ===============================
+Statements   : 54.21% ( 914/1686 )
+Branches     : 39.15% ( 287/733 )
+Functions    : 44.67% ( 214/479 )
+Lines        : 55.11% ( 792/1437 )
+================================================================================
+Jest: "global" coverage threshold for statements (80%) not met: 54.21%
+Jest: "global" coverage threshold for branches (80%) not met: 39.15%
+Jest: "global" coverage threshold for lines (80%) not met: 55.11%
+Jest: "global" coverage threshold for functions (80%) not met: 44.67%
+
+Test Suites: 28 passed, 28 total
+Tests:       273 passed, 273 total
+Snapshots:   0 total
+Time:        9.564 s
+Ran all test suites.
