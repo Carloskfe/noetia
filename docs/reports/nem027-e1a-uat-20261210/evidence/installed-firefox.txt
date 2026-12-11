@@ -1,0 +1,5 @@
+Firefox 162.0, as installed
+the page shows the books and tests: true
+the reader opens book B: true
+it plays after a real click and the highlight moves: true true
+two phrases forward, 3 to 5: true

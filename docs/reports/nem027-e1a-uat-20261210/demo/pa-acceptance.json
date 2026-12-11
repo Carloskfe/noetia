@@ -1,0 +1,16 @@
+{
+ "note": "Written by the agent only for a recorded PA decision, and committed. Every field is checked by ./uat against the prepared app; any difference means preview. See acceptance/.",
+ "version": 2,
+ "decisionAuthor": "Product Architecture",
+ "relayAuthority": "Product Owner",
+ "recordingAgent": "Claude Code",
+ "decisionDate": "2026-12-11",
+ "relay": { "kind": "po-relayed-record", "mission": "UAT-ACT-R1", "document": "acceptance/2026-12-11-pa-acceptance-po-relayed.md" },
+ "acceptedCommit": "d39a0de05450264b4bf0a1ad6b3ad40243adf6af",
+ "baseline": { "pr103": "ab3b056b972720c1bec1f594a84d9dbe61f1a204", "pr104": "d39a0de05450264b4bf0a1ad6b3ad40243adf6af", "pr105": "0ef925508964f1b49ce022f3a38624663afa597d" },
+ "acceptedWebTree": "0bd5f72d9cacab169b389301661a8a29fea7ed20",
+ "acceptedBuildId": "wctQVjtWuVZeStBYLFfTV",
+ "acceptedDigest": "c97a97c74e45127c3aa6a160f858bce184c2d5f8125282626f601d29e6bd12c2",
+ "scope": ["local web reader functional testing", "synthetic test books", "synthetic user accounts", "existing isolated demonstration infrastructure", "Product Owner evaluation of reader behaviour"],
+ "exclusions": ["production deployment", "native mobile qualification", "production synchronisation qualification", "security release acceptance", "database or storage changes", "final product acceptance"]
+}

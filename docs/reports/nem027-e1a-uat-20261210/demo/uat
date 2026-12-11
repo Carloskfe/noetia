@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# NEM-027 E-1A-UAT: the local reader demonstration. Run ./uat without arguments for help.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+H="${NOETIA_UAT_HOME:-$HOME/noetia-uat}"; RUN="$H/run"; PIDFILE="$RUN/server.pid"; LOG="$RUN/server.log"; BLOCKED="$RUN/blocked.log"; GUARD="$RUN/guard.log"
+URL=http://localhost:3900/demo
+say() { printf '%s\n' "$*"; }
+ok() { printf '  OK    %s\n' "$*"; }
+bad() { printf '  STOP  %s\n' "$*"; FAILED=1; }
+FAILED=0
+# Only a process that is really this demonstration counts, never a number another program took over.
+pid() { local p; p="$(cat "$PIDFILE" 2>/dev/null)" || return 1; [ -r "/proc/$p/cmdline" ] && tr '\0' ' ' < "/proc/$p/cmdline" | grep -qF "$HERE/server.mjs" && echo "$p"; }
+# Everything the demonstration started carries this mark, also if the program in front has died. Nothing else on this computer does.
+pids() { { grep -lzxF "UAT_GUARD_LOG=$GUARD" /proc/[0-9]*/environ 2>/dev/null || true; } | cut -d/ -f3 | sort -n; }
+# Reviewed means: a decision of Product Architecture on exactly this app is recorded in the repository and committed: either PA's
+# own statement on GitHub, or (UAT-ACT-R1) a committed record of the decision relayed by the Product Owner. Source commit, web tree,
+# build and files digest must all be the ones accepted, and the app's files must still have that digest. It cannot be an argument.
+status_of() { python3 -I - "$HERE/pa-acceptance.json" "$H/app/build.json" "$(digest)" <<'P'
+import json, os, re, subprocess, sys
+f, bf, now = sys.argv[1:]
+here = os.path.dirname(f)
+run = lambda *c: subprocess.run(['git', '-C', here, *c], capture_output=True, text=True)
+committed = lambda p: run('ls-files', '--error-unmatch', p).returncode == 0 and run('diff', '--quiet', 'HEAD', '--', p).returncode == 0
+def ok():
+    a, b = json.load(open(f)), json.load(open(bf))
+    full = lambda v: isinstance(v, str) and re.fullmatch('[0-9a-f]{40}', v)
+    if not (a.get('version') == 2 and a.get('decisionAuthor') == 'Product Architecture'): return False
+    if not (re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(a.get('decisionDate'))) and full(a.get('acceptedCommit'))): return False
+    if (a['acceptedCommit'], a.get('acceptedWebTree'), a.get('acceptedBuildId'), a.get('acceptedDigest')) != (b.get('sha'), b.get('webTree'), b.get('buildId'), b.get('digest')): return False
+    if now != a['acceptedDigest']: return False
+    if not (isinstance(a.get('scope'), list) and a['scope'] and isinstance(a.get('exclusions'), list) and a['exclusions']): return False
+    if not committed(f): return False
+    r = a.get('relay') or {}
+    if r.get('kind') == 'github-statement':
+        return bool(re.fullmatch(r'https://github\.com/Carloskfe/noetia/(pull|issues)/\d+#(issuecomment-|pullrequestreview-|discussion_r)\d+', r.get('url') or ''))
+    if r.get('kind') == 'po-relayed-record' and a.get('relayAuthority') == 'Product Owner':
+        d = r.get('document') or ''
+        if not re.fullmatch(r'acceptance/[A-Za-z0-9._-]+\.md', d) or not os.path.isfile(os.path.join(here, d)) or not committed(d): return False
+        text = open(os.path.join(here, d)).read()
+        return all(v in text for v in (a['acceptedCommit'], a['acceptedWebTree'], a['acceptedBuildId'], a['acceptedDigest'], 'Product Architecture', 'Product Owner'))
+    return False
+try: print('reviewed' if ok() else 'preview')
+except Exception: print('preview')
+P
+}
+field() { python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$H/app/build.json" "$1"; }
+digest() { (cd "$H/app" && find . -type f ! -name build.json ! -path './services/web/.next/cache/*' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1); }
+listening() { ss -Hltn | awk '{print $4}' | grep -E ':(3900|3901)$' || true; }
+
+case "${1:-help}" in
+check) # before starting
+  say "Checking this computer"
+  node -e 'process.exit(+process.versions.node.split(".")[0]>=20?0:1)' 2>/dev/null && ok "Node.js $(node -v)" || bad "Node.js 20 is needed"
+  [ -f "$H/app/build.json" ] && ok "the app is there: source $(field sha)" || bad "the app has not been prepared (./uat build)"
+  [ -f "$H/books/books.json" ] && ok "the test books are there" || bad "the test books are missing (./uat books)"
+  if [ -f "$H/app/build.json" ]; then
+    [ "$(field digest)" = "$(digest)" ] && ok "the app is unchanged since it was prepared" || bad "the files of the app were changed"
+    [ "$(status_of)" = reviewed ] && ok "PA's acceptance of this version is recorded" || say "  NOTE  this version has NOT been accepted by PA yet: look around, but do not record acceptance"
+  fi
+  if pid >/dev/null; then say "  NOTE  the demonstration is already running"; elif [ -z "$(listening)" ]; then ok "ports 3900 and 3901 are free"; else bad "another program uses port 3900 or 3901"; fi
+  FREE=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo); [ "$FREE" -ge 600 ] && ok "$FREE MB of memory available" || bad "only $FREE MB of memory available; close some programs (600 needed)"
+  DISK=$(df -Pm "$HOME" | awk 'NR==2{print $4}'); [ "$DISK" -ge 200 ] && ok "$DISK MB of disk space free" || bad "only $DISK MB of disk space free (200 needed)"
+  [ $FAILED = 0 ] && say "Ready. Next: ~/noetia-uat/uat start" || exit 1 ;;
+start)
+  if pid >/dev/null; then say "It is already running: $URL"; exit 0; fi
+  "$0" check || exit 1
+  mkdir -p "$RUN" "$H/evidence"; chmod 700 "$H" "$RUN" "$H/evidence"; : > "$BLOCKED"; : > "$GUARD"
+  env -i PATH="$(dirname "$(command -v node)"):/usr/bin:/bin" HOME="$RUN" UAT_BLOCKED_LOG="$BLOCKED" UAT_GUARD_LOG="$GUARD" UAT_STATUS="$(status_of)" \
+    setsid nohup node --require "$HERE/net-guard.cjs" "$HERE/server.mjs" "$H" > "$LOG" 2>&1 < /dev/null & echo $! > "$PIDFILE"
+  for _ in $(seq 60); do sleep 0.5; curl -fsS --max-time 5 -o /dev/null http://localhost:3900/login 2>/dev/null && { say "Started. Next: ~/noetia-uat/uat open"; exit 0; }; done
+  say "It did not start:"; tail -5 "$LOG"; "$0" stop; exit 1 ;;
+open) pid >/dev/null || { say "Start it first: ~/noetia-uat/uat start"; exit 1; }
+  say "Opening a private Firefox window. If nothing opens, open one yourself and go to: $URL"
+  (setsid firefox --private-window "$URL" >/dev/null 2>&1 &) ;;
+isolation) # while running. Every check first proves that it is able to notice something.
+  P="$(pids)"; pid >/dev/null && [ -n "$P" ] || { say "Start it first: ~/noetia-uat/uat start"; exit 1; }
+  T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT; A="Authorization: Bearer $(curl -s http://localhost:3900/demo/setup | python3 -I -c 'import json,sys;print(json.load(sys.stdin)["tokens"]["1"])')"
+  RE="pid=($(paste -sd'|' <<<"$P")),"
+  say "1. Who can reach it"
+  OWN="$(ss -Hltnp | grep -E "$RE" | awk '{print $4}' | sort | xargs)"
+  [ "$OWN" = "127.0.0.1:3900 127.0.0.1:3901" ] && ok "its $(wc -w <<<"$P") programs listen on this computer only ($OWN)" || bad "unexpected listening addresses, or they cannot be seen: '$OWN'"
+  [ "$(listening | sort | xargs)" = "$OWN" ] && ok "nobody else listens on these ports" || bad "somebody else listens too: $(listening | xargs)"
+  curl -s --max-time 5 -o /dev/null http://localhost:3900/demo || bad "it does not even answer here"
+  N=0; for a in $(hostname -I); do N=$((N+1)); case "$a" in *:*) a="[$a]";; esac; if curl -s --max-time 2 -o /dev/null "http://$a:3900/demo" || curl -s --max-time 2 -o /dev/null "http://$a:3901/"; then bad "it answers on $a"; fi; done
+  [ $N -gt 0 ] && [ $FAILED = 0 ] && ok "it does not answer on the $N other addresses of this computer"
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: example.invalid' http://localhost:3900/demo)$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: http://example.invalid' http://localhost:3900/demo/reset)" = 421403 ] && ok "another site open in the browser cannot use it" || bad "a foreign name or page was accepted"
+  say "2. Whom it can reach"
+  # The guard, tried out in a program of its own. The address is reserved for documentation; nothing is sent.
+  UAT_BLOCKED_LOG="$T/b" UAT_GUARD_LOG="$T/g" timeout 10 node --require "$HERE/net-guard.cjs" -e 'require("net").connect(443,"192.0.2.1").on("error",()=>{});fetch("http://example.invalid").catch(()=>{});require("dns").resolve4("example.invalid",()=>{});try{require("child_process").execSync("true")}catch{}' 2>/dev/null || true
+  [ "$(grep -cE 'connection to 192.0.2.1:443|(connection to|name lookup of) example.invalid|name query for example.invalid|starting the command true' "$T/b" 2>/dev/null)" = 4 ] && ok "the guard works: four forbidden attempts were refused and written down" || bad "the guard let something through: $(cat "$T/b" 2>/dev/null)"
+  for p in $P; do grep -q "active in $p\$" "$GUARD" && ok "the guard is active in program $p" || bad "no guard in program $p"; done
+  # Use it for ten seconds, and watch every connection of its programs meanwhile.
+  ( for _ in 1 2 3 4 5; do for u in /login /library /reader/uat-b /reader/uat-t /demo/state; do curl -s -o /dev/null "http://localhost:3900$u"; done; curl -s -o /dev/null -H "$A" http://localhost:3900/api/books/uat-b; sleep 1; done ) & W=$!
+  SEEN=0; : > "$T/out"; for _ in $(seq 50); do
+    L="$(ss -Htanp | grep -E "$RE" || true)"; SEEN=$((SEEN + $(grep -c . <<<"$L" || true)))
+    awk '$1!="LISTEN"{print $5}' <<<"$L" | grep -vE '^(127\.0\.0\.1|\[::1\]|\[::ffff:127\.0\.0\.1\]):|^$' >> "$T/out" || true
+    ss -Huanp | grep -E "$RE" | awk '{print "datagram socket " $4}' >> "$T/out" || true; sleep 0.2; done; wait $W
+  if [ $SEEN -lt 100 ]; then bad "its connections cannot be seen on this computer, so nothing can be said about them"
+  elif [ -s "$T/out" ]; then bad "connections elsewhere: $(sort -u "$T/out" | xargs)"; else ok "no connection elsewhere while it was used for 10 seconds (looked 50 times, saw its own sockets $SEEN times)"; fi
+  [ -f "$BLOCKED" ] && [ ! -s "$BLOCKED" ] && ok "since the start it never tried to connect elsewhere" || bad "refused attempts: $(cat "$BLOCKED" 2>&1)"
+  curl -sI http://localhost:3900/login | grep -qi "content-security-policy: default-src 'self'" && ok "the browser is told to refuse every other address" || bad "the browser rule is missing"
+  F="$(grep -rhoE 'https?://[a-zA-Z0-9.-]+(:[0-9]+)?' "$H/app/services/web/.next/static" | sort -u)"
+  grep -qx 'http://localhost:3900' <<<"$F" || bad "the app's own address was not found in it, so the search proves nothing"
+  B="$(grep -E 'noetia|localhost|127\.0|stripe|sentry|amazonaws|googleapis\.com/(auth|oauth)|accounts\.google|facebook|api:' <<<"$F" | grep -vx 'http://localhost:3900' || true)"
+  [ -z "$B" ] && ok "the app in the browser names no production, staging, development, sign-in or payment address" || bad "other addresses in the app: $(xargs <<<"$B")"
+  say "3. What it knows"
+  for p in $P; do E="$(tr '\0' '\n' < "/proc/$p/environ" 2>/dev/null || true)"; if ! grep -q '^UAT_BLOCKED_LOG=' <<<"$E"; then bad "the environment of program $p cannot be read"; continue; fi
+    X="$(cut -d= -f1 <<<"$E" | grep -vxE 'PATH|HOME|UAT_(BLOCKED_LOG|GUARD_LOG|STATUS|PARENT)|PORT|HOSTNAME|NODE_ENV|NEXT_TELEMETRY_DISABLED|INTERNAL_API_URL|NEXT_[A-Z_]+|__NEXT_[A-Z_]+|PWD|SHLVL|_|' || true)"; [ -z "$X" ] && ok "program $p was given no key or password" || bad "program $p was given: $(xargs <<<"$X")"; done
+  [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3900/api/library)" = 401 ] && [ "$(curl -s -o /dev/null -w '%{http_code}' -H "$A" http://localhost:3900/api/library)" = 200 ] && ok "its interface knows only its own two made-up people" || bad "unexpected answer from the interface"
+  say "This protection is inside the two programs and the browser. The operating system itself does not isolate them."
+  [ $FAILED = 0 ] && say "Isolated." || { say "NOT isolated."; exit 1; } ;;
+status) P="$(pids)"; if [ -n "$P" ]; then say "Running: $URL"; ps -o pid,rss,etime,args -p "$(paste -sd, <<<"$P")" | cut -c1-110; else say "Not running."; fi; [ -d "$H" ] && du -sh "$H" ;;
+collect) # a single file, on this computer
+  [ -f "$H/evidence/uat-record.json" ] || { say "Nothing has been recorded yet."; exit 1; }
+  python3 -I - "$H/evidence/uat-record.json" "$H/app/build.json" <<'P' || { say "The record belongs to another build. Start the demonstration once: it puts the old record away."; exit 1; }
+import json, sys
+r, b = (json.load(open(f)) for f in sys.argv[1:]); sys.exit(0 if (r['sha'], r['buildId']) == (b['sha'], b['buildId']) else 1)
+P
+  F="$H/uat-evidence-$(field sha | cut -c1-7)-$(date +%Y%m%d-%H%M%S).tar.gz"
+  cp "$H/app/build.json" "$HERE/pa-acceptance.json" "$H/evidence/"; cp -r "$HERE/acceptance" "$H/evidence/"; ! pid >/dev/null || "$0" isolation > "$H/evidence/isolation.txt" || true
+  tar -czf "$F" -C "$H" evidence; chmod 600 "$F"
+  say "Your record:  $H/evidence/uat-record.md"; say "One file:     $F"; say "Nothing was sent anywhere." ;;
+stop)
+  Q="$(pids)"; if [ -n "$Q" ]; then kill $Q 2>/dev/null || true; for _ in $(seq 20); do [ -z "$(pids)" ] && break; sleep 0.25; done
+    Q="$(pids)"; [ -z "$Q" ] || kill -9 $Q 2>/dev/null || true; sleep 0.2; fi; rm -f "$PIDFILE"; "$0" confirm ;;
+confirm) if [ -n "$(pids)" ]; then bad "still running: $(pids | xargs)"; elif [ -n "$(listening)" ]; then bad "something else uses port 3900 or 3901: $(listening | xargs)"; else ok "nothing of the demonstration is running"; fi; exit $FAILED ;;
+books) mkdir -p "$H"; chmod 700 "$H"; python3 -I "$HERE/make-books.py" "$H/books" ;;
+build) # ./uat build <worktree with its dependencies> <full commit id>   (agent only). Its status is never an argument.
+  W="$(cd "$2" && pwd)"; SHA="$3"; [ $# = 3 ] || { say "two arguments: worktree and commit"; exit 1; }; cd "$W"
+  pid >/dev/null && { say "Stop it first"; exit 1; }
+  [ "$(git rev-parse HEAD)" = "$SHA" ] || { say "the worktree is not at $SHA"; exit 1; }
+  [ -z "$(git status --porcelain -- services/web)" ] || { say "services/web has local changes"; exit 1; }
+  ! ls services/web/.env* >/dev/null 2>&1 || { say "there is an .env file in services/web"; exit 1; }
+  cd services/web; rm -rf .next
+  env -i PATH="$PATH" HOME="$HOME" NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_API_URL=http://localhost:3900/api NEXT_PUBLIC_OAUTH_URL=http://localhost:3900/demo/not-available \
+    INTERNAL_API_URL=http://localhost:3900/api WEB_URL=http://localhost:3900 ./node_modules/.bin/next build
+  rm -rf "$H/app"; mkdir -p "$H"; cp -a .next/standalone "$H/app"; cp -a .next/static "$H/app/services/web/.next/static"; cp -a public "$H/app/services/web/public"
+  SHA="$SHA" TREE="$(git rev-parse HEAD:services/web)" ID="$(cat .next/BUILD_ID)" DIGEST="$(digest)" python3 -I - "$H/app/build.json" <<'P'
+import json, os, sys, datetime
+e = os.environ
+json.dump({'sha': e['SHA'], 'webTree': e['TREE'], 'buildId': e['ID'], 'digest': e['DIGEST'], 'builtAt': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}, open(sys.argv[1], 'w'), indent=1)
+P
+  cat "$H/app/build.json"; echo; say "Status: $(status_of)" ;;
+*) cat <<T
+The local demonstration of the Noetia reader
+
+  ~/noetia-uat/uat check       is this computer ready?
+  ~/noetia-uat/uat start       start it
+  ~/noetia-uat/uat open        open it in a private Firefox window ($URL)
+  ~/noetia-uat/uat isolation   is it separate from production and from everything else?
+  ~/noetia-uat/uat status      is it running, and how much memory does it use?
+  ~/noetia-uat/uat collect     put your test record into one file, on this computer
+  ~/noetia-uat/uat stop        stop it, and confirm that nothing is left running
+  ~/noetia-uat/uat confirm     only confirm that nothing is left running
+T
+;; esac

@@ -1,0 +1,19 @@
+1. Who can reach it
+  OK    its 2 programs listen on this computer only (127.0.0.1:3900 127.0.0.1:3901)
+  OK    nobody else listens on these ports
+  OK    it does not answer on the 8 other addresses of this computer
+  OK    another site open in the browser cannot use it
+2. Whom it can reach
+  OK    the guard works: four forbidden attempts were refused and written down
+  OK    the guard is active in program 962340
+  OK    the guard is active in program 962396
+  OK    no connection elsewhere while it was used for 10 seconds (looked 50 times, saw its own sockets 176 times)
+  OK    since the start it never tried to connect elsewhere
+  OK    the browser is told to refuse every other address
+  OK    the app in the browser names no production, staging, development, sign-in or payment address
+3. What it knows
+  OK    program 962340 was given no key or password
+  OK    program 962396 was given no key or password
+  OK    its interface knows only its own two made-up people
+This protection is inside the two programs and the browser. The operating system itself does not isolate them.
+Isolated.

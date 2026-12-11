@@ -1,0 +1,43 @@
+PASS  the unbroken copy is isolated
+PASS  noticed: another listening address
+PASS  the app cannot even be started without its guard
+PASS  noticed: a guard that lets everything through
+PASS  noticed: a connection that leaves the loopback
+PASS  noticed: a key in the environment
+PASS  noticed: a refused attempt of the app
+PASS  noticed: no browser rule
+PASS  refuses to speak about a demonstration that is not running
+-- stopping
+PASS  stop leaves nothing of it running
+PASS  another program and the containers go on
+PASS  if the program in front dies, the app ends by itself
+PASS  a number that belongs to another program is not stopped
+-- acceptance (UAT-ACT-R1). A small made-up app of its own, so that the real one is never touched.
+PASS  valid PO-relayed record of PA's decision, committed: reviewed
+PASS  the same, written but not committed: preview
+PASS  relay document changed after it was committed: preview
+PASS  relay document that does not name this build: preview
+PASS  relay document outside acceptance/: preview
+PASS  incorrect source commit: preview
+PASS  a short source commit: preview
+PASS  incorrect build identity: preview
+PASS  incorrect web tree: preview
+PASS  incorrect files digest: preview
+PASS  missing decision author: preview
+PASS  the PO named as decision author: preview
+PASS  missing relay authority: preview
+PASS  relay by somebody else: preview
+PASS  missing scope: preview
+PASS  empty exclusions: preview
+PASS  missing decision date: preview
+PASS  an unknown kind of record: preview
+PASS  a bare reviewed flag: preview
+PASS  PA's own GitHub statement: reviewed
+PASS  a GitHub address that is not a statement: preview
+PASS  modified application files: preview, and said
+PASS  a status given from outside changes nothing
+-- records
+PASS  a record of another build is not collected as this one's
+PASS  a new build begins with an empty record
+PASS  the earlier record is kept, whole, beside it
+All checks can fail, and did.

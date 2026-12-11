@@ -1,0 +1,18 @@
+Checking that the demonstration is on its own
+  OK    it listens on this computer only (127.0.0.1:3900 127.0.0.1:3901)
+  OK    it does not answer on 10.0.2.15
+  OK    it does not answer on 172.19.0.1
+  OK    it does not answer on 172.18.0.1
+  OK    it does not answer on 172.20.0.1
+  OK    it does not answer on 172.21.0.1
+  OK    it does not answer on 172.17.0.1
+  OK    it does not answer on [fd17:625c:f037:2:6493:8711:193:17d5]
+  OK    it does not answer on [fd17:625c:f037:2:a00:27ff:fe52:b68]
+  OK    no connection to another computer
+  OK    it never tried to connect elsewhere
+  OK    process 495820 holds no key or password
+  OK    process 495835 holds no key or password
+  OK    the interface is the demonstration's own (it knows nobody without its made-up people)
+  OK    the browser is told to refuse every other address
+  OK    the app in the browser knows no production, staging or development interface
+Isolated.
