@@ -25,6 +25,10 @@ M=[
 ('L08-nobody-with-more-accepted',T,"if (r.state === 'signed-out' && Object.keys(r).length === 2)","if (r.state === 'signed-out')"),
 ('L09-legacy-read-beside-nobody',T,"  if (raw === null) return adoptLegacy();\n  const stored = parse(raw);","  if (raw === null || raw === SIGNED_OUT) return adoptLegacy();\n  const stored = parse(raw);"),
 ('L10-sign-out-forgets-legacy-strictly',T,"  await removeLegacy().catch(() => {}); // never read again once the key is written","  await removeLegacy();"),
+# Successors of R1 cases whose code R2 replaced (R02, R03, R09):
+('O13-record-version-not-checked',T,"if (r === null || typeof r !== 'object' || r.v !== RECORD_VERSION) return { kind: 'invalid' };","if (r === null || typeof r !== 'object') return { kind: 'invalid' };"),
+('L11-damaged-record-kept',T,"  if (stored.kind === 'invalid') await AsyncStorage.setItem(SESSION_KEY, SIGNED_OUT).catch(() => {});\n",""),
+('L12-sign-out-leaves-the-record',T,"  try {\n    await AsyncStorage.setItem(SESSION_KEY, SIGNED_OUT);\n  } catch (error) {","  try {\n    await removeLegacy();\n  } catch (error) {"),
 ]
 def jest():
     for _ in range(2):
