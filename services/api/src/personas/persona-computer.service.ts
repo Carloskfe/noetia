@@ -11,6 +11,17 @@ interface StatRow     { active_days: string; weekend_days: string; avg_minutes: 
 interface ProgressRow { phrase_index: number; total_phrases: number }
 interface GenreRow    { category: string; fragment_count: string }
 
+/**
+ * PRIV-02: the person has switched off "Contribute to Noetia Insights" (users."allowInsights" = false), or does not exist.
+ * The privacy policy (§4, §5): their data is not used for profile calculations, and the computed profile is deleted.
+ */
+export class InsightsOptOutError extends Error {
+  constructor() {
+    super('This person does not take part in Noetia Insights');
+    this.name = 'InsightsOptOutError';
+  }
+}
+
 export interface PersonaInput {
   totalFragments: number;
   socialAmplification: number;
@@ -56,6 +67,7 @@ export class PersonaComputerService {
         await this.computeForUser(user_id);
         ok++;
       } catch (err: unknown) {
+        if (err instanceof InsightsOptOutError) continue; // switched off since the list was read: skipped, not a failure
         this.logger.error(
           `Persona compute failed for ${user_id}`,
           err instanceof Error ? err.message : String(err),
@@ -68,7 +80,12 @@ export class PersonaComputerService {
 
   // ── Per-user computation ───────────────────────────────────────────────────
 
+  /**
+   * Whoever starts it (the nightly job or an administrator), a profile is computed only for a person who takes part in Noetia
+   * Insights: nothing of an opted-out person is read for it, and nothing is written (PRIV-02).
+   */
   async computeForUser(userId: string): Promise<UserPersona> {
+    if (!(await this.takesPart(userId))) throw new InsightsOptOutError();
     const [
       dominantThemes,
       socialAmplification,
@@ -121,7 +138,15 @@ export class PersonaComputerService {
       avgSessionMinutes: activeDays > 0 ? avgMinutes : null,
     });
 
-    await this.ds.query(
+    // Written only while the person still takes part, holding their row: a switch-off that is being saved waits for this write
+    // and then deletes it (UsersService.update), and a write that comes after the switch-off finds nobody to write for.
+    await this.ds.transaction(async (m) => {
+      const still: unknown[] = await m.query(
+        `SELECT 1 FROM users WHERE id = $1 AND "allowInsights" = TRUE FOR SHARE`,
+        [userId],
+      );
+      if (!Array.isArray(still) || still.length === 0) throw new InsightsOptOutError();
+      await m.query(
       `INSERT INTO user_personas
          (user_id, dominant_themes, engagement_archetype, reading_cadence,
           completion_rate, social_amplification, preferred_platforms,
@@ -148,9 +173,19 @@ export class PersonaComputerService {
         JSON.stringify(topGenres),
         activeDays > 0 ? avgMinutes : null,
       ],
-    );
+      );
+    });
 
     return persona;
+  }
+
+  /** Does this person take part in Noetia Insights now? Nobody, or an unreadable answer, means no. */
+  async takesPart(userId: string): Promise<boolean> {
+    const rows: { allowed?: unknown }[] = await this.ds.query(
+      `SELECT "allowInsights" AS allowed FROM users WHERE id = $1`,
+      [userId],
+    );
+    return Array.isArray(rows) && rows[0]?.allowed === true;
   }
 
   // ── Decision trees (static — directly testable) ────────────────────────────

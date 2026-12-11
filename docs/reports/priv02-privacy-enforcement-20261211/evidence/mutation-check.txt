@@ -1,0 +1,12 @@
+V01-no-first-check => killed (2)
+V02-no-check-at-write => killed (1)
+V03-no-row-lock => killed (3)
+V04-unknown-means-yes => killed (1)
+V05-skip-counted-as-failure => killed (1)
+V06-admin-override => killed (1)
+V07-admin-error-swallowed => killed (1)
+V08-opt-out-keeps-profile => killed (4)
+V09-delete-outside-transaction => killed (2)
+V10-opt-in-deletes => killed (1)
+V11-admin-conflict-becomes-500 => killed (1)
+Result: 11 mutants; not killed: none
