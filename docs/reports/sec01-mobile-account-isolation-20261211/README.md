@@ -43,11 +43,11 @@ No server change, new service, dependency or database migration.
 
 | Check | Result |
 |---|---|
-| Mobile suite | 280/280 (`main`: 179). Types pass |
+| Mobile suite | 273/273 (`main`: 179). Types pass |
 | Security tests | 80, with barriers in storage and network instead of delays |
 | Any order at all | 400 random runs: always one whole session or none, the last change wins, nothing under another name |
 | Mutation check | **54 of 54** safeguards noticed when removed. Three were not at first; tests were added |
-| Coverage | changed security files 95 to 100%. The whole app stays below the 80% gate, as on `main` |
+| Coverage | session, client, stores and replay 95 to 100%. The whole app stays below the 80% gate, as on `main` |
 
 | Brief, §6 | Where | Brief, §6 | Where |
 |---|---|---|---|
