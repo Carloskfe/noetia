@@ -11,6 +11,8 @@ let root: Root;
 let box: HTMLDivElement;
 let sliding = 0; // how far the text still is from where it is going
 const reported: number[] = [];
+let resized = () => {};
+(global as any).ResizeObserver = class { constructor(fn: () => void) { resized = fn; } observe() {} disconnect() {} };
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -77,4 +79,63 @@ it.each([[400, 0], [1000, 2]])('the page is as wide as the text really has, at %
 
   expect(card.className.split(" ").includes("border")).toBe(border === 2);
   expect(px(content.style.columnWidth)).toBe(px(card.style.width) - px(card.style.paddingLeft) - px(card.style.paddingRight) - border);
+});
+
+describe('which phrase a page stands for (K-1)', () => {
+  const at = async (list: any[], canBePlace?: (i: number) => boolean) => {
+    const calls: Array<[number, boolean]> = [];
+    const refs = { current: [] as (HTMLElement | null)[] };
+    const onPage = (i: number, turned: boolean) => { calls.push([i, turned]); };
+    const draw = (font: string) => act(() => root.render(
+      <PagedReader phrases={list} phraseRefs={refs} fontSizeClass={font} dark={false} getSpanClass={() => ''} onPhraseClick={() => {}}
+        onPhraseContextMenu={() => {}} onPagePhraseChange={onPage} canBePlace={canBePlace} followActive={false} activePhraseIndex={-1} />,
+    ));
+    draw('');
+    await frame();
+    await frame();
+    return { calls, draw };
+  };
+  const plain = phrases.map((p) => ({ ...p, startTime: 0, endTime: 0 }));
+
+  it('a book without times reports its pages like any other', async () => {
+    const { calls } = await at(plain);
+    await turn('ArrowRight', 0);
+    expect(calls.at(-1)).toEqual([3, true]);
+    await turn('ArrowLeft', 0);
+    expect(calls.at(-1)).toEqual([0, true]);
+  });
+
+  it('text without audio in a synchronized book stands for its page', async () => {
+    const { calls } = await at(phrases.map((p, i) => (i === 3 ? { ...p, startTime: 0, endTime: 0, exception: true } : p)));
+    await turn('ArrowRight', 0);
+    expect(calls.at(-1)).toEqual([3, true]);
+  });
+
+  it('a heading does not, nor what the reader may not save', async () => {
+    const { calls } = await at(plain.map((p, i) => (i === 3 ? { ...p, type: 'heading' as const } : p)), (i) => i !== 3 && i !== 4);
+    await turn('ArrowRight', 0);
+    expect(calls.at(-1)).toEqual([5, true]);
+  });
+
+  it('only a page the user turned to is marked so: not the first one, a new layout, or a press at the end of the book', async () => {
+    const { calls } = await at(plain);
+    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.every(([, turned]) => !turned)).toBe(true);
+    calls.length = 0;
+    await turn('ArrowLeft', 0); // already on the first page
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => 500 });
+    Object.defineProperty(HTMLElement.prototype, 'scrollWidth', { configurable: true, get: () => 9000 });
+    act(() => resized());
+    await frame();
+    await frame();
+    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.every(([, turned]) => !turned)).toBe(true);
+  });
+
+  it('two presses before the page is drawn turn two pages', async () => {
+    const { calls } = await at(plain);
+    act(() => { for (let i = 0; i < 2; i += 1) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })); });
+    await frame();
+    expect(calls.at(-1)).toEqual([6, true]);
+  });
 });

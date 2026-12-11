@@ -207,6 +207,7 @@ export const en = {
       twoPhrases: '2 phrases',
       positionLost:
         'The audio lost its place in the text. You can keep listening, or tap a phrase to sync again.',
+      seekFailed: "The audio couldn't get to that point. Press play to try again, or choose another place.",
       playbackFailed: 'Playback stopped. Press play to try again.',
       placeNeedsReview:
         "We can't confirm that this is exactly where you left off. Read the phrase before you start there.",

@@ -3,6 +3,9 @@
  * controller, expo-av adapter, mode tabs, start sheet and player bar, over the installed expo-av Sound
  * class and a fake native module (expo-sound.ts). No device or emulator is involved.
  */
+import * as fs from 'fs';
+import * as path from 'path';
+import VECTORS from './transition-vectors.json';
 import { HookHost, elements, textOf } from '../../helpers/hook-host';
 import { createSoundFactory, FakeNative, playContinuously, stallAtLanding } from '../lib/playback/expo-sound';
 
@@ -559,6 +562,34 @@ describe('progress writes', () => {
   });
 });
 
+describe('reading places by a tap (K-1)', () => {
+  it('text without audio is a place; a heading means the text after it; an unsafe identity is never sent', async () => {
+    const list = BOOK.map((p) => (p.index === 5 ? { ...p, index: '5' } : p));
+    await open(list as any, { audio: null });
+    for (const i of [4, 5, 7, 12]) { tap(i); await wait(3100); }
+    expect(posted()).toEqual([4, 8, 12]);
+  });
+
+  it('the first place asked for cannot be reached (K-2): silence, a notice, nothing saved; play tries again there', async () => {
+    await open(BOOK);
+    await startAudio();
+    const real = mockNative.setStatusForSound;
+    mockNative.setStatusForSound = (key: number, s: any) => ('positionMillis' in s ? new Promise(() => {}) : real(key, s));
+    tap(9);
+    press('play');
+    await wait(8000);
+    expect([...mockNative.players.values()].some((p) => p.shouldPlay)).toBe(false);
+    expect(controls().text).toContain(es.reader.startFailed);
+    expect(posted()).toEqual([]);
+    mockNative.setStatusForSound = real;
+    press('play');
+    await wait(400);
+    expect(seeks().at(-1)).toBe(24);
+    expect(highlighted()).toEqual([9]);
+    expect(controls().text).not.toContain(es.reader.startFailed);
+  });
+});
+
 it('the speed button names the rate', async () => {
   await open(BOOK);
   await startAudio();
@@ -987,10 +1018,111 @@ it.each([0, 150, 300, 800])('a phone that is busy for %s ms when the audio lands
   expect(seeks()).toEqual([18]);
   expect(highlighted()).toEqual([8]);
 });
+
+describe('changing between reading and listening, as on web (I-4)', () => {
+  it('the cases are the same file as on web', () => {
+    const web = path.resolve(__dirname, '../../../../web/tests/unit/app/reader/transition-vectors.json');
+    expect(fs.readFileSync(path.join(__dirname, 'transition-vectors.json'))).toEqual(fs.readFileSync(web));
+  });
+
+  it.each(VECTORS.vectors)('$name', async (v) => {
+    const position = () => { const [key] = [...mockNative.players.keys()]; return mockNative.status(key).positionMillis / 1000; };
+    await open(BOOK);
+    select('hybrid');
+    choose('pick');
+    if (v.heard !== null) {
+      tap(v.heard);
+      await wait(1500);
+      if (v.from === 'audio-only') { select('audio-only'); await wait(100); }
+    }
+    const was = v.heard === null ? 0 : position();
+    if (v.arrives === 'late') mockNative.seekMs = 1500;
+    const real = mockNative.setStatusForSound;
+    if (v.arrives === 'never') mockNative.setStatusForSound = (key: number, s: any) => ('positionMillis' in s ? new Promise(() => {}) : real(key, s));
+    if (v.jump !== null) { tap(v.jump); await wait(v.heard === null ? 300 : 0); }
+    select(v.to as ReadingMode);
+    await wait(3500);
+    expect(playing()).toBe(!v.silent);
+    v.neverSaved.forEach((i) => expect(posted()).not.toContain(i));
+    if (v.to !== 'text-only') { expect(position()).toBeGreaterThan(27); return; }
+    expect(mockNative.players.size).toBe(0);
+    expect(highlighted()).toEqual([]);
+    mockNative.setStatusForSound = real;
+    mockNative.seekMs = 100;
+    select('hybrid');
+    expect(sheet().visible).toBe(true); // D-3: always asked
+    expect(sheet().choices.includes('heard')).toBe(v.remembered);
+    expect(playing()).toBe(false);
+    if (!v.remembered) return;
+    choose('heard');
+    await wait(1000);
+    expect(playing()).toBe(true);
+    expect(position()).toBeGreaterThan(was - 0.3);
+    expect(position()).toBeLessThan(was + 3);
+  });
+});
+
+describe('a place in text that has no audio, by scrolling (K-1)', () => {
+  const PLAIN = Array.from({ length: 12 }, (_, i) => (i % 6 === 0 ? h(i) : n(i, 0, 0)));
+  const scrollTo = async (from: number, byHand = true) => {
+    if (byHand) list().props.onScrollBeginDrag();
+    list().props.onViewableItemsChanged({ viewableItems: list().props.data.slice(from, from + 4).map((item: any, k: number) => ({ item, index: from + k })) });
+    await wait(3100);
+  };
+
+  it('forwards and back; a heading means the text after it; scrolling by itself saves nothing', async () => {
+    await open(PLAIN, { audio: null, progress: { phraseIndex: 0 } });
+    await scrollTo(4, false);
+    expect(posted()).toEqual([]);
+    for (const i of [3, 8, 2, 6]) await scrollTo(i);
+    expect(posted()).toEqual([3, 8, 2, 7]);
+  });
+
+  it('an identity that cannot be trusted is neither sent nor replaced by its position', async () => {
+    await open(PLAIN.map((p) => ([3, 4].includes(p.index) ? { ...p, index: p.index === 3 ? '3' : 2 } : p)) as any, { audio: null });
+    await scrollTo(3); // 3 is text, and 4 repeats 2
+    expect(posted()).toEqual([5]);
+  });
+});
+
+describe('the first place asked for cannot be reached (K-2)', () => {
+  it('a saved place survives, nothing plays from the beginning, and play tries the same place', async () => {
+    await open(BOOK, { saved: 9 });
+    const real = mockNative.setStatusForSound;
+    mockNative.setStatusForSound = (key: number, s: any) => ('positionMillis' in s ? new Promise(() => {}) : real(key, s));
+    await listenFrom('reading');
+    await wait(8000);
+    expect(playing()).toBe(false);
+    expect(controls().text).toContain(es.reader.startFailed);
+    expect(highlighted()).toEqual([]);
+    expect(posted()).toEqual([]);
+    mockNative.setStatusForSound = real;
+    press('play');
+    await wait(3000);
+    expect(seeks().at(-1)).toBe(24);
+    expect(playing()).toBe(true);
+    expect(posted()).toEqual([9]);
+  });
+
+  it('a source that cannot be opened: play still means the start that was chosen', async () => {
+    await open(BOOK, { saved: 9 });
+    mockNative.failLoad = true;
+    await listenFrom('reading');
+    await wait(1500);
+    expect(controls().text).toContain(es.reader.playbackFailed);
+    mockNative.failLoad = false;
+    press('play');
+    await wait(600);
+    expect(seeks()).toEqual([24]);
+    expect(highlighted()).toEqual([9]);
+    const first = mockNative.calls.findIndex(([c, s]) => c === 'set' && s.shouldPlay);
+    expect(mockNative.calls.slice(0, first).some(([c, s]) => c === 'set' && 'positionMillis' in s)).toBe(true); // no sound before the jump
+  });
+});
 });
 
 it('every new message exists in both languages and differs', () => {
-  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'textPlaceUnconfirmed', 'playBlocked', 'seekFailed', 'downloadOutdated'] as const).forEach((k) => {
+  (['audioLoading', 'noSyncWarning', 'positionLost', 'playbackFailed', 'placeNeedsReview', 'textPlaceUnconfirmed', 'playBlocked', 'seekFailed', 'startFailed', 'downloadOutdated'] as const).forEach((k) => {
     expect(en.reader[k]).toBeTruthy();
     expect(es.reader[k]).toBeTruthy();
     expect(es.reader[k]).not.toBe(en.reader[k]);

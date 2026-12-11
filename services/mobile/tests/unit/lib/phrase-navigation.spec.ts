@@ -414,3 +414,40 @@ describe('robustness', () => {
     expect(nav.stepNarrated(99999, 1)).toEqual({ kind: 'no-movement', rule: 'P-B:no-movement' });
   });
 });
+
+describe('readingIndexAt: where somebody reads, without any time (K-1)', () => {
+  const text = (index: unknown, over = {}) => ({ index, type: 'text', startTime: 0, endTime: 0, ...over });
+  const at = (list: unknown[]) => list.map((_, i) => createPhraseNavigator(list).readingIndexAt(i));
+
+  it.each([
+    ['no times at all', { startTime: undefined, endTime: undefined }], ['zero times', {}], ['end before start', { startTime: 9, endTime: 3 }],
+    ['marked as not narrated', { exception: true }], ['narrated', { startTime: 3, endTime: 9 }], ['no type', { type: undefined }],
+  ])('a phrase with %s can be read', (_n, over) => {
+    expect(at([text(0), text(1, over), text(2)])).toEqual([0, 1, 2]);
+  });
+
+  it('a heading or a break stands for the text after it, and for nothing at the end of the book', () => {
+    expect(at([text(0), text(1, { type: 'paragraph-break' }), text(2, { type: 'heading' }), text(3), text(4, { type: 'heading' })])).toEqual([0, 3, 3, 3, null]);
+  });
+
+  it('gives the canonical index, never the position', () => {
+    expect(at([text(100), text(101), text(105)])).toEqual([100, 101, 105]);
+  });
+
+  it.each([['text', '1'], ['missing', undefined], ['fraction', 1.5], ['negative', -1], ['too large', 2147483648], ['a duplicate', 2]])(
+    'an unsafe identity (%s) gives nothing: not the position, not a neighbour', (_n, index) => {
+      expect(at([text(0), text(index), text(2)])[1]).toBeNull();
+      expect(at([text(0), { ...text(9), type: 'heading', index: 50 }, text(index), text(60)])[1]).toBeNull();
+    });
+
+  it.each([[-1], [3], [1.5], ['1'], [null], [undefined], [NaN]])('%p is no position', (p) => {
+    expect(createPhraseNavigator([text(0), text(1), text(2)]).readingIndexAt(p)).toBeNull();
+  });
+
+  it('changes nothing for the audio: a phrase without a time is still no target', () => {
+    const nav = createPhraseNavigator([text(0), text(1, { startTime: 2, endTime: 4 }), text(2)]);
+    expect(nav.narratedPositions).toEqual([1]);
+    expect(nav.resolveSelection(2)).toMatchObject({ rule: 'D-1', target: { position: 1 } });
+    expect(nav.resolveSelection(0)).toMatchObject({ kind: 'no-seek' });
+  });
+});

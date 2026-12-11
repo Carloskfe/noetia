@@ -8,7 +8,7 @@ import type { BundleDescriptor, EligiblePosition, SavedReference } from '../../.
 import { createExpoMedia } from '../../../../src/lib/playback/expo-av-adapter';
 import { playbackBundle } from '../../../../src/lib/playback/reader-playback';
 import { ReaderPlayback, useReaderPlayback } from '../../../../src/lib/playback/use-reader-playback';
-import { createSoundFactory, FakeNative } from './expo-sound';
+import { createSoundFactory, FakeNative, playContinuously } from './expo-sound';
 
 const DESCRIPTOR: BundleDescriptor = {
   bundleId: 'B1', assetId: 'a', assetSha256: 's', mapVersion: 'm', phraseSet: 'P', timelineId: 'T', qualifiedDurationSeconds: 30,
@@ -79,4 +79,19 @@ it('a target that is not in this map is refused, and nothing starts playing from
   await wait(300);
   expect(seeks()).toEqual([]);
   expect(audible()).toBe(false);
+});
+
+it('a player that stays while the text is read never moves the reading place (I16)', async () => {
+  const ticking = playContinuously(native);
+  await mount(null);
+  host.tree.play();
+  await wait(4000);
+  expect(offers.at(-1)!.streams).toContain('reading');
+  offers.length = 0;
+  host.update({ mode: 'text-only' });
+  await wait(3000);
+  clearInterval(ticking);
+  expect(audible()).toBe(false);
+  expect(offers.length).toBeGreaterThan(0); // where the audio stopped
+  offers.forEach((o) => expect(o.streams).toEqual(['audio']));
 });

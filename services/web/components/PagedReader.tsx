@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { isReadable } from '@/lib/phrase-navigation';
 import { Phrase, pageCount, clampPage, pageForOffset } from '@/lib/reader-utils';
 import PhraseRenderer from './PhraseRenderer';
 import { useTranslation } from '@/lib/i18n';
@@ -25,8 +26,10 @@ type Props = {
   onPhraseContextMenu: (i: number, e: React.MouseEvent) => void;
   /** Page to open on first mount will contain this phrase (resume position). */
   initialPhraseIndex?: number;
-  /** Fires with the first narratable phrase on the current page (progress + persistence). */
-  onPagePhraseChange?: (phraseIndex: number) => void;
+  /** The first phrase on the page that can be a reading place. `turned`: the user turned to it; a new layout did not. */
+  onPagePhraseChange?: (position: number, turned: boolean) => void;
+  /** Which phrases can be a reading place. By default every readable one, narrated or not. */
+  canBePlace?: (position: number) => boolean;
   /** When true (Escucha Activa), the page auto-flips to follow the narrated phrase. */
   followActive?: boolean;
   /** The currently narrated phrase; the page flips to keep it visible when followActive. */
@@ -35,7 +38,7 @@ type Props = {
 
 export default function PagedReader({
   phrases, phraseRefs, fontSizeClass, dark, getSpanClass,
-  onPhraseClick, onPhraseContextMenu, initialPhraseIndex = 0, onPagePhraseChange,
+  onPhraseClick, onPhraseContextMenu, initialPhraseIndex = 0, onPagePhraseChange, canBePlace,
   followActive = false, activePhraseIndex = -1,
 }: Props) {
   const { t } = useTranslation();
@@ -56,6 +59,7 @@ export default function PagedReader({
   const pageWidthRef = useRef(0);
   const anchorRef = useRef(initialPhraseIndex); // phrase kept visible across reflow
   const didInitRef = useRef(false);
+  const turnedRef = useRef(false);              // the page shown next is one the user turned to
   pageRef.current = page;
   totalRef.current = total;
   pageWidthRef.current = pageWidth;
@@ -79,20 +83,19 @@ export default function PagedReader({
     if (p != null) setPage(p);
   }, [pageOfPhrase]);
 
-  // First narratable phrase visible on the current page.
+  // First phrase on the current page that can be a reading place. Its times do not matter (K-1).
   const firstPhraseOnPage = useCallback((): number => {
     if (pageWidthRef.current <= 0) return -1;
     const pageStart = pageRef.current * (pageWidthRef.current + GAP);
     for (let i = 0; i < phrases.length; i++) {
-      const ph = phrases[i];
-      if (ph.endTime <= ph.startTime) continue; // skip headings / markers
+      if (!(canBePlace ? canBePlace(i) : isReadable(phrases[i]))) continue;
       const el = phraseRefs.current[i];
       if (!el) continue;
       const left = offsetOf(el);
       if (left >= pageStart - 2 && left < pageStart + pageWidthRef.current) return i;
     }
     return -1;
-  }, [phrases, phraseRefs, offsetOf]);
+  }, [phrases, phraseRefs, offsetOf, canBePlace]);
 
   // ── Measure & paginate ──────────────────────────────────────────────────
   const measure = useCallback(() => {
@@ -141,9 +144,11 @@ export default function PagedReader({
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
       const idx = firstPhraseOnPage();
+      const turned = turnedRef.current;
+      turnedRef.current = false;
       if (idx >= 0) {
         anchorRef.current = idx;
-        onPagePhraseChange?.(idx);
+        onPagePhraseChange?.(idx, turned);
       }
     });
     return () => cancelAnimationFrame(raf);
@@ -158,7 +163,11 @@ export default function PagedReader({
   }, [followActive, activePhraseIndex, goToPhrase]);
 
   const turn = useCallback((dir: -1 | 1) => {
-    setPage((p) => clampPage(p + dir, totalRef.current));
+    const next = clampPage(pageRef.current + dir, totalRef.current);
+    if (next === pageRef.current) return; // nothing to turn to
+    turnedRef.current = true;
+    pageRef.current = next; // a second press may come before the next render
+    setPage(next);
   }, []);
 
   // ── Keyboard navigation ─────────────────────────────────────────────────

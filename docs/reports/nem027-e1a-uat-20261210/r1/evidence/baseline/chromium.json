@@ -1,0 +1,274 @@
+{
+ "engine": "chromium",
+ "version": "147.0.7727.15",
+ "build": "XNiLuk9mFbPnFq9UHL4jk",
+ "autoplay": "browser default",
+ "scenarios": [
+  {
+   "name": "K1a a book without audio keeps the reading place, in pages",
+   "pass": false,
+   "wallMs": 14680,
+   "checks": [
+    {
+     "what": "the page turned to is saved",
+     "ok": false,
+     "got": [
+      [
+       99
+      ],
+      []
+     ]
+    },
+    {
+     "what": "a larger font saves nothing, also after reading",
+     "ok": true
+    },
+    {
+     "what": "a page back is saved",
+     "ok": false,
+     "got": []
+    },
+    {
+     "what": "it opens there, says that it is unconfirmed, and saves nothing",
+     "ok": false,
+     "got": [
+      null,
+      1,
+      []
+     ]
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K1b a book without audio keeps the reading place, scrolling",
+   "pass": false,
+   "wallMs": 13960,
+   "checks": [
+    {
+     "what": "opening saves nothing",
+     "ok": true
+    },
+    {
+     "what": "scrolling by hand is saved, deep in the book",
+     "ok": false,
+     "got": []
+    },
+    {
+     "what": "and back",
+     "ok": false,
+     "got": [
+      null,
+      []
+     ]
+    },
+    {
+     "what": "reopening scrolls there by itself and saves nothing",
+     "ok": false,
+     "got": []
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K1c text without audio inside a synchronized book",
+   "pass": false,
+   "wallMs": 10803,
+   "checks": [
+    {
+     "what": "its place is saved, not the next narrated one",
+     "ok": false,
+     "got": []
+    },
+    {
+     "what": "listening from there goes to the narrated phrase before it",
+     "ok": false,
+     "got": null
+    }
+   ],
+   "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Continuar desde frase 3' })\n",
+   "pageErrors": []
+  },
+  {
+   "name": "K1d phrases whose identity cannot be trusted",
+   "pass": false,
+   "wallMs": 16071,
+   "checks": [],
+   "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for locator('[data-phrase-index=\"99\"]').first()\n    - locator resolved to <span data-phrase-index=\"99\" class=\"rounded px-0.5 transition-colors \">Frase99. Texto de relleno para que el libro tenga…</span>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"rel",
+   "pageErrors": []
+  },
+  {
+   "name": "K1e a book that is only a text file",
+   "pass": true,
+   "wallMs": 3778,
+   "checks": [
+    {
+     "what": "it can be read, and no invented number is sent",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K2a the first jump arrives too late",
+   "pass": false,
+   "wallMs": 20992,
+   "checks": [
+    {
+     "what": "never anywhere but at the place asked for",
+     "ok": false,
+     "got": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      0.416081,
+      0.918072,
+      1.426047,
+      1.929131,
+      2.432347,
+      2.937989,
+      3.437299,
+      3.949212,
+      4.435894,
+      4.934897,
+      5.434718,
+      5.92961
+     ]
+    },
+    {
+     "what": "no highlight from elsewhere",
+     "ok": false,
+     "got": [
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "what": "the saved place is not touched",
+     "ok": true
+    },
+    {
+     "what": "it says so, and is silent",
+     "ok": false,
+     "got": {
+      "n": 1,
+      "t": 5.931536,
+      "paused": false,
+      "src": true,
+      "rate": 1,
+      "audible": 1
+     }
+    },
+    {
+     "what": "late data starts nothing",
+     "ok": false,
+     "got": {
+      "n": 1,
+      "t": 8.513576,
+      "paused": false,
+      "src": true,
+      "rate": 1,
+      "audible": 1
+     }
+    }
+   ],
+   "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Reproducir', exact: true }).filter({ visible: true }).first()\n",
+   "pageErrors": []
+  },
+  {
+   "name": "K2b the first jump never arrives",
+   "pass": false,
+   "wallMs": 21349,
+   "checks": [
+    {
+     "what": "attempt 1 ends in silence with a notice",
+     "ok": false,
+     "got": {
+      "n": 1,
+      "t": 8.833256,
+      "paused": false,
+      "src": true,
+      "rate": 1,
+      "audible": 1
+     }
+    }
+   ],
+   "error": "TimeoutError: locator.click: Timeout 6000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Reproducir', exact: true }).filter({ visible: true }).first()\n",
+   "pageErrors": []
+  },
+  {
+   "name": "K2c the beginning, when it is asked for",
+   "pass": true,
+   "wallMs": 3178,
+   "checks": [
+    {
+     "what": "plays from zero, highlights and saves it",
+     "ok": true
+    },
+    {
+     "what": "a phrase at second zero is an ordinary target",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "K2d the source fails during the first jump",
+   "pass": true,
+   "wallMs": 1666,
+   "checks": [
+    {
+     "what": "the new player goes to the place asked for",
+     "ok": true
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  },
+  {
+   "name": "I4 going back to reading ends a jump under way",
+   "pass": false,
+   "wallMs": 14638,
+   "checks": [
+    {
+     "what": "silent, also when the data arrives",
+     "ok": true
+    },
+    {
+     "what": "what is offered is the place last heard, not the jump",
+     "ok": false,
+     "got": "Continuar escuchando · 0:50"
+    },
+    {
+     "what": "and it goes on there",
+     "ok": false,
+     "got": {
+      "n": 1,
+      "t": 57.958693,
+      "paused": false,
+      "src": true,
+      "rate": 1,
+      "audible": 1
+     }
+    }
+   ],
+   "error": null,
+   "pageErrors": []
+  }
+ ]
+}

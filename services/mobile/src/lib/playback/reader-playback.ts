@@ -51,11 +51,12 @@ export function controlsFor(navigator: PhraseNavigator, mode: ReadingMode, snaps
 }
 
 /** What to tell the user. Temporary uncertainty is not worth a message (UX-1). */
-export type PlaybackNotice = 'no-sync' | 'position-lost' | 'failed' | null;
+export type PlaybackNotice = 'no-sync' | 'position-lost' | 'seek-failed' | 'failed' | null;
 
 export function noticeFor(snapshot: PlaybackSnapshot): PlaybackNotice {
   if (snapshot.state === 'IDLE' || snapshot.state === 'DESTROYED') return null;
   if (snapshot.state === 'PLAYBACK_FAILED') return 'failed';
+  if (snapshot.retryTarget !== null) return 'seek-failed';
   if (snapshot.positionLost) return 'position-lost';
   return snapshot.synchronization === 'unavailable' ? 'no-sync' : null;
 }

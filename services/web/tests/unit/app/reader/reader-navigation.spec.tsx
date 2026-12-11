@@ -5,7 +5,10 @@
  */
 import React, { act } from 'react';
 import { createRoot, Root } from 'react-dom/client';
+import * as fs from 'fs';
+import * as path from 'path';
 import { SimAudio } from './sim-audio';
+import VECTORS from './transition-vectors.json';
 
 const mockApi = jest.fn();
 jest.mock('@/lib/api', () => ({ apiFetch: (...a: unknown[]) => mockApi(...a) }));
@@ -18,6 +21,7 @@ jest.mock('@/components/ReaderTopBar', () => ({
     <>
       <button data-testid="mode-toggle" onClick={p.onModeToggle} />
       <button data-testid="chapters" onClick={p.onChaptersToggle} />
+      <button data-testid="larger" onClick={p.onFontIncrease} />
     </>
   ),
 }));
@@ -96,7 +100,7 @@ const click = (el: Element | null | undefined) => {
   });
 };
 type Key = 'backTwoPhrases' | 'forwardTwoPhrases' | 'rewind10' | 'forward10' | 'play' | 'pause' | 'fromStart' | 'tapWhereReading'
-  | 'closePanel' | 'textPlaceUnconfirmed' | 'soloAudio' | 'viewText' | 'moveHere' | 'createQuote' | 'openInReading' | 'goToAudio' | 'positionLost' | 'playbackFailed' | 'noSyncWarning' | 'placeNeedsReview';
+  | 'closePanel' | 'textPlaceUnconfirmed' | 'soloAudio' | 'viewText' | 'moveHere' | 'createQuote' | 'openInReading' | 'goToAudio' | 'positionLost' | 'playbackFailed' | 'noSyncWarning' | 'placeNeedsReview' | 'seekFailed';
 const copy = (key: Key) => [en.reader.audio[key], es.reader.audio[key]] as string[];
 const buttons = () => Array.from(container.querySelectorAll('button'));
 const byLabel = (key: Key) => buttons().filter((b) => copy(key).includes(b.getAttribute('aria-label') ?? ''));
@@ -956,15 +960,182 @@ describe('progress writes (23)', () => {
     expect(writes().length).toBeGreaterThanOrEqual(3);
   });
 
-  it('a failed return to the start of a book just opened does not overwrite the saved place', async () => {
+  it('a first jump that fails does not overwrite the saved place, whatever the engine does later (K-2)', async () => {
     await open(ZERO, { saved: 2 });
     SimAudio.faults.stuckAt = (t) => t === 6;
     ask();
     click(phrase(3));
-    click(byLabel('pause')[0]);
     await wait(12000);
-    expect(seeks()).toEqual([6, 6, 0]);
+    expect(seeks()).toEqual([6, 6]);
+    expect(SimAudio.now.audible).toBe(false);
+    expect(highlighted()).toEqual([]);
+    ['seeked', 'timeupdate', 'playing'].forEach((e) => act(() => SimAudio.now.fire(e)));
+    await wait(5000);
     expect(writes()).toEqual([]);
+    expect(SimAudio.now.audible).toBe(false);
+  });
+});
+
+describe('the first place asked for cannot be reached (K-2)', () => {
+  const stuck = async (over: Open = {}) => {
+    await open(BOOK, { saved: 9, ...over });
+    SimAudio.faults.stuckAt = (t) => t === 24;
+    toggleMode();
+    click(checkButton(9));
+    await wait(8000);
+  };
+
+  it('says so, offers the same place again, and play goes there', async () => {
+    await stuck();
+    expect(shown('seekFailed')).toBe(true);
+    expect(shown('positionLost')).toBe(false);
+    expect(byLabel('play')).not.toHaveLength(0);
+    expect(writes()).toEqual([]);
+    SimAudio.faults.stuckAt = undefined;
+    click(byLabel('play')[0]);
+    await wait(2600);
+    expect(seeks()).toEqual([24, 24, 24]);
+    expect(SimAudio.now.audible).toBe(true);
+    expect(highlighted()).toEqual([9]);
+    expect(shown('seekFailed')).toBe(false);
+    expect(writes()).toEqual([9]);
+  });
+
+  it('another phrase can be chosen at once', async () => {
+    await stuck();
+    click(phrase(3));
+    click(byLabel('play')[0]);
+    await wait(2500);
+    expect(seeks().at(-1)).toBe(15);
+    expect(writes()).toEqual([3]);
+  });
+
+  it('going back to reading and returning asks again, with the saved place unharmed', async () => {
+    await stuck();
+    toggleMode();
+    toggleMode();
+    expect(shown('seekFailed')).toBe(false);
+    expect(continueButton()).toBeUndefined(); // nothing was heard
+    expect(checkButton(9)).toBeDefined();
+    click(byText('fromStart'));
+    await wait(14600);
+    expect(SimAudio.now.audible).toBe(true);
+    expect(highlighted()).toEqual([2]); // the beginning, because it was asked for
+    expect(writes()).toEqual([2]);
+  });
+});
+
+describe('a place in text that has no audio (K-1)', () => {
+  const PLAIN = Array.from({ length: 12 }, (_, i) => (i % 6 === 0 ? h(i) : { ...n(i, 0, 0) }));
+  /** Lays the phrases out 100 px apart and scrolls by hand. */
+  const scrollTo = async (top: number) => {
+    container.querySelectorAll<HTMLElement>('[data-phrase-index]').forEach((e) => {
+      e.getBoundingClientRect = () => ({ bottom: 100 * (Number(e.dataset.phraseIndex) + 1) - top + 64 }) as DOMRect;
+    });
+    act(() => { window.dispatchEvent(new Event('wheel')); window.dispatchEvent(new Event('scroll')); });
+    await wait(2500);
+  };
+
+  it('a book without audio: scrolling saves, forwards and back; headings are passed over', async () => {
+    await open(PLAIN, { book: { audioStreamUrl: null }, progress: { phraseIndex: 0 } });
+    expect(writes()).toEqual([]);
+    await scrollTo(350);
+    await scrollTo(850);
+    await scrollTo(210);
+    await scrollTo(650);
+    expect(writes()).toEqual([3, 8, 2, 7]);
+  });
+
+  it('unmatched text in a synchronized book', async () => {
+    await open(BOOK);
+    await scrollTo(450);
+    expect(writes()).toEqual([4]);
+  });
+
+  it('the automatic scroll and a larger font save nothing, also after the user has read', async () => {
+    await open(PLAIN, { saved: 8, book: { audioStreamUrl: null } });
+    expect(scrolled).toContain(phrase(8));
+    const layout = () => act(() => { window.dispatchEvent(new Event('scroll')); });
+    layout();
+    await wait(2500);
+    expect(writes()).toEqual([]);
+    await scrollTo(350);
+    expect(writes()).toEqual([3]);
+    click(container.querySelector('[data-testid="larger"]'));
+    container.querySelectorAll<HTMLElement>('[data-phrase-index]').forEach((e) => { e.getBoundingClientRect = () => ({ bottom: 900 }) as DOMRect; });
+    layout();
+    await wait(2500);
+    expect(writes()).toEqual([3]);
+  });
+
+  it('an identity that cannot be trusted is neither sent nor replaced', async () => {
+    const list = PLAIN.map((p) => (p.index === 3 || p.index === 9 ? { ...p, index: String(p.index) } : p));
+    await open(list as any, { book: { audioStreamUrl: null }, progress: { phraseIndex: 0 } });
+    click(phrase(3));
+    await wait(2500);
+    expect(writes()).toEqual([]);
+    await scrollTo(350);
+    expect(writes()).toEqual([4]); // the next phrase on the screen that has one
+  });
+
+  it('a tap on a heading means the text after it, on the last one nothing', async () => {
+    await open(BOOK);
+    click(phrase(7));
+    await wait(2500);
+    expect(writes()).toEqual([8]);
+    click(phrase(11)); // followed by unmatched text
+    await wait(2500);
+    expect(writes()).toEqual([8, 12]);
+  });
+
+  it('a book that is only a text file can be read, and no number is invented for it', async () => {
+    (global as any).fetch = jest.fn().mockResolvedValue({ text: () => Promise.resolve('uno\n\ndos') });
+    await open(null, { book: { audioStreamUrl: null, textFileUrl: 't.txt' } });
+    expect(container.textContent).toContain('uno');
+    await scrollTo(300);
+    expect(writes()).toEqual([]);
+  });
+});
+
+describe('changing between reading and listening, as on mobile (I-4)', () => {
+  it('the cases are the same file as on mobile, once mobile has three modes', () => {
+    const other = path.resolve(__dirname, '../../../../../mobile/tests/unit/screens/transition-vectors.json');
+    if (fs.existsSync(other)) expect(fs.readFileSync(other)).toEqual(fs.readFileSync(path.join(__dirname, 'transition-vectors.json')));
+  });
+
+  it.each(VECTORS.vectors)('$name', async (v) => {
+    await open(BOOK);
+    toggleMode();
+    if (v.heard === null) {
+      SimAudio.latencyMs = v.arrives === 'late' ? 1500 : 50;
+      click(byText('tapWhereReading'));
+    } else {
+      click(byText('tapWhereReading'));
+      click(phrase(v.heard));
+      await wait(1200);
+      if (v.from === 'audio-only') click(byText('soloAudio'));
+      SimAudio.latencyMs = v.arrives === 'late' ? 1500 : 50;
+    }
+    const was = SimAudio.now.pos;
+    if (v.arrives === 'never') SimAudio.faults.stuckAt = () => true;
+    if (v.jump !== null) { click(phrase(v.jump)); if (v.heard !== null) click(byText('moveHere')); }
+    if (v.to === 'text-only') toggleMode(); else click(byText('soloAudio'));
+    await wait(3500);
+    expect(SimAudio.now.audible).toBe(!v.silent);
+    v.neverSaved.forEach((i) => expect(writes()).not.toContain(i));
+    if (v.to !== 'text-only') { expect(SimAudio.now.pos).toBeGreaterThan(27); return; }
+    expect(highlighted()).toEqual([]);
+    SimAudio.faults.stuckAt = undefined;
+    toggleMode();
+    expect(byText('fromStart')).toBeDefined(); // D-3: always asked
+    expect(SimAudio.now.audible).toBe(false);
+    expect(Boolean(continueButton())).toBe(v.remembered);
+    if (!v.remembered) return;
+    click(continueButton());
+    await wait(1000 + SimAudio.latencyMs);
+    expect(SimAudio.now.audible).toBe(true);
+    expect(SimAudio.now.pos).toBeGreaterThan(was - 0.3);
+    expect(SimAudio.now.pos).toBeLessThan(was + 3);
   });
 });
 
@@ -1123,7 +1294,7 @@ describe('interface (27)', () => {
   });
 
   it('every new message exists in both languages and differs', () => {
-    (['positionLost', 'playbackFailed', 'placeNeedsReview', 'noSyncWarning', 'textPlaceUnconfirmed'] as const).forEach((k) => {
+    (['positionLost', 'seekFailed', 'playbackFailed', 'placeNeedsReview', 'noSyncWarning', 'textPlaceUnconfirmed'] as const).forEach((k) => {
       expect(en.reader.audio[k]).toBeTruthy();
       expect(es.reader.audio[k]).toBeTruthy();
       expect(es.reader.audio[k]).not.toBe(en.reader.audio[k]);

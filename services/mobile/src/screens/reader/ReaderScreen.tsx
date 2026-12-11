@@ -133,6 +133,13 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     progress.current?.record(phraseIndex, PROGRESS_DEBOUNCE);
   }, [bundle]);
 
+  /** Reading at this position of the list: its canonical index is saved, whether or not it has audio (K-1). */
+  const trackReading = useCallback((position: number): boolean => {
+    const index = navigator.readingIndexAt(position);
+    if (index !== null) trackProgress(index); // without a safe identity there is nothing to save
+    return index !== null;
+  }, [navigator, trackProgress]);
+
   // Only positions the controller vouches for arrive here. The endpoint stores one reading position,
   // so a position that may move only the audio has nowhere to go.
   const handleEligiblePosition = useCallback((position: EligiblePosition) => {
@@ -169,9 +176,9 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   }, [listening]);
 
   // The start the user chose, as soon as the source can go there. Nothing is heard before it lands.
-  useEffect(() => {
+  const begin = useCallback((): boolean => {
     const s = start.current;
-    if (!s || !snapshot.sourceReady) return;
+    if (!s) return false;
     start.current = null;
     if (s === 'beginning') playback.playFromStart();
     else if ('target' in s) playback.goTo(s.target, true);
@@ -179,7 +186,15 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
       playback.scrub(s.seconds);
       playback.play();
     }
-  }, [snapshot.sourceReady, playback]);
+    return true;
+  }, [playback]);
+  useEffect(() => {
+    if (snapshot.sourceReady) begin();
+  }, [snapshot.sourceReady, begin]);
+  // Play after the source could not be opened at all still means the start that was chosen.
+  const handlePlay = useCallback(() => {
+    if (snapshot.state !== 'PLAYBACK_FAILED' || !begin()) playback.play();
+  }, [snapshot.state, begin, playback]);
 
   // ── Scrolling ─────────────────────────────────────────────────────────────
   const scroll = useRef({ index: -1, viewPosition: 0, retries: 0 });
@@ -208,12 +223,11 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     scrolledByHand.current = followsReading.current;
   }).current;
   // The list accepts one handler for its whole life, while the map a place belongs to may still arrive.
-  const track = useRef(trackProgress);
-  track.current = trackProgress;
-  const handleViewable = useRef(({ viewableItems }: { viewableItems: Array<{ item: SyncPhrase }> }) => {
+  const track = useRef(trackReading);
+  track.current = trackReading;
+  const handleViewable = useRef(({ viewableItems }: { viewableItems: Array<{ index: number | null }> }) => {
     if (!scrolledByHand.current || !followsReading.current) return;
-    const first = viewableItems.find(({ item }) => item.type !== 'paragraph-break');
-    if (first) track.current(first.item.index);
+    viewableItems.some(({ index }) => index !== null && track.current(index)); // the first that can be a place
   }).current;
 
   // Auto-scroll to active phrase when audio is playing, or once after a phrase step
@@ -335,9 +349,10 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   }, []);
 
   const stopListening = useCallback(() => {
-    // Only a position that could also be saved counts as heard.
+    // The last position really heard, or asked for and reached. A jump still under way is void (I-4).
     if (snapshot.state === 'ENDED') heard.current = null;
-    else if (snapshot.eligibility.eligible) heard.current = snapshot.estimate;
+    else if (snapshot.legitimate !== null) heard.current = snapshot.legitimate;
+    start.current = null;
     followStep.current = false;
     setMode('text-only');
     // Back to the phrase being narrated. Audio alone has not moved the text.
@@ -448,7 +463,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
     if (mode === 'text-only' && !picking) {
       scrolledByHand.current = false;
-      trackProgress(item.index);
+      trackReading(position);
       return;
     }
     // Here reading follows the audio: the place is saved once the audio has really got there.
@@ -456,7 +471,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     if (outcome.kind !== 'target') return; // while picking: keep waiting for another phrase
     if (entering) listen(entering.mode, { target: outcome.target });
     else playback.goTo(outcome.target, false);
-  }, [entering, listen, mode, picking, playback, navigator, trackProgress]);
+  }, [entering, listen, mode, picking, playback, navigator, trackReading]);
 
   const handleStep = useCallback((direction: NavigationDirection) => {
     followStep.current = true;
@@ -618,13 +633,14 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
           message={
             notice === 'failed' ? t.reader.playbackFailed
             : snapshot.playBlocked ? t.reader.playBlocked // the one message that asks for something now
+            : notice === 'seek-failed' ? t.reader.startFailed
             : notice === 'position-lost' ? (mode === 'hybrid' ? t.reader.positionLost : t.reader.seekFailed)
             : downloadOutdated ? t.reader.downloadOutdated
             : notice === 'no-sync' ? t.reader.noSyncWarning
             : null
           }
           transport={controlsFor(navigator, mode, snapshot)}
-          onPlay={playback.play}
+          onPlay={handlePlay}
           onPause={playback.pause}
           onSkipBack={() => handleStep(-1)}
           onSkipForward={() => handleStep(1)}
