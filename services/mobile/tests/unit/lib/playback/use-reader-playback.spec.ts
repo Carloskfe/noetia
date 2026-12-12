@@ -112,3 +112,22 @@ it('a phrase chosen before the source is ready is carried out once it is (shared
   expect(seeks()).toEqual([6]);
 });
 
+
+it('release destroys the player at once, not at the next render; nothing afterwards creates or starts one (SEC-01-I2)', async () => {
+  const ticking = playContinuously(native);
+  try {
+    const p = await mount(null);
+    p.play(); await wait(1000);
+    expect(audible()).toBe(true);
+    host.tree.release();
+    expect(native.calls.at(-1)).toEqual(['unload', 1]); // in the same call
+    const after = native.calls.length;
+    p.play(); p.goTo(target(2), true); p.scrub(9); p.step(1); p.playFromStart(); host.tree.toggle();
+    await wait(3000);
+    expect(native.players.size).toBe(0);
+    expect(native.calls.slice(after).filter(([c, s]) => c === 'load' || (c === 'set' && s.shouldPlay))).toEqual([]);
+    expect(host.tree.snapshot.wantsPlay).toBe(false);
+  } finally {
+    clearInterval(ticking);
+  }
+});

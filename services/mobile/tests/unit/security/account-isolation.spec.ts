@@ -232,3 +232,49 @@ describe('who a screen works for', () => {
     expect(owner.isCurrent()).toBe(true);
   });
 });
+
+describe('when a screen’s session ends (SEC-01-I2)', () => {
+  it('it is told once, at the moment of the sign-out, before the storage is emptied', async () => {
+    await app.signIn(ANA);
+    const ended = jest.fn(); app.openOwner().onEnd(ended);
+    const erase = phone.hold('set noetia_session');
+    const out = app.signOut();
+    expect(ended).toHaveBeenCalledTimes(1);
+    erase.open(); await out; await app.signIn(BEN); await app.signOut();
+    expect(ended).toHaveBeenCalledTimes(1);
+  });
+
+  it('it is told when somebody else signs in without a sign-out, but not when the token is renewed', async () => {
+    await app.signIn(ANA);
+    const ended = jest.fn(); app.openOwner().onEnd(ended);
+    phone.expired.add(phone.tokens().access!);
+    await app.api.get('/x');
+    expect(phone.sent.filter((s) => s.path === '/auth/refresh')).toHaveLength(1);
+    expect(ended).not.toHaveBeenCalled();
+    await app.signIn(BEN);
+    expect(ended).toHaveBeenCalledTimes(1);
+  });
+
+  it('it is told at once if the session has already ended; a sign-in that is refused tells nobody', async () => {
+    await app.signIn(ANA);
+    const owner = app.openOwner();
+    const stale = app.sessionGeneration();
+    await app.signIn(BEN);
+    const late = jest.fn(); owner.onEnd(late);
+    expect(late).toHaveBeenCalledTimes(1);
+    const bens = jest.fn(); app.openOwner().onEnd(bens);
+    expect(await app.startSession(phone.issue(ANA), stale)).toBe(false); // an answer too late
+    expect(bens).not.toHaveBeenCalled();
+  });
+
+  it('one that stopped listening, or one that throws, keeps nobody else from being told', async () => {
+    await app.signIn(ANA);
+    const gone = jest.fn(); const stop = app.openOwner().onEnd(gone); stop();
+    const throws = jest.fn(() => { throw new Error('x'); }); app.openOwner().onEnd(throws);
+    const told = jest.fn(); app.openOwner().onEnd(told);
+    await app.signOut();
+    expect(gone).not.toHaveBeenCalled();
+    expect(throws).toHaveBeenCalledTimes(1);
+    expect(told).toHaveBeenCalledTimes(1);
+  });
+});

@@ -38,7 +38,7 @@ let mockToken = '';
 jest.mock('../../../src/auth/token-storage', () => ({
   getToken: async () => mockToken, sessionGeneration: () => 0,
   // SEC-01-I1: whose fragments the screen keeps
-  openOwner: () => ({ account: Promise.resolve(JSON.parse(Buffer.from(mockToken.split('.')[1], 'base64url').toString()).sub), isCurrent: () => true }),
+  openOwner: () => ({ account: Promise.resolve(JSON.parse(Buffer.from(mockToken.split('.')[1], 'base64url').toString()).sub), isCurrent: () => true, onEnd: () => () => {} }),
 }));
 const mockLoadChapter = jest.fn();
 jest.mock('../../../src/offline/book-storage', () => ({ loadChapter: (...a: any[]) => mockLoadChapter(...a) }));

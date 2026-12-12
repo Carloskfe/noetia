@@ -100,6 +100,13 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
 
   /** Whose reader this is, as long as it is open. Whatever it saves, however late, is theirs (SEC-01). */
   const [owner] = useState(openOwner);
+  /**
+   * The session this reader was opened in has ended or been replaced (SEC-01-I2). The reader is then closed for
+   * good: nothing plays, nothing personal is shown, nothing can be done in it. A renewed token is the same session.
+   */
+  const [ended, setEnded] = useState(() => !owner.isCurrent());
+  /** May this reader still act? False from the very moment its session ends, before anything is drawn again. */
+  const alive = useCallback(() => owner.isCurrent(), [owner]);
 
   const listRef = useRef<FlatList>(null);
   const savedPhraseIds = useRef<Set<number>>(new Set());
@@ -157,7 +164,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     hasSync: navigator.narratedPositions.length > 0,
   };
   const playback = useReaderPlayback({
-    url: listening ? audioUrl : null, // the same player for both listening modes, none for reading
+    url: listening && !ended ? audioUrl : null, // the same player for both listening modes, none for reading or once closed
     bundle,
     navigator,
     mode,
@@ -165,11 +172,26 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     skipSeconds: TIME_SKIP_SECONDS,
     createMedia,
     refreshUrl: async () => {
-      return audioAddress(await apiClient.get<BookData>(`/books/${bookId}`)) as string;
+      // A new address is asked for the owner of this reader only, and only while it is open.
+      if (!alive()) throw new Error('reader closed');
+      const account = await owner.account;
+      // Bound to the owner: if somebody else is signed in by the time it is sent, it is not sent. An answer that
+      // arrives after the end finds the player already destroyed.
+      return audioAddress(await apiClient.get<BookData>(`/books/${bookId}`, account ? { account } : undefined)) as string;
     },
     onEligiblePosition: handleEligiblePosition,
   });
   const { snapshot } = playback;
+  const current = useRef(playback);
+  current.current = playback;
+
+  // The moment the session ends, not at the next render: the player is destroyed and released, so that nothing on
+  // its way can open another one; the reader is then drawn closed, without a source. What it had recorded stays
+  // with its owner: the progress writer is bound to the session it was opened in.
+  useEffect(() => owner.onEnd(() => {
+    current.current.release();
+    setEnded(true);
+  }), [owner]);
   const activePhraseIndex = snapshot.highlight?.position ?? -1;
   const notice = noticeFor(snapshot);
 
@@ -247,7 +269,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   useEffect(() => {
     navigation.setOptions({
       title: bookTitle,
-      headerRight: () => (
+      headerRight: ended ? undefined : () => (
         <View style={styles.headerRight}>
           {mode !== 'audio-only' && <TouchableOpacity
             onPress={() => setSelectionMode((prev) => { if (prev) setSelectedIndices([]); return !prev; })}
@@ -260,7 +282,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
         </View>
       ),
     });
-  }, [bookId, bookTitle, mode, navigation, selectionMode, t]);
+  }, [bookId, bookTitle, ended, mode, navigation, selectionMode, t]);
 
   useEffect(() => {
     // The copy is readable at once. Audio needs the network, and may have changed since the download.
@@ -397,18 +419,21 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
   }, [entering, listen, readingPlace]);
 
   const handleOpenClubComment = useCallback(async () => {
+    if (!alive()) return;
     try {
-      const memberships = await clubsApi.getMyClubs();
+      const account = await owner.account;
+      const memberships = await clubsApi.getMyClubs(account ? { account } : undefined);
       setClubPickerClubs(memberships as ClubMember[]);
       setShowClubPicker(true);
     } catch {}
-  }, []);
+  }, [alive, owner]);
 
   const handlePostClubComment = useCallback(async (clubId: string) => {
-    if (!selectedPhrase || !clubComment.trim()) return;
+    if (!selectedPhrase || !clubComment.trim() || !alive()) return;
     setPostingClub(true);
     try {
-      await clubsApi.postDiscussion(clubId, bookId, selectedPhrase.index, clubComment.trim());
+      const account = await owner.account;
+      await clubsApi.postDiscussion(clubId, bookId, selectedPhrase.index, clubComment.trim(), account ? { account } : undefined);
       setShowClubPicker(false);
       setClubComment('');
       setSelectedPhrase(null);
@@ -416,7 +441,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     finally {
       setPostingClub(false);
     }
-  }, [bookId, clubComment, selectedPhrase]);
+  }, [alive, bookId, clubComment, owner, selectedPhrase]);
 
   /** In the store of the owner of this reader, even if somebody else has signed in meanwhile. */
   const keepFragment = useCallback(async (fragment: Omit<OfflineFragment, 'bookId' | 'chapterIndex' | 'createdAt'>) => {
@@ -430,8 +455,9 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
     return apiClient.post<{ id: string }>(`/books/${bookId}/fragments`, body, account ? { account } : undefined);
   }, [bookId, owner]);
 
+  // A fragment asked for while the reader was open is its owner's, even if it lands after the session ended.
   const handleSaveFragment = useCallback(async () => {
-    if (!selectedPhrase) return;
+    if (!selectedPhrase || !alive()) return;
     setSavingFragment(true);
     const text = selectedPhrase.text;
     const idx = selectedPhrase.index;
@@ -446,14 +472,14 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
       setSavingFragment(false);
       setSelectedPhrase(null);
     }
-  }, [createFragment, keepFragment, selectedPhrase]);
+  }, [alive, createFragment, keepFragment, selectedPhrase]);
 
   const handleSaveSelection = useCallback(async () => {
     const source = phrases.length > 0
       ? phrases
       : rawParagraphs.map((text, index) => ({ index, text, type: 'text' as const }));
     const frag = buildFragmentFromSelection(source, selectedIndices);
-    if (!frag) return;
+    if (!frag || !alive()) return;
     setSavingFragment(true);
     const body = { text: frag.text, startPhraseIndex: frag.startPhraseIndex, endPhraseIndex: frag.endPhraseIndex };
     try {
@@ -468,7 +494,7 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
       setSelectedIndices([]);
       setSelectionMode(false);
     }
-  }, [createFragment, keepFragment, phrases, rawParagraphs, selectedIndices]);
+  }, [alive, createFragment, keepFragment, phrases, rawParagraphs, selectedIndices]);
 
   const handlePhrasePress = useCallback((item: SyncPhrase, position: number) => {
     if (mode === 'text-only' && !picking) {
@@ -545,6 +571,17 @@ export function BookReader({ bookId, bookTitle }: { bookId: string; bookTitle: s
       </TouchableOpacity>
     );
   }, [selectionMode, selectedIndices]);
+
+  if (ended) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.errorText} accessibilityLiveRegion="polite">{t.reader.sessionEnded}</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+          <Text style={styles.backBtnText}>{t.reader.back}</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   if (loading) return <View style={styles.center}><ActivityIndicator size="large" color="#4F46E5" /></View>;
 

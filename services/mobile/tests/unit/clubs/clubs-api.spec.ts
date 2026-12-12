@@ -79,12 +79,36 @@ describe('clubsApi', () => {
     });
   });
 
+  describe('my clubs', () => {
+    it('lists my memberships, for an account when asked (SEC-01-I2)', async () => {
+      mockClient.get.mockResolvedValue([{ clubId: 'c1' }]);
+      expect(await clubsApi.getMyClubs({ account: 'a1' })).toEqual([{ clubId: 'c1' }]);
+      expect(mockClient.get).toHaveBeenCalledWith('/clubs/members/me', { account: 'a1' });
+    });
+
+    it('is an empty list when refused or failing', async () => {
+      mockClient.get.mockRejectedValue(new Error('session changed'));
+      expect(await clubsApi.getMyClubs({ account: 'a1' })).toEqual([]);
+    });
+  });
+
   describe('discussions', () => {
     it('posts a discussion comment', async () => {
       mockClient.post.mockResolvedValue({ id: 'd1', phraseIndex: 42 });
       const r = await clubsApi.postDiscussion('c1', 'b1', 42, 'great passage');
-      expect(mockClient.post).toHaveBeenCalledWith('/clubs/c1/discussions', { bookId: 'b1', phraseIndex: 42, content: 'great passage' });
+      expect(mockClient.post).toHaveBeenCalledWith('/clubs/c1/discussions', { bookId: 'b1', phraseIndex: 42, content: 'great passage' }, undefined);
       expect(r).toMatchObject({ phraseIndex: 42 });
+    });
+
+    it('binds a discussion comment to an account when asked (SEC-01-I2)', async () => {
+      mockClient.post.mockResolvedValue({ id: 'd1' });
+      await clubsApi.postDiscussion('c1', 'b1', 42, 'x', { account: 'a1' });
+      expect(mockClient.post).toHaveBeenCalledWith('/clubs/c1/discussions', { bookId: 'b1', phraseIndex: 42, content: 'x' }, { account: 'a1' });
+    });
+
+    it('does not swallow a refused comment', async () => {
+      mockClient.post.mockRejectedValue(new Error('session changed'));
+      await expect(clubsApi.postDiscussion('c1', 'b1', 42, 'x', { account: 'a1' })).rejects.toThrow('session changed');
     });
 
     it('deletes a discussion', async () => {

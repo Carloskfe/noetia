@@ -53,6 +53,13 @@ let generation = 0;
 /** The generation whose tokens are in the storage. While it differs, what is stored belongs to nobody. */
 let stored = 0;
 let turn: Promise<unknown> = Promise.resolve();
+/** Told, at once, whenever the generation changes (SEC-01-I2). Nothing else: no tokens, no account. */
+const watchers = new Set<() => void>();
+function generationChanged(): void {
+  [...watchers].forEach((watcher) => {
+    try { watcher(); } catch { /* one watcher cannot keep the others from hearing it */ }
+  });
+}
 
 function inTurn<T>(run: () => Promise<T>): Promise<T> {
   const result = turn.then(run);
@@ -141,6 +148,7 @@ export function startSession(tokens: SessionTokens & { userType?: string | null 
   return inTurn(async () => {
     if (attempt !== generation) return false;
     const mine = (generation += 1);
+    generationChanged();
     // One write replaces the person before, whole. If it fails, the record before is still whole: it is removed.
     try {
       await write({
@@ -165,6 +173,7 @@ export function startSession(tokens: SessionTokens & { userType?: string | null 
 export function endSession(): Promise<Session> {
   const ended = generation;
   const mine = (generation += 1);
+  generationChanged();
   return inTurn(async () => {
     // Whatever is stored when our turn comes is what ends now, including a renewal that was just being written.
     const record = await load().catch(() => null);
@@ -200,6 +209,11 @@ export interface Owner {
   account: Promise<string | null>;
   /** Is the session it was opened in still the one? */
   isCurrent: () => boolean;
+  /**
+   * Calls `ended` once, at the moment the session it was opened in ends or is replaced; at once if it already has.
+   * Not when its token is renewed. Returns the way to stop listening.
+   */
+  onEnd: (ended: () => void) => () => void;
 }
 
 export function openOwner(): Owner {
@@ -207,5 +221,18 @@ export function openOwner(): Owner {
   return {
     account: readSession().then((s) => (s.generation === at ? s.account : null)).catch(() => null),
     isCurrent: () => at === generation,
+    onEnd: (ended) => {
+      if (at !== generation) {
+        ended();
+        return () => {};
+      }
+      const watcher = () => {
+        if (at === generation) return;
+        watchers.delete(watcher);
+        ended();
+      };
+      watchers.add(watcher);
+      return () => { watchers.delete(watcher); };
+    },
   };
 }

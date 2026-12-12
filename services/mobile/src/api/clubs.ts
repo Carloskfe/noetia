@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient, RequestOptions } from './client';
 
 export type ClubType     = 'public' | 'private' | 'author_event';
 export type ClubRole     = 'admin' | 'moderator' | 'member';
@@ -76,8 +76,9 @@ export const clubsApi = {
   list: (search?: string) =>
     apiClient.get<{ clubs: Club[] }>(`/clubs${search ? `?search=${encodeURIComponent(search)}` : ''}`),
 
-  getMyClubs: () =>
-    apiClient.get<ClubMember[]>('/clubs/members/me').catch(() => [] as ClubMember[]),
+  /** `options.account`: only for that account (SEC-01-I2); for anybody else nothing is sent, and the list is empty. */
+  getMyClubs: (options?: RequestOptions) =>
+    apiClient.get<ClubMember[]>('/clubs/members/me', options).catch(() => [] as ClubMember[]),
 
   get: (id: string) => apiClient.get<Club>(`/clubs/${id}`),
 
@@ -98,8 +99,9 @@ export const clubsApi = {
 
   getDiscussions: (id: string, bookId: string) =>
     apiClient.get<ClubDiscussion[]>(`/clubs/${id}/discussions/${bookId}`),
-  postDiscussion: (id: string, bookId: string, phraseIndex: number, content: string) =>
-    apiClient.post<ClubDiscussion>(`/clubs/${id}/discussions`, { bookId, phraseIndex, content }),
+  /** `options.account`: posted only as that account (SEC-01-I2); otherwise it is refused before it is sent. */
+  postDiscussion: (id: string, bookId: string, phraseIndex: number, content: string, options?: RequestOptions) =>
+    apiClient.post<ClubDiscussion>(`/clubs/${id}/discussions`, { bookId, phraseIndex, content }, options),
   deleteDiscussion: (id: string, discussionId: string) =>
     apiClient.delete(`/clubs/${id}/discussions/${discussionId}`),
 

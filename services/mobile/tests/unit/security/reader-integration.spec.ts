@@ -91,15 +91,15 @@ it('A keeps a fragment on the phone, which only she sees and sends (F-1: the ser
   expect(phone.fragments.map((f) => [f.owner, f.text])).toEqual([[ANA, 'p2']]);
 });
 
-it('a fragment saved from A’s reader after B signed in is A’s, and is not sent as B', async () => {
+it('a fragment chosen in A’s reader before B signed in: the reader is closed, and its old save button saves nothing for anybody (SEC-01-I2)', async () => {
   await app.signIn(ANA); const h = await openReader();
   row(h, 5).onLongPress(); h.flush(); // A chose the passage
-  await app.signOut(); await app.signIn(BEN); phone.sent.length = 0;
   const { es } = require('../../../src/i18n/es'); const { textOf } = require('../../helpers/hook-host');
-  elements(h.tree).filter((e) => e.type === 'TouchableOpacity' && textOf(e).includes(es.reader.saveFragment)).at(-1)!.props.onPress();
-  await wait(200, h);
+  const save = elements(h.tree).filter((e) => e.type === 'TouchableOpacity' && textOf(e).includes(es.reader.saveFragment)).at(-1)!.props.onPress;
+  await app.signOut(); await app.signIn(BEN); phone.sent.length = 0;
+  await save(); await wait(200, h);
   expect(phone.sent.filter((s) => s.method !== 'GET')).toEqual([]);
-  expect((await app.getUnsyncedFragments(ANA)).map((f) => f.text)).toEqual(['p5']);
+  expect(await app.getUnsyncedFragments(ANA)).toEqual([]);
   expect(await app.loadFragments(BEN)).toEqual([]);
 });
 
@@ -124,13 +124,14 @@ it('signing out while A listens: the player is released, nothing plays for B, an
   expect(progress(ANA).length).toBe(before);
 });
 
-it('a reader of A that stays open in memory after B signed in: it may still play, but writes nothing, and nothing as B', async () => {
+it('a reader of A that stays open in memory after B signed in is closed: silent, its player released, and writes nothing (SEC-01-I2)', async () => {
   await app.signIn(ANA); const h = await openReader();
   await listen(h); await wait(2000, h);
   await app.signOut(); await app.signIn(BEN); phone.sent.length = 0;
-  await wait(6000, h); // positions keep arriving from the old player
-  await tap(h, 5); await wait(3500, h);
-  await listen(h, 'audio-only'); await wait(3000, h); // and the mode changes too
+  await wait(6000, h);
+  expect(mockNative.players.size).toBe(0);
+  expect(playing()).toBe(false);
+  expect(elements(h.tree).find((e) => e.type === 'FlatList')).toBeUndefined();
   expect(phone.sent.filter((s) => s.method !== 'GET')).toEqual([]);
   expect(await app.loadProgress(BEN, 'b1')).toBeNull();
 });

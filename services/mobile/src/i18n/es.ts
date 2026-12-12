@@ -67,6 +67,7 @@ export const es: MobileTranslations = {
     back: '← Volver',
     errorText: 'No se pudo cargar el texto.',
     errorUnavailable: 'Texto no disponible.',
+    sessionEnded: 'Cerraste sesión, o alguien más inició sesión. Este libro se cerró.',
     errorBook: 'No se pudo cargar el libro.',
     modes: {
       label: 'Modo de lectura',
