@@ -65,6 +65,7 @@ export const en = {
     back: '← Back',
     errorText: 'Could not load text.',
     errorUnavailable: 'Text unavailable.',
+    sessionEnded: 'You signed out, or somebody else signed in. This book was closed.',
     errorBook: 'Could not load the book.',
     modes: {
       label: 'Reading mode',
@@ -122,6 +123,7 @@ export const en = {
     },
     logout: 'Sign out',
     logoutConfirm: 'Are you sure you want to sign out?',
+    logoutFailed: "We couldn't sign you out on this phone. Please try again.",
     cancel: 'Cancel',
     language: 'Language',
   },

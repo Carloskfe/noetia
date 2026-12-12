@@ -4,7 +4,7 @@ import {
   ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View,
 } from 'react-native';
 import { apiClient } from '../../api/client';
-import { saveToken, saveRefreshToken, saveUserType } from '../../auth/token-storage';
+import { sessionGeneration, startSession } from '../../auth/token-storage';
 import { SocialAuthButtons } from '../../auth/SocialAuthButtons';
 import { useTranslation } from '../../i18n';
 
@@ -26,14 +26,12 @@ export function RegisterScreen({ onRegister, onLogin }: Props) {
     if (password.length < 8) { setError(t.auth.register.errors.passwordShort); return; }
     setLoading(true);
     setError('');
+    const attempt = sessionGeneration();
     try {
       const data = await apiClient.post<{ accessToken: string; refreshToken?: string; userType?: string }>(
         '/auth/register', { name: name.trim(), email: email.trim().toLowerCase(), password },
       );
-      await saveToken(data.accessToken);
-      if (data.refreshToken) await saveRefreshToken(data.refreshToken);
-      if (data.userType) await saveUserType(data.userType);
-      onRegister();
+      if (await startSession(data, attempt)) onRegister(); // false: somebody signed in meanwhile
     } catch (err: unknown) {
       const status = (err as { status?: number }).status;
       setError(status === 409 ? t.auth.register.errors.emailTaken : t.auth.register.errors.generic);

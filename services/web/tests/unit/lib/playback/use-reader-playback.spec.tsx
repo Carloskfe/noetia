@@ -144,3 +144,19 @@ it('a place chosen while the source could not be opened is where play begins, ne
 it('says nothing before there is a source', () => {
   expect(noticeFor({ ...({} as any), state: 'IDLE', synchronization: 'unavailable' })).toBeNull();
 });
+
+it('release destroys the player at once, not at the next render; nothing afterwards creates or starts one (SEC-01-I2)', async () => {
+  await mount(null);
+  act(() => current.play()); await wait(500);
+  expect(SimAudio.now.audible).toBe(true);
+  const created = SimAudio.all.length;
+  const p = current;
+  p.release(); // outside act: nothing is rendered in between
+  expect(SimAudio.now.audible).toBe(false);
+  act(() => { p.play(); p.goTo(target(2), true); p.scrub(9); p.step(1); p.playFromStart(); p.toggle(); });
+  await wait(3000);
+  expect(SimAudio.all.length).toBe(created);
+  expect(SimAudio.all.some((a) => !a.paused)).toBe(false);
+  expect(current.snapshot.wantsPlay).toBe(false);
+  expect(current.snapshot.sourceReady).toBe(false);
+});

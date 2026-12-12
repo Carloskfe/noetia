@@ -1,0 +1,16 @@
+PASS tests/unit/zz-baseline.spec.ts
+  ✓ RD-1: B reads a fragment of A, and sends it as B (3 ms)
+  ✓ the same for reading progress (1 ms)
+  ✓ RD-5: a renewal that ends after the sign-out signs A in again (1 ms)
+  ✓ RD-5: the same renewal replaces B by A
+  ✓ a sign-in that brings no refresh token leaves that of A, and the next renewal brings A back (1 ms)
+  ✓ a request of A that has to be repeated is repeated as B, and the session becomes a mixture
+  ✓ two replays at once create the fragment twice (1 ms)
+  ✓ a fragment deleted while it is being sent comes back: the late confirmation hides the deletion
+  ✓ two fragments saved at the same moment: one is lost
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        1.654 s, estimated 2 s
+Ran all test suites matching /zz-baseline/i.

@@ -1,5 +1,5 @@
 import { apiClient } from '../../../src/api/client';
-import { saveToken, saveRefreshToken, getRefreshToken, getToken, clearToken } from '../../../src/auth/token-storage';
+import { endSession, readSession, sessionGeneration, startSession } from '../../../src/auth/token-storage';
 
 const mockOk = (body: unknown) => {
   global.fetch = jest.fn().mockResolvedValue({
@@ -94,11 +94,10 @@ describe('apiClient.delete', () => {
 });
 
 describe('apiClient silent token refresh on 401', () => {
-  beforeEach(async () => { await clearToken(); });
+  beforeEach(async () => { await endSession(); });
 
   it('refreshes once and retries, de-duping concurrent 401s, and stores the rotated token', async () => {
-    await saveToken('expired');
-    await saveRefreshToken('refresh-1');
+    await startSession({ accessToken: 'expired', refreshToken: 'refresh-1' }, sessionGeneration());
 
     let refreshCalls = 0;
     global.fetch = jest.fn((url: string, init?: any) => {
@@ -117,86 +116,15 @@ describe('apiClient silent token refresh on 401', () => {
 
     expect(refreshCalls).toBe(1);                        // one shared refresh
     results.forEach((r) => expect(r).toEqual({ ok: 1 })); // all retried OK
-    expect(await getRefreshToken()).toBe('refresh-2');    // rotated token persisted
+    expect((await readSession()).refreshToken).toBe('refresh-2');    // rotated token persisted
   });
 
   it('rejects with 401 when there is no stored refresh token (no retry)', async () => {
-    await saveToken('expired'); // no refresh token
+    await startSession({ accessToken: 'expired' }, sessionGeneration()); // no refresh token
     global.fetch = jest.fn().mockResolvedValue({
       ok: false, status: 401, json: () => Promise.resolve({ message: 'nope' }),
     } as unknown as Response);
 
     await expect(apiClient.get('/x')).rejects.toMatchObject({ status: 401 });
-  });
-});
-
-describe('a request that belongs to one account (NEM-027 PA-I1-03)', () => {
-  const jwt = (sub: string) => `h.${Buffer.from(JSON.stringify({ sub })).toString('base64url')}.s`;
-  const ANA = 'a0000000-0000-4000-8000-00000000000a';
-  const BEN = 'b0000000-0000-4000-8000-00000000000b';
-  beforeEach(async () => { await clearToken(); });
-
-  it('is sent while that account is signed in', async () => {
-    await saveToken(jwt(ANA));
-    mockOk({});
-    await apiClient.post('/books/b1/progress', { phraseIndex: 4 }, { account: ANA });
-    expect((global.fetch as jest.Mock).mock.calls[0][1].headers.Authorization).toBe(`Bearer ${jwt(ANA)}`);
-  });
-
-  it.each([['another account', jwt(BEN)], ['nobody', null], ['an unreadable session', 'not-a-token']])(
-    'is not sent at all when %s is signed in', async (_who, token) => {
-      if (token) await saveToken(token);
-      mockOk({});
-      await expect(apiClient.post('/books/b1/progress', { phraseIndex: 4 }, { account: ANA })).rejects.toThrow('account changed');
-      expect(global.fetch).not.toHaveBeenCalled();
-    });
-});
-
-describe('a renewal and the account it was for (NEM-027 E-1A-R2)', () => {
-  const jwt = (sub: string, iat = 0) => `h.${Buffer.from(JSON.stringify({ sub, iat })).toString('base64url')}.s`;
-  const ANA = 'a0000000-0000-4000-8000-00000000000a';
-  const BEN = 'b0000000-0000-4000-8000-00000000000b';
-  const answer = (status: number, body: object = {}) => ({ ok: status < 400, status, json: async () => body });
-  let tokens: string[];
-  beforeEach(async () => {
-    await clearToken();
-    await saveToken(jwt(ANA));
-    await saveRefreshToken('refresh-ana');
-    tokens = [];
-  });
-  function renewal(meanwhile: () => Promise<void>, renewed: string) {
-    global.fetch = jest.fn(async (url: string, init: any) => {
-      if (url.includes('/auth/refresh')) { await meanwhile(); return answer(200, { accessToken: renewed, refreshToken: 'renewed' }); }
-      tokens.push(init.headers.Authorization.slice(7));
-      return init.headers.Authorization === `Bearer ${jwt(ANA)}` ? answer(401) : answer(201);
-    }) as any;
-  }
-  const send = () => apiClient.post('/books/b/progress', { phraseIndex: 1 }, { account: ANA });
-
-  it('the same account: the request goes on with the new token', async () => {
-    renewal(async () => {}, jwt(ANA, 2));
-    await send();
-    expect(tokens).toEqual([jwt(ANA), jwt(ANA, 2)]);
-  });
-
-  it('another account signed in meanwhile keeps its session, and gets nothing', async () => {
-    renewal(async () => { await clearToken(); await saveToken(jwt(BEN)); await saveRefreshToken('refresh-ben'); }, jwt(ANA, 2));
-    await expect(send()).rejects.toMatchObject({ status: 401 });
-    expect(await getToken()).toBe(jwt(BEN));
-    expect(await getRefreshToken()).toBe('refresh-ben');
-    expect(tokens).toEqual([jwt(ANA)]);
-  });
-
-  it('whoever signed out meanwhile stays signed out', async () => {
-    renewal(clearToken, jwt(ANA, 2));
-    await expect(send()).rejects.toMatchObject({ status: 401 });
-    expect(await getToken()).toBeNull();
-  });
-
-  it('a token for somebody else is not taken', async () => {
-    renewal(async () => {}, jwt(BEN));
-    await expect(send()).rejects.toMatchObject({ status: 401 });
-    expect(await getToken()).toBe(jwt(ANA));
-    expect(tokens).toEqual([jwt(ANA)]);
   });
 });

@@ -1,0 +1,10 @@
+  ✓ RD-1: B reads a fragment of A, and sends it as B (4 ms)
+  ✕ RD-5: a renewal that ends after the sign-out signs A in again (2 ms)
+  ✕ RD-5: the same renewal replaces B by A (1 ms)
+  ✕ a sign-in that brings no refresh token leaves that of A, and the next renewal brings A back
+  ✓ a request of A that has to be repeated is repeated as B, and the session becomes a mixture (1 ms)
+  ✕ two replays at once create the fragment twice (1 ms)
+  ✓ a fragment deleted while it is being sent comes back: the late confirmation hides the deletion
+  ✓ two fragments saved at the same moment: one is lost
+    > 60 |     throw Object.assign(new Error((data['message'] as string) ?? 'Request failed'), {
+Tests:       4 failed, 4 passed, 8 total

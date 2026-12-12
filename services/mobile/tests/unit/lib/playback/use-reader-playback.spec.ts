@@ -95,3 +95,39 @@ it('a player that stays while the text is read never moves the reading place (I1
   expect(offers.length).toBeGreaterThan(0); // where the audio stopped
   offers.forEach((o) => expect(o.streams).toEqual(['audio']));
 });
+
+it('a phrase chosen before the source is ready is carried out once it is (shared hook, I14)', async () => {
+  let open!: () => void;
+  native.loadGate = new Promise<void>((r) => { open = r; });
+  const createMedia = createExpoMedia(createSoundFactory(native));
+  host = new HookHost((p: any) => useReaderPlayback(p), {
+    url: 'a.mp3', bundle, navigator, mode: 'hybrid', rate: 1, skipSeconds: 15, createMedia, restore: null, refreshUrl: async () => 'b.mp3',
+    onEligiblePosition: (p: EligiblePosition) => offers.push(p),
+  });
+  await wait(100);
+  host.tree.goTo(target(2), false);
+  await wait(100);
+  expect(seeks()).toEqual([]);
+  open(); await wait(600);
+  expect(seeks()).toEqual([6]);
+});
+
+
+it('release destroys the player at once, not at the next render; nothing afterwards creates or starts one (SEC-01-I2)', async () => {
+  const ticking = playContinuously(native);
+  try {
+    const p = await mount(null);
+    p.play(); await wait(1000);
+    expect(audible()).toBe(true);
+    host.tree.release();
+    expect(native.calls.at(-1)).toEqual(['unload', 1]); // in the same call
+    const after = native.calls.length;
+    p.play(); p.goTo(target(2), true); p.scrub(9); p.step(1); p.playFromStart(); host.tree.toggle();
+    await wait(3000);
+    expect(native.players.size).toBe(0);
+    expect(native.calls.slice(after).filter(([c, s]) => c === 'load' || (c === 'set' && s.shouldPlay))).toEqual([]);
+    expect(host.tree.snapshot.wantsPlay).toBe(false);
+  } finally {
+    clearInterval(ticking);
+  }
+});

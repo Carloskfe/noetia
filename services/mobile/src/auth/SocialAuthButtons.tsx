@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { apiClient } from '../api/client';
-import { saveToken, saveRefreshToken, saveUserType } from './token-storage';
+import { sessionGeneration, startSession } from './token-storage';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -50,15 +50,13 @@ export function SocialAuthButtons({ onSuccess, onError }: Props) {
 
   async function handleGoogleToken(idToken: string | undefined) {
     if (!idToken) { setLoading(null); onError('No se recibió token de Google.'); return; }
+    const attempt = sessionGeneration();
     try {
       const data = await apiClient.post<{ accessToken: string; refreshToken?: string; user: { userType?: string } }>(
         '/auth/google/mobile',
         { idToken },
       );
-      await saveToken(data.accessToken);
-      if (data.refreshToken) await saveRefreshToken(data.refreshToken);
-      if (data.user?.userType) await saveUserType(data.user.userType);
-      onSuccess();
+      if (await startSession({ ...data, userType: data.user?.userType }, attempt)) onSuccess(); // false: somebody signed in meanwhile
     } catch {
       onError('Error al iniciar sesión con Google.');
     } finally {
@@ -100,15 +98,13 @@ export function SocialAuthButtons({ onSuccess, onError }: Props) {
 
   async function handleFacebookToken(accessToken: string | undefined) {
     if (!accessToken) { setLoading(null); onError('No se recibió token de Facebook.'); return; }
+    const attempt = sessionGeneration();
     try {
       const data = await apiClient.post<{ accessToken: string; refreshToken?: string; user: { userType?: string } }>(
         '/auth/facebook/mobile',
         { accessToken },
       );
-      await saveToken(data.accessToken);
-      if (data.refreshToken) await saveRefreshToken(data.refreshToken);
-      if (data.user?.userType) await saveUserType(data.user.userType);
-      onSuccess();
+      if (await startSession({ ...data, userType: data.user?.userType }, attempt)) onSuccess(); // false: somebody signed in meanwhile
     } catch {
       onError('Error al iniciar sesión con Facebook.');
     } finally {
@@ -125,6 +121,7 @@ export function SocialAuthButtons({ onSuccess, onError }: Props) {
   // ── Apple (iOS only) ────────────────────────────────────────────────────────
   async function signInWithApple() {
     setLoading('apple');
+    const attempt = sessionGeneration();
     try {
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
@@ -139,10 +136,7 @@ export function SocialAuthButtons({ onSuccess, onError }: Props) {
         '/auth/apple/mobile',
         { identityToken: credential.identityToken, fullName },
       );
-      await saveToken(data.accessToken);
-      if (data.refreshToken) await saveRefreshToken(data.refreshToken);
-      if (data.user?.userType) await saveUserType(data.user.userType);
-      onSuccess();
+      if (await startSession({ ...data, userType: data.user?.userType }, attempt)) onSuccess(); // false: somebody signed in meanwhile
     } catch (err: any) {
       if (err.code !== 'ERR_REQUEST_CANCELED') {
         onError('Error al iniciar sesión con Apple.');

@@ -1,0 +1,12 @@
+mobile types: pass
+mobile Statements   : 78.46% ( 2431/3098 )
+mobile Branches     : 75.78% ( 1258/1660 )
+mobile Functions    : 68.04% ( 511/751 )
+mobile Lines        : 79.04% ( 2059/2605 )
+mobile Test Suites: 44 passed, 44 total
+mobile Tests:       1154 passed, 1154 total
+web types: pass
+web Test Suites: 42 passed, 42 total
+web Tests:       1138 passed, 1138 total
+api: byte-identical to 18fdc09 (not run)
+use-reader-playback.ts: mobile and web byte-identical below the header

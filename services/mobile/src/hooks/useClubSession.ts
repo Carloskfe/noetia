@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getToken } from '../auth/token-storage';
 
 const BASE_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000').replace('/api', '');
 
@@ -24,34 +25,35 @@ export function useClubSession(sessionId: string | null) {
   useEffect(() => {
     if (!sessionId) return;
 
-    let socket: Socket;
+    let socket: Socket | undefined;
+    let left = false;
 
-    AsyncStorage.getItem('noetia_access_token').then(token => {
-      if (!token) return;
+    getToken().then(token => {
+      if (!token || left) return; // left meanwhile: perhaps somebody else is signed in by now
 
-      socket = io(`${BASE_URL}/sessions`, {
+      const opened = socket = io(`${BASE_URL}/sessions`, {
         auth: { token: `Bearer ${token}` },
         transports: ['websocket'],
       });
-      socketRef.current = socket;
+      socketRef.current = opened;
 
-      socket.on('connect',    () => { setConnected(true); socket.emit('join-session', { sessionId }); });
-      socket.on('disconnect', () => setConnected(false));
+      opened.on('connect',    () => { setConnected(true); opened.emit('join-session', { sessionId }); });
+      opened.on('disconnect', () => setConnected(false));
 
-      socket.on('session:state', (state: PlaybackState & { members: SessionMember[] }) => {
+      opened.on('session:state', (state: PlaybackState & { members: SessionMember[] }) => {
         setPlayback({ isPlaying: state.isPlaying, positionMs: state.positionMs, hostId: state.hostId });
         setMembers(state.members);
       });
 
-      socket.on('playback:state', (state: { isPlaying: boolean; positionMs: number }) =>
+      opened.on('playback:state', (state: { isPlaying: boolean; positionMs: number }) =>
         setPlayback(prev => ({ ...prev, ...state })));
 
-      socket.on('session:members', setMembers);
-      socket.on('chat:message', (msg: LiveChatMessage) => setMessages(prev => [...prev, msg]));
-      socket.on('error', (e: { message: string }) => setError(e.message));
+      opened.on('session:members', setMembers);
+      opened.on('chat:message', (msg: LiveChatMessage) => setMessages(prev => [...prev, msg]));
+      opened.on('error', (e: { message: string }) => setError(e.message));
     });
 
-    return () => { socket?.disconnect(); socketRef.current = null; };
+    return () => { left = true; socket?.disconnect(); socketRef.current = null; };
   }, [sessionId]);
 
   const isHost = playback.hostId === myUserId;

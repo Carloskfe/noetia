@@ -45,6 +45,11 @@ export interface ReaderPlayback {
   toggle: () => void;
   /** The user asked for the beginning. Not a fallback. */
   playFromStart: () => void;
+  /**
+   * Destroys the player now, not at the next render: whatever is still on its way, a seek, a recovery or an engine
+   * callback, finds it destroyed (SEC-01-I2). Until the source changes, nothing is created again.
+   */
+  release: () => void;
 }
 
 const IDLE: PlaybackSnapshot = new SeekController({
@@ -162,6 +167,13 @@ export function useReaderPlayback(options: ReaderPlaybackOptions): ReaderPlaybac
         const untouched = s.origin === 'natural_start' && s.estimate === 0 && s.seek === 'none';
         if (s.sourceReady && !untouched) c.requestTime(0);
         play();
+      },
+      release: () => {
+        const c = controller.current;
+        controller.current = null;
+        waiting.current = null;
+        c?.destroy();
+        setSnapshot(IDLE);
       },
       step: (direction: NavigationDirection) => {
         const c = controller.current;
