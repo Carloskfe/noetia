@@ -1,0 +1,78 @@
+reader-lifecycle.spec.ts (SEC-01-I2) run against the source of PR #108 18fdc09 (services/mobile/src and services/web/lib as at 18fdc09; tests of this correction)
+    ✓ 1. A reads a book: her text, her saved place and fragments, her place written for her (924 ms)
+    ✓ 2. A listens in hybrid mode: one player, positions written for her (116 ms)
+    ✓ 3. A listens in audio-only mode: one player, playing (56 ms)
+    ✕ 4. sign-out while playing: released at once, before the storage has been emptied; the player released; the reader closed (50 ms)
+    ✕ 4b. sign-out while playing, when the phone cannot forget the session: the reader is closed all the same (56 ms)
+    ✕ 5. B replaces A while A listens: the player is released, nothing is sent as B, B has no place (47 ms)
+    ✕ 6. B replaces A while A’s player is paused: released too, and the old play button does nothing (39 ms)
+    ✕ 7. B replaces A while a seek of A is landing: the seek is void, nothing plays, no position for anybody (42 ms)
+    ✕ 8. B replaces A while A’s player recovers: no new address is asked for as B, no new player is created (72 ms)
+    ✕ 8b. a recovery that begins after the reader closed asks for nothing (26 ms)
+    ✕ 8c. a recovery address asked for just as B takes over is never sent as B: the request is bound to A (36 ms)
+    ✕ 9. a late callback of the released engine, "playing at 9 s", changes nothing (55 ms)
+    ✕ 10. a fragment A asked for, answered after B signed in: kept for A, nothing as B, and not shown (13 ms)
+    ✕ 10b. a fragment A had chosen but not saved: after B signed in, the old save button saves nothing for anybody (7 ms)
+    ✕ 10c. phrases A had selected: after B signed in, the old save button of the selection saves nothing for anybody (7 ms)
+    ✕ 10d. a club comment A was writing: after B signed in, the old club button posts nothing, as anybody (7 ms)
+    ✕ 10e. the old club button of A’s reader, pressed after B signed in, does not list B’s clubs in it (7 ms)
+    ✓ 10f. a fragment A saves just as B takes over is never created as B: the request is bound to A (10 ms)
+    ✕ 10g. a club comment A posts just as B takes over is never posted as B: the request is bound to A (8 ms)
+    ✓ 10g (control). the same comment while the session lasts is posted, as A (8 ms)
+    ✕ 10h. A’s clubs asked for just as B takes over: B’s clubs are not asked for, nor listed in A’s reader (6 ms)
+    ✕ 10i. (H-1, until SEC-01-R2 refuses such sessions) a reader opened while the session names nobody: after B signed in, its old club buttons send nothing as B (7 ms)
+    ✓ 11. a position of A acknowledged after B signed in: confirmed for A only; the closed reader writes nothing more (12 ms)
+    ✓ 11b. a position of A still waiting to be written when B takes over stays A’s: kept for her, never sent as B (9 ms)
+    ✕ 12. a mode change asked of the obsolete reader: no player, no listening, still closed (6 ms)
+    ✕ 12b. the start sheet was open when the session ended: its old "from the beginning" starts no player (29 ms)
+    ✓ 12b (control). the same answer while the session lasts starts listening (30 ms)
+    ✓ 13. A’s token is renewed while she listens: same session, the reader stays open and keeps playing (33 ms)
+    ✓ 14. the app restarts while A listens: nothing plays by itself, and A’s reader opens at her place, reading (36 ms)
+    ✕ 15. A comes back after B: a new reader, nothing of the old one; her own place and fragments, her old position not offered (31 ms)
+    ✕ 16. no playback is restored: neither by time, nor by late answers, nor by the old controls (48 ms)
+    ✕ 17. no personal information of A after B signed in: not in the old reader, and not in B’s (6 ms)
+  ● 4. sign-out while playing: released at once, before the storage has been emptied; the player released; the reader closed
+    > 120 |     expect(mockNative.calls.at(-1)).toEqual(['unload', 1]); // in the same call, before anything else can run
+  ● 4b. sign-out while playing, when the phone cannot forget the session: the reader is closed all the same
+    > 137 |     expect(mockNative.players.size).toBe(0);
+  ● 5. B replaces A while A listens: the player is released, nothing is sent as B, B has no place
+    > 145 |     expect(mockNative.players.size).toBe(0);
+  ● 6. B replaces A while A’s player is paused: released too, and the old play button does nothing
+    > 159 |     expect(mockNative.players.size).toBe(0);
+  ● 7. B replaces A while a seek of A is landing: the seek is void, nothing plays, no position for anybody
+    > 174 |     expect(mockNative.players.size).toBe(0);
+  ● 8. B replaces A while A’s player recovers: no new address is asked for as B, no new player is created
+    > 187 |     expect(loads()).toBe(created);
+  ● 8b. a recovery that begins after the reader closed asks for nothing
+    > 198 |     await expect(refresh()).rejects.toThrow('reader closed');
+  ● 8c. a recovery address asked for just as B takes over is never sent as B: the request is bound to A
+    > 209 |       return expect(refresh()).rejects.toThrow();
+  ● 9. a late callback of the released engine, "playing at 9 s", changes nothing
+    > 226 |     expect(playCommands()).toBe(1);
+  ● 10. a fragment A asked for, answered after B signed in: kept for A, nothing as B, and not shown
+    > 241 |     expect(showsNothingPersonal(h)).toBe(true);
+  ● 10b. a fragment A had chosen but not saved: after B signed in, the old save button saves nothing for anybody
+    > 252 |     expect(await app.getUnsyncedFragments(ANA)).toEqual([]);
+  ● 10c. phrases A had selected: after B signed in, the old save button of the selection saves nothing for anybody
+    > 267 |     expect(await app.getUnsyncedFragments(ANA)).toEqual([]);
+  ● 10d. a club comment A was writing: after B signed in, the old club button posts nothing, as anybody
+    > 282 |     expect(phone.sent.filter((s) => s.path.startsWith('/clubs'))).toEqual([]);
+  ● 10e. the old club button of A’s reader, pressed after B signed in, does not list B’s clubs in it
+    > 292 |     expect(phone.sent.filter((s) => s.path.startsWith('/clubs'))).toEqual([]);
+  ● 10g. a club comment A posts just as B takes over is never posted as B: the request is bound to A
+    > 322 |     expect(phone.sent.filter((s) => s.method === 'POST' && s.path.startsWith('/clubs'))).toEqual([]);
+  ● 10h. A’s clubs asked for just as B takes over: B’s clubs are not asked for, nor listed in A’s reader
+    > 344 |     expect(phone.sent.filter((s) => s.path === '/clubs/members/me')).toEqual([]);
+  ● 10i. (H-1, until SEC-01-R2 refuses such sessions) a reader opened while the session names nobody: after B signed in, its old club buttons send nothing as B
+    > 358 |     expect(phone.sent.filter((s) => s.path.startsWith('/clubs'))).toEqual([]);
+  ● 12. a mode change asked of the obsolete reader: no player, no listening, still closed
+    > 389 |     expect(closed(h)).toBe(true);
+  ● 12b. the start sheet was open when the session ended: its old "from the beginning" starts no player
+    > 402 |     expect(loads()).toBe(0);
+  ● 15. A comes back after B: a new reader, nothing of the old one; her own place and fragments, her old position not offered
+    > 447 |     expect(closed(h)).toBe(true); // the old one stays closed, even for her
+  ● 16. no playback is restored: neither by time, nor by late answers, nor by the old controls
+    > 466 |     expect(mockNative.calls.slice(after).filter(([c, s]) => c === 'load' || (c === 'set' && s.shouldPlay))).toEqual([]);
+  ● 17. no personal information of A after B signed in: not in the old reader, and not in B’s
+    > 475 |     expect(showsNothingPersonal(h)).toBe(true);
+Tests:       22 failed, 10 passed, 32 total
