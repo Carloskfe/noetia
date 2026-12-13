@@ -1,0 +1,14 @@
+baseline api: 79 passed, 79 total
+baseline web: 17 passed, 17 total
+P01-tags-for-everyone => killed (5 failed)
+P02-event-for-everyone => killed (5 failed)
+P03-loose-boolean => killed (2 failed)
+P04-controller-default-yes => killed (3 failed)
+P05-share-counted-for-everyone => killed (6 failed)
+P06-share-loose-boolean => killed (4 failed)
+P07-share-not-done-when-out => killed (7 failed)
+P08-author-counts-everyone => killed (2 failed)
+P09-hidden-switch-shown => killed (5 failed)
+P10-profile-switch-hidden => killed (5 failed)
+P11-old-copy-back => killed (1 failed)
+Result: 11 mutants; killed 11; compile-rejected none; not killed: none

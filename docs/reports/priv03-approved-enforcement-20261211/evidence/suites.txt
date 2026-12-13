@@ -1,0 +1,22 @@
+PRIV-03 test runs, 2026-12-13, branch privacy/priv02-enforcement (worktree on this VM), Node v20.20.2
+
+API  (services/api, npx jest --maxWorkers=2)
+  Test Suites: 1 failed, 76 passed, 77 total
+  Tests:       1331 passed, 1331 total
+  The one failed suite is tests/unit/auth/auth.controller.spec.ts: it cannot LOAD (no test fails). The native module
+  bcrypt@5.1.1/lib/binding/napi-v3/bcrypt_lib.node is absent from the shared install this worktree links to
+  (/home/carloskfe/Noetia-e1ai1, pnpm 10.33.2): node_modules/.modules.yaml lists bcrypt@5.1.1 under "ignoredBuilds",
+  i.e. pnpm 10 did not run its install script, so the binding was never compiled. Same failure on PR #107 and PR #109.
+  Not changed: rebuilding would modify a shared install used by other worktrees.
+
+  The same suite run once against an already-built copy of the SAME version (bcrypt@5.1.1 in /home/carloskfe/Noetia-ci4,
+  read only), via a scratch jest config that maps only 'bcrypt' and otherwise extends services/api/jest.config.js:
+  Tests:       8 passed, 8 total
+  => the limitation is the install, not the code. Total API tests with that run: 1339 passed, 0 failed.
+
+Web  (services/web, npx jest --maxWorkers=2)
+  Test Suites: 31 passed, 31 total
+  Tests:       496 passed, 496 total     (PRIV-02 had 492; +4 PRIV-03 cases, 2 existing cases updated from 5 to 2 switches)
+
+Mobile: not run. PRIV-03 changes nothing in services/mobile (mobile shows no privacy switches).
+Database cases DB-1..DB-4: NOT executed (no database authorised). See README §9.
