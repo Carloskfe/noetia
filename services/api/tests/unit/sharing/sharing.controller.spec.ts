@@ -28,7 +28,8 @@ const mockBookRepo = {
   save: jest.fn(),
 };
 
-const mockUser = { id: 'user-1' };
+const mockUser = { id: 'user-1', allowInsights: true };
+const optedOutUser = { id: 'user-2', allowInsights: false };
 const mockFragment = { id: 'frag-1', bookId: 'book-1', text: 'A great quote', themes: ['amor'] } as Fragment;
 const mockBook = { id: 'book-1', title: 'My Book', author: 'An Author', shareCount: 0 } as Book;
 
@@ -151,6 +152,46 @@ describe('SharingController', () => {
         }),
         'user-1',
       );
+    });
+  });
+
+  describe('POST /fragments/:id/share for a person who does not take part in Noetia Insights (PRIV-03)', () => {
+    const share = (user: { id: string; allowInsights?: unknown }) =>
+      controller.share('frag-1', 'linkedin', undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, { user: user as { id: string; allowInsights?: boolean } });
+
+    beforeEach(() => {
+      mockFragmentRepo.findOneBy.mockResolvedValue(mockFragment);
+      mockBookRepo.findOneBy.mockResolvedValue({ ...mockBook, shareCount: 4 });
+      mockSharingService.generateShareUrl.mockResolvedValue(shareResult('https://noetia.app/s/optout1234', 'https://cdn.example.com/o.png'));
+      mockBookRepo.save.mockResolvedValue(undefined);
+    });
+
+    it('still shares: the invite page and the image are returned', async () => {
+      const result = await share(optedOutUser);
+      expect(mockSharingService.generateShareUrl).toHaveBeenCalledWith(mockFragment, expect.objectContaining({ id: 'book-1' }), 'linkedin', expect.any(Object), 'user-2');
+      expect(result).toEqual({ url: 'https://noetia.app/s/optout1234', imageUrl: 'https://cdn.example.com/o.png' });
+    });
+
+    it('does not add to the author-facing share count', async () => {
+      await share(optedOutUser);
+      expect(mockBookRepo.save).not.toHaveBeenCalled();
+    });
+
+    it('records no fragment_shared event', async () => {
+      await share(optedOutUser);
+      expect(mockEventsService.emit).not.toHaveBeenCalled();
+    });
+
+    it.each([undefined, null, 'true', 1])('treats a non-boolean answer (%p) as not taking part', async (value) => {
+      await share({ id: 'user-3', allowInsights: value });
+      expect(mockBookRepo.save).not.toHaveBeenCalled();
+      expect(mockEventsService.emit).not.toHaveBeenCalled();
+    });
+
+    it('a person who takes part is counted and recorded', async () => {
+      await share(mockUser);
+      expect(mockBookRepo.save).toHaveBeenCalledWith(expect.objectContaining({ shareCount: 5 }));
+      expect(mockEventsService.emit).toHaveBeenCalledWith('fragment_shared', 'user-1', 'book-1', expect.objectContaining({ fragmentId: 'frag-1' }));
     });
   });
 

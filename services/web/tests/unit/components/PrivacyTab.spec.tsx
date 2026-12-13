@@ -25,7 +25,7 @@ const on = () => insights().getAttribute('aria-checked') === 'true';
 it('shows what the server holds: somebody who had opted out sees it off', async () => {
   server.stored[ANA].allowInsights = false; await open();
   expect(on()).toBe(false);
-  expect(box.querySelectorAll('[role=switch]')).toHaveLength(5);
+  expect(box.querySelectorAll('[role=switch]')).toHaveLength(2);
 });
 
 it('shows no switch at all while loading, or when the values could not be loaded', async () => {
@@ -36,7 +36,7 @@ it('shows no switch at all while loading, or when the values could not be loaded
   expect(box.querySelector('[role=alert]')!.textContent).toContain(es.privacy.loadFailed);
   server.garble = (_s, a) => a;
   await press(Array.from(box.querySelectorAll('button')).find((b) => b.textContent === es.privacy.retry)!);
-  expect(box.querySelectorAll('[role=switch]')).toHaveLength(5);
+  expect(box.querySelectorAll('[role=switch]')).toHaveLength(2);
 });
 
 it('"Saving…" first, faded and marked busy; "Saved" only after the answer', async () => {
@@ -86,7 +86,7 @@ it('somebody else signs in in another tab: the values of the first person go at 
 it('another change in storage, or a renewed token, changes nothing', async () => {
   await open(); localStorage.setItem('access_token', jwt(ANA, 9));
   await act(async () => { window.dispatchEvent(new Event('storage')); });
-  expect(box.querySelectorAll('[role=switch]')).toHaveLength(5);
+  expect(box.querySelectorAll('[role=switch]')).toHaveLength(2);
 });
 
 it('closed while loading: nothing more happens', async () => {
@@ -109,4 +109,27 @@ it('a page drawn twice (as React does in development) shows only what its own la
 it('(15) every message exists in both languages, and differs', () => {
   for (const k of ['saving', 'saved', 'loadFailed', 'retry', 'sessionEnded', 'signIn'] as const) { expect(es.privacy[k]).toBeTruthy(); expect(en.privacy[k]).toBeTruthy(); expect(es.privacy[k]).not.toBe(en.privacy[k]); }
   for (const k of ['notSaved', 'unconfirmed'] as const) for (const t of [es, en]) expect(t.privacy[k](true)).not.toBe(t.privacy[k](false));
+});
+
+describe('PRIV-03 (PO-PRIV-06): switches that nothing enforces are hidden, their stored values kept', () => {
+  const labels = () => Array.from(box.querySelectorAll('[role=switch]')).map((el) => el.getAttribute('aria-label'));
+
+  it.each([['es', es], ['en', en]] as const)('in %s only the profile switch and Noetia Insights are shown', async (lang, t) => {
+    await open(lang);
+    expect(labels()).toEqual([t.privacy.shareProfile, t.privacy.insights]);
+    for (const hidden of [t.privacy.readingProgress, t.privacy.library, t.privacy.fragments]) expect(box.textContent).not.toContain(hidden);
+  });
+
+  it('changing a shown switch sends only that one; the hidden values stay as stored', async () => {
+    server.stored[ANA] = { ...server.stored[ANA], shareReadingProgress: false, shareLibrary: true, shareFragments: true };
+    await open(); await press(insights());
+    expect(server.stored[ANA]).toMatchObject({ allowInsights: false, shareReadingProgress: false, shareLibrary: true, shareFragments: true });
+  });
+
+  it('the Insights text no longer promises "all analytics" or recommendations, and says what is kept', () => {
+    expect(en.privacy.insightsDesc).not.toMatch(/all analytics|recommendation/i);
+    expect(es.privacy.insightsDesc).not.toMatch(/recomendaci/i);
+    expect(en.privacy.insightsDesc).toMatch(/kept/);
+    expect(es.privacy.insightsDesc).toMatch(/conservan/);
+  });
 });

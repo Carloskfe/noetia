@@ -519,7 +519,7 @@ export const en = {
     fragments: 'Share fragments',
     fragmentsDesc: 'Other users can see the passages you have saved.',
     insights: 'Contribute to Noetia Insights',
-    insightsDesc: 'Noetia uses your reading patterns and fragments to build your reader profile and improve recommendations. Disable to opt out of all analytics.',
+    insightsDesc: 'Noetia can use your reading activity and the fragments you save to build a reader profile, and can count you, never by name, in the reader statistics authors see. Switch it off to stay out of both. Your books, fragments and progress are kept either way.',
     saved: 'Saved',
     saving: 'Saving…',
     notSaved: (on: boolean) => `Not saved. It's still ${on ? 'on' : 'off'}. Try again.`,

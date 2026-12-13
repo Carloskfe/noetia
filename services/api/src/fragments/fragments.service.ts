@@ -20,8 +20,14 @@ export class FragmentsService {
     private readonly events: EventsService,
   ) {}
 
-  async create(userId: string, dto: CreateFragmentDto): Promise<Fragment> {
-    const themes = this.tagger.tag(dto.text);
+  /**
+   * `insights`: the person takes part in Noetia Insights (users."allowInsights", read with the request). Theme tags and the
+   * `fragment_created` event serve only the optional reader profile (PRIV-03, PO-PRIV-01/02: they are not shown to the reader),
+   * so for a person who does not take part neither is produced. The fragment itself is the reader's own and is always saved.
+   */
+  async create(userId: string, dto: CreateFragmentDto, insights: boolean): Promise<Fragment> {
+    const takesPart = insights === true;
+    const themes = takesPart ? this.tagger.tag(dto.text) : [];
     const fragment = this.repo.create({
       userId,
       bookId: dto.bookId,
@@ -29,6 +35,7 @@ export class FragmentsService {
       themes: themes.length > 0 ? themes : null,
     });
     const saved = await this.repo.save(fragment);
+    if (!takesPart) return saved;
     this.events.emit('fragment_created', userId, dto.bookId, {
       fragmentId: saved.id,
       themes,
