@@ -48,7 +48,8 @@ export class AuthorsService {
 
     const bookAnalytics = await Promise.all(
       books.map(async (book) => {
-        const readers = await this.progressRepo.count({ where: { bookId: book.id } });
+        // PRIV-03 (PO-PRIV-04): an audience statistic. Readers who do not take part in Noetia Insights are not counted.
+        const readers = await this.progressRepo.count({ where: { bookId: book.id, user: { allowInsights: true } } });
         const storageMB =
           Math.round(
             (((book.textFileSizeBytes ?? 0) + (book.audioFileSizeBytes ?? 0)) / (1024 * 1024)) * 100,

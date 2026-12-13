@@ -112,6 +112,31 @@ describe('AuthorsService', () => {
     });
   });
 
+  describe('getAnalytics, PRIV-03: readers who do not take part in Noetia Insights', () => {
+    it('counts only readers who take part (the count asks for allowInsights = true)', async () => {
+      mockBooksRepo.find.mockResolvedValue([makeBook({ id: 'b-9' })]);
+      mockProgressRepo.count.mockResolvedValue(2);
+
+      const result = await service.getAnalytics('user-1');
+
+      expect(mockProgressRepo.count).toHaveBeenCalledWith({ where: { bookId: 'b-9', user: { allowInsights: true } } });
+      expect(result.books[0].readers).toBe(2);
+      expect(result.totalReaders).toBe(2);
+    });
+
+    it('asks once per book, each with the same condition', async () => {
+      mockBooksRepo.find.mockResolvedValue([makeBook({ id: 'b-1' }), makeBook({ id: 'b-2' })]);
+      mockProgressRepo.count.mockResolvedValue(0);
+
+      await service.getAnalytics('user-1');
+
+      expect(mockProgressRepo.count).toHaveBeenCalledTimes(2);
+      for (const id of ['b-1', 'b-2']) {
+        expect(mockProgressRepo.count).toHaveBeenCalledWith({ where: { bookId: id, user: { allowInsights: true } } });
+      }
+    });
+  });
+
   describe('getQuota', () => {
     it('returns quota for user with BASIC tier (limit 1)', async () => {
       mockUsersRepo.findOneBy.mockResolvedValue({ hostingTier: HostingTier.BASIC });

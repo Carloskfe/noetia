@@ -24,7 +24,7 @@ export class FragmentsController {
   @HttpCode(201)
   @UseGuards(JwtAuthGuard)
   create(@Request() req: any, @Body() dto: CreateFragmentDto) {
-    return this.fragmentsService.create(req.user.id, dto);
+    return this.fragmentsService.create(req.user.id, dto, req.user.allowInsights === true);
   }
 
   @Patch(':id')

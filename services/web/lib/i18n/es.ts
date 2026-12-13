@@ -521,7 +521,7 @@ export const es: Translations = {
     fragments: 'Compartir fragmentos',
     fragmentsDesc: 'Otros usuarios pueden ver los pasajes que has guardado.',
     insights: 'Contribuir a Noetia Insights',
-    insightsDesc: 'Noetia usa tus patrones de lectura y fragmentos para construir tu perfil de lector y mejorar las recomendaciones. Desactívalo para optar por no participar en los análisis.',
+    insightsDesc: 'Noetia puede usar tu actividad de lectura y los fragmentos que guardas para construir tu perfil de lector, y puede contarte, nunca por tu nombre, en las estadísticas de lectores que ven los autores. Desactívalo para quedar fuera de ambos. Tus libros, fragmentos y progreso se conservan igual.',
     saved: 'Guardado',
     saving: 'Guardando…',
     notSaved: (on: boolean) => `No se guardó. Sigue ${on ? 'activado' : 'desactivado'}. Inténtalo de nuevo.`,

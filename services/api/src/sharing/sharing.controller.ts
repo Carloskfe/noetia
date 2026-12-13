@@ -47,7 +47,7 @@ export class SharingController {
     @Body('bgFit') bgFit: string | undefined,
     @Body('textAlign') textAlign: string | undefined,
     @Body('textScale') textScale: number | undefined,
-    @Request() req: { user: { id: string } },
+    @Request() req: { user: { id: string; allowInsights?: boolean } },
   ) {
     const fragment = await this.fragmentRepo.findOneBy({ id });
     if (!fragment) throw new NotFoundException();
@@ -66,15 +66,19 @@ export class SharingController {
       req.user.id,
     );
 
-    book.shareCount = (book.shareCount ?? 0) + 1;
-    await this.bookRepo.save(book);
+    // PRIV-03 (PO-PRIV-01/04): the share itself is the reader's explicit act and always happens; the author-facing share count
+    // and the profile event are optional audience analytics and leave out a person who does not take part in Noetia Insights.
+    if (req.user.allowInsights === true) {
+      book.shareCount = (book.shareCount ?? 0) + 1;
+      await this.bookRepo.save(book);
 
-    this.events.emit('fragment_shared', req.user.id, fragment.bookId, {
-      fragmentId: fragment.id,
-      platform,
-      format: format ?? null,
-      themes: fragment.themes ?? [],
-    }).catch(() => {});
+      this.events.emit('fragment_shared', req.user.id, fragment.bookId, {
+        fragmentId: fragment.id,
+        platform,
+        format: format ?? null,
+        themes: fragment.themes ?? [],
+      }).catch(() => {});
+    }
 
     // `url` is the public invite page (Copy link); `imageUrl` is the raw PNG
     // (Download + social publish).

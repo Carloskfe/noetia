@@ -62,7 +62,7 @@ describe('FragmentsService', () => {
       repo.create.mockReturnValue(fragment);
       repo.save.mockResolvedValue(fragment);
 
-      const result = await service.create('user-1', { bookId: 'book-1', text: 'hello world' });
+      const result = await service.create('user-1', { bookId: 'book-1', text: 'hello world' }, true);
 
       expect(repo.create).toHaveBeenCalledWith(
         expect.objectContaining({ userId: 'user-1', bookId: 'book-1', text: 'hello world', themes: ['filosofia'] }),
@@ -76,7 +76,7 @@ describe('FragmentsService', () => {
       repo.create.mockReturnValue(fragment);
       repo.save.mockResolvedValue(fragment);
 
-      await service.create('user-1', { bookId: 'book-1', text: 'no keywords here' });
+      await service.create('user-1', { bookId: 'book-1', text: 'no keywords here' }, true);
 
       expect(repo.create).toHaveBeenCalledWith(
         expect.objectContaining({ themes: null }),
@@ -89,7 +89,7 @@ describe('FragmentsService', () => {
       repo.create.mockReturnValue(fragment);
       repo.save.mockResolvedValue(fragment);
 
-      await service.create('user-1', { bookId: 'book-1', text: 'love text' });
+      await service.create('user-1', { bookId: 'book-1', text: 'love text' }, true);
 
       expect(mockEvents.emit).toHaveBeenCalledWith(
         'fragment_created',
@@ -105,7 +105,7 @@ describe('FragmentsService', () => {
       repo.create.mockReturnValue(fragment);
       repo.save.mockResolvedValue(fragment);
 
-      await service.create('user-1', { bookId: 'book-1', text: 'some text' });
+      await service.create('user-1', { bookId: 'book-1', text: 'some text' }, true);
 
       expect(repo.create).not.toHaveBeenCalledWith(
         expect.objectContaining({ startPhraseIndex: expect.anything() }),
@@ -119,9 +119,61 @@ describe('FragmentsService', () => {
       repo.save.mockResolvedValue(fragment);
       mockEvents.emit.mockRejectedValue(new Error('DB down'));
 
-      const result = await service.create('user-1', { bookId: 'book-1', text: 'text' });
+      const result = await service.create('user-1', { bookId: 'book-1', text: 'text' }, true);
 
       expect(result).toEqual(fragment);
+    });
+  });
+
+  // ── create, PRIV-03: a person who does not take part in Noetia Insights ──────
+
+  describe('create for a person who does not take part in Noetia Insights (PRIV-03)', () => {
+    it('saves the fragment without theme tags and without asking the tagger', async () => {
+      const fragment = makeFragment();
+      mockTagger.tag.mockReturnValue(['amor']);
+      repo.create.mockReturnValue(fragment);
+      repo.save.mockResolvedValue(fragment);
+
+      const result = await service.create('user-1', { bookId: 'book-1', text: 'love text' }, false);
+
+      expect(mockTagger.tag).not.toHaveBeenCalled();
+      expect(repo.create).toHaveBeenCalledWith(
+        expect.objectContaining({ userId: 'user-1', bookId: 'book-1', text: 'love text', themes: null }),
+      );
+      expect(repo.save).toHaveBeenCalledTimes(1);
+      expect(result).toEqual(fragment);
+    });
+
+    it('records no fragment_created event', async () => {
+      const fragment = makeFragment();
+      mockTagger.tag.mockReturnValue(['amor']);
+      repo.create.mockReturnValue(fragment);
+      repo.save.mockResolvedValue(fragment);
+
+      await service.create('user-1', { bookId: 'book-1', text: 'love text' }, false);
+
+      expect(mockEvents.emit).not.toHaveBeenCalled();
+    });
+
+    it.each([undefined, null, 'true', 1])('treats a non-boolean answer (%p) as not taking part', async (value) => {
+      const fragment = makeFragment();
+      mockTagger.tag.mockReturnValue(['amor']);
+      repo.create.mockReturnValue(fragment);
+      repo.save.mockResolvedValue(fragment);
+
+      await service.create('user-1', { bookId: 'book-1', text: 'love text' }, value as unknown as boolean);
+
+      expect(mockTagger.tag).not.toHaveBeenCalled();
+      expect(mockEvents.emit).not.toHaveBeenCalled();
+      expect(repo.create).toHaveBeenCalledWith(expect.objectContaining({ themes: null }));
+    });
+
+    it('still fails the request when the fragment cannot be saved', async () => {
+      repo.create.mockReturnValue(makeFragment());
+      repo.save.mockRejectedValue(new Error('DB down'));
+
+      await expect(service.create('user-1', { bookId: 'book-1', text: 'x' }, false)).rejects.toThrow('DB down');
+      expect(mockEvents.emit).not.toHaveBeenCalled();
     });
   });
 

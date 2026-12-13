@@ -49,11 +49,11 @@ export default function PrivacyTab() {
     onToggle: () => void preferences.current?.choose(key, !(entries[key].wanted ?? entries[key].confirmed)),
   });
 
+  // PRIV-03 (PO-PRIV-06): only switches that something enforces are shown. Reading progress, library and saved passages are
+  // shown to nobody today, so their switches are hidden; their stored values stay as they are (nothing sends them). The
+  // profile switch stays: club surfaces show members to each other, and that is corrected by enforcement, not by hiding.
   const socialItems: { key: PrivacyKey; label: string; desc: string }[] = [
-    { key: 'shareReadingProgress', label: t.privacy.readingProgress,  desc: t.privacy.readingProgressDesc },
-    { key: 'shareLibrary',         label: t.privacy.library,          desc: t.privacy.libraryDesc },
     { key: 'shareProfile',         label: t.privacy.shareProfile,     desc: t.privacy.shareProfileDesc },
-    { key: 'shareFragments',       label: t.privacy.fragments,        desc: t.privacy.fragmentsDesc },
   ];
 
   return (
